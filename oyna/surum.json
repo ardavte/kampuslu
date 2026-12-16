@@ -1,0 +1,16 @@
+{
+ "oyun": "Kampüslü: Davutpaşa",
+ "v": "1.10",
+ "tarih": "2026-12-17",
+ "notlar": [
+  "Otomatik güncelleme: yeni sürüm çıkınca oyun haber veriyor, tek dokunuşla güncelleniyor",
+  "Navigasyon rotası artık sadece yol ve patikalardan geçiyor",
+  "Binalardan sadece kapılardan çıkılabiliyor (YDYO N Blok duvarı düzeldi)",
+  "Bisikletle dokunarak gitmede hedefin etrafında dönme sorunu giderildi",
+  "Otobüs camları baş hizasında; dışarıda gerçek kampüs bulanık görünüyor, kışın camlar buğulanıyor"
+ ],
+ "gecmis": [
+  {"v": "1.9", "tarih": "2026-12-16", "notlar": ["Yemekhane, Yirmibirco, Hokka, A101, Büyük Ev, Yıldız Park Cafe ve Yıldız Store tasarlandı", "Mekânların açılış saatleri; kapalıyken kapı kilitli", "FSM – Gülbahar Hatun yurt kompleksi: duvar, turnike, yurt kartı", "Herkes sadece kendi yurduna girebiliyor"]},
+  {"v": "1.8", "tarih": "2026-12-15", "notlar": ["Yeni yol bulma, bina içleri, menüler ve yurt odaları"]}
+ ]
+}

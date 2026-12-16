@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Kampüslü Games: gerçek üniversite kampüslerini piksel sanat oyunlarına çeviren bağımsız öğrenci projesi. İlk oyun Kampüslü: Davutpaşa tarayıcıda ücretsiz oynanır.">
+<meta property="og:title" content="Kampüslü Games"><meta property="og:description" content="Kampüsünü oyna. Kampüslü: Davutpaşa tarayıcıda ücretsiz."><meta property="og:image" content="https://kampuslu.com.tr/img/kisla.jpg"><meta property="og:url" content="https://kampuslu.com.tr/"><link rel="canonical" href="https://kampuslu.com.tr/">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#d8403a">
+<title>Kampüslü Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#141318);--ink:light-dark(#1c1b22,#f3efe8);--soft:light-dark(#5b5866,#b9b4c2);--red:#d8403a;--red2:#b8302b;--yel:#ffcf33;--card:light-dark(#ffffff,#1f1d25);--line:light-dark(#eadfce,#2e2b36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Pixelify Sans",Rubik,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--red);color:#fff;padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--red);z-index:10}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.logo{font-size:24px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:34px;height:34px;image-rendering:pixelated;display:block}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:500}
+nav a{text-decoration:none;opacity:.92}nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--red);color:#fff;padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,76px)}
+.hero p{font-size:18px;max-width:34em;color:#ffe9e5}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font:700 16px Rubik,system-ui;text-decoration:none;border:3px solid #1c1b22;box-shadow:4px 4px 0 #1c1b22;transition:transform .1s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #1c1b22}
+.btn.y{background:var(--yel);color:#1c1b22}.btn.w{background:#fff;color:#1c1b22}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.screen{border:6px solid #1c1b22;box-shadow:10px 10px 0 rgba(0,0,0,.28);background:#1c1b22;position:relative}
+.screen img{display:block;width:100%;image-rendering:pixelated}
+.screen .tag{position:absolute;left:12px;top:12px;background:rgba(20,28,48,.85);color:#fff;font:600 13px Rubik;padding:6px 10px;border:2px solid var(--yel)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#1c1b22;border:3px solid #1c1b22;margin-top:clamp(28px,4vw,48px)}
+.stats div{background:var(--yel);color:#1c1b22;padding:14px 16px}
+.stats b{display:block;font:700 clamp(28px,4vw,40px)/1 "Pixelify Sans",Rubik}
+.stats span{font-size:14px}
+h2{font-size:clamp(32px,4.4vw,52px)}
+.lead{color:var(--soft);max-width:46em;font-size:17.5px;margin:12px 0 0}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.feat div{border-top:4px solid var(--red);padding-top:12px}
+.feat h3{font-size:22px;margin-bottom:6px}.feat p{margin:0;color:var(--soft)}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:32px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78%,520px);margin:0;scroll-snap-align:start}
+.gal img{display:block;width:100%;aspect-ratio:1000/680;object-fit:cover;border:4px solid #1c1b22;image-rendering:pixelated}
+.gal figcaption{font-weight:500;margin-top:8px}
+.galnav{display:flex;gap:10px;margin-top:14px}
+.galnav button{width:48px;height:48px;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:700 20px Rubik;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.galnav button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.add{background:var(--yel);color:#1c1b22}
+.add .lead{color:#4a3d10}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.steps div{background:#fff;border:3px solid #1c1b22;box-shadow:5px 5px 0 #1c1b22;padding:18px}
+.steps b{font:700 34px/1 "Pixelify Sans",Rubik;color:var(--red);display:block;margin-bottom:8px}
+.steps p{margin:0}
+.uni .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.uses{display:grid;gap:12px;margin-top:8px}
+.uses div{background:var(--card);border:2px solid var(--line);padding:16px 18px}
+.uses h3{font-size:21px;margin-bottom:4px}.uses p{margin:0;color:var(--soft)}
+footer{background:#1c1b22;color:#cfcad8;font-size:14px}
+footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between}
+.play{background:#1c1b22;color:#f3efe8}
+.play .head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.play .lead{color:#b9b4c2}
+.stage{position:relative;margin-top:26px;border:6px solid #000;box-shadow:10px 10px 0 var(--red);background:#121a2e;height:min(78vh,760px);min-height:460px;overflow:hidden}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#121a2e}
+.poster{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:linear-gradient(rgba(18,26,46,.35),rgba(18,26,46,.85)),url(img/kisla.jpg) center/cover;image-rendering:pixelated;padding:16px}
+.poster img{width:112px;height:112px;image-rendering:pixelated;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.5))}
+.poster h3{font-size:clamp(26px,4vw,40px);margin:14px 0 6px;color:#fff}
+.poster p{margin:0 0 18px;color:#e6e0f0}
+.poster .btn{font-size:18px;min-height:56px;padding:0 30px;cursor:pointer}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tools .btn{min-height:44px;font-size:15px;cursor:pointer}
+.tools .btn[disabled]{opacity:.45;pointer-events:none}
+.stage.full{position:fixed;inset:0;z-index:50;height:auto;min-height:0;margin:0;border:0;box-shadow:none}
+.xfull{position:absolute;right:max(10px,env(safe-area-inset-right,0px));top:max(10px,env(safe-area-inset-top,0px));z-index:3;display:none;width:44px;height:44px;border:3px solid #1c1b22;background:var(--yel);font:700 20px Rubik;cursor:pointer;box-shadow:3px 3px 0 #1c1b22}
+.stage.full .xfull{display:block;left:max(10px,env(safe-area-inset-left,0px));right:auto;top:auto;bottom:max(10px,env(safe-area-inset-bottom,0px))}
+body.lock{overflow:hidden}
+.note{font-size:14px;color:#b9b4c2;margin:14px 0 0}
+[id]{scroll-margin-top:72px}
+@media(max-width:860px){[id]{scroll-margin-top:140px}.hero .wrap,.uni .wrap{grid-template-columns:minmax(0,1fr)}.feat,.steps{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.store{background:var(--bg)}
+.shelf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:28px}
+.app{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
+.app>img{width:96px;height:96px;image-rendering:pixelated;border:3px solid var(--ink);display:block}
+.app h3{font-size:26px;margin-bottom:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft);margin-bottom:10px}
+.meta b{color:var(--ink);font-weight:500}
+.badge{display:inline-block;background:#3f9b4a;color:#fff;font:700 12px Rubik,system-ui,sans-serif;padding:3px 8px;margin-left:6px;vertical-align:middle}
+.app p{margin:0 0 4px}
+.app .btns{margin-top:14px}
+.app details{margin-top:16px;border-top:2px solid var(--line);padding-top:10px}
+.app summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.app summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.app ul{margin:6px 0 10px;padding-left:20px}.app li{margin:4px 0}
+.app h4{margin:12px 0 0;font:500 14px Rubik,system-ui,sans-serif;color:var(--soft)}
+.soon{border:3px dashed var(--line);padding:20px;display:flex;flex-direction:column;justify-content:center;gap:8px;color:var(--soft)}
+.soon h3{font-size:22px;color:var(--ink)}
+.soon a{font-weight:700;color:var(--red)}
+.how{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.how div{border-top:4px solid var(--yel);padding-top:10px}.how h3{font-size:20px;margin-bottom:4px}.how p{margin:0;color:var(--soft)}
+dialog.inst{border:4px solid #1c1b22;box-shadow:8px 8px 0 #1c1b22;padding:0;width:min(92vw,460px);background:var(--card);color:var(--ink)}
+dialog.inst::backdrop{background:rgba(10,10,20,.6)}
+.inst .ih{background:var(--red);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.inst .ih h3{font-size:22px}
+.inst .ix{width:40px;height:40px;border:3px solid #1c1b22;background:var(--yel);font:700 18px Rubik,system-ui,sans-serif;cursor:pointer;color:#1c1b22}
+.tabs{display:flex;border-bottom:3px solid var(--line)}
+.tabs button{flex:1;min-height:46px;border:0;background:none;color:var(--soft);font:700 15px Rubik,system-ui,sans-serif;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-3px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.tp{padding:16px 18px 20px}.tp ol{margin:0;padding-left:22px}.tp li{margin:8px 0}
+.tp .btn{margin-top:14px}
+.tp .fine{font-size:13.5px;color:var(--soft);margin:14px 0 0}
+@media(max-width:860px){.shelf,.how{grid-template-columns:minmax(0,1fr)}.app{grid-template-columns:64px minmax(0,1fr)}.app>img{width:64px;height:64px}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="logo" href="#top"><img src="img/ikon.png" alt="" width="34" height="34">Kampüslü Games</a>
+<nav><a href="#magaza">Mağaza</a><a href="#oyna">Oyna</a><a href="#davutpasa">Davutpaşa</a><a href="#ekle">Kampüsünü ekle</a><a href="#universiteler">Üniversiteler için</a></nav></div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+ <div>
+  <h1>Kampüsünü oyna.</h1>
+  <p>Kampüslü Games, gerçek üniversite kampüslerini piksel sanat oyunlarına çeviriyor. Gerçek binalar, gerçek yollar, gerçek ring güzergâhı. İlk oyunumuz Kampüslü: Davutpaşa, tarayıcında hemen açılıyor.</p>
+  <div class="btns"><a class="btn y" href="#oyna" data-play>Davutpaşa'yı oyna</a><a class="btn w" href="#davutpasa">Neler var?</a></div>
+ </div>
+ <div class="screen"><img src="img/kisla.jpg" alt="Oyunda Davutpaşa Kışlası'nın önü: kiremit çatı, iki Türk bayrağı, taş avlu ve ağaçlar" width="1000" height="680"><div class="tag">Davutpaşa Kışlası</div></div>
+</div>
+<div class="wrap"><div class="stats">
+ <div><b>146</b><span>girilebilen gerçek bina</span></div>
+ <div><b>2 hat</b><span>Ring ve İETT 41AT</span></div>
+ <div><b>4 mevsim</b><span>gerçek takvime göre</span></div>
+ <div><b>120</b><span>kampüste dolaşan öğrenci</span></div>
+</div></div></section>
+
+<section class="band store" id="magaza"><div class="wrap">
+ <h2>Mağaza</h2>
+ <p class="lead">Oyunlarımızı telefonuna uygulama gibi ekle. Bir kez eklemen yeter: her yeni sürüm kendiliğinden gelir, APK indirmene gerek kalmaz.</p>
+ <div class="shelf">
+  <article class="app">
+   <img src="img/ikon.png" alt="" width="96" height="96">
+   <div>
+    <h3>Kampüslü: Davutpaşa <span class="badge" id="vbadge">GÜNCEL</span></h3>
+    <div class="meta"><span>Sürüm <b id="sv">…</b></span><span>Güncellendi <b id="sd">…</b></span><span>Android · iPhone · bilgisayar</span></div>
+    <p>YTÜ Davutpaşa Kampüsü'nde hazırlık öğrencisi ol: derslere yetiş, ringe bin, yemekhanede menüden seç, yurduna dön.</p>
+    <div class="btns"><a class="btn y" href="#oyna" data-play>Oyna</a><button class="btn w" type="button" id="instb">Telefona yükle</button></div>
+    <details id="notes"><summary>Neler yeni?</summary><div id="nl"><p>Yükleniyor…</p></div></details>
+   </div>
+  </article>
+  <div class="soon"><h3>Sıradaki kampüs</h3><p>Yeni kampüsler bu rafa eklenecek. Kendi kampüsünün oyunda olmasını istiyorsan bize yardım et.</p><a href="#ekle">Kampüsünü ekle →</a></div>
+ </div>
+ <div class="how">
+  <div><h3>Bir kez ekle</h3><p>Oyunu tarayıcıdan ana ekrana ekle; simgesi diğer uygulamaların yanında durur.</p></div>
+  <div><h3>Kendiliğinden güncellenir</h3><p>Yeni sürüm çıkınca oyun haber verir. "Güncelle"ye dokun, kaydın korunur.</p></div>
+  <div><h3>Kurulum dosyası yok</h3><p>Bilinmeyen kaynak izni, APK ya da mağaza hesabı gerekmez.</p></div>
+ </div>
+</div></section>
+
+<dialog class="inst" id="inst" aria-labelledby="insth">
+ <div class="ih"><h3 id="insth">Telefona yükle</h3><button class="ix" type="button" id="instx" aria-label="Kapat">✕</button></div>
+ <div class="tabs" role="tablist"><button role="tab" id="t-and" aria-controls="p-and" aria-selected="true">Android</button><button role="tab" id="t-ios" aria-controls="p-ios" aria-selected="false">iPhone</button></div>
+ <div class="tp" role="tabpanel" id="p-and" aria-labelledby="t-and"><ol>
+  <li>Aşağıdaki düğmeyle oyunu <b>Chrome</b>'da yeni sekmede aç.</li>
+  <li>Sağ üstteki <b>⋮</b> menüsüne dokun.</li>
+  <li><b>Ana ekrana ekle</b> (ya da <b>Uygulamayı yükle</b>) seçeneğine dokun, sonra <b>Ekle</b>.</li></ol>
+  <a class="btn y" href="oyna/" target="_blank" rel="noopener">Oyunu yeni sekmede aç</a></div>
+ <div class="tp" role="tabpanel" id="p-ios" aria-labelledby="t-ios" hidden><ol>
+  <li>Aşağıdaki düğmeyle oyunu <b>Safari</b>'de aç. Başka bir uygulamanın içinden açtıysan önce "Safari'de aç" de.</li>
+  <li>Alttaki <b>Paylaş</b> düğmesine (yukarı ok olan kare) dokun.</li>
+  <li>Listeyi kaydır, <b>Ana Ekrana Ekle</b>'ye dokun, sonra <b>Ekle</b>.</li></ol>
+  <a class="btn y" href="oyna/" target="_blank" rel="noopener">Oyunu yeni sekmede aç</a></div>
+ <p class="tp fine" style="padding-top:0">Ana ekrandaki simge her zaman en son sürümü açar. Oynamak için internet bağlantısı gerekir; kaydın telefonunda saklanır.</p>
+</dialog>
+
+<section class="band play" id="oyna"><div class="wrap">
+ <div class="head"><div><h2>Hemen oyna</h2><p class="lead">Kurulum yok, hesap yok. Oyun bu sayfanın içinde açılıyor; telefonda parmağınla sürükleyerek, bilgisayarda WASD ya da ok tuşlarıyla yürü.</p></div></div>
+ <div class="stage" id="stage">
+  <div class="poster" id="poster"><div><img src="img/ikon.png" alt="" width="112" height="112"><h3>Kampüslü: Davutpaşa</h3><p>Hazırlık dönemine hoş geldin. Ring seni bekliyor.</p><button class="btn y" id="start" type="button">Oyunu başlat</button></div></div>
+  <button class="xfull" id="xfull" type="button" aria-label="Tam ekrandan çık">✕</button>
+ </div>
+ <div class="tools"><button class="btn y" id="full" type="button" disabled>Tam ekran</button><a class="btn w" href="oyna/" target="_blank" rel="noopener">Yeni sekmede aç</a></div>
+ <p class="note">Kayıt tarayıcında tutulur; sayfayı kapatsan da "Devam Et" ile kaldığın yerden sürersin.</p>
+</div></section>
+
+<section class="band" id="davutpasa"><div class="wrap">
+ <h2>Kampüslü: Davutpaşa</h2>
+ <p class="lead">YTÜ Davutpaşa Kampüsü, OpenStreetMap haritasından birebir kuruldu. Ring durağında uyanıyorsun; fakültelere gir, yemekhanede otur, ringe atla, gece lambaların altında yürü.</p>
+ <div class="gal" id="gal"></div>
+ <div class="galnav"><button id="prev" aria-label="Önceki görüntü">‹</button><button id="next" aria-label="Sonraki görüntü">›</button></div>
+ <div class="feat">
+  <div><h3>Her binaya gir</h3><p>Çatı açılır, içerisi görünür: derslikler, kütüphane rafları, yemekhane masaları, hatta Tarihi Hamam'ın göbek taşı.</p></div>
+  <div><h3>Ringe ve 41AT'ye bin</h3><p>Ring A Kapısı'ndan YDYO'ya, Yemekhane'den İİBF'ye döner. Sarı 41AT kampüsün içinden geçer. Durakta bekle, bin, istediğin yerde in.</p></div>
+  <div><h3>Kampüs yaşıyor</h3><p>12 dakikada bir gün geçer. Akşam turuncuya döner, gece lambalar yanar; mevsim değişince çınarlar sararır, kışın kar yağar.</p></div>
+ </div>
+</div></section>
+
+<section class="band add" id="ekle"><div class="wrap">
+ <h2>Kampüsünü birlikte kuralım</h2>
+ <p class="lead">Dış görünüşü haritadan çıkarıyoruz, ama her binanın içini bilemiyoruz. Kendi fakülteni oyuna eklemek için üç şey yeter.</p>
+ <div class="steps">
+  <div><b>1</b><p>Binanın önünden, girişi görünecek şekilde bir fotoğraf çek.</p></div>
+  <div><b>2</b><p>Merdiven yanındaki "Acil Durum Tahliye Planı"nın fotoğrafını çek. İç mekânı bu plandan kuruyoruz.</p></div>
+  <div><b>3</b><p>Instagram'dan bize gönder. Fakülten bir sonraki güncellemede oyunda olsun.</p></div>
+ </div>
+ <p style="margin:22px 0 0;font-size:14px">İçeride çekim yaparken insanların yüzlerinin görünmemesine dikkat et; laboratuvarlarda izin iste.</p>
+</div></section>
+
+<section class="band uni" id="universiteler"><div class="wrap">
+ <div><h2>Üniversiteler için</h2><p class="lead">Aynı sistem her kampüsü oyuna çevirebilir. Aday öğrenciler kampüsü gelmeden gezer, yeni gelenler yolunu kaybetmez.</p>
+  <div class="btns"><a class="btn y" href="#oyna" data-play>Örneği oyna</a></div></div>
+ <div class="uses">
+  <div><h3>Tercih dönemi tanıtımı</h3><p>Adaylar fakülteleri, yurtları ve ulaşımı bir linkle, telefonlarından gezer.</p></div>
+  <div><h3>Oryantasyon</h3><p>Hazırlık öğrencileri kütüphaneyi, yemekhaneyi ve ring duraklarını ilk haftadan önce öğrenir.</p></div>
+  <div><h3>Etkinlik ve kulüpler</h3><p>Kampüs etkinlikleri, oyunun içindeki duyuru panolarında ve görevlerde yer alır.</p></div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <span>© 2026 Kampüslü Games</span>
+ <span>Harita verisi © OpenStreetMap katkıda bulunanlar (ODbL)</span>
+ <span>Bağımsız bir öğrenci projesidir; Yıldız Teknik Üniversitesi ile resmî bağı yoktur.</span>
+</div></footer>
+
+<script>{
+const G=[['derslik.jpg','Fen-Edebiyat Fakültesi derslikleri'],['ring.jpg','Ring durağı ve ring otobüsü'],['gece.jpg','Gece, yanan sokak lambaları'],['kis.jpg','Kışın Kışla avlusu'],['yemekhane.jpg','Sonbaharda Yemekhane']];
+const gal=document.getElementById('gal');
+gal.innerHTML=G.map(g=>`<figure><img src="img/${g[0]}" alt="${g[1]}" loading="lazy" width="1000" height="680"><figcaption>${g[1]}</figcaption></figure>`).join('');
+const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+18),behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+gal.tabIndex=0;
+const stage=document.getElementById('stage'),fullB=document.getElementById('full');let fr=null;
+function startGame(){if(fr){fr.focus();return}fr=document.createElement('iframe');fr.src='oyna/';fr.title='Kampüslü: Davutpaşa oyunu';fr.allow='fullscreen; autoplay';fr.setAttribute('allowfullscreen','');
+ stage.appendChild(fr);document.getElementById('poster').remove();fullB.disabled=false;fr.addEventListener('load',()=>{try{fr.contentWindow.focus()}catch(e){}});}
+document.getElementById('start').onclick=startGame;
+document.querySelectorAll('[data-play]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('oyna').scrollIntoView({behavior:'smooth'});startGame()}));
+function setFull(on){stage.classList.toggle('full',on);document.body.classList.toggle('lock',on);if(fr)setTimeout(()=>{try{fr.contentWindow.dispatchEvent(new Event('resize'));fr.focus()}catch(e){}},60)}
+fullB.onclick=()=>{setFull(true);try{const r=stage.requestFullscreen&&stage.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+document.getElementById('xfull').onclick=()=>{if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}setFull(false)};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&stage.classList.contains('full'))setFull(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('full'))setFull(false)});
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const inst=document.getElementById('inst'),tA=document.getElementById('t-and'),tI=document.getElementById('t-ios'),pA=document.getElementById('p-and'),pI=document.getElementById('p-ios');
+function tab(ios){tA.setAttribute('aria-selected',!ios);tI.setAttribute('aria-selected',ios);pA.hidden=ios;pI.hidden=!ios}
+tA.onclick=()=>tab(false);tI.onclick=()=>tab(true);
+document.getElementById('instb').onclick=()=>{tab(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));if(inst.showModal)inst.showModal();else inst.setAttribute('open','')};
+document.getElementById('instx').onclick=()=>inst.close();inst.addEventListener('click',e=>{if(e.target===inst)inst.close()});
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const td=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
+fetch('surum.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(S=>{document.getElementById('sv').textContent='v'+S.v;document.getElementById('sd').textContent=td(S.tarih);
+ const L=n=>'<ul>'+(n||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';let h=L(S.notlar);(S.gecmis||[]).forEach(g=>{h+='<h4>v'+esc(g.v)+' · '+td(g.tarih)+'</h4>'+L(g.notlar)});document.getElementById('nl').innerHTML=h})
+ .catch(()=>{document.getElementById('sv').textContent='—';document.getElementById('sd').textContent='—';document.getElementById('vbadge').hidden=true;document.getElementById('nl').innerHTML='<p>Sürüm notları şu an yüklenemedi.</p>'});
+}</script>
+</body>
+</html>
