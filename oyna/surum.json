@@ -1,15 +1,25 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.12",
+ "v": "1.13",
  "tarih": "2026-12-17",
  "notlar": [
-  "Prolog: YKS sonucu, tercih dönemi, yerleşme ve İstanbul'a geliş",
-  "Memleketini seç; annenden, babandan ve lise kankandan mesajlar gelir",
-  "Telefonda yeni Mesajlar uygulaması",
-  "Yılbaşı gecesi geri sayım ve kampüste havai fişek",
-  "Ayarlarda \"Hata bildir / öneri\" düğmesi"
+  "Prolog baştan çizildi ve uzadı: YKS gecesi, sınav salonu, sonuç günü, rehber öğretmen, tercih, yerleşme, yurt başvurusu, yola çıkış",
+  "Yurdunu artık prologda seçiyorsun",
+  "İlk gün 41AT sahnesi durağa varmadan bozulmuyor",
+  "Haritada iki parmakla yakınlaştırma (+/- düğmeleri kalktı)"
  ],
  "gecmis": [
+  {
+   "v": "1.12",
+   "tarih": "2026-12-17",
+   "notlar": [
+    "Prolog: YKS sonucu, tercih dönemi, yerleşme ve İstanbul'a geliş",
+    "Memleketini seç; annenden, babandan ve lise kankandan mesajlar gelir",
+    "Telefonda yeni Mesajlar uygulaması",
+    "Yılbaşı gecesi geri sayım ve kampüste havai fişek",
+    "Ayarlarda \"Hata bildir / öneri\" düğmesi"
+   ]
+  },
   {
    "v": "1.11",
    "tarih": "2026-12-17",
