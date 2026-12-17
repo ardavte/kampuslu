@@ -1,15 +1,26 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.11",
+ "v": "1.12",
  "tarih": "2026-12-17",
  "notlar": [
-  "Stant Haftası: okulun ilk 3 günü Ortabahçe'de 73 kulüp standı",
-  "Her stantta tanıtım, temsilci ve 30 saniyelik mini etkinlik (6 farklı oyun)",
-  "En fazla 3 kulübe üye olabilirsin",
-  "Stant pasaportu: damga topla, 10-25-50 damgada ödüller",
-  "Telefondaki Kulüpler uygulaması yenilendi"
+  "Prolog: YKS sonucu, tercih dönemi, yerleşme ve İstanbul'a geliş",
+  "Memleketini seç; annenden, babandan ve lise kankandan mesajlar gelir",
+  "Telefonda yeni Mesajlar uygulaması",
+  "Yılbaşı gecesi geri sayım ve kampüste havai fişek",
+  "Ayarlarda \"Hata bildir / öneri\" düğmesi"
  ],
  "gecmis": [
+  {
+   "v": "1.11",
+   "tarih": "2026-12-17",
+   "notlar": [
+    "Stant Haftası: okulun ilk 3 günü Ortabahçe'de 73 kulüp standı",
+    "Her stantta tanıtım, temsilci ve 30 saniyelik mini etkinlik (6 farklı oyun)",
+    "En fazla 3 kulübe üye olabilirsin",
+    "Stant pasaportu: damga topla, 10-25-50 damgada ödüller",
+    "Telefondaki Kulüpler uygulaması yenilendi"
+   ]
+  },
   {
    "v": "1.10",
    "tarih": "2026-12-17",
