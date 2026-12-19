@@ -1,14 +1,26 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.13",
- "tarih": "2026-12-17",
+ "v": "1.14",
+ "tarih": "2026-12-19",
  "notlar": [
-  "Prolog baştan çizildi ve uzadı: YKS gecesi, sınav salonu, sonuç günü, rehber öğretmen, tercih, yerleşme, yurt başvurusu, yola çıkış",
-  "Yurdunu artık prologda seçiyorsun",
-  "İlk gün 41AT sahnesi durağa varmadan bozulmuyor",
-  "Haritada iki parmakla yakınlaştırma (+/- düğmeleri kalktı)"
+  "Oyun artık yatay modda oynanıyor; dikey tutunca \"yan çevir\" ekranı çıkıyor, yazılar üst üste binmiyor",
+  "Ringe sadece duraktan binilip iniliyor",
+  "Ringdeyken navigasyon otobüsün yolunu ve ineceğin durağı gösteriyor",
+  "Dersler en az 45 dakika sürüyor (Grammar gibi ağır dersler daha uzun)",
+  "Kış artık her gün kar değil: güneş açıyor, kar eriyor, yerler ıslanıyor",
+  "Yeterlilik Sınavı’ndan kalınca aynı gün tekrar girilemiyor, ertesi gün bütünleme"
  ],
  "gecmis": [
+  {
+   "v": "1.13",
+   "tarih": "2026-12-17",
+   "notlar": [
+    "Prolog baştan çizildi ve uzadı: YKS gecesi, sınav salonu, sonuç günü, rehber öğretmen, tercih, yerleşme, yurt başvurusu, yola çıkış",
+    "Yurdunu artık prologda seçiyorsun",
+    "İlk gün 41AT sahnesi durağa varmadan bozulmuyor",
+    "Haritada iki parmakla yakınlaştırma (+/- düğmeleri kalktı)"
+   ]
+  },
   {
    "v": "1.12",
    "tarih": "2026-12-17",
