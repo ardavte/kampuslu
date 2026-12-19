@@ -1,16 +1,26 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.15",
+ "v": "1.16",
  "tarih": "2026-12-19",
  "notlar": [
-  "Yemekhane girişi Ortabahçe tarafına, taşlı yolun sonuna taşındı; önü ağaçlık",
-  "Hokka ve Kayıntı’ya hem dışarıdan hem yemekhane koridorundan girilebiliyor",
-  "21CO artık yemekhanenin içinde, giriş holünde",
-  "Yemekhane koridorunda banka ATM’leri ve otomatlar",
-  "Seyyar market kaldırıldı",
-  "Store ve Route 95 Coffee: merdivenle çıkılan iki dükkân, yanında basamaklı oturma"
+  "Olimpiyat Stadı yeniden çizildi: kırmızı pist, çizgili saha, tribün",
+  "Stadyum yoldan aşağıda, çevresi şev; iki yoldan (doğudaki göbek ve batıdaki yol) iniliyor",
+  "Kapalı Spor Salonu artık camlı değil, bordo; yanında YTÜ Kapalı Spor Salonu yazısı",
+  "Salonun yanında 2 tenis kortu, karşısında basketbol sahası ve halı saha (çitli)"
  ],
  "gecmis": [
+  {
+   "v": "1.15",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Yemekhane girişi Ortabahçe tarafına, taşlı yolun sonuna taşındı; önü ağaçlık",
+    "Hokka ve Kayıntı’ya hem dışarıdan hem yemekhane koridorundan girilebiliyor",
+    "21CO artık yemekhanenin içinde, giriş holünde",
+    "Yemekhane koridorunda banka ATM’leri ve otomatlar",
+    "Seyyar market kaldırıldı",
+    "Store ve Route 95 Coffee: merdivenle çıkılan iki dükkân, yanında basamaklı oturma"
+   ]
+  },
   {
    "v": "1.14",
    "tarih": "2026-12-19",
