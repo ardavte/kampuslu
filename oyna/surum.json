@@ -1,12 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.32",
+ "v": "1.33",
  "tarih": "2026-12-19",
  "notlar": [
-  "İngilizce Öğretmenliği ve Fransızca Mütercim ve Tercümanlık artık hazırlıkla başlıyor; muafiyet için 8/10 ve 7/10 doğru gerekiyor",
-  "Fransızca hazırlık öğrencileri seviye ve yeterlik sınavlarında, derslerde Fransızca sorular çözüyor"
+  "Duraklat menüsünde “Hata bildir”: hata bilgisi panoya kopyalanır; Instagram, TikTok ya da e-postayla bize iletebilirsin",
+  "Telefondaki Kart uygulamasından öğrenci kartını hikâye boyutunda paylaşabilirsin",
+  "1–7 Ocak’ta kampüste yılbaşı ağaçları ve gece havai fişekler; ilk hafta başlayanlara “Kurucu oyuncu” rozeti"
  ],
  "gecmis": [
+  {
+   "v": "1.32",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "İngilizce Öğretmenliği ve Fransızca Mütercim ve Tercümanlık artık hazırlıkla başlıyor; muafiyet için 8/10 ve 7/10 doğru gerekiyor",
+    "Fransızca hazırlık öğrencileri seviye ve yeterlik sınavlarında, derslerde Fransızca sorular çözüyor"
+   ]
+  },
   {
    "v": "1.31",
    "tarih": "2026-12-19",
