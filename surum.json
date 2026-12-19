@@ -1,13 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.33",
+ "v": "1.34",
  "tarih": "2026-12-19",
  "notlar": [
-  "Duraklat menüsünde “Hata bildir”: hata bilgisi panoya kopyalanır; Instagram, TikTok ya da e-postayla bize iletebilirsin",
-  "Telefondaki Kart uygulamasından öğrenci kartını hikâye boyutunda paylaşabilirsin",
-  "1–7 Ocak’ta kampüste yılbaşı ağaçları ve gece havai fişekler; ilk hafta başlayanlara “Kurucu oyuncu” rozeti"
+  "41AT artık Yıldız Caddesi’nden havuzlu kavşağı ve yaya köprüsünü geçerek kampüse kesintisiz bir yoldan giriyor.",
+  "Yıldız Teknik Store ve Route 95 Coffee’ye A101 binasının Tarihi Kışla’ya bakan terasından girebilirsin."
  ],
  "gecmis": [
+  {
+   "v": "1.33",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Duraklat menüsünde “Hata bildir”: hata bilgisi panoya kopyalanır; Instagram, TikTok ya da e-postayla bize iletebilirsin",
+    "Telefondaki Kart uygulamasından öğrenci kartını hikâye boyutunda paylaşabilirsin",
+    "1–7 Ocak’ta kampüste yılbaşı ağaçları ve gece havai fişekler; ilk hafta başlayanlara “Kurucu oyuncu” rozeti"
+   ]
+  },
   {
    "v": "1.32",
    "tarih": "2026-12-19",
