@@ -1,14 +1,23 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.37",
+ "v": "1.38",
  "tarih": "2026-12-19",
  "notlar": [
-  "Leyla’nın izini dört yeni sahnede sür. Yırtık fotoğrafı birleştir ve zarfın şifresini çöz.",
-  "Her dönem bir arkadaşınla farklı bir kampüs projesi yapabilirsin. Ajanda’dan Dersler’e bak.",
-  "Sekizinci dönemin sonunda kepini arkadaşlarınla birlikte at. Töreni Ajanda’dan tekrar izleyebilirsin.",
-  "A101’in cam cephesi, karşıdaki bankamatikler ve Store ile Route 95’in merdivenleri yenilendi."
+  "Haftalık harçlığını ve aylık faturalarını Ajanda’nın Yaşam sekmesinden takip et.",
+  "KYK bursuna başvurabilir veya geri ödemeli kredi seçebilirsin. Kur kitabı artık 95 TL.",
+  "YTÜ Store’da yeni kıyafet ve aksesuarlar, üç kafede yeni lezzetler ve her gün farklı bir etkinlik seni bekliyor."
  ],
  "gecmis": [
+  {
+   "v": "1.37",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Leyla’nın izini dört yeni sahnede sür. Yırtık fotoğrafı birleştir ve zarfın şifresini çöz.",
+    "Her dönem bir arkadaşınla farklı bir kampüs projesi yapabilirsin. Ajanda’dan Dersler’e bak.",
+    "Sekizinci dönemin sonunda kepini arkadaşlarınla birlikte at. Töreni Ajanda’dan tekrar izleyebilirsin.",
+    "A101’in cam cephesi, karşıdaki bankamatikler ve Store ile Route 95’in merdivenleri yenilendi."
+   ]
+  },
   {
    "v": "1.36",
    "tarih": "2026-12-19",
