@@ -1,11 +1,18 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.48",
+ "v": "1.49",
  "tarih": "2026-12-19",
  "notlar": [
-  "📚 Odak modu: telefondaki Odak uygulamasıyla Merkez Kütüphane'de 25 ya da 50 dakika gerçek ders çalış; bitince XP ve harçlık kazan, serini koru."
+  "👋 Soner ve Özge artık kampüste! Rastgele dolaşıyorlar; onları bulup konuş, rozetini kap."
  ],
  "gecmis": [
+  {
+   "v": "1.48",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "📚 Odak modu: telefondaki Odak uygulamasıyla Merkez Kütüphane'de 25 ya da 50 dakika gerçek ders çalış; bitince XP ve harçlık kazan, serini koru."
+   ]
+  },
   {
    "v": "1.47",
    "tarih": "2026-12-19",
