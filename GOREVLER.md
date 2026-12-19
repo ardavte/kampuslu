@@ -13,7 +13,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | Kod | İş | Durum | Kimde | Dokunduğu yerler |
 |---|---|---|---|---|
 | G1 | Hızlı düzeltmeler: il listesi, klavye, resim küçültme | ✅ bitti | Claude | prolog il listesi stili, keydown işleyicisi, gömülü PNG satırları |
-| G2 | Harita: 41AT girişi + Store ve Route 95'in A101 binasına taşınması | ⚪ bekliyor | Astra-1 | "kampüs girişi" bölümü, IETT rotası, "21: Store + Route 95" bölümü, kampüs verisi (bina 40 ve 72), kapılar · ekleme yeri: değiştirilen harita bölümlerinin içi |
+| G2 | Harita: 41AT girişi + Store ve Route 95'in A101 binasına taşınması | 🔵 çalışılıyor | Astra-1 | "kampüs girişi" bölümü, IETT rotası, "21: Store + Route 95" bölümü, kampüs verisi (bina 40 ve 72), kapılar · ekleme yeri: değiştirilen harita bölümlerinin içi |
 | G3 | Bölümler, sıralama, hazırlık, İYS/SBS, kurlar | ✅ bitti | Claude | ders yoklama döngüsüne tek koşul (s.exam); geri kalanı yeni blokta sarmalayıcılarla · ekleme yeri: "// Erguvan • 16 × 32 hücreler" satırının hemen önü |
 | G4 | Ekonomi dengesi | ⚪ bekliyor | Astra-2 | newDay içindeki +150₺ ve harçlık metni, beginCampusDay içindeki burs, fiyatlar, yeni dükkân · ekleme yeri: dosyanın en sonu (`</script>` satırının hemen önü) |
 | G5 | Lansman paketi: hata bildir, öğrenci kartı, yılbaşı ve rozet | ✅ bitti | Claude | duraklat menüsü, telefon Kart uygulaması, gece efektleri · ekleme yeri: G3 bloğunun hemen arkası |
