@@ -22,7 +22,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G8 | Hikâye omurgası: hazırlık → 1–4. sınıf → mezuniyet | ✅ bitti | Astra-1 | dönem/hikâye akışı |
 | G9 | Takvim olayları: bahar şenliği, final haftası, kar tatili, kayıt yenileme | ✅ bitti | Astra-2 | takvim ve olaylar |
 | G10 | Kafede yarı zamanlı iş | ✅ bitti | Astra-2 | kafe iç mekânları, ekonomi |
-| G11 | FSM yurdu iç mekânı (krokiye göre) | ⚪ lansman sonrası | – | bina iç mekânları |
+| G11 | FSM yurdu iç mekânı (krokiye göre) | 🔵 çalışılıyor | Astra-2 | bina iç mekânları |
 | G12 | Yurt odaları ve oda eşyaları | ⚪ lansman sonrası | – | yurt iç mekânları, ekonomi |
 | G13 | Karsız kış ağaçları | ⚪ lansman sonrası | – | ağaç çizimi |
 | G14 | Çevrim içi mod | ⚪ uzun vade | – | – |
