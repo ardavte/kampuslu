@@ -1,11 +1,19 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.52",
+ "v": "1.53",
  "tarih": "2026-12-20",
  "notlar": [
-  "👋 Selinay da kampüste! Ekonomi okuyan Selinay'ı bul, bütçe ipuçlarını dinle."
+  "👥 Oda sistemi: telefondaki Oda uygulamasından oda kur, kodu arkadaşlarına gönder; kampüste birbirinizi görün, el sallayın, birbirinizin yanına rota çizin (en fazla 6 kişi).",
+  "Haftalık puan ve küme artık odada: arkadaşlarınla bu haftanın sıralamasını gör."
  ],
  "gecmis": [
+  {
+   "v": "1.52",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "👋 Selinay da kampüste! Ekonomi okuyan Selinay'ı bul, bütçe ipuçlarını dinle."
+   ]
+  },
   {
    "v": "1.51",
    "tarih": "2026-12-19",

@@ -25,7 +25,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G11 | FSM yurdu iç mekânı (krokiye göre) | ✅ bitti | Astra-2 | bina iç mekânları |
 | G12 | Yurt odaları ve oda eşyaları | ⚪ lansman sonrası | – | yurt iç mekânları, ekonomi |
 | G13 | Karsız kış ağaçları | ✅ bitti | Claude | ağaç çizimi |
-| G14 | Çevrim içi mod | ⚪ uzun vade | – | – |
+| G14 | Çevrim içi mod: oda sistemi — arkadaşlarla gerçek zamanlı kampüs (P2P, en fazla 6 kişi, sunucusuz) | ✅ bitti | Claude | telefon "Oda" uygulaması, NPC listesi · ekleme yeri: G34 bloğunun arkası |
 | G15 | Uyum: iPhone çentiği, dikey ekran, Instagram/TikTok içi tarayıcı | ✅ bitti | Claude | yatay uyarı ekranı, HUD kenar boşlukları · ekleme yeri: G13 bloğunun hemen arkası |
 | G16 | Kayıt kodu: kaydı kopyala/yükle, iPhone "ana ekrana ekle" rehberi, kalıcı depolama izni | ✅ bitti | Claude | duraklat menüsü, başlık ekranı · ekleme yeri: G15 bloğunun hemen arkası |
 | G17 | Oyuncu sayacı: çerezsiz, kişisel veri toplamayan ölçüm + gizlilik notu | ✅ bitti | Claude | `<head>`, Hakkında ekranı · ekleme yeri: G16 bloğunun arkası |
@@ -45,7 +45,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G31 | Çıkartmalar ve gerçek Stant Haftası standı | ⚪ bahar dönemi | Kullanıcı | oyun dosyasına dokunmaz (oyundaki Stant Haftası'na tek stant) |
 | G32 | Tercih dönemi kampüs turu: lise öğrencileri için 3 dakikalık rehberli tur | ⚪ yaz | – | prolog, ayrı giriş sayfası |
 | G33 | Sıradaki kampüs: Yıldız (Beşiktaş), sonra diğer okullar | ⚪ uzun vade | – | yeni harita |
-| G34 | Lig sistemi: oyuncular (Bronz→Elmas), bölümler, Kampüs Tahmini · Supabase (`belgeler/lig.sql`) | 🔵 çalışılıyor | Claude | telefon uygulaması · ekleme yeri: G20 bloğunun arkası |
+| G34 | Haftalık puan ve küme (Bronz→Elmas), yerel · genel lig/sunucu iptal edildi, sıralama odalarda (G14) | ✅ bitti | Claude | ekleme yeri: G20 bloğunun arkası |
 
 ---
 
@@ -194,6 +194,12 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - **Yaz:** G32 tercih dönemi kampüs turu (Temmuz–Ağustos, YKS adayları için; YÖK verisi zaten oyunda).
 - **Uzun vade:** G33 sıradaki kampüs. Oluşturma ekranında zaten "🔒 Yıldız (Beşiktaş) · yakında" yazıyor; sonra diğer okullar,
   talep hedefiyle ("1000 takipçi olursa").
+
+## G14 — Oda sistemi (Claude)
+- Kullanıcı kararı (20.12): genel sunucu yok. Oda kuran telefon ev sahibi; diğerleri WebRTC ile doğrudan bağlanır (PeerJS 1.5.5, MIT, dosyanın sonunda ayrı script).
+- Tanışma PeerJS'in ücretsiz bulut servisiyle (`G14_SIG=null`). Mobil veride bağlantıların bir kısmı TURN olmadan kurulamaz; ileride ücretsiz bir TURN `G14_ICE`'a eklenebilir.
+- Mesajlar: hi/liste/j/l/s(konum)/e(emoji)/p(puan)/bye/kapat/dolu. Ev sahibi çıkınca oda kapanır. Üyeler NPC listesinde `n.oda` ile, aynı yer/katta görünür.
+- Test: yerel PeerServer ile iki tarayıcı (katılma, görünme, konum, emoji, çıkma, kapanma, olmayan kod) ✓. Gerçek ağda arkadaşlarla denenmeli.
 
 ## Kullanıcıdan beklenenler
 - G12: oda videoları.
