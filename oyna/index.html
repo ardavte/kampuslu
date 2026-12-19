@@ -1757,7 +1757,8 @@ function rideView(dt){const c=$$('rv');if(!RIDE||RIDE.ph!='ride'){if(c.style.dis
  g.fillStyle='#b9c1c8';g.fillRect(0,wy+wh+6,W,H-(wy+wh+6));g.fillStyle='#2b4f8c';g.fillRect(0,H*.78,W,H*.22);g.fillStyle='#1f3a6a';for(let x=0;x<W;x+=10)g.fillRect(x,H*.78,5,H*.22);
  g.fillStyle='#f2c230';for(let x=20;x<W;x+=W/5){g.fillRect(x,0,4,H)}g.fillRect(0,wy*.55,W,4);
  for(let x=34;x<W;x+=W/7){g.fillStyle='#2a2a2a';g.fillRect(x,wy*.55+4,1,8);g.fillStyle='#f2f2f2';g.fillRect(x-3,wy*.55+12,7,5);g.fillStyle='#2a2a2a';g.fillRect(x-2,wy*.55+13,5,3)}
- const n=crowded?9:4;for(let k=0;k<n;k++){const s=PEOPLE[(k*5+3)%PEOPLE.length],x=12+k*(W-40)/n+Math.sin(TIME*2+k)*2,sc=2.2;g.drawImage(s,0,(k%3==0?0:k%3==1?1:2)*32,16,32,x,H-32*sc+10,16*sc,32*sc)}
+ const n=crowded?9:4,seat36=G36.seat();for(let k=0;k<n;k++){if(seat36&&k===Math.floor(n/2))continue;const s=PEOPLE[(k*5+3)%PEOPLE.length],x=12+k*(W-40)/n+Math.sin(TIME*2+k)*2,sc=2.2;g.drawImage(s,0,(k%3==0?0:k%3==1?1:2)*32,16,32,x,H-32*sc+10,16*sc,32*sc)}
+ if(seat36)g.drawImage(seat36,0,0,16,32,W/2-53,H-32*2.4+6,16*2.4,32*2.4);
  g.drawImage(HERO,0,0,16,32,W/2-18,H-32*2.4+6,16*2.4,32*2.4);
  g.fillStyle='rgba(20,28,48,.86)';g.font='bold 13px KDig,Pixelify Sans,monospace';const tx=RJOKE[RV.j];if(tx){const tw=g.measureText(tx).width+18;g.fillRect(W/2-tw/2,H*.42,tw,22);g.fillStyle='#ffcf33';g.textAlign='center';g.fillText(tx,W/2,H*.42+15);g.textAlign='left'}}
 // ---------- bisiklet çizimi (kahraman) ----------
@@ -3178,7 +3179,7 @@ wpRoute=function(){if(!WP)return;const b=wpGoal(),bs=bsFor(WP.in?WP.bi:-1);let R
  WP.R=R||pfPath(P.x,P.y,b.x,b.y,bs)||[[P.x,P.y],[b.x,b.y]];WP.L=plen(WP.R);WP.t=TIME;WP.tip=transitTip({x:P.x,y:P.y},b,WP.L)};
 
 // ---------- v1.10: sürüm, otomatik güncelleme ve "Neler yeni" ----------
-var SURUM={"oyun": "Kampüslü: Davutpaşa", "v": "1.56", "tarih": "2026-12-20", "notlar": ["Spor salonu çevresi düzeltildi: doğudaki saha halı saha, güneybatıda iki tenis kortu, güneydoğuda basketbol sahası.", "Mini harita ve büyük haritada sahalar ve Olimpiyat Stadı artık çizgileri, pisti ve renkleriyle görünüyor."], "gecmis": [{"v": "1.55", "tarih": "2026-12-20", "notlar": ["💬 Oda mesajları artık her zaman görünüyor: arkadaşın kampüsün neresinde olursa olsun mesajı ekranda akış olarak çıkar; Oda panelinde son mesajlar listesi var."]}, {"v": "1.54", "tarih": "2026-12-20", "notlar": ["🧭 Arkadaşına rota artık canlı: arkadaşın yürüdükçe ya da bir binaya girdikçe rota ve hedef kendini günceller; yanına varınca haber verir."]}, {"v": "1.53", "tarih": "2026-12-20", "notlar": ["👥 Oda sistemi: telefondaki Oda uygulamasından oda kur, kodu arkadaşlarına gönder; kampüste birbirinizi görün, el sallayın, birbirinizin yanına rota çizin (en fazla 6 kişi).", "Haftalık puan ve küme artık odada: arkadaşlarınla bu haftanın sıralamasını gör."]}, {"v": "1.52", "tarih": "2026-12-20", "notlar": ["👋 Selinay da kampüste! Ekonomi okuyan Selinay'ı bul, bütçe ipuçlarını dinle."]}, {"v": "1.51", "tarih": "2026-12-19", "notlar": ["🏆 Kampüs Ligi hazırlanıyor: telefondaki Lig uygulamasında haftalık puanını ve kümeni (Bronz → Elmas) görebilirsin; sıralamalar 1 Ocak'ta açılıyor."]}, {"v": "1.50", "tarih": "2026-12-19", "notlar": ["YTÜ Store ve Route 95 Coffee'nin yerleri düzeltildi: Route 95 kuzeyde, Store güneyde (cephe, kapı ve tabelalar)."]}, {"v": "1.49", "tarih": "2026-12-19", "notlar": ["👋 Soner ve Özge artık kampüste! Rastgele dolaşıyorlar; onları bulup konuş, rozetini kap."]}, {"v": "1.48", "tarih": "2026-12-19", "notlar": ["📚 Odak modu: telefondaki Odak uygulamasıyla Merkez Kütüphane'de 25 ya da 50 dakika gerçek ders çalış; bitince XP ve harçlık kazan, serini koru."]}, {"v": "1.47", "tarih": "2026-12-19", "notlar": ["🎯 Kampüs Tahmini: her gün herkese aynı yer! Kareye bak, haritada tahmin et, 5 hakkın var; sonucunu paylaş. #1 1 Ocak'ta.", "👋 Arkadaşını kampüse çağır: gönderdiğin linki açan arkadaşının oyununda Ortabahçe'de seni bekleyen bir karakter olursun."]}, {"v": "1.46", "tarih": "2026-12-19", "notlar": ["Oyuncu sayacı açıldı: çerezsiz, ad ve kayıt gönderilmez; Hakkında ekranından kapatabilirsin."]}, {"v": "1.45", "tarih": "2026-12-19", "notlar": ["💾 Kayıt kodu: kaydını kopyalayıp başka cihaza ya da tarayıcıya taşıyabilirsin (Duraklat menüsü ve ana ekran).", "iPhone ve iPad'de oyunu ana ekrana ekleme rehberi; Android'de uygulama olarak yükleme düğmesi.", "Hakkında ekranına gizlilik notu ve sayaç tercihi eklendi."]}, {"v": "1.44", "tarih": "2026-12-19", "notlar": ["Telefon dikeyken oyun artık kilitlenmiyor: 'Dikey oyna' ile devam edebilirsin, tabletlerde uyarı hiç çıkmıyor.", "Instagram ve TikTok içinden açanlar için tarayıcıda açma ipucu eklendi.", "iPhone'da yatay oynarken sol ve sağdaki düğmeler artık çentiğin altında kalmıyor."]}, {"v": "1.43", "tarih": "2026-12-19", "notlar": ["Kışın kar yokken ağaçlar artık turuncu değil: yapraklı ağaçlar çıplak dallı, çamlar ve her dem yeşiller yeşil."]}, {"v": "1.42", "tarih": "2026-12-19", "notlar": ["FSM Yurdu’nun A–F bloklarında zemin ve yedi üst katı keşfet. Kat planından odana yürüyebilir, asansör veya merdivenle kat değiştirebilirsin.", "Sosyal tesiste yemek ye, marketten alışveriş yap ve üst kattaki dersliklerde çalış.", "Telefonda Kart bölümünden bloklara, turnikelere ve iki spor sahasına rota çiz."]}, {"v": "1.41", "tarih": "2026-12-19", "notlar": ["Hokka, Kayıntı ve Route 95’te 30 dakika çalışıp 15–50 TL kazan. Ajandada Yaşam sekmesinden kafeye rota çizebilirsin.", "Üç masanın siparişini hatırla, doğru servislerle prim kazan. Yarım kalan vardiyana aynı gün dönebilirsin.", "Her gün kantinde veya kafede bir vardiya yapabilirsin."]}, {"v": "1.40", "tarih": "2026-12-19", "notlar": ["Ajandandan dönem kaydını ücretsiz yenile, kar tatili duyurularını telefonundan takip et.", "Bahar şenliğinde Ortabahçe konserine katılıp stresini azalt.", "Final haftasında kalabalık kütüphanelerde çalışma grubuna katıl ve deneyim kazan."]}, {"v": "1.39", "tarih": "2026-12-19", "notlar": ["41AT artık A Kapısı’na düz bir yoldan geliyor. Kampüs içindeki duraklar aynı yerde."]}, {"v": "1.38", "tarih": "2026-12-19", "notlar": ["Haftalık harçlığını ve aylık faturalarını Ajanda’nın Yaşam sekmesinden takip et.", "KYK bursuna başvurabilir veya geri ödemeli kredi seçebilirsin. Kur kitabı artık 95 TL.", "YTÜ Store’da yeni kıyafet ve aksesuarlar, üç kafede yeni lezzetler ve her gün farklı bir etkinlik seni bekliyor."]}, {"v": "1.37", "tarih": "2026-12-19", "notlar": ["Leyla’nın izini dört yeni sahnede sür. Yırtık fotoğrafı birleştir ve zarfın şifresini çöz.", "Her dönem bir arkadaşınla farklı bir kampüs projesi yapabilirsin. Ajanda’dan Dersler’e bak.", "Sekizinci dönemin sonunda kepini arkadaşlarınla birlikte at. Töreni Ajanda’dan tekrar izleyebilirsin.", "A101’in cam cephesi, karşıdaki bankamatikler ve Store ile Route 95’in merdivenleri yenilendi."]}, {"v": "1.36", "tarih": "2026-12-19", "notlar": ["Hazırlıktan sonra dört sınıf, sekiz dönem ve mezuniyet seni bekliyor. Karneni Ajanda’daki Dersler sekmesinden takip edebilirsin.", "Kışla’da bulunan mavi defterin sahibi Leyla’ya ne oldu? Ajanda’da Eksik Kare’yi aç, izleri takip et ve son fotoğrafın hikâyesini sen seç.", "Mezuniyet belgeni indirebilir, kampüste kalıp kaçırdığın ipuçlarını toplayabilirsin."]}, {"v": "1.35", "tarih": "2026-12-19", "notlar": ["Eski kayıtları açarken bölüm ve hazırlık bilgilerin artık doğru aktarılıyor.", "Fransızca Mütercim ve Tercümanlık seçiminde hazırlık dili ve FYS bilgisi düzeltildi.", "Tarayıcıda depolama kapalıyken de geri sayım doğru çalışıyor."]}, {"v": "1.34", "tarih": "2026-12-19", "notlar": ["41AT artık Yıldız Caddesi’nden havuzlu kavşağı ve yaya köprüsünü geçerek kampüse kesintisiz bir yoldan giriyor.", "Yıldız Teknik Store ve Route 95 Coffee’ye A101 binasının Tarihi Kışla’ya bakan terasından girebilirsin."]}, {"v": "1.33", "tarih": "2026-12-19", "notlar": ["Duraklat menüsünde “Hata bildir”: hata bilgisi panoya kopyalanır; Instagram, TikTok ya da e-postayla bize iletebilirsin", "Telefondaki Kart uygulamasından öğrenci kartını hikâye boyutunda paylaşabilirsin", "1–7 Ocak’ta kampüste yılbaşı ağaçları ve gece havai fişekler; ilk hafta başlayanlara “Kurucu oyuncu” rozeti"]}, {"v": "1.32", "tarih": "2026-12-19", "notlar": ["İngilizce Öğretmenliği ve Fransızca Mütercim ve Tercümanlık artık hazırlıkla başlıyor; muafiyet için 8/10 ve 7/10 doğru gerekiyor", "Fransızca hazırlık öğrencileri seviye ve yeterlik sınavlarında, derslerde Fransızca sorular çözüyor"]}, {"v": "1.31", "tarih": "2026-12-19", "notlar": ["Bölüm seçiminde YÖK Atlas’taki 56 YTÜ programı var; sıralaman ve puanın seçtiğin bölüme göre geliyor", "İngilizce ve %30 İngilizce bölümler hazırlıkla başlıyor: ilk gün isteğe bağlı İYS ile muaf olabilir, zorunlu SBS ile P1–P4 kuruna yerleşirsin", "Hazırlıkta gerçek YDYO dersleri, Ocak ve Haziran İYS, tamamlama programı ve beklemeli dönem; sınav sonuçları ertesi sabah", "Matematik Mühendisliği dersleri artık Kimya-Metalurji Fakültesi’nde"]}, {"v": "1.30", "tarih": "2026-12-19", "notlar": ["Memleketini seçtiğin il listesi artık telefonda ekrana tam sığıyor", "Oyun ilk açılışta yaklaşık 1,4 MB daha az indiriyor; görüntüde hiçbir değişiklik yok", "Klavyeyle oynarken bazı tuşların yok sayılması düzeltildi"]}, {"v": "1.29", "tarih": "2026-12-19", "notlar": ["41AT, Yabancı Diller Okulu yolunda kaldırım kenarındaki bir yaya yüzünden takılı kalmıyor.", "Araçların yolunu kapatan yayalar, boş bir yer bulunca kenara çekiliyor."]}, {"v": "1.28", "tarih": "2026-12-19", "notlar": ["Binalarda dört cepheden giriş ve bitişik bloklar arasında geçiş", "Renkli kapı işaretleri, iç mekân ışıkları ve kat planında çıkışlar", "Ziyaretçi geçişi, daha güvenli köşe dönüşleri ve dokunarak rota"]}, {"v": "1.27", "tarih": "2026-12-19", "notlar": ["Erguvan doku paketi · 8 yönlü öğrenciler, yeni saç ve kıyafet detayları", "Mevsimlere göre değişen ağaçlar, kır çiçekleri ve uçuşan yapraklar"]}, {"v": "1.26", "tarih": "2026-12-19", "notlar": ["Üç kayıt yuvası ve yarım kalan giriş sahnelerine dönüş", "Bölümüne göre rehber, ders soruları ve not takibi", "Yeni arkadaşlar, kampüste buluşmalar ve her güne özel planlar", "Öğrenci işleri, kulüp projeleri ve günlük ihtiyaçlar"]}, {"v": "1.25", "tarih": "2026-12-19", "notlar": ["Prologda yeni sınav salonu: adaylar sıralarında oturuyor, yazıyor, saate bakıyor; gözetmen sıralar arasında dolaşıyor; son 15 dakika uyarısı", "Uçakla gelince memleket havalimanından kalkış ve İstanbul Havalimanı ya da Sabiha Gökçen’de bagaj salonu, ardından doğrudan 41AT", "Kampüs girişi: 41AT artık çimenden değil Yıldız Caddesi’nden geliyor; havuzlu göbek ve yaya köprüsü"]}, {"v": "1.24", "tarih": "2026-12-19", "notlar": ["Ringdeyken otobüs içi görüntü ekranın altında ve daha küçük; otobüsün kendisi görünüyor", "Uçakla gelen artık Esenler Otogarı’na uğramıyor: İstanbul Havalimanı ya da Sabiha Gökçen’e iniyor, danışmadan yol tarifi alıyor"]}, {"v": "1.23", "tarih": "2026-12-19", "notlar": ["BisiKampüs istasyonlarından scooter da kiralanabiliyor: bisikletin 2 katı ücret, biraz daha hızlı", "Ringde şoför koltuğunda Kemal Abi"]}, {"v": "1.22", "tarih": "2026-12-19", "notlar": ["Diyaloglarda konuşanın portresi: Annen, Baban, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca ve diğerleri; konuşurken ağız oynuyor, göz kırpıyor", "Bisiklet 8 yönlü, pedal çeviriyor ve senin görünüşünle sürülüyor", "Kampüs kedileri yeni çizimlerle: oturan ve uyuyan kediler", "Fakülte, yurt ve kütüphane kapılarında park etmiş bisikletler ve scooterlar", "Kemal Abi artık ring şoförü kıyafetiyle"]}, {"v": "1.21", "tarih": "2026-12-19", "notlar": ["Prologda 81 ilin hepsi var", "Profilde cinsiyet: Erkek / Kız / Belirtmek istemiyorum", "Yurt tercihi kalktı: KYK başvurusu yapılıyor, yurdu KYK belirliyor; Eylül başında ayrı “KYK yurt sonuçları” sahnesi (çıkmazsa özel yurt ya da ev)", "Memleketten İstanbul’a otobüs mü uçak mı: otobüs ucuz ama ilk güne yorgun başlarsın, uçak rahat ama harçlığın azalır", "Sınav sonucunda sadece TYT ve AYT netleri görünüyor"]}, {"v": "1.20", "tarih": "2026-12-19", "notlar": ["İnşaat Fakültesi D, E, F blokları zemin kat krokisine göre: amfiler, derslikler, laboratuvarlar, bilgisayar sınıfları, kafeterya ve konferans salonu; dekanlık tarafında öğrenci girişleri", "FSM ve Gülbahar Hatun yurtlarının ayrı turnikeleri ve arasında çit; her turnike yalnız kendi yurdunun kartını okuyor", "Yurt binaları 8 katlı", "Büyük Ev gerçek haline yakın: açık gri cephe, cam, antrasit çelik; Ortabahçe tarafında cam tavanlı teras"]}, {"v": "1.19", "tarih": "2026-12-19", "notlar": ["Karakterler artık 8 yönlü: çapraz yürürken kaymıyor", "Oyuncunun görünüşü (ten, saç, kıyafet, çanta, gözlük) yeni katmanlı karakterle çiziliyor", "Kampüsteki öğrenciler ve Zeynep Hoca, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca yeni çizimleriyle"]}, {"v": "1.18", "tarih": "2026-12-19", "notlar": ["Tarihi Kışla’ya hem Ortabahçe’den hem dış taraftan 12 yeni kapı: patikanın binaya değdiği her yerden girilebiliyor", "Büyük Ev’in Ortabahçe’ye bakan cephesine ahşap balkon"]}, {"v": "1.17", "tarih": "2026-12-19", "notlar": ["Kış paketi: kar erirken yamalı kar, yol kenarında kar yığınları, kardan adamlar, ıslak zemin ve su birikintileri", "Hokka ve Kayıntı’nın içi yeni dokularla: tezgâh, vitrin, espresso makinesi, menü panosu, masalar"]}, {"v": "1.16", "tarih": "2026-12-19", "notlar": ["Olimpiyat Stadı yeniden çizildi: kırmızı pist, çizgili saha, tribün", "Stadyum yoldan aşağıda, çevresi şev; iki yoldan (doğudaki göbek ve batıdaki yol) iniliyor", "Kapalı Spor Salonu artık camlı değil, bordo; yanında YTÜ Kapalı Spor Salonu yazısı", "Salonun yanında 2 tenis kortu, karşısında basketbol sahası ve halı saha (çitli)"]}, {"v": "1.15", "tarih": "2026-12-19", "notlar": ["Yemekhane girişi Ortabahçe tarafına, taşlı yolun sonuna taşındı; önü ağaçlık", "Hokka ve Kayıntı’ya hem dışarıdan hem yemekhane koridorundan girilebiliyor", "21CO artık yemekhanenin içinde, giriş holünde", "Yemekhane koridorunda banka ATM’leri ve otomatlar", "Seyyar market kaldırıldı", "Store ve Route 95 Coffee: merdivenle çıkılan iki dükkân, yanında basamaklı oturma"]}, {"v": "1.14", "tarih": "2026-12-19", "notlar": ["Oyun artık yatay modda oynanıyor; dikey tutunca \"yan çevir\" ekranı çıkıyor, yazılar üst üste binmiyor", "Ringe sadece duraktan binilip iniliyor", "Ringdeyken navigasyon otobüsün yolunu ve ineceğin durağı gösteriyor", "Dersler en az 45 dakika sürüyor (Grammar gibi ağır dersler daha uzun)", "Kış artık her gün kar değil: güneş açıyor, kar eriyor, yerler ıslanıyor", "Yeterlilik Sınavı’ndan kalınca aynı gün tekrar girilemiyor, ertesi gün bütünleme"]}, {"v": "1.13", "tarih": "2026-12-17", "notlar": ["Prolog baştan çizildi ve uzadı: YKS gecesi, sınav salonu, sonuç günü, rehber öğretmen, tercih, yerleşme, yurt başvurusu, yola çıkış", "Yurdunu artık prologda seçiyorsun", "İlk gün 41AT sahnesi durağa varmadan bozulmuyor", "Haritada iki parmakla yakınlaştırma (+/- düğmeleri kalktı)"]}, {"v": "1.12", "tarih": "2026-12-17", "notlar": ["Prolog: YKS sonucu, tercih dönemi, yerleşme ve İstanbul'a geliş", "Memleketini seç; annenden, babandan ve lise kankandan mesajlar gelir", "Telefonda yeni Mesajlar uygulaması", "Yılbaşı gecesi geri sayım ve kampüste havai fişek", "Ayarlarda \"Hata bildir / öneri\" düğmesi"]}, {"v": "1.11", "tarih": "2026-12-17", "notlar": ["Stant Haftası: okulun ilk 3 günü Ortabahçe'de 73 kulüp standı", "Her stantta tanıtım, temsilci ve 30 saniyelik mini etkinlik (6 farklı oyun)", "En fazla 3 kulübe üye olabilirsin", "Stant pasaportu: damga topla, 10-25-50 damgada ödüller", "Telefondaki Kulüpler uygulaması yenilendi"]}, {"v": "1.10", "tarih": "2026-12-17", "notlar": ["Otomatik güncelleme: yeni sürüm çıkınca oyun haber veriyor, tek dokunuşla güncelleniyor", "Navigasyon rotası artık sadece yol ve patikalardan geçiyor", "Binalardan sadece kapılardan çıkılabiliyor (YDYO N Blok duvarı düzeldi)", "Bisikletle dokunarak gitmede hedefin etrafında dönme sorunu giderildi", "Otobüs camları baş hizasında; dışarıda gerçek kampüs bulanık görünüyor, kışın camlar buğulanıyor"]}, {"v": "1.9", "tarih": "2026-12-16", "notlar": ["Yemekhane, Yirmibirco, Hokka, A101, Büyük Ev, Yıldız Park Cafe ve Yıldız Store tasarlandı", "Mekânların açılış saatleri; kapalıyken kapı kilitli", "FSM – Gülbahar Hatun yurt kompleksi: duvar, turnike, yurt kartı", "Herkes sadece kendi yurduna girebiliyor"]}, {"v": "1.8", "tarih": "2026-12-15", "notlar": ["Yeni yol bulma, bina içleri, menüler ve yurt odaları"]}]}||{v:'0',notlar:[],gecmis:[]};
+var SURUM={"oyun": "Kampüslü: Davutpaşa", "v": "1.57", "tarih": "2026-12-20", "notlar": ["Ajanda → Arkadaşlar’da 12 öğrenciyi tanı. Mesajlaş, küçük jestler yap, flört et veya arkadaş kal.", "Hokka’da kahve iç, tek şemsiyeyi paylaş, 41AT’de yan yana otur. Her karakterin özel bir buluşması var.", "Doğum günleri, kırgınlıklar, uzak mesafe ve mezuniyet kararlarını yaşa. Kampüsteki diğer arkadaşlıklar ve ilişkiler de zamanla değişiyor."], "gecmis": [{"v": "1.56", "tarih": "2026-12-20", "notlar": ["Spor salonu çevresi düzeltildi: doğudaki saha halı saha, güneybatıda iki tenis kortu, güneydoğuda basketbol sahası.", "Mini harita ve büyük haritada sahalar ve Olimpiyat Stadı artık çizgileri, pisti ve renkleriyle görünüyor."]}, {"v": "1.55", "tarih": "2026-12-20", "notlar": ["💬 Oda mesajları artık her zaman görünüyor: arkadaşın kampüsün neresinde olursa olsun mesajı ekranda akış olarak çıkar; Oda panelinde son mesajlar listesi var."]}, {"v": "1.54", "tarih": "2026-12-20", "notlar": ["🧭 Arkadaşına rota artık canlı: arkadaşın yürüdükçe ya da bir binaya girdikçe rota ve hedef kendini günceller; yanına varınca haber verir."]}, {"v": "1.53", "tarih": "2026-12-20", "notlar": ["👥 Oda sistemi: telefondaki Oda uygulamasından oda kur, kodu arkadaşlarına gönder; kampüste birbirinizi görün, el sallayın, birbirinizin yanına rota çizin (en fazla 6 kişi).", "Haftalık puan ve küme artık odada: arkadaşlarınla bu haftanın sıralamasını gör."]}, {"v": "1.52", "tarih": "2026-12-20", "notlar": ["👋 Selinay da kampüste! Ekonomi okuyan Selinay'ı bul, bütçe ipuçlarını dinle."]}, {"v": "1.51", "tarih": "2026-12-19", "notlar": ["🏆 Kampüs Ligi hazırlanıyor: telefondaki Lig uygulamasında haftalık puanını ve kümeni (Bronz → Elmas) görebilirsin; sıralamalar 1 Ocak'ta açılıyor."]}, {"v": "1.50", "tarih": "2026-12-19", "notlar": ["YTÜ Store ve Route 95 Coffee'nin yerleri düzeltildi: Route 95 kuzeyde, Store güneyde (cephe, kapı ve tabelalar)."]}, {"v": "1.49", "tarih": "2026-12-19", "notlar": ["👋 Soner ve Özge artık kampüste! Rastgele dolaşıyorlar; onları bulup konuş, rozetini kap."]}, {"v": "1.48", "tarih": "2026-12-19", "notlar": ["📚 Odak modu: telefondaki Odak uygulamasıyla Merkez Kütüphane'de 25 ya da 50 dakika gerçek ders çalış; bitince XP ve harçlık kazan, serini koru."]}, {"v": "1.47", "tarih": "2026-12-19", "notlar": ["🎯 Kampüs Tahmini: her gün herkese aynı yer! Kareye bak, haritada tahmin et, 5 hakkın var; sonucunu paylaş. #1 1 Ocak'ta.", "👋 Arkadaşını kampüse çağır: gönderdiğin linki açan arkadaşının oyununda Ortabahçe'de seni bekleyen bir karakter olursun."]}, {"v": "1.46", "tarih": "2026-12-19", "notlar": ["Oyuncu sayacı açıldı: çerezsiz, ad ve kayıt gönderilmez; Hakkında ekranından kapatabilirsin."]}, {"v": "1.45", "tarih": "2026-12-19", "notlar": ["💾 Kayıt kodu: kaydını kopyalayıp başka cihaza ya da tarayıcıya taşıyabilirsin (Duraklat menüsü ve ana ekran).", "iPhone ve iPad'de oyunu ana ekrana ekleme rehberi; Android'de uygulama olarak yükleme düğmesi.", "Hakkında ekranına gizlilik notu ve sayaç tercihi eklendi."]}, {"v": "1.44", "tarih": "2026-12-19", "notlar": ["Telefon dikeyken oyun artık kilitlenmiyor: 'Dikey oyna' ile devam edebilirsin, tabletlerde uyarı hiç çıkmıyor.", "Instagram ve TikTok içinden açanlar için tarayıcıda açma ipucu eklendi.", "iPhone'da yatay oynarken sol ve sağdaki düğmeler artık çentiğin altında kalmıyor."]}, {"v": "1.43", "tarih": "2026-12-19", "notlar": ["Kışın kar yokken ağaçlar artık turuncu değil: yapraklı ağaçlar çıplak dallı, çamlar ve her dem yeşiller yeşil."]}, {"v": "1.42", "tarih": "2026-12-19", "notlar": ["FSM Yurdu’nun A–F bloklarında zemin ve yedi üst katı keşfet. Kat planından odana yürüyebilir, asansör veya merdivenle kat değiştirebilirsin.", "Sosyal tesiste yemek ye, marketten alışveriş yap ve üst kattaki dersliklerde çalış.", "Telefonda Kart bölümünden bloklara, turnikelere ve iki spor sahasına rota çiz."]}, {"v": "1.41", "tarih": "2026-12-19", "notlar": ["Hokka, Kayıntı ve Route 95’te 30 dakika çalışıp 15–50 TL kazan. Ajandada Yaşam sekmesinden kafeye rota çizebilirsin.", "Üç masanın siparişini hatırla, doğru servislerle prim kazan. Yarım kalan vardiyana aynı gün dönebilirsin.", "Her gün kantinde veya kafede bir vardiya yapabilirsin."]}, {"v": "1.40", "tarih": "2026-12-19", "notlar": ["Ajandandan dönem kaydını ücretsiz yenile, kar tatili duyurularını telefonundan takip et.", "Bahar şenliğinde Ortabahçe konserine katılıp stresini azalt.", "Final haftasında kalabalık kütüphanelerde çalışma grubuna katıl ve deneyim kazan."]}, {"v": "1.39", "tarih": "2026-12-19", "notlar": ["41AT artık A Kapısı’na düz bir yoldan geliyor. Kampüs içindeki duraklar aynı yerde."]}, {"v": "1.38", "tarih": "2026-12-19", "notlar": ["Haftalık harçlığını ve aylık faturalarını Ajanda’nın Yaşam sekmesinden takip et.", "KYK bursuna başvurabilir veya geri ödemeli kredi seçebilirsin. Kur kitabı artık 95 TL.", "YTÜ Store’da yeni kıyafet ve aksesuarlar, üç kafede yeni lezzetler ve her gün farklı bir etkinlik seni bekliyor."]}, {"v": "1.37", "tarih": "2026-12-19", "notlar": ["Leyla’nın izini dört yeni sahnede sür. Yırtık fotoğrafı birleştir ve zarfın şifresini çöz.", "Her dönem bir arkadaşınla farklı bir kampüs projesi yapabilirsin. Ajanda’dan Dersler’e bak.", "Sekizinci dönemin sonunda kepini arkadaşlarınla birlikte at. Töreni Ajanda’dan tekrar izleyebilirsin.", "A101’in cam cephesi, karşıdaki bankamatikler ve Store ile Route 95’in merdivenleri yenilendi."]}, {"v": "1.36", "tarih": "2026-12-19", "notlar": ["Hazırlıktan sonra dört sınıf, sekiz dönem ve mezuniyet seni bekliyor. Karneni Ajanda’daki Dersler sekmesinden takip edebilirsin.", "Kışla’da bulunan mavi defterin sahibi Leyla’ya ne oldu? Ajanda’da Eksik Kare’yi aç, izleri takip et ve son fotoğrafın hikâyesini sen seç.", "Mezuniyet belgeni indirebilir, kampüste kalıp kaçırdığın ipuçlarını toplayabilirsin."]}, {"v": "1.35", "tarih": "2026-12-19", "notlar": ["Eski kayıtları açarken bölüm ve hazırlık bilgilerin artık doğru aktarılıyor.", "Fransızca Mütercim ve Tercümanlık seçiminde hazırlık dili ve FYS bilgisi düzeltildi.", "Tarayıcıda depolama kapalıyken de geri sayım doğru çalışıyor."]}, {"v": "1.34", "tarih": "2026-12-19", "notlar": ["41AT artık Yıldız Caddesi’nden havuzlu kavşağı ve yaya köprüsünü geçerek kampüse kesintisiz bir yoldan giriyor.", "Yıldız Teknik Store ve Route 95 Coffee’ye A101 binasının Tarihi Kışla’ya bakan terasından girebilirsin."]}, {"v": "1.33", "tarih": "2026-12-19", "notlar": ["Duraklat menüsünde “Hata bildir”: hata bilgisi panoya kopyalanır; Instagram, TikTok ya da e-postayla bize iletebilirsin", "Telefondaki Kart uygulamasından öğrenci kartını hikâye boyutunda paylaşabilirsin", "1–7 Ocak’ta kampüste yılbaşı ağaçları ve gece havai fişekler; ilk hafta başlayanlara “Kurucu oyuncu” rozeti"]}, {"v": "1.32", "tarih": "2026-12-19", "notlar": ["İngilizce Öğretmenliği ve Fransızca Mütercim ve Tercümanlık artık hazırlıkla başlıyor; muafiyet için 8/10 ve 7/10 doğru gerekiyor", "Fransızca hazırlık öğrencileri seviye ve yeterlik sınavlarında, derslerde Fransızca sorular çözüyor"]}, {"v": "1.31", "tarih": "2026-12-19", "notlar": ["Bölüm seçiminde YÖK Atlas’taki 56 YTÜ programı var; sıralaman ve puanın seçtiğin bölüme göre geliyor", "İngilizce ve %30 İngilizce bölümler hazırlıkla başlıyor: ilk gün isteğe bağlı İYS ile muaf olabilir, zorunlu SBS ile P1–P4 kuruna yerleşirsin", "Hazırlıkta gerçek YDYO dersleri, Ocak ve Haziran İYS, tamamlama programı ve beklemeli dönem; sınav sonuçları ertesi sabah", "Matematik Mühendisliği dersleri artık Kimya-Metalurji Fakültesi’nde"]}, {"v": "1.30", "tarih": "2026-12-19", "notlar": ["Memleketini seçtiğin il listesi artık telefonda ekrana tam sığıyor", "Oyun ilk açılışta yaklaşık 1,4 MB daha az indiriyor; görüntüde hiçbir değişiklik yok", "Klavyeyle oynarken bazı tuşların yok sayılması düzeltildi"]}, {"v": "1.29", "tarih": "2026-12-19", "notlar": ["41AT, Yabancı Diller Okulu yolunda kaldırım kenarındaki bir yaya yüzünden takılı kalmıyor.", "Araçların yolunu kapatan yayalar, boş bir yer bulunca kenara çekiliyor."]}, {"v": "1.28", "tarih": "2026-12-19", "notlar": ["Binalarda dört cepheden giriş ve bitişik bloklar arasında geçiş", "Renkli kapı işaretleri, iç mekân ışıkları ve kat planında çıkışlar", "Ziyaretçi geçişi, daha güvenli köşe dönüşleri ve dokunarak rota"]}, {"v": "1.27", "tarih": "2026-12-19", "notlar": ["Erguvan doku paketi · 8 yönlü öğrenciler, yeni saç ve kıyafet detayları", "Mevsimlere göre değişen ağaçlar, kır çiçekleri ve uçuşan yapraklar"]}, {"v": "1.26", "tarih": "2026-12-19", "notlar": ["Üç kayıt yuvası ve yarım kalan giriş sahnelerine dönüş", "Bölümüne göre rehber, ders soruları ve not takibi", "Yeni arkadaşlar, kampüste buluşmalar ve her güne özel planlar", "Öğrenci işleri, kulüp projeleri ve günlük ihtiyaçlar"]}, {"v": "1.25", "tarih": "2026-12-19", "notlar": ["Prologda yeni sınav salonu: adaylar sıralarında oturuyor, yazıyor, saate bakıyor; gözetmen sıralar arasında dolaşıyor; son 15 dakika uyarısı", "Uçakla gelince memleket havalimanından kalkış ve İstanbul Havalimanı ya da Sabiha Gökçen’de bagaj salonu, ardından doğrudan 41AT", "Kampüs girişi: 41AT artık çimenden değil Yıldız Caddesi’nden geliyor; havuzlu göbek ve yaya köprüsü"]}, {"v": "1.24", "tarih": "2026-12-19", "notlar": ["Ringdeyken otobüs içi görüntü ekranın altında ve daha küçük; otobüsün kendisi görünüyor", "Uçakla gelen artık Esenler Otogarı’na uğramıyor: İstanbul Havalimanı ya da Sabiha Gökçen’e iniyor, danışmadan yol tarifi alıyor"]}, {"v": "1.23", "tarih": "2026-12-19", "notlar": ["BisiKampüs istasyonlarından scooter da kiralanabiliyor: bisikletin 2 katı ücret, biraz daha hızlı", "Ringde şoför koltuğunda Kemal Abi"]}, {"v": "1.22", "tarih": "2026-12-19", "notlar": ["Diyaloglarda konuşanın portresi: Annen, Baban, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca ve diğerleri; konuşurken ağız oynuyor, göz kırpıyor", "Bisiklet 8 yönlü, pedal çeviriyor ve senin görünüşünle sürülüyor", "Kampüs kedileri yeni çizimlerle: oturan ve uyuyan kediler", "Fakülte, yurt ve kütüphane kapılarında park etmiş bisikletler ve scooterlar", "Kemal Abi artık ring şoförü kıyafetiyle"]}, {"v": "1.21", "tarih": "2026-12-19", "notlar": ["Prologda 81 ilin hepsi var", "Profilde cinsiyet: Erkek / Kız / Belirtmek istemiyorum", "Yurt tercihi kalktı: KYK başvurusu yapılıyor, yurdu KYK belirliyor; Eylül başında ayrı “KYK yurt sonuçları” sahnesi (çıkmazsa özel yurt ya da ev)", "Memleketten İstanbul’a otobüs mü uçak mı: otobüs ucuz ama ilk güne yorgun başlarsın, uçak rahat ama harçlığın azalır", "Sınav sonucunda sadece TYT ve AYT netleri görünüyor"]}, {"v": "1.20", "tarih": "2026-12-19", "notlar": ["İnşaat Fakültesi D, E, F blokları zemin kat krokisine göre: amfiler, derslikler, laboratuvarlar, bilgisayar sınıfları, kafeterya ve konferans salonu; dekanlık tarafında öğrenci girişleri", "FSM ve Gülbahar Hatun yurtlarının ayrı turnikeleri ve arasında çit; her turnike yalnız kendi yurdunun kartını okuyor", "Yurt binaları 8 katlı", "Büyük Ev gerçek haline yakın: açık gri cephe, cam, antrasit çelik; Ortabahçe tarafında cam tavanlı teras"]}, {"v": "1.19", "tarih": "2026-12-19", "notlar": ["Karakterler artık 8 yönlü: çapraz yürürken kaymıyor", "Oyuncunun görünüşü (ten, saç, kıyafet, çanta, gözlük) yeni katmanlı karakterle çiziliyor", "Kampüsteki öğrenciler ve Zeynep Hoca, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca yeni çizimleriyle"]}, {"v": "1.18", "tarih": "2026-12-19", "notlar": ["Tarihi Kışla’ya hem Ortabahçe’den hem dış taraftan 12 yeni kapı: patikanın binaya değdiği her yerden girilebiliyor", "Büyük Ev’in Ortabahçe’ye bakan cephesine ahşap balkon"]}, {"v": "1.17", "tarih": "2026-12-19", "notlar": ["Kış paketi: kar erirken yamalı kar, yol kenarında kar yığınları, kardan adamlar, ıslak zemin ve su birikintileri", "Hokka ve Kayıntı’nın içi yeni dokularla: tezgâh, vitrin, espresso makinesi, menü panosu, masalar"]}, {"v": "1.16", "tarih": "2026-12-19", "notlar": ["Olimpiyat Stadı yeniden çizildi: kırmızı pist, çizgili saha, tribün", "Stadyum yoldan aşağıda, çevresi şev; iki yoldan (doğudaki göbek ve batıdaki yol) iniliyor", "Kapalı Spor Salonu artık camlı değil, bordo; yanında YTÜ Kapalı Spor Salonu yazısı", "Salonun yanında 2 tenis kortu, karşısında basketbol sahası ve halı saha (çitli)"]}, {"v": "1.15", "tarih": "2026-12-19", "notlar": ["Yemekhane girişi Ortabahçe tarafına, taşlı yolun sonuna taşındı; önü ağaçlık", "Hokka ve Kayıntı’ya hem dışarıdan hem yemekhane koridorundan girilebiliyor", "21CO artık yemekhanenin içinde, giriş holünde", "Yemekhane koridorunda banka ATM’leri ve otomatlar", "Seyyar market kaldırıldı", "Store ve Route 95 Coffee: merdivenle çıkılan iki dükkân, yanında basamaklı oturma"]}, {"v": "1.14", "tarih": "2026-12-19", "notlar": ["Oyun artık yatay modda oynanıyor; dikey tutunca \"yan çevir\" ekranı çıkıyor, yazılar üst üste binmiyor", "Ringe sadece duraktan binilip iniliyor", "Ringdeyken navigasyon otobüsün yolunu ve ineceğin durağı gösteriyor", "Dersler en az 45 dakika sürüyor (Grammar gibi ağır dersler daha uzun)", "Kış artık her gün kar değil: güneş açıyor, kar eriyor, yerler ıslanıyor", "Yeterlilik Sınavı’ndan kalınca aynı gün tekrar girilemiyor, ertesi gün bütünleme"]}, {"v": "1.13", "tarih": "2026-12-17", "notlar": ["Prolog baştan çizildi ve uzadı: YKS gecesi, sınav salonu, sonuç günü, rehber öğretmen, tercih, yerleşme, yurt başvurusu, yola çıkış", "Yurdunu artık prologda seçiyorsun", "İlk gün 41AT sahnesi durağa varmadan bozulmuyor", "Haritada iki parmakla yakınlaştırma (+/- düğmeleri kalktı)"]}, {"v": "1.12", "tarih": "2026-12-17", "notlar": ["Prolog: YKS sonucu, tercih dönemi, yerleşme ve İstanbul'a geliş", "Memleketini seç; annenden, babandan ve lise kankandan mesajlar gelir", "Telefonda yeni Mesajlar uygulaması", "Yılbaşı gecesi geri sayım ve kampüste havai fişek", "Ayarlarda \"Hata bildir / öneri\" düğmesi"]}, {"v": "1.11", "tarih": "2026-12-17", "notlar": ["Stant Haftası: okulun ilk 3 günü Ortabahçe'de 73 kulüp standı", "Her stantta tanıtım, temsilci ve 30 saniyelik mini etkinlik (6 farklı oyun)", "En fazla 3 kulübe üye olabilirsin", "Stant pasaportu: damga topla, 10-25-50 damgada ödüller", "Telefondaki Kulüpler uygulaması yenilendi"]}, {"v": "1.10", "tarih": "2026-12-17", "notlar": ["Otomatik güncelleme: yeni sürüm çıkınca oyun haber veriyor, tek dokunuşla güncelleniyor", "Navigasyon rotası artık sadece yol ve patikalardan geçiyor", "Binalardan sadece kapılardan çıkılabiliyor (YDYO N Blok duvarı düzeldi)", "Bisikletle dokunarak gitmede hedefin etrafında dönme sorunu giderildi", "Otobüs camları baş hizasında; dışarıda gerçek kampüs bulanık görünüyor, kışın camlar buğulanıyor"]}, {"v": "1.9", "tarih": "2026-12-16", "notlar": ["Yemekhane, Yirmibirco, Hokka, A101, Büyük Ev, Yıldız Park Cafe ve Yıldız Store tasarlandı", "Mekânların açılış saatleri; kapalıyken kapı kilitli", "FSM – Gülbahar Hatun yurt kompleksi: duvar, turnike, yurt kartı", "Herkes sadece kendi yurduna girebiliyor"]}, {"v": "1.8", "tarih": "2026-12-15", "notlar": ["Yeni yol bulma, bina içleri, menüler ve yurt odaları"]}]}||{v:'0',notlar:[],gecmis:[]};
 const GVER=SURUM.v;
 function verCmp(a,b){const A=String(a).split('.').map(Number),B=String(b).split('.').map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const d=(A[i]||0)-(B[i]||0);if(d)return d>0?1:-1}return 0}
 const UPD={yeni:null,son:0,erte:null,dosya:location.protocol=='file:'};
@@ -9656,7 +9657,7 @@ function face126(i){
 }
 function createFriends(){
  const first=IETT[0].ST.find(s=>s.nm==='Davutpaşa Kampüsü')||gates()[0]||P;
- const anchors=[['A Kapısı',first],['Ortabahçe',poiPos(/Ortabahçe/)],['Kışla',bDoor(bIdx(/Davutpaşa Kışlası$/))],['Kütüphane',bDoor(bIdx(/İlhan Varank/))],['Fakülte',campusPoint()],['Yemekhane',bDoor(bIdx(/^Yemekhane$/))]];
+ const anchors=[['A Kapısı',first],['Ortabahçe',poiPos(/Ortabahçe/)],['Kışla',bDoor(bIdx(/Davutpaşa Kışlası$/))],['Kütüphane',bDoor(bIdx(/İlhan Varank/))],['Fakülte',campusPoint()],['Yemekhane',bDoor(bIdx(/^Yemekhane$/))],...G36.anchors()];
  places126=anchors.map(([name,q])=>({name,...(q&&freeNear(q.x,q.y,1)||q||first)}));
  actors126=peers126.map((p,i)=>{
   const [skin,hairs,hairc,top,pants,bag]=p.look;
@@ -9666,7 +9667,7 @@ function createFriends(){
    {glasses:true,hs:'Kıvırcık',top:'#198983',pants:'#314565'},
    {hair:'#813e64',top:'#ec9261',skirt:true},
    {phones:true,cap:null,bere:'#cc4136',top:'#345696'}
-  ][i]});
+  ][i],...p.style});
   const target=peerDest(i),old=LF.friends[i].pos;
   return {...(old||places126[target]),s,peer:i,f:0,d:0,dest:old?-1:target,path:[],at:0}
  })
@@ -9695,7 +9696,7 @@ function peerTick(dt){
 function campusActors(L,x0,x1,y0,y1){
  if(!LF.friends||CLOCK>=1320||CLOCK<360)return;
  peerTick(Math.min(.07,Math.max(0,TIME-(peerTick.last||TIME))));peerTick.last=TIME;
- for(const a of actors126)if(a.x>x0&&a.x<x1&&a.y>y0&&a.y<y1)L.push({x:a.x,y:a.y,k:'npc',n:a});
+ for(const a of actors126)if(!G36.away(a.peer)&&a.x>x0&&a.x<x1&&a.y>y0&&a.y<y1)L.push({x:a.x,y:a.y,k:'npc',n:a});
 }
 function peerLabel(a,x,y,u){
  const p=peers126[a.peer],f=friend126(a.peer);
@@ -9707,10 +9708,10 @@ const oldMap126=drawMap;
 drawMap=function(){
  oldMap126();if(!LF.friends||CLOCK>=1320)return;
  const g=mc.getContext('2d');g.save();g.textAlign='center';g.font='bold '+Math.round(12*DPR)+'px KDig,Pixelify Sans,monospace';
- actors126.forEach((a,i)=>{const x=(a.x-MV.x)*MV.s*DPR+VW/2,y=(a.y-MV.y)*MV.s*DPR+VH/2;
+ actors126.forEach((a,i)=>{if(G36.away(i))return;const x=(a.x-MV.x)*MV.s*DPR+VW/2,y=(a.y-MV.y)*MV.s*DPR+VH/2;
  g.fillStyle='#192840';g.fillRect(x-21*DPR,y-11*DPR,42*DPR,20*DPR);g.fillStyle=peers126[i].tone;g.fillText(peers126[i].name,x,y+4*DPR)});g.restore()
 };
-function closeEnough(i){const a=actors126[i];return CLOCK<1320&&!RIDE&&P.inside<0&&Math.hypot(P.x-a.x,P.y-a.y)<3.3}
+function closeEnough(i){const a=actors126[i];return !G36.away(i)&&CLOCK<1320&&!RIDE&&P.inside<0&&Math.hypot(P.x-a.x,P.y-a.y)<3.3}
 const oldAct126=computeAct;
 computeAct=function(){
  if(LF.friends){const a=actors126.filter(a=>closeEnough(a.peer)).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0];
@@ -9739,7 +9740,7 @@ function beginCampusDay(){
  if(!LF.friends)return;
  LF.today.practice=0;LF.today.lastFood=0;LF.hunger=80;LF.stress=limit126(LF.stress-(LF.energy>=90?28:12));LF.needTime=CLOCK;
  LF.friends.forEach((f,i)=>{
-  if(f.talk===LF.day-1){addDM(i,false,'Dün “'+f.fav+'” demiştin ya, hâlâ aklımda. '+peers126[i].hello);f.unread=true}
+  if(f.talk===LF.day-1&&!LF.kalpler36?.people[i]?.step){addDM(i,false,'Dün “'+f.fav+'” demiştin ya, hâlâ aklımda. '+peers126[i].hello);f.unread=true}
   if(f.planDay===LF.day-1&&f.met!==LF.day-1)addDM(i,false,'Dün denk gelemedik. Müsait olduğunda yine yaz.')
  });
  G4.settle()
@@ -9826,16 +9827,16 @@ function today126(){
 function peersPage126(){
  if(peer126===null)return peers126.map((p,i)=>{
   const f=friend126(i);
-  return tile126('',`<div class="kperson" style="--tone:${p.tone}"><img src="${face126(i)}"><div><b>${p.name} ${f.unread?'· Yeni mesaj':''}</b><small>${p.title}</small><small>${CLOCK>=1320?'Evde':places126[peerDest(i)].name} · ${level126(f)}</small></div></div>${bar126('Yakınlık',f.points,'#cc5d58')}${btn126(closeEnough(i)?'Konuş':'Mesajlar','peer:'+i,'go')} ${btn126('Bul','find:'+i,CLOCK>=1320?'off':'')}`)
+  return tile126('',`<div class="kperson" style="--tone:${p.tone}"><img src="${face126(i)}"><div><b>${p.name} ${f.unread?'· Yeni mesaj':''}</b><small>${p.title}</small><small>${G36.away(i)?'Şehir dışında':CLOCK>=1320?'Evde':places126[peerDest(i)].name} · ${G36.tag(i)}</small></div></div>${bar126('Yakınlık',f.points,'#cc5d58')}${btn126(closeEnough(i)?'Konuş':'Mesajlar','peer:'+i,'go')} ${btn126('Bul','find:'+i,G36.away(i)||CLOCK>=1320?'off':'')} ${btn126('♥ '+G36.label(i),'g36:profile:'+i)}`)
  }).join('');
  const i=peer126,f=friend126(i),p=peers126[i],near=closeEnough(i),line=peerLine126(i,f),planned=f.planDay===LF.day;
  f.unread=false;
  const log=f.dm.slice(-6).map(m=>`<div class="kdm ${m.me?'kmine':''}"><small>${m.me?'Sen':p.name} · ${m.day}. gün</small>${esc126(m.txt)}</div>`).join('');
  let convo=near&&f.talk!==LF.day?`<p>${line[0]}</p>${btn126(line[1],'answer:0','go')} ${btn126(line[2],'answer:1')}`:near?'Bugün sohbet ettiniz. Yarın yeni bir hikâye var.':'Yüz yüze sohbet etmek için yanına git.';
- return `<div>${tile126(p.name+' · '+level126(f),`<div class="kperson" style="--tone:${p.tone}"><img src="${face126(i)}"><div>${p.title}<small>${CLOCK>=1320?'Evde':places126[peerDest(i)].name}</small></div></div>${bar126('Yakınlık',f.points,'#cc5d58')}${btn126('Arkadaşlar','tab:1')} ${btn126('Konumunu bul','find:'+i,CLOCK>=1320?'off':'go')}`)}
+ return `<div>${tile126(p.name+' · '+level126(f),`<div class="kperson" style="--tone:${p.tone}"><img src="${face126(i)}"><div>${p.title}<small>${G36.away(i)?'Şehir dışında':CLOCK>=1320?'Evde':places126[peerDest(i)].name}</small></div></div>${bar126('Yakınlık',f.points,'#cc5d58')}${btn126('Arkadaşlar','tab:1')} ${btn126('Konumunu bul','find:'+i,G36.away(i)||CLOCK>=1320?'off':'go')}`)}
  ${tile126('Sohbet',convo)}
  ${f.memory?tile126('Birlikte bir anı',`<div class="kpic"><img src="${MANZ.rektorluk_yildizi_sonbahar_aksam}"><b>${p.name} ile · ${esc126(f.caption||f.fav)}</b></div>`):''}</div>
- <div>${tile126('Buluşma · '+places126[p.place].name,`<p>${p.task}. Sonra yanına uğra. +15 yakınlık</p>`+(f.met===LF.day?'Bugünkü plan tamamlandı.':planned?btn126(near?'Birlikte vakit geçir':'Buluşma rotası',near?'meet':'find:'+i,near&&!p.done()?'off':'go'):btn126('Bugün buluşalım','invite',CLOCK>=1260?'off':'go')))}
+ <div>${tile126('Buluşma · '+places126[p.place].name,`<p>${p.task}. Sonra yanına uğra. +15 yakınlık</p>`+(f.met===LF.day?'Bugünkü plan tamamlandı.':planned?btn126(near?'Birlikte vakit geçir':'Buluşma rotası',near?'meet':'find:'+i,near&&!p.done()?'off':'go'):btn126('Bugün buluşalım','invite',G36.away(i)||CLOCK>=1260?'off':'go')))}
  ${tile126('Mesajlar',(log||'<p>Henüz mesaj yok.</p>')+btn126('Selam gönder','hello',f.hello===LF.day?'off':''))}</div>`
 }
 function academics126(){
@@ -9906,7 +9907,7 @@ book126.onclick=e=>{
  case 'hello':f.hello=LF.day;addDM(i,true,'Selam, bugün neler yapıyorsun?');addDM(i,false,p.hello);bond(i,3);return finish126('Mesaj gönderildi · +3 yakınlık');
  case 'answer':return talkPeer(i,n);
  case 'invite':f.planDay=LF.day;addDM(i,true,'Bugün buluşalım mı?');addDM(i,false,places126[p.place].name+' tarafına geliyorum. '+p.task+', sonra görüşürüz.');return finish126('Buluşma planlandı');
- case 'meet':if(closeEnough(i)&&p.done()&&spend126(30,5)){f.met=LF.day;bond(i,15);addDM(i,false,['Fotoğraf harika çıktı! Çerçeve bulmamız lazım.','Son soruyu tek başıma çözemezdim.','Mırnav şimdi de senin peşinde!','Ringin motorundan müzik çıkacağı aklıma gelmezdi.'][i]);return finish126('Birlikte yarım saat geçirdiniz · +15 yakınlık')}return;
+ case 'meet':if(closeEnough(i)&&p.done()&&spend126(30,5)){f.met=LF.day;bond(i,15);addDM(i,false,['Fotoğraf harika çıktı! Çerçeve bulmamız lazım.','Son soruyu tek başıma çözemezdim.','Mırnav şimdi de senin peşinde!','Ringin motorundan müzik çıkacağı aklıma gelmezdi.'][i]||p.thanks);return finish126('Birlikte yarım saat geçirdiniz · +15 yakınlık')}return;
  case 'g4':return G4.action(arg);
  case 'project':{const club=klState().u[0];if(club&&spend126(45,8)){t.project=1;const done=LF.projects[club]=(LF.projects[club]||0)+1;if(done===3){LF.money+=200;LF.xp+=60}finish126(done===3?'Etkinlik tamamlandı · +200 TL · +60 XP':'Projeye katkın kaydedildi · '+done+'/3')}return}
  case 'job':if(t.order){shift126=t.order;return paintBook()}if(!t.shift&&spend126(60,12)){
@@ -11226,9 +11227,9 @@ const G8=(()=>{
  function play(id,results=false){
   const box=$$('fin');if(box.classList.contains('show8'))return;
   const grad=id===0,back=backdrop(id),g=stage.querySelector('canvas').getContext('2d');
-  const best=LF.friends.reduce((a,f,i)=>f.points>friend126(a).points?i:a,0),pal=friend126(best);
-  const goodbye=pal.memory&&pal.caption?'Ajandadaki o fotoğrafı sakladım. “'+pal.caption+'” demiştin, hatırlıyor musun?':pal.points>=20?
-   ['Sana bir baskı ayırdım. İlk günkü gibi, yine ışığı son anda yakaladık.','Alarmı kapattım. Yarın ringe yetişmek için koşmayacağız.','Kedi evinin içindeki minderi yeniledim. Yarın yine uğrarız, değil mi?','Son şarkıyı beraber söyleriz sanıyordum. Meğer bugüne saklamışız.'][best]:
+  const best=G36.partner()>=0?G36.partner():LF.friends.reduce((a,f,i)=>f.points>friend126(a).points?i:a,0),pal=friend126(best);
+  const goodbye=G36.partner()===best?G36.story(best).end:pal.memory&&pal.caption?'Ajandadaki o fotoğrafı sakladım. “'+pal.caption+'” demiştin, hatırlıyor musun?':pal.points>=20?
+   ['Sana bir baskı ayırdım. İlk günkü gibi, yine ışığı son anda yakaladık.','Alarmı kapattım. Yarın ringe yetişmek için koşmayacağız.','Kedi evinin içindeki minderi yeniledim. Yarın yine uğrarız, değil mi?','Son şarkıyı beraber söyleriz sanıyordum. Meğer bugüne saklamışız.'][best]||'İlk günden beri neler değişti. Arkadaşlığımızı hep hatırlayacağım.':
    'İlk gün burada yolumuzu kaybetmiştik. Şimdi gözümüz kapalı buluruz.';
   const lines=grad?[[peers126[best].name,goodbye],['Hep birlikte','Üç… İki… Bir!'],['Sen',state().end!=null?'Leyla deklanşöre bastığında hepimiz havadaydık. Bu kareyi defterin sonuna koyacağım.':'Sekiz dönem, bir sürü sabah dersi… En çok da ders çıkışı burada buluşmayı özleyeceğim.']]:scenes[id];
   let step=0,raf,thrown=null,started=performance.now();
@@ -11257,13 +11258,13 @@ const G8=(()=>{
    if(flight>=1.32)next.disabled=false;
    g.imageSmoothingEnabled=false;g.drawImage(back,0,0);
    const r=(x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),w,h)};
-   const group=grad?[2,0,-1,1,3]:[-1,id===8?4:id===4?3:0];
+   const group=grad?(best>3?[2,0,-1,best,3]:[2,0,-1,1,3]):[-1,id===8?4:id===4?3:0];
    group.forEach((a,i)=>{
     const x=grad?76+i*52:144+i*72,u=Math.max(0,Math.min(1,(flight-i*.045)/1.07));
     const y=128-Math.round(10*Math.sin(Math.PI*Math.min(1,u*3)))+Math.round(Math.sin(t*2+i));
     const ink='#222138',gold='#ffcf5b';
     r(x-16,125,32,4,'#59354669');r(x-12,129,24,1,'#59354669');
-    g.drawImage(a===4?leyla:a<0?HERO:actors126[a].s,0,0,16,32,x-16,y-64,32,64);
+    g.drawImage(!grad&&a===4?leyla:a<0?HERO:actors126[a].s,0,0,16,32,x-16,y-64,32,64);
     if(grad){
      r(x-10,y-30,20,18,ink);r(x-12,y-18,24,8,ink);
      for(let k=0;k<8;k++){r(x-9+k,y-30+k,3,3,gold);r(x+6-k,y-30+k,3,3,gold)}
@@ -12907,6 +12908,633 @@ const G11=(()=>{
  };
  return {build,room,route,point,change,travel,leave,plan,directory,blocks,courts}
 })();
+// ===== G36: Kampüs ilişkileri · Astra-2 =====
+const G36=(()=>{
+ // İlk dört sıra kayıtlar ve Eksik Kare için sabit. Yalnızca yerel oyun karakterleri.
+ const extra=[
+ ['Selin','Voleybol · Endüstri Mühendisliği','#ff835b',[1,1,1,1,0,2],[7,5,4,7],7,{pin:true,top:'#b9324a',scarf:'#ffe38c'},'İlk servis sende. Kaybeden limonata ısmarlar mı?','Kampüste 250 m yürü',()=>LF.today.m>=250,'Bir sayı farkla aldın. Rövanş istiyorum!',
+ 'Eren çocukken fileyi bahçedeki ipe kurardı. Sen nasıl oynarsın?|Sert servis|Köşeye plase|O zaman manşeti ben alırım.|Tam benlik rakipsin!',
+ 'Kaptan oldum ama yedekleri oynatmak istiyorum.|Birlikte kadro kuralım|Önce takıma sor|Sen şu manyetik tahtayı tut.|Haklısın, maçı onlar da izledi.',
+ 'Son sayı için moladayız. Ne yapıyoruz?|Bana güven|Planı değiştirelim|Gözümü kapatıp sana kaldırırım.|Dosdoğru kapalı köşeye. İşte bu!'],
+ ['İdil','Çizgi roman · İletişim ve Tasarımı','#bc98f6',[0,1,7,7,4,1],[8,2,8,1],8,{phones:true,hs:'Örgülü',top:'#674286'},'Bir kulaklık boş. Gece çizdiğim sayfaya fon müziği arıyorum.','Bir fotoğraf çek',()=>LF.today.photo.length>0,'Çektiğin kareyi arka plan olarak çizebilir miyim?',
+ 'Fotoğraf kulübüne Ece sürükledi beni. Ne dinliyorsun?|Alternatif rock|Şehrin sesini|Listeyi atacağım, sırayla dinle.|Şu turnike bile ritim tutuyor.',
+ 'Çizgi romanımdaki kızı gece nereye götüreyim?|Boş amfiye|Son ringe|Tahtaya yıldız haritası çizebilir.|Yolcu yok. Şoför bir kedi.',
+ 'Bunu senden başkasına göstermedim. Son sayfa nasıl?|Devamını istiyorum|Boş kareyi sevdim|Seni ikinci cilde çizsem?|Orada okur ne olacağını seçiyor.'],
+ ['Zeynep','Kahve · İşletme','#fbb479',[2,2,6,3,1,4],[5,6,6,6],6,{top:'#247c65',scarf:'#ffd990'},'Bugün tezgâh yine kalabalık. Paydosu bekler misin?','Yemek ye veya atıştır',()=>LF.today.eat>0,'Birinin paydosumu beklemesi iyi geldi.',
+ 'Kasada bir kâğıt buldun. Benim kafe planım o.|Adı ne olacak?|İlk sipariş benden|Henüz tabelaya bütçe yok. Adını sen koy.|Menüde şimdilik annemin kurabiyesi var.',
+ 'Arkadaşlar dışarı çağırdı. Bu ay hesaplar biraz sıkışık.|Termosum dolu|Ücretsiz sergiye gidelim|İki kapak bulurum ben.|Masrafı sormadığın için sağ ol.',
+ 'İlk dükkânım için bir köşe ayırdım.|Takas kitaplığı|Askıda kahve|Kerem kitapları getirir.|Bir fincanı şimdiden yazıyorum.'],
+ ['Yasemin','Araştırma · Matematik Mühendisliği','#99cce5',[0,1,0,6,4,1],[4,3,5,3],3,{glasses:true,scarf:'#4683ac'},'Üç soruyu birlikte çözsek belki şu ispatı görürüm.','Üç pratik sorusunu doğru yanıtla',()=>LF.today.practice>=3,'Yanlışımın üstünü örtmeyip anlattığın için teşekkür ederim.',
+ 'Babam yine sıralamamı sordu. Sen ne sorardın?|Bugün iyi misin?|Ne keşfettin?|Bunu beklemiyordum. Biraz yürüyelim mi?|Bir ispatın iki ayrı yolunu!',
+ 'İlk kez kaldım. Eve söyleyemedim.|Burada oturalım mı?|Beraber arayalım mı?|Sessizlik bu kez iyi geldi.|Ben konuşayım. Yanımda dur yeter.',
+ 'Kerem bir şiir bıraktı. Son dizeyi bana ayırmış.|Bir denklem yaz|İlk aklına geleni yaz|Sonsuzluk işareti çizdim.|Bugün kendimle gurur duydum.'],
+ ['Eren','Basketbol · Makine Mühendisliği','#ff9950',[3,0,4,8,1,0],[7,4,7,1],7,{hs:'Kıvırcık',top:'#dd602a'},'Serbest atış çalışıyorum. Isınmak için bir tur atalım.','Kampüste 300 m yürü',()=>LF.today.m>=300,'Son turda bana yetiştin. Takıma gelsene!',
+ 'Çocukken Selin’le aynı topu paylaşırdık.|Pota kimindi?|Kim kazanırdı?|Babamın eskimiş kovasıydı.|Selin. Hep önce o uyanırdı.',
+ 'Profesyonel seçmelerle laboratuvar çakıştı.|Hocayla konuş|Koçu ara|Telafi mümkünmüş!|Akşam grubuna aldılar beni.',
+ 'Tribünde tek bir tanıdık yüz yeter.|Ön sıradayım|Bir pankart yapalım|O zaman ilk üçlük sana.|Kovadan başlayan yol yazalım!'],
+ ['Kerem','Şiir · Türk Dili ve Edebiyatı','#e7cb86',[1,0,3,3,3,0],[3,2,3,6],3,{glasses:true,bere:'#7f402d'},'Eski bir kitabın arasına mektup bıraktım. Kapağı mavi.','Bir ders veya pratik tamamla',()=>LF.today.classes+LF.today.practice>0,'Satır arasındaki notunu buldum. Kitabı bir süre daha verme.',
+ 'Yasemin dizelerimi sayılara çeviriyor. Sen?|Yüksek sesle okurum|Kenarına çizerim|Bir gün beraber okuyalım.|Çizdiğin yere bir dize ekleyeyim.',
+ 'Mektuptaki mürekkep dağıldı.|Yeniden yazalım|Kâğıdı ışığa tut|Bu kez kurşun kalemle.|Bak, izi burada kalmış!',
+ 'İlk şiirimi göndereceğim. İmza?|Kendi adın|Bir mahlas|Annem dergide görünce tanır.|Mavi Kitap nasıl?'],
+ ['Mert','Motor · İnşaat Mühendisliği','#ef8a7e',[2,0,1,7,5,1],[9,0,9,6],9,{hs:'Orta boy',scarf:'#c03636',top:'#333749'},'Bir yol seç, dönüşü beraber buluruz.','Ring veya 41AT ile yolculuk yap',()=>LF.today.rides>0,'İlk kez bir yolu kaçırdığıma sevindim.',
+ 'Motorun arkasında hep bir kask daha var.|Kimin için?|Rengi çok güzel|Kardeşimle gezerdik. Şimdi başka şehirde.|Eski depoyu da aynı renge boyadım.',
+ 'Herkes mezuniyetten sonrasını biliyor sanki.|Ben de bilmiyorum|Bugünü planlayalım|Rahatladım. Gerçekten.|Bugüne yetecek kadar plan yaparım.',
+ 'Staj başvurusu hâlâ çantamda.|Postaya beraber verelim|Önce bir daha oku|Dönüşte boş çantayla gezelim.|Düzeltecek tek şey tarihti.'],
+ ['Baran','Doğa · Çevre Mühendisliği','#9fdd8a',[3,0,0,3,3,4],[0,5,1,3],5,{hs:'Kıvırcık',scarf:'#e6a853',top:'#476438'},'Annem koli göndermiş. Aras’la tek başımıza bitiremeyeceğiz.','Yemek ye veya atıştır',()=>LF.today.eat>0,'Bir dahaki koliye senin sevdiğinden de koyacakmış.',
+ 'Oda arkadaşım Aras yine alarmı duymadı.|Bir çay demle|Perdeyi aç|Semaveri özledim şimdi.|Işıktan önce kediyi fark etti.',
+ 'Köyün deresinden su numunesi geldi.|Birlikte ölçelim|Ailene haber ver|Sonuçları not eder misin?|Babam da orada bekliyor.',
+ 'Koliye geri ne göndersem?|Kampüsten kartpostal|Kendi çizdiğin harita|Arkasına hepimiz imza atalım.|Yurdun penceresini işaretledim.']
+ ];
+ for(const [name,title,tone,look,plan,place,style,hello,task,done,thanks,...rows] of extra)
+  peers126.push({name,title,tone,look,plan,place,style,hello,task,done,thanks,lines:rows.map(x=>x.split('|'))});
+ // Aile, ilk adım, ikiliye özel sahne, bağımsız hedefler ve mezuniyet sözü
+ const stories=[
+ ['Babamın analog makinesini taşıyorum. Her filmde bir pozu kendime ayırırım.',
+ 'Bugün Kışla’ya gelir misin? Makinemi getirmedim. Seni görmek için artık bahanem olsun istemedim.',
+ 'Son poz|Deklanşörü on saniyeye kurdum. Bu sefer kadrajda kim olsun?|İkimiz koşarak girelim|Seni ben çekeyim|Tam ayağımız yerden kesildiğinde çekmiş. Bunu albümün kapağına koyacağım.|Beni çeken çok az insan var. Biraz utanıyorum.',
+ 'Kulüp için eski negatifler topluyor.|İdil’le karanlık odayı açtı.|Kışla sergisinde ilk baskısını sattı.|İlk kampüs albümünü bastırdı.',
+ 'Sıra bizde. Yeni evin ilk duvarına hangi fotoğrafı asalım?'],
+ ['Kardeşim hâlâ beni her sabah uyandırıyor. İnsanlarla konuşmaktan çok bir şeyler yazarım.',
+ 'Durak uygulamasında bir hata var. Hep senin olduğun durağı gösteriyor. Tamam, bilerek yaptım.',
+ 'Gizli durak|Uygulamada sadece ikimizin görebildiği bir düğme var.|Düğmeye dokun|Önce adını sor|Ekranda iki kişilik bir rota açıldı. Son durak sensin.|Adı “Eve vardın mı?” İlk bildirimi sen alacaksın.',
+ 'Ring verilerini topluyor.|İlk çalışan sürümü Baran’a kurdu.|Teknopark’ta ekibini kurdu.|Girişiminin ilk yolcu ekranı açıldı.',
+ 'İş başka şehirde de olsa dönüş rotalarını birlikte seçelim.'],
+ ['Evde hep ben ilgilenirdim herkesle. Bazen biri de bana dinlen diyebilir.',
+ 'Bugün kedilere ben baktım. Yarın seni görmek için gelebilir miyim?',
+ 'İki imza|Yuva formunda iki bakım veren için yer var. Pati izinin yanına imza atalım mı?|Sabah maması bende|Akşamları ben geleyim|İlk kez alarm kurmadan uyuyacağım. Artık ikimizin kedisi.|Gün batımında ikinizi beklerim. Küçük ailemiz oldu.',
+ 'Kedi evlerini kontrol ediyor.|Gönüllülerin nöbetlerini paylaştırdı.|Kışlık mama deposu kurdu.|Kampüs veterinerleriyle bir ekip topladı.',
+ 'Şu minik patiler için balkona ağ takabileceğimiz bir yer buldum.'],
+ ['Ailem sahnede ne kadar rahat olduğumu anlatır. Perde arkasında ellerim titrer.',
+ 'Yüz kişinin önünde söyledim de sana bir türlü söyleyemedim. Bir şarkıyı yalnız sana çalsam?',
+ 'Ses kontrolü|Şarkının en zor kısmı şimdi. Salonda yalnız sen varsın.|İlk dizeyi birlikte söyle|Gözlerini kapat, dinle|Sesim titremedi. Sahnede de böyle durur musun?|Nakaratı bitirince ilk kez alkış beklemedim.',
+ 'Prova odası arıyor.|Müzik grubunu kurdu.|İlk konserinin biletleri tükendi.|Grubuyla bir EP yayımladı.',
+ 'Turnenin ilk durağı senin şehrin olsun.'],
+ ['Ablamla maç yaparken kaybetmeyi öğrendim. Şimdi de yardım istemeyi öğreniyorum.',
+ 'Eren’e üç defa seni sordum. Bu sefer bahane bulmadan sorayım. Maçtan sonra ikimiz kalalım mı?',
+ 'Rövanş|Skor 24–24. Parmağımla servis yönünü işaret ediyorum. Okuyabilecek misin?|Çapraza koş|Çizgide bekle|Manşeti aldın! Rövanş bahanem bitti. Yine de kal.|Top çizgiye düştü. Seni geçmek giderek zorlaşıyor.',
+ 'Takım seçmelerine hazırlanıyor.|Kaptanlığa seçildi.|Takımına yeni formalar buldu.|İlk kez kupayı kaldırdı.',
+ 'Spor salonunun anahtarı bende kaldı. Mezunlar maçına ikimiz yazıldık.'],
+ ['Evde herkes çizimlerimi ders notu sanıyor. Geceleri başka bir dünya kuruyorum.',
+ 'Son karede kahraman birine elini uzatıyor. Seni çizerken aklımdan çıkmıyorsun.',
+ 'Çizilmemiş kare|Gece yarısı bomboş bir sayfa. Kalemimi sana veriyorum.|İki gölge çiz|Konuşma balonu çiz|Gölgelere bak, el ele tutuşmuşlar.|İçini ben yazayım. “Bir sayfa daha kal.”',
+ 'Gece çizimlerine başladı.|Ece’yle bir fotoğraf fanzini çıkardı.|İlk sayısını bastı.|Çizgi romanı bağımsız bir yayınevine kabul edildi.',
+ 'Kapakta iki ismimiz var. Senin çizdiğin o tek kareyi bile değiştirmedim.'],
+ ['Annemle dört tabureli bir dükkânın hayalini kuruyoruz. Şu an iki iş arasında koşturuyorum.',
+ 'Bugün vardiyam erken bitiyor. Kapıda seni bekleyen ben olsam?',
+ 'Paydos|Son müşteri de çıktı. Işıkları kapatırken dışarıda hâlâ seni görüyorum.|Termostan iki çay koy|Önlüğü asmasına yardım et|İlk kez çayı getiren ben değilim. Nasıl iyi geldi.|Günün en güzel saati paydos oldu. Senin yüzünden.',
+ 'Vardiya değişimi istedi.|Başka bir kafede barista olarak işe başladı.|İlk birikimiyle ikinci el makine aldı.|Annesiyle küçük bir kahve tezgâhı açtı.',
+ 'O dördüncü tabureyi pencerenin yanına çektim. Sana.'],
+ ['Evde başarı hep beklenirdi. Bir gün puanımı sormadan bana sarılsınlar istiyorum.',
+ 'Bugün hiçbir şey çalışmayacağım. Seninle vakit geçirmek istiyorum. Bunu yazmak bile zor oldu.',
+ 'Boş kâğıt|Sonuç ekranını kapattım. Aileme söylemeden biraz yanımda durur musun?|Sessizce otur|Deftere bir güneş çiz|Herkes çözüm önerdi. Sadece sen kaldın.|İlk defa kırmızı kalemle bir şey çizerken gülümsedim.',
+ 'Bir ispat üzerine çalışıyor.|Başarısız olduğu sınava yeniden hazırlandı.|İlk araştırma bursunu aldı.|Ailesine kendi seçtiği alanı anlattı.',
+ 'İlk defa geleceğimi puan hesaplamadan düşünüyorum. Sen de oradasın.'],
+ ['Babamın kovasını pota yaptım. Bana tribünden el sallayan ilk kişi hâlâ o.',
+ 'Sayı alınca nedense ilk seni arıyorum tribünde. Maç bitince bekler misin?',
+ 'Son atış|Top elimde. Süre bitiyor. Bakışınla bana bir işaret yap.|Potayı göster|Boştaki oyuncuyu göster|Üçlük oldu! İlk defa bir sayıyı birine adadım.|Asisti sen yaptın sayılır. Kazandık!',
+ 'Seçmelere hazırlanıyor.|Kadroya yedek girdi.|İlk kez ilk beşte oynadı.|Profesyonel ligden deneme teklifi aldı.',
+ 'Bana gelen ilk formanın arkasında bizim tanıştığımız günün numarası var.'],
+ ['Annem sahaf. Çocukluğum kitapların içinden düşen isimsiz mektupları okuyarak geçti.',
+ 'Mavi kitaptaki mektubun bu sefer alıcısı belli. Açmak ister misin?',
+ 'Sayfa 41|Bir dize eksik. “Okul biterse bir gün…”|Aynı kitabı açarız|Bu avluda buluşuruz|Aynı sayfayı iki uçtan tutarız.|Taşlara isimlerimizi yazmadan bizi hatırlatırız.',
+ 'Sahaftan eski mektuplar topluyor.|İlk şiirini bir dergiye yolladı.|Şiiri kabul edildi.|İlk açık mikrofon gecesini düzenledi.',
+ 'Ayraç hâlâ 41. sayfada. O son dizeyi sen tamamlamıştın.'],
+ ['Kardeşim gidince hep yolda kalmak istedim. Durunca ne yapacağımı bilemiyorum.',
+ 'Yarın ilk defa bir plan yaptım. Seninle gün batımını izlemek.',
+ 'Yedek kask|İki kaskı banka bıraktım. Biraz burada kalsak?|Motoru kapatıp sohbet et|Birlikte rota çiz|Bir yere gitmeden de iyi hissetmek yeni bir şey.|İlk defa haritaya bir dönüş yolu da çiziyorum.',
+ 'Motorunu onarıyor.|Staj başvurusunu gönderdi.|Şehir dışında bir şantiyede işe başladı.|Kardeşiyle uzun bir geziye çıktı.',
+ 'Nereye gideceğimi hâlâ bilmiyorum. Ama sana verdiğim sözü takvime yazdım.'],
+ ['Köyden gelen her pakette annemin el yazısı var. Kartonlarını bile atamıyorum.',
+ 'Annem telefonda senden bahsederken sesim değişiyormuş. Galiba haklı.',
+ 'Memleket kolisi|Pakette iki tane el örgüsü atkı var. Annem birine senin adını yazmış.|Kartpostal yaz|Birlikte teşekkür et|Evin duvarına asacakmış. Bu da bizim aile fotoğrafımız.|Annem seni görünce telefonu babama verdi. Şimdi bütün köy biliyor.',
+ 'Su örnekleri topluyor.|Köyündeki dereyi haritaladı.|Arıtma projesine ekip buldu.|Köyüne ilk filtreyi kurdu.',
+ 'Bir günlüğüne bizim oraya gidelim. Derenin yeni hâlini ilk sen gör.']
+ ].map(([bio,invite,scene,arc,end])=>({bio,invite,scene:scene.split('|'),arc:arc.split('|'),end}));
+ const links=[[4,8,'Çocukluk arkadaşı','Selin’le Eren yine o eski bahçe maçını anlatıyor. İkisinin de anlattığına göre kazanan kendisi.'],
+ [0,5,'Fotoğraf kulübü','Ece’nin çektiği karelere İdil konuşma balonları çizmiş. İlk sayıyı sana ayırdılar.'],
+ [1,11,'Oda arkadaşı','Aras’la Baran yurtta bir çay alarmı yaptı. Çay soğumadan önce bütün koridor uyanıyor.'],
+ [3,6,'Eski sevgili','Can ile Zeynep bir zamanlar çıkmışlar. Şimdi eski bir şarkının gelirini kafe için nasıl paylaşacaklarını konuştular.'],
+ [7,9,'Sırdaş','Kerem ve Yasemin ayraç takas ediyor. Birinde bir şiir, ötekinde aynı şiirin bir denklemi var.']];
+ const venues=[2,0,1,1,7,8,6,3,7,3,9,5];
+ // Özel buluşmada verilen cevabın ertesi sabahı. Mesaj kayıtta da aynı kalır.
+ const morning=[
+  ['Fotoğrafı bastım. İkimizin de ayakları yerden kesilmiş. İdil altına iki minicik gölge çizdi.','Dünkü portremi anneme yolladım. “Seni kim böyle güldürdü?” diye sordu.'],
+  ['Baran haritayı denedi. Gizli durağı bulamadı. İyi ki sadece ikimizin ekranında çıkıyor.','Bu sabah telefonum titredi. “Eve vardın mı?” yazıyordu. Bildirimi kendime de açmışım.'],
+  ['Sabah mama kabının sesine uyanmadım. Nöbeti aldığın için sağ ol.','Akşam nöbeti listesine adını yazdım. Bizimki kâğıdın üstünde uyuyor.'],
+  ['Dünkü kayıtta ilk dizede sesin duyuluyor. Provaya o kısımdan başladık.','Bu sabah provada gözlerimi kapattım. Seni dinlerken gördüğüm o hâlin geldi aklıma.'],
+  ['Çapraz savunmana bir isim verdik. Eren de öğrenmek istiyor. Sırrını söylemedim.','Bugün herkes çizgide bekledi. Maçın videosunu bütün takım izlemiş!'],
+  ['Gölgelere bir sayfa daha çizdim. Bu kez yağmurda tek şemsiyeleri var.','Çizdiğin balonu silip durdum. Sonunda içine sadece “Kal.” yazdım.'],
+  ['Sabah menüye bir şey ekledim. “Paydos çayı, iki kişilik.”','Önlüğün cebinde iki kahve çekirdeği buldum. Birini sana ayırdım.'],
+  ['Ailemi aradım. Ne söyleyeceğimi düşünürken dünkü sessizliğimiz cesaret verdi.','Defterdeki güneşi kesip çalışma masama astım. Altına ilk defa puan yazmadım.'],
+  ['Babam üçlüğü on kere izlemiş. On birincide tribüne neden baktığımı anladı.','Pas verdiğim arkadaşım sabah yanıma geldi. “Beni nasıl gördün?” dedi. Seni gösterdim.'],
+  ['Sahafı açarken o kitabı yine 41. sayfada buldum. İki ayracı da oraya koydum.','Sabah avludan geçtim. Dizenin devamını buldum. “Ders yok, yine de erkenden geldik.”'],
+  ['Bugün motoru çalıştırmadan on dakika bankta kaldım. Kardeşimi aradım.','Çizdiğin rotanın dönüşüne bir durak ekledim. Dün oturduğumuz bank.'],
+  ['Kartpostal yola çıktı. Annem şimdiden duvarda yer açmış.','Babam dün telefonda heyecandan adını soramamış. Bu sabah tekrar aradı.']
+ ];
+ const names=['Tanışma','Hoşlanma','Flört','Sevgili','Ciddi ilişki','Ortak gelecek'];
+ const name=i=>peers126[i].name,story=i=>stories[i],S=()=>LF.kalpler36,R=i=>S().people[i],F=i=>friend126(i);
+ const other=(link,i)=>link[0]===i?link[1]:link[0],kin=i=>links.find(l=>l[0]===i||l[1]===i);
+ const away=i=>S()?.people[i]?.issue===3||S()?.people[i]?.away>LF.day;
+ const grad=()=>LF.lisans8?.passed?.length>=8;
+ const partner=()=>S()?.people.findIndex(r=>r.step>=2)??-1;
+ const pair=i=>S().pairs.find(l=>l[0]===i||l[1]===i);
+ const season=()=>seasOf(calDate());
+ function status(i){
+  const r=R(i),l=pair(i);
+  if(l)return l[2]===2?name(other(l,i))+' ile birlikte':name(other(l,i))+' ile yakınlaşıyor';
+  return r.step?names[r.step]:r.ex?'Ayrıldınız':r.off?'Dostluk':level126(F(i))
+ }
+ function news(txt){if(S().news.some(n=>n[1]===txt))return;S().news.unshift([LF.day,txt]);S().news.length=Math.min(18,S().news.length)}
+ function dm(i,txt){addDM(i,false,txt);F(i).unread=true}
+ function remember(i,caption,k=-1,txt=''){
+  const r=R(i);r.album.unshift({day:LF.day,caption,k,txt});
+  if(r.album.length>32)r.album.pop()
+ }
+ function anchors(){
+  const q=bDoor(111);
+  return [['Hokka',bDoor(HOKB)],['Spor salonu',q],['Fotoğraf kulübü',bDoor(9)],['İnşaat',bDoor(57)],['Route 95',bDoor(ROUTE95B)],['Teknopark',bDoor(bIdx(/Teknopark/))||freeNear(1325,990,1)||campusPoint()]]
+ }
+ function init(){
+  const s=LF.kalpler36??={seed:Math.floor(Math.random()*1000000),people:[],news:[],pairs:[],last:LF.day,plan:null};
+  LF.friends??=[];
+  for(let i=0;i<12;i++){
+   const f=LF.friends[i]??={points:0,chapter:0,dm:[]};
+   f.dm??=[];f.chapter??=0;f.points??=0;
+   s.people[i]??={step:0,dates:0,album:[],seen:[],arc:0,bday:1+(s.seed+i*7)%24,flags:{},met:0};
+  }
+  if(!s.pals){
+   const a=Array.from({length:12},(_,i)=>i);
+   for(let j=11;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}
+   s.pals=a;
+   news(name(a[0])+' ve '+name(a[1])+' aynı seçmeli derste tanıştı.')
+  }
+ }
+ function pal(i){let a=S().pals;return a[a.indexOf(i)^1]}
+ function arc(i){return story(i).arc[R(i).arc]}
+ function ready(i){
+  return partner()<0&&!pair(i)&&!R(i).off&&F(i).points>=20&&F(i).chapter>=1
+ }
+ function crush(i){
+  const r=R(i);if(r.step||!ready(i))return;
+  r.step=1;r.offered=LF.day;
+  if(i===4)dm(8,'Selin bugün üçüncü kez senin nerede olduğunu sordu. Senin haberin var mı?');
+  dm(i,story(i).invite)
+ }
+ function trip(i,message){
+  const r=R(i);
+  r.issue=3;r.away=LF.day+2;
+  if(S().plan?.i===i&&place(i,S().plan.k)>=0)S().plan=null;
+  if(WP?.peer===i)wpClear(false);
+  dm(i,message)
+ }
+ function life(){
+  const s=S(),d=LF.day;
+  if(s.last===d)return;s.last=d;
+  // Bağımsız hayatlar. Görevler ve dostluklar yeni bir çift oluştuğunda da açık kalır.
+  for(let i=0;i<12;i++){
+   const r=R(i),f=F(i),a=Math.min(3,Math.floor((d+(s.seed+i*5)%7)/7));
+   if(a>r.arc){r.arc=a;news(name(i)+' · '+arc(i))}
+   if(r.step===1&&!r.remind&&d-r.offered>=3){r.remind=true;dm(i,'Acelesi yok. İstersen arkadaş olarak da görüşebiliriz.')}
+   if(r.met===d-1&&r.reply){dm(i,r.reply);r.reply=''}
+   if(r.step>=2){
+    const age=d-r.since;
+    if(r.issue===3&&r.away<=d){
+     r.flags.far=1;r.issue=0
+    }
+    if(r.step>=3&&r.jealous&&!r.flags.jealous&&!r.issue){
+     r.issue=2;dm(i,'Bugün arkadaş grubunda biraz dışarıda kaldım. İkimiz konuşsak iyi gelir.')
+    }else if(r.step>=3&&age>=3&&!r.flags.fight&&!r.issue){r.issue=1;dm(i,'Dün planımızı arkadaşlarına benden önce söylemişsin. İkimize kalsın istemiştim. Konuşabilir miyiz?')}
+    else if(r.step>=3&&!r.issue&&!r.flags.far&&age>=7){
+     trip(i,'Şehir dışı stajım çıktı. Birkaç gün sadece telefonda görüşebileceğiz.')
+    }else if(r.step>=3&&!r.issue&&r.flags.far&&!r.flags.summer&&season()==='yaz'&&d>r.away){
+     r.flags.summer=1;trip(i,'Yaz için eve döndüm. Akşam görüntülü konuşalım mı?')
+    }else if(r.away===d){
+     dm(i,'Kampüse döndüm. Buluştuğumuz ilk yere tekrar gidelim mi?')
+    }else if(!r.issue&&age>0&&age%4===0){
+     dm(i,r.first?'Bugün “'+r.first+'” dediğin an geldi aklıma. Yine bir şeyler yapalım mı?':story(i).scene[0]+' için bugün biraz vakit ayırsak?')
+    }
+   }
+   if((d-1)%24+1===r.bday&&(r.step>=2||f.points>=20)){
+    r.birthday=d;dm(pal(i),'Bugün '+name(i)+' için doğum günü sürprizi hazırlıyoruz. Sen de bir şey seçer misin?')
+   }
+  }
+  if(d%3===0&&d<=3*links.length){
+   const i=links[(Math.floor(d/3)+s.seed)%links.length];news(i[3])
+  }
+  for(const l of s.pairs.slice()){
+   const [a,b,phase,start]=l;
+   if(phase===1&&d-start>=3){
+    l[2]=2;news(name(a)+' ve '+name(b)+' artık birlikteler. Onları öğlen Ortabahçe’de bulabilirsin.')
+   }else if(d-start>=l[4]){
+    s.pairs.splice(s.pairs.indexOf(l),1);R(a).cool=R(b).cool=d+6;
+    news(name(a)+' ve '+name(b)+' farklı planları olduğu için ayrıldı. Arkadaş kalmaya karar verdiler.')
+   }
+  }
+  if(d%5===0&&s.pairs.length<2){
+   const a=s.pals.filter(i=>!R(i).step&&!pair(i)&&!(R(i).cool>d)&&F(i).points<20&&F(i).planDay!==d&&s.plan?.i!==i);
+   if(a.length>=2){
+    const i=a[(s.seed+d)%a.length],j=a.find(j=>j!==i&&!(i===3&&j===6||i===6&&j===3));
+    if(j!=null){s.pairs.push([i,j,1,d,10+(s.seed+d)%8]);news(name(i)+' ile '+name(j)+' son günlerde hep birlikte görülüyor.')}
+   }
+  }
+  if(partner()<0){
+   const options=s.pals.filter(i=>ready(i)&&!R(i).step&&!(R(i).cool>d));
+   if(options.length)crush(options[0])
+  }
+ }
+ // Aynı mekâna giden kişiler kapının tek bir noktasında üst üste durmasın.
+ function spread(){
+  const base=places126.slice();count=base.length;
+  for(let i=0;i<12;i++)for(const q of base){
+   const t=i*Math.PI/6,a=freeNear(q.x+Math.cos(t)*5,q.y+Math.sin(t)*5,0);
+   places126.push({name:q.name,...(a||q)})
+  }
+ }
+ let count=0;
+ const oldCreate=createFriends;
+ createFriends=function(){init();oldCreate();spread();actors126.forEach((a,i)=>{
+  if(!F(i).pos){a.dest=peerDest(i);Object.assign(a,places126[a.dest])}
+ })};
+ const dest=peerDest;
+ peerDest=function(i){
+  let p=dest(i);
+  if(places126.length<=12)return p;
+  const l=pair(i);
+  if(F(i).planDay!==LF.day){
+   if(i===6&&R(i).arc>=1&&CLOCK>=690&&CLOCK<1020)p=10;
+   if(i===3&&R(i).arc>=1&&CLOCK>=1020)p=8;
+   if(i===1&&R(i).arc>=2&&CLOCK>=840&&CLOCK<1020)p=11;
+   if(l&&CLOCK>=720&&CLOCK<810)p=1;
+  }
+  if(S().plan?.i===i&&place(i,S().plan.k)>=0)p=place(i,S().plan.k);
+  return count+i*count+p
+ };
+ const day=beginCampusDay;
+ beginCampusDay=function(){day();if(S())life()};
+ const chat=talkPeer;
+ talkPeer=function(i,k){
+  const f=F(i),old=f.talk,stage=f.chapter;
+  chat(i,k);
+  if(old===f.talk)return;
+  const r=R(i);r.first??=f.fav;
+  if(i===2&&stage===2)r.cat=f.fav;
+  const l=kin(i);
+  if(stage===1&&l){const j=other(l,i);dm(j,l[3]+' Bir ara üçümüz buluşalım.');news(l[3])}
+  if(stage===2)remember(i,'İlk anı · '+f.fav);
+  saveGame()
+ };
+ const baseLine=peerLine126;
+ peerLine126=function(i,f){
+  if(f.chapter>=3&&R(i).step>=2&&LF.day%3===0){
+   return ['Bugün en çok neye ihtiyacın var?','Biraz yalnız kalmaya','Sana anlatmaya','Tabii. Hazır olduğunda yaz.','Oturalım. Telefonumu da kapattım.']
+  }
+  return baseLine(i,f)
+ };
+ // Yer, süre, konum koşulu ve iki farklı hatırayla biten kısa sahneler
+ const dates=[
+  ['Gün batımı',1,25,'17.00–21.00',()=>CLOCK>=1020&&CLOCK<1260,'Çimlerde gölgeler uzadı. Eve gitmek için biraz erken değil mi?|Bir tur daha atalım|Omzuna yaslanabilir miyim?|Durağı geçtik. Biliyorum, ben de bilerek geçtim.|Olur. Güneşin son çizgisine kadar burada kalalım.'],
+  ['Hokka’da iki kahve',6,20,'09.00–21.30 · 20 TL',()=>CLOCK>=540&&CLOCK<1290,'Köpüğün üstüne bir şey çizdim. Sence ne?|Kalp|Yamuk bir yıldız|Biraz belli ettim galiba.|Tam bildin. Bizim masaya da bu ismi verelim.'],
+  ['Finale iki kişi',3,30,'Kütüphane · +1 çalışma',()=>true,'İki defter, tek priz. Son soruda ikimiz de takıldık.|Birbirimize anlatalım|Kâğıtları değişelim|Sen anlatırken anladım. Şimdi sıra bende.|Sayfanın altına küçük bir not bıraktım. Sınavdan sonra aç.'],
+  ['Bahar şenliği',1,20,'Şenlik gününde',()=>LF.event?.id==='senlik','Grup son şarkıyı çalıyor. Elimi tutmak ister misin?|Elini tut|Yan yana dans edelim|Şarkı bitti, hâlâ el eleyiz.|Ritmi kaçırdık. Birbirimizin ayağına basmadan bitirdik ama!'],
+  ['Tek şemsiye',2,15,'Yağmur yağarken',()=>LF.weather==='yagmur','İkimiz de kenarda kalınca ortadaki çanta kupkuru kaldı.|Biraz yaklaş|Şemsiyeyi ona uzat|Bak, şimdi ikimiz de sığdık.|Tek başıma ne yapayım? Gel, şu köşeye kadar beraber.'],
+  ['41AT · Cam kenarı',0,0,'Birlikte 41AT’ye bin · normal bilet',()=>true,'Dışarıdaki herkes acele ediyor. Tek kulaklığı sana uzatıyorum.|Birlikte dinleyelim|Camdaki buğuya çiz|İndiğimizde bile aynı şarkıyı mırıldanıyorduk.|Bir kalp, bir yıldız ve bizim durağımız.'],
+  ['Gece mesajları',-1,8,'20.00–23.20 · telefon',()=>CLOCK>=1200&&CLOCK<1400,'Herkes uyudu. Ekranın ışığını kıstım. Uyumadan ne düşünüyorsun?|Bugün seni gördüğüm anı|Mezun olunca ne olacağını|Ben de o anı yazıp sildim üç kere.|Büyüyünce de böyle gece mesajlaşalım.'],
+  ['Sadece ikimiz',-2,20,'Özel hikâye',()=>true,''],
+  ['Doğum günü',-1,10,'Sürpriz · telefon',()=>true,'Arkadaşlarımın hepsi burada. Bu kutuyu kim bıraktı?|Anılarımızı çizdim|Hepimizden sesli notlar|Her sayfada ayrı bir gün var. Son sayfayı birlikte tamamlayalım.|En sondaki sen miydin? O sesi hemen tanıdım.']
+ ].map(([title,place,min,hint,ok,txt])=>({title,place,min,hint,ok,line:txt.split('|')}));
+ const place=(i,k)=>k===7?venues[i]:dates[k].place;
+ const title=(i,k)=>k===7?story(i).scene[0]:dates[k].title;
+ const shot=(i,k)=>{
+  if(k!==7)return dates[k].line;
+  const r=R(i),a=story(i).scene.slice(1);
+  if(r.special){
+   const then=story(i).scene[2+r.choice];
+   a[0]='“'+then+'” demiştin. Bu kez aynı şeyi yapar mıydın? '+a[0]
+  }
+  return a
+ };
+ const dist=q=>P.inside<0&&!RIDE?Math.hypot(P.x-q.x,P.y-q.y):Infinity;
+ const here=(i,k)=>place(i,k)<0||dist(places126[place(i,k)])<12||
+  (k===1||i===6&&k===7)&&P.inside===HOKB||k===2&&P.inside===bIdx(/İlhan Varank/);
+ const valid=(i,k)=>{
+  if(!dates[k]||away(i)&&place(i,k)>=0)return false;
+  if(k===8)return R(i).birthday===LF.day&&R(i).celebrated!==LF.day;
+  if(R(i).step<2||R(i).met===LF.day||!dates[k].ok())return false;
+  return k===6||CLOCK<1320&&!(k===7&&i===6&&(CLOCK<960||CLOCK>=1320))
+ };
+ const canStart=(i,k)=>valid(i,k)&&(k===5?S().plan?.rode&&!RIDE:here(i,k));
+ const route=(i,k)=>{
+  const q=places126[place(i,k)];closeBook();wpSet(q.x,q.y,q.name);toast(q.name+' · Varınca Ajanda → Arkadaşlar')
+ };
+ // 41AT kendi bilet, durak, sürüş ve iniş akışını kullanır.
+ const bus=rideView;
+ rideView=function(dt){
+  bus(dt);
+  const plan=S()?.plan;
+  if(plan?.k!==5||plan.rode||RIDE?.ph!=='ride'||RIDE.b.kind!=='iett'||INTRO)return;
+  plan.rode=true;dm(plan.i,'İnince Ajanda’dan yolculuğumuzun sonunu seçelim.');saveGame()
+ };
+ function seat(){
+  const p=S()?.plan;
+  return p?.k===5&&RIDE?.b.kind==='iett'&&!INTRO?actors126[p.i]?.s:null
+ }
+ // Küçük piksel sahneleri. Kayıtta resim yerine sahne ve seçim numaraları tutulur.
+ function picture(i,k){
+  const c=cv(288,98),g=c.getContext('2d'),r=(x,y,w,h,hue)=>{g.fillStyle=hue;g.fillRect(x,y,w,h)};
+  const night=k===6||k===3,inside=k===2||k===1||k===8||k===7&&[6,7,9,11].includes(i),rain=k===4;
+  g.imageSmoothingEnabled=false;
+  const sky=night?'#273052':rain?'#7891ab':k===0?'#e5867a':'#79b4db';
+  r(0,0,288,98,sky);
+  const back=MIMG[k===0?'ortabahce_sonbahar_aksam':rain?'a_kapisi_kis_gunduz':'ortabahce_yaz_gunduz'];
+  if(back?.width)g.drawImage(back,0,-17,288,130);
+  if(night||rain)r(0,0,288,98,night?'#11183fbd':'#34517a88');
+  if(inside){
+   r(0,0,288,98,'#8d573c');r(0,0,288,70,'#e0af75');
+   for(const x of [8,208]){
+    r(x,5,72,66,'#5b3834');
+    if(k===2||i===9||i===7)for(let a=0;a<3;a++)for(let b=0;b<9;b++){
+     const h=11+(a+b)%6;r(x+4+7*b,25+20*a-h,6,h,['#529383','#de845c','#e5c077','#7793af'][(a+b)%4])
+    }else{r(x+4,9,64,58,sky);r(x+34,9,4,58,'#f4d695');r(x+4,37,64,3,'#f4d695')}
+   }
+   for(const x of [95,188]){r(x,0,1,14,'#5b3834');r(x-4,14,9,6,'#f9e25b');r(x-2,20,5,2,'#fff3ca')}
+  }
+  if(k===5){r(0,0,288,7,'#bec6d4');r(0,50,288,48,'#284576');r(0,47,288,6,'#a6b5bf');for(let x=15;x<288;x+=64)r(x,0,3,98,'#ffca3c')}
+  if(k===6){r(0,0,288,98,'#171c38');for(let n=0;n<46;n++)r(n*73%288,n*19%76,2,1,'#97acd1');r(142,0,3,98,'#545979')}
+  if(k===3||k===8)for(let n=0;n<18;n++){let y=Math.round(4+Math.sin(n*.55)*3);r(n*16,y,16,1,'#453146');r(n*16+4,y+1,5,6,['#fa9170','#ffd74c','#64dcbe'][n%3])}
+  const gap=k===6?52:k===4||k===5||k===3?16:26;
+  for(const [s,x] of [[HERO,144-gap],[actors126[i].s,144+gap]]){
+   r(x-15,88,30,3,'#28203585');g.drawImage(s,0,0,16,32,x-16,26,32,64)
+  }
+  if(inside){
+   r(88,76,112,6,'#693c34');r(88,74,112,5,'#ad703d');r(94,82,6,16,'#633429');r(188,82,6,16,'#633429');
+   if(k===2){r(124,68,40,7,'#fff2d2');r(143,68,2,7,'#8d573c')}
+   else if(k===8){r(130,61,28,13,'#d77676');r(130,61,28,4,'#fff4dd');r(143,52,2,9,'#d86944');r(143,49,2,3,'#fff696')}
+   else for(const x of [111,165]){r(x,66,10,8,'#ffefce');r(x+9,67,4,5,'#ffefce');r(x+1,66,8,2,'#6e3723')}
+  }
+  if(rain){
+   for(let n=0;n<83;n++)r(n*47%288,n*17%98,1,4,'#ffffff80');
+   for(let n=0;n<5;n++)r(100+n*6,29-n*4,88-n*12,5,n%2?'#c5414f':'#e65859');r(143,30,2,39,'#64333a')
+  }
+  if(k===3)r(141,69,6,4,'#ffca97');
+  if(k===7){
+   // İki kişinin arasındaki küçük hatıra eşyası
+   const x=144,y=inside?64:69,h='#2b233c',w='#fff0cf',a=peers126[i].tone;
+   if(i===0){r(x-10,y-6,20,14,h);r(x-7,y-9,7,3,h);r(x-5,y-4,10,10,w);r(x-3,y-2,6,6,'#40557b');r(x+6,y-4,2,2,'#f6ba44')}
+   if(i===1||i===5||i===7||i===9){r(x-8,y-11,16,20,h);r(x-6,y-9,12,16,w);r(x-4,y-7,8,6,a);r(x-4,y+1,7,1,h);r(x-4,y+4,5,1,h)}
+   if(i===2){r(x-8,y+7,16,12,'#efe4c1');r(x-7,y+1,14,10,'#f19749');r(x-7,y-3,4,6,'#f19749');r(x+3,y-3,4,6,'#f19749');r(x-4,y+4,2,3,h);r(x+2,y+4,2,3,h)}
+   if(i===3){r(x-5,y-15,3,18,h);r(x-4,y-15,13,4,h);r(x+7,y-14,3,14,h);r(x-10,y,8,6,h);r(x+2,y-3,8,6,h)}
+   if(i===4||i===8||i===10){r(x-9,y-5,18,13,h);r(x-6,y-8,12,19,h);r(x-7,y-4,14,11,i===4?w:a);r(x-5,y-6,10,15,i===4?w:a);r(x-7,y,14,2,h);if(i===10)r(x-7,y-3,11,4,'#374369');else r(x,y-7,2,17,h)}
+   if(i===11){r(x-10,y-3,20,13,'#a05730');r(x-11,y-5,22,5,'#e99c53');r(x-2,y-5,4,15,w)}
+  }
+  if(R(i).step>=2)for(const [y,x,w] of [[0,1,2],[0,4,2],[1,0,7],[2,0,7],[3,1,5],[4,2,3],[5,3,1]])r(137+2*x,(rain?1:14)+y*2,w*2,2,'#ff4763');
+  return '<img alt="'+name(i)+' ile '+title(i,k)+'" style="width:100%;display:block;image-rendering:pixelated;border:2px solid #663848;box-sizing:border-box;margin:5px 0 9px" src="'+c.toDataURL()+'">'
+ }
+ // Günlük eylemlerin koşulları arayüzde ve tıklama anında aynı yerden okunur.
+ let page='',pick=-1;
+ // Oyunun içinde yaptığın küçük bir şeyi paylaş. Hediyeler parayla veya puanla satın alınmaz.
+ const gestures=[
+  ['Bugün bir kare çek','Arkasına tarih atıp ver','İlk kez senin gözünden kampüsü görüyorum.',t=>t.photo.length],
+  ['Ring veya 41AT’ye bin','Durakları birlikte işaretle','Bildirim sesini sen seç. İlk yolcum sensin.',t=>t.rides],
+  ['Bir kediyi sev','Nöbeti devral','Küçük dostumuz seni görür görmez koştu. Bu gece rahat uyuyacağım.',t=>t.cats],
+  ['Ortabahçe’ye gel','İlk sırada ritim tut','Bütün kalabalığın içinde senin ellerini gördüm.',()=>dist(places126[1])<16],
+  ['Spor salonuna gel','Servis yarışına çağır','Eyvah. Beni yenebilecek birine sonunda rastladım.',()=>dist(places126[7])<16],
+  ['18.00’den sonra yaz','İkinci cilt için çizim yolla','Gizli dosyamda sana da bir sayfa açtım.',()=>CLOCK>=1080],
+  ['16.00’dan sonra Hokka’ya uğra','Bir termosla paydosu bekle','İşte günün en sevdiğim kısmı. Kapının önünde iki bardak.',()=>CLOCK>=960&&(P.inside===HOKB||dist(places126[6])<14)],
+  ['Bir pratik sorusu çöz','Notunu sormadan yanına otur','Nasılsın diye sordun. Bu bana bütün doğru cevaplardan daha iyi geldi.',t=>t.practice],
+  ['Bugün en az 500 m yürü','Tribüne pankart hazırla','Tabelada skoru okuyamadım. Senin pankartın kapatmış!',t=>t.m>=500],
+  ['Kütüphaneye gel','İki satır mektup bırak','Sahafın çocuğuyum, hiç bu kadar güzel bir ayraç bulmadım.',()=>P.inside===bIdx(/İlhan Varank/)||dist(places126[3])<16],
+  ['A Kapısı’na uğra','Dönüş yolunu çiz','Haritaya küçük bir yıldız koydum. Yeniden buluşacağımız yer.',()=>dist(places126[0])<18],
+  ['Yemek ye veya atıştır','Koliye bir kart ekle','Annem kartı buzdolabına asmış, fotoğrafını gönderdi.',t=>t.eat]
+ ];
+ function gift(i){
+  const r=R(i),g=gestures[i];
+  if(r.gift===LF.day)return hint('Bugünkü jestin · '+g[1]);
+  if(away(i)||r.cool>LF.day)return '';
+  return '<p>'+hint(g[0]+' · +5 yakınlık')+button(g[1],'gift','',g[3](LF.today)?'go':'off')+'</p>'
+ }
+ const button=(text,op,k='',kind='go')=>btn126(text,'g36:'+op+':'+k,kind);
+ const back=()=>button('‹ İkimiz','home','','');
+ const tag=i=>R(i).step?'<span style="color:#97354b">♥ '+esc126(status(i))+'</span>':esc126(status(i));
+ const hint=txt=>'<small>'+esc126(txt)+'</small>';
+ const card=(t,b)=>tile126(t,b,'kfull');
+ const say=(i,t)=>'<div class="kdm" style="text-align:left;margin:8px auto"><b>'+name(i)+'</b><br>'+esc126(t)+'</div>';
+ const portrait=i=>'<img alt="" style="width:43px;height:55px;image-rendering:pixelated;object-fit:contain;background:'+peers126[i].tone+';border:2px solid #563440" src="'+face126(i)+'">';
+ function label(i){
+  const r=R(i);
+  if(r.issue)return 'Konuşmamız lazım';
+  if(away(i))return 'Şehir dışında';
+  if(r.birthday===LF.day&&r.celebrated!==LF.day)return 'Doğum günü';
+  if(S().plan?.i===i)return 'Buluşma planı';
+  if(r.step===1)return 'Sana bir davet var';
+  return r.step>=2?status(i):r.off||pair(i)||partner()>=0?'Profil':'Yakınlaş'
+ }
+ function banner(){
+  const j=partner(),u=R(4).step===1?4:S().people.findIndex(r=>r.step===1),i=j>=0?j:u;
+  const n=S().news[0];
+  return card('Kampüste bugün', (i<0?'':button(name(i)+' · '+label(i),'profile',i)+' ')+
+   button('Arkadaş çevresi','news','','')+hint(n?n[1]:'')+
+   (i<0?hint('Sohbet et, beraber vakit geçir. Her profilde İkimiz bölümüne bakabilirsin.'):''))
+ }
+ function planCard(i){
+  const p=S().plan;if(!p||p.i!==i)return '';
+  const k=p.k,d=dates[k],loc=place(i,k),at=canStart(i,k);
+  return card(title(i,k),hint((loc>=0?places126[loc].name+' · ':'')+(k===7&&i===6?'16.00–22.00 · paydos':d.hint)+(d.min?' · '+d.min+' dk':''))+
+   (at?button('Buluşmayı başlat','start',k):k===5&&p.rode?hint('Otobüsten inince burayı aç.'):
+   (loc>=0?button('Rotayı göster','route',k)+' ':'')+hint(k===5?'Herhangi bir 41AT’ye bin, sonra in.':here(i,k)?'Saati ve buluşma koşullarını kontrol et.':'Varınca Ajanda → Arkadaşlar bölümünü aç.'))+
+   ' '+button('Planı kaldır','cancel','',''))
+ }
+ function issue(i){
+  const r=R(i),k=r.issue;
+  if(!k)return '';
+  const text=['','İkimize ait bir kararı önce bizim konuşmamızı isterdim. Benim için önemliydi.',
+   'Bir ara kendimi dışarıda kalmış hissettim. Seni kısıtlamak istemiyorum. Bunu konuşalım mı?',
+   'İlk kez bu kadar uzağız. Akşamları neler yaptığını bile özledim.',
+   'Biraz düşünmek iyi geldi. Şimdi birbirimizi dinleyebilir miyiz?'][k];
+  const a=k===3?['Görüntülü ara','Sesli mektup bırak']:k===2?['Hislerini dinle','Sınırlarımızı konuş']:['Özür dile ve dinle','Biraz zaman iste'];
+  if(k===4&&r.pause===LF.day)return card('Biraz zaman',hint('Yarın konuşmak üzere anlaştınız.'));
+  return card(k===3?'Uzak mesafe':k===2?'Kıskançlık':'Kırgınlık',say(i,text)+
+   button(k===4?'Barışalım':a[0],'issue',0)+' '+button(k===4?'Beraber çözüm ara':a[1],'issue',1,''))
+ }
+ function steps(i){
+  const r=R(i),l=pair(i),f=F(i),j=partner();
+  if(l)return hint('Şu an '+name(other(l,i))+' ile '+(l[2]===1?'yakınlaşıyor.':'birlikte.')+' Arkadaş olarak hikâyeniz devam eder.');
+  if(!r.step){
+   if(r.off)return hint(r.ex?'Yollarınız ayrıldı. Dostluğunuz sürebilir.':'Arkadaş kalmayı seçtin.')+
+    (r.cool>LF.day?hint('Yeniden düşünmek için biraz zaman ver.'):button('Yeniden tanışmaya açığım','open','',''));
+   if(j>=0)return hint(name(j)+' ile ilişkin sürüyor. Bu hikâyeye arkadaş olarak devam edebilirsin.');
+   return (ready(i)?button('Hoşlandığımı söyle','tell'):'<p>Yüz yüze tanış ve 20 yakınlığa ulaş. Arkadaşın da ilk adımı atabilir.</p>')+
+    ' '+button('Arkadaş olarak kal','friend','','')
+  }
+  if(r.step===1)return say(i,story(i).invite)+(j<0?button('Ben de senden hoşlanıyorum','yes')+' ':'')+button('Arkadaş kalalım','friend','','');
+  if(r.issue)return issue(i);
+  if(r.away>LF.day)return hint('Şehir dışında · '+(r.away-LF.day)+' gün sonra dönecek. 20.00’den sonra mesajlaşabilirsiniz.');
+  if(r.step===2)return r.dates>=2&&r.special?button('Sevgili olalım mı?','steady'):hint('İki ayrı gün buluşun. Birinde “'+title(i,7)+'” sahnesini yaşayın.');
+  if(r.step===3)return r.dates>=4&&r.flags.fight?button('Geleceği birlikte konuş','serious'):hint('Dört buluşma ve ilk kırgınlığı birlikte aşmak ilişkinizi derinleştirir.');
+  if(r.step===4)return grad()?button('Kep gününden sonra…','future'):hint('Sekizinci lisans dönemi bittiğinde gelecek kararınızı birlikte verin.');
+  return say(i,story(i).end)+hint(r.future)
+ }
+ function home(i){
+  const r=R(i),l=kin(i),p=peers126[i],s=S();
+  const bday=valid(i,8),now=s.plan?.i===i;
+  return '<div>'+tile126('', '<div class="kperson">'+portrait(i)+'<div><b>'+name(i)+' · '+tag(i)+'</b>'+hint(p.title)+'</div></div>'+
+   '<p>'+story(i).bio+'</p>'+hint(arc(i))+gift(i)+button('‹ Sohbet','close','','')+' '+button('Anılar · '+r.album.length,'album','',''))+
+   (bday?tile126('Bugün doğum günü!',button('Sürpriz hazırla','choose',8)):'')+
+   tile126('Çevresi', (l?button(name(other(l,i))+' · '+l[2],'profile',other(l,i),'')+' ':'')+
+    button(name(pal(i))+' · Seçmeli ders arkadaşı','profile',pal(i),'')+' '+button('Haberler','news','',''))+'</div>'+
+   '<div>'+tile126(label(i),steps(i)+(r.step>=2?
+    '<p>'+r.dates+' buluşma · '+r.seen.length+' farklı anı</p>'+
+    (now?'':r.met===LF.day?hint('Bugün buluştunuz. Yarın yeni bir plan yapabilirsiniz.'):button('Buluşma planla','dates'))+
+    (r.cat?hint('Birlikte baktığınız kedi · '+r.cat):'')+
+    '<p>'+button('Mesaj yaz','write','','')+' '+button('İlişkiyi bitir','end','','')+'</p>':''))+
+   (now?planCard(i):'')+
+   (F(i).dm.length?say(i,F(i).dm.filter(m=>!m.me).pop()?.txt||''):'')+'</div>'
+ }
+ function options(i){
+  const r=R(i);
+  return card('Nereye gidelim?',back()+hint('Her oyun gününde bir buluşma yapabilirsiniz. Yarın yeni bir yer seçebilirsin.'))+
+   [7,0,1,2,3,4,5,6].map(k=>{
+    const d=dates[k],m=place(i,k),ok=valid(i,k);
+    return tile126((r.seen.includes(k)?'✓ ':'')+title(i,k),
+     hint((m>=0?places126[m].name+' · ':'')+(i===6&&k===7?'Paydos · 16.00–22.00':d.hint)+(d.min?' · '+d.min+' dk':''))+
+     button(ok?'Davet et':'Şu an kapalı','choose',k,ok?'go':'off'))
+   }).join('')
+ }
+ function screen(i){
+  const r=i==null?null:R(i);
+  if(page==='news')return card('Arkadaş çevresi',button('‹ Geri',i==null?'close':'home','',''))+
+   '<div>'+tile126('Kampüste konuşulanlar',S().news.map(([d,t])=>'<p>'+hint(d+'. gün')+esc126(t)+'</p>').join(''))+'</div><div>'+
+   tile126('Kim kimi tanıyor?',links.map(([a,b,t])=>'<p>'+name(a)+' · '+name(b)+hint(t)+'</p>').join('')+
+   S().pals.flatMap((a,n)=>n%2?[]:['<p>'+name(a)+' · '+name(pal(a))+hint('Seçmeli ders arkadaşı')+'</p>']).join('')+
+   S().pairs.map(l=>'<p>♥ '+name(l[0])+' ve '+name(l[1])+hint(l[2]===1?'Yakınlaşıyor':'Birlikte')+'</p>').join(''))+'</div>';
+  if(page==='dates')return options(i);
+  if(page==='scene'){
+   const q=shot(i,pick);
+   return '<div>'+tile126(title(i,pick),picture(i,pick)+hint(pick===7?story(i).bio:dates[pick].hint))+'</div>'+
+    '<div>'+tile126(name(i),say(i,q[0])+button(q[1],'answer',0)+' '+button(q[2],'answer',1,'')+'<p>'+back()+'</p>')+'</div>'
+  }
+  if(page==='album')return card('Anılar · '+name(i),back()+(r.album.length?'':hint('Birlikte yaşadığınız anılar burada birikecek.')))+
+   r.album.map((m,j)=>tile126(esc126(m.caption),hint(m.day+'. gün')+(m.k>=0?button('Kareyi aç','photo',j,''):'')+hint(m.txt))).join('');
+  if(page==='photo'){const m=r.album[pick];return card(esc126(m.caption),'<div style="max-width:450px;margin:auto">'+picture(i,m.k)+'</div>'+say(i,m.txt)+button('‹ Albüm','album'))}
+  if(page==='end')return card('Emin misin?',say(i,'Birlikte geçirdiğimiz günleri unutmayacağım. Bundan sonra nasıl devam edelim?')+
+   button('Arkadaş olarak ayrıl','leave',0,'')+' '+button('Biraz mesafe koy','leave',1,'')+' '+back());
+  if(page==='future')return card('Mezuniyetin ertesi günü',say(i,story(i).end)+button('Aynı şehirde bir ev','chooseFuture',0)+' '+button('İki şehir, ortak plan','chooseFuture',1,'')+' '+back());
+  if(page==='write')return card('Mesajını seç',button('Seni özledim','send',0)+' '+button('Günün nasıl geçti?','send',1,'')+' '+button('En sevdiğin anımız?','send',2,'')+' '+back());
+  return home(i)
+ }
+ function answer(i,k,b){
+  const r=R(i),s=S(),d=dates[k],a=shot(i,k);
+  if(!canStart(i,k)||!a||![0,1].includes(b))return;
+  if(k===1&&LF.money<20)return finish126('İki kahve için 20 TL gerekiyor.');
+  if(d.min&&!spend126(d.min,2))return;
+  if(k===1)LF.money-=20;
+  if(k===2)LF.study++;
+  const text=a[b+3];
+  if(k===8)r.celebrated=LF.day;
+  else{
+   r.met=LF.day;r.dates++;s.plan=null;
+   if(!r.seen.includes(k))r.seen.push(k);
+   if(k===7){r.special=true;r.choice=b;if(i===2)r.cat??='Pusula'}
+   if(r.dates===3&&!r.flags.jealous&&!r.issue&&r.step>=3)r.jealous=true;
+   r.reply=k===7?morning[i][b]:'Dünkü buluşmamızı düşündüm. “'+a[b+1]+'” demiştin ya… '+(b?'O anı bir daha yaşayabilsek keşke.':'Sabah aklıma gelince yine gülümsedim.')
+  }
+  bond(i,k===8?3:6);addDM(i,true,a[b+1]);addDM(i,false,text);
+  remember(i,title(i,k)+' · '+a[b+1],k,text);pick=0;page='photo';return finish126('Yeni anı · '+name(i))
+ }
+ function set(i,n,me,reply){
+  const r=R(i);r.step=n;if(n<=3)r.since=LF.day;
+  addDM(i,true,me);addDM(i,false,reply);remember(i,names[n],-1,reply);
+  if(n===2)S().people.forEach((v,j)=>{if(j!==i&&v.step===1){v.step=0;v.remind=false}});
+  page='home';finish126(name(i)+' · '+names[n])
+ }
+ const previousOpen=openBook,previous=peersPage126,click=book126.onclick;
+ openBook=function(){page='';pick=-1;return previousOpen.apply(this,arguments)};
+ peersPage126=function(){
+  if(page&&(peer126!=null||page==='news'))return screen(peer126);
+  if(peer126===null)return banner()+previous();
+  const i=peer126;
+  return card(name(i)+' · '+tag(i),button('♥ İkimiz · '+label(i),'home')+' '+button('Anılar','album','','')+
+    (valid(i,8)?' '+button('Doğum günü','choose',8):''))+
+    planCard(i)+previous()
+ };
+ function action(i,op,k){
+  const r=R(i),s=S();
+  function show(p){page=p;pick=k;flash126='';paintBook()}
+  function done(t){page='home';finish126(t)}
+  switch(op){
+   case 'home':case 'album':case 'end':case 'dates':case 'write':case 'photo':return show(op);
+   case 'gift':{
+    const g=gestures[i];
+    if(r.gift===LF.day||r.cool>LF.day||away(i)||!g[3](LF.today))return;
+    r.gift=LF.day;bond(i,5);addDM(i,false,g[2]);
+    if(!r.token){remember(i,g[1],-1,g[2]);r.token=g[1]}
+    return done(g[2])
+   }
+   case 'friend':
+    if(r.step>=2)return;
+    r.off=true;r.step=0;addDM(i,true,'Arkadaş kalmak istiyorum.');addDM(i,false,'Tamam, arkadaşlığımız benim için değerli.');return done('Arkadaşlığınız devam ediyor.');
+   case 'open':
+    if(r.cool>LF.day||r.step)return;
+    r.off=false;r.ex=false;r.remind=false;return done('Yeniden yakınlaşabilirsiniz.');
+   case 'tell':
+    if(!r.step&&ready(i)){addDM(i,true,'Senden hoşlanıyorum. Birlikte bir yere gidelim mi?');crush(i);return done('Yeni mesaj · '+name(i))}return;
+   case 'yes':
+    if(r.step===1&&partner()<0&&!pair(i))return set(i,2,'Ben de senden hoşlanıyorum.','O zaman ilk buluşmayı sen seç.');return;
+   case 'steady':
+    if(r.step===2&&r.dates>=2&&r.special)return set(i,3,'Sevgili olalım mı?','Bunu yüzüne bakıp söylemek istiyordum. Evet!');return;
+   case 'serious':
+    if(r.step===3&&r.dates>=4&&r.flags.fight&&!r.issue&&!away(i))return set(i,4,'Birlikte bir gelecek hayal ediyorum.','Ben de. Hayallerimizden vazgeçmeden yan yana yürüyelim.');return;
+   case 'future':if(r.step===4&&grad()&&!r.issue&&!away(i))return show('future');return;
+   case 'chooseFuture':
+    if(r.step!==4||!grad()||r.issue||away(i))return;
+    r.future=k?'İki şehir, her ay birlikte bir hafta sonu.':'Aynı şehirde ilk evimizin anahtarını aldık.';
+    return set(i,5,r.future,story(i).end);
+   case 'issue':{
+    const j=r.issue;if(!j||j===4&&r.pause===LF.day)return;
+    if(j===1&&k){r.issue=4;r.pause=LF.day;addDM(i,true,'Bir gece düşünelim. Yarın konuşalım mı?');return done('Yarın konuşacaksınız.')}
+    const words=j===3?[['Görüntünü görünce bütün günüm değişti.','Kulaklığımı taktım, mektubunu iki kez dinledim.'][k],'Uzakta da beraber']:
+     j===2?['Sana güveniyorum. Arkadaşlarımızla da özgürce zaman geçirelim.','Güven']:['Bundan sonra önce birbirimize soralım. Gel, barışalım.','İlk barışma'];
+    r.flags[j===3?'far':j===2?'jealous':'fight']=1;r.issue=0;
+    if(j===3)r.away??=LF.day+2;
+    addDM(i,true,(j===3?['Seni arıyorum.','Sana bir sesli mektup bıraktım.']:['Seni dinliyorum.','İkimize de iyi gelen yolu bulalım.'])[k]);
+    addDM(i,false,words[0]);remember(i,words[1],-1,words[0]);return done(words[0])
+   }
+   case 'send':
+    if(r.step<2||r.wrote===LF.day)return done('Yarın yeniden yazabilirsin.');
+    r.wrote=LF.day;addDM(i,true,['Seni özledim.','Günün nasıl geçti?','En sevdiğin anımız?'][k]);
+    addDM(i,false,['Ben de. '+story(i).scene[0]+' için bir gün seçelim mi?',dailyWords[i],r.first?'“'+r.first+'” dediğin gün.':story(i).invite][k]);return done('Mesaj geldi');
+   case 'leave':
+    if(r.step<2||page!=='end')return;
+    if(s.plan?.i===i)s.plan=null;
+    addDM(i,true,k?'Bir süre görüşmeyelim.':'Arkadaş olarak devam etmek istiyorum.');addDM(i,false,'Kararına saygı duyuyorum.');
+    remember(i,'Yollarımız ayrıldı');Object.assign(r,{off:true,ex:true,step:0,cool:LF.day+(k?5:2),issue:0,dates:0,special:false,jealous:false,away:0,reply:'',future:'',flags:{},remind:false,met:0});
+    return done('Anıların albümde duruyor.');
+   case 'choose':
+    if(!valid(i,k))return;
+    if(k===8)return show('scene');
+    s.plan={i,k};addDM(i,true,title(i,k)+' için buluşalım mı?');
+    addDM(i,false,k===5?'İlk 41AT’de yanındaki yer benim.':k===6?'Çevrim içiyim.':'Tamam! '+places126[place(i,k)].name+' tarafında bekliyorum.');
+    if(canStart(i,k)){page='scene';pick=k;return finish126(title(i,k))}
+    return done('Buluşma planlandı.');
+   case 'route':if(s.plan?.i===i&&s.plan.k===k&&place(i,k)>=0)return route(i,k);return;
+   case 'cancel':if(s.plan?.i===i)s.plan=null;return done('Plan kaldırıldı. İstediğin gün yeniden buluşabilirsiniz.');
+   case 'start':if(s.plan?.i===i&&s.plan.k===k&&canStart(i,k))return show('scene');return;
+   case 'answer':if(page==='scene')return answer(i,pick,k);return
+  }
+ }
+ const dailyWords=['Karanlık odada bir baskı daha aldım. Sana sakladım.','Uygulama bugün ilk kez hatasız açıldı!','Kedi evindeki minder yine kayıp.','Gitarın teli koptu. Prova yine de çok iyiydi.','Servis çalışırken zamanı unutmuşum.','Üç kare çizdim. Dördüncüde uyuyakalmışım.','Annemle kafenin menüsünü yeniledik.','İspatı buldum! Sana anlatabilir miyim?','Serbest atışta on üzerinden dokuz.','Eski bir kitabın içinden bir papatya çıktı.','Biraz yol yaptım. Kafam açıldı.','Annemi aradım. Yine koca bir paket hazırlamış.'];
+ book126.onclick=function(e){
+  const el=e.target.closest('[data-do]'),key=el?.dataset.do;
+  if(!key?.startsWith('g36:'))return click.call(this,e);
+  if(el.disabled)return;
+  const [,op,arg]=key.split(':'),k=+arg;
+  if(op==='news'){page='news';flash126='';return paintBook()}
+  if(op==='close'){page='';flash126='';return paintBook()}
+  if(op==='profile'){openBook(1,k);page='home';return paintBook()}
+  if(peer126!=null)return action(peer126,op,k)
+ };
+ return {anchors,seat,partner,label,story,tag,away,picture}
+})();
+// ===== G36 sonu =====
 </script>
 <script>/* PeerJS 1.5.5 · MIT · https://peerjs.com (G14 oda sistemi) */
 (()=>{function e(e,t,n,r){Object.defineProperty(e,t,{get:n,set:r,enumerable:!0,configurable:!0})}function t(e){return e&&e.__esModule?e.default:e}class n{constructor(){this.chunkedMTU=16300,this._dataCount=1,this.chunk=e=>{let t=[],n=e.byteLength,r=Math.ceil(n/this.chunkedMTU),i=0,s=0;for(;s<n;){let o=Math.min(n,s+this.chunkedMTU),a=e.slice(s,o),c={__peerData:this._dataCount,n:i,data:a,total:r};t.push(c),s=o,i++}return this._dataCount++,t}}}class r{append_buffer(e){this.flush(),this._parts.push(e)}append(e){this._pieces.push(e)}flush(){if(this._pieces.length>0){let e=new Uint8Array(this._pieces);this._parts.push(e),this._pieces=[]}}toArrayBuffer(){let e=[];for(let t of this._parts)e.push(t);return function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e){let e=new Uint8Array(t.buffer,t.byteOffset,t.byteLength);n.set(e,r),r+=t.byteLength}return n}(e).buffer}constructor(){this.encoder=new TextEncoder,this._pieces=[],this._parts=[]}}function i(e){return new o(e).unpack()}function s(e){let t=new a,n=t.pack(e);return n instanceof Promise?n.then(()=>t.getBuffer()):t.getBuffer()}class o{unpack(){let e,t=this.unpack_uint8();if(t<128)return t;if((224^t)<32)return(224^t)-32;if((e=160^t)<=15)return this.unpack_raw(e);if((e=176^t)<=15)return this.unpack_string(e);if((e=144^t)<=15)return this.unpack_array(e);if((e=128^t)<=15)return this.unpack_map(e);switch(t){case 192:return null;case 193:case 212:case 213:case 214:case 215:return;case 194:return!1;case 195:return!0;case 202:return this.unpack_float();case 203:return this.unpack_double();case 204:return this.unpack_uint8();case 205:return this.unpack_uint16();case 206:return this.unpack_uint32();case 207:return this.unpack_uint64();case 208:return this.unpack_int8();case 209:return this.unpack_int16();case 210:return this.unpack_int32();case 211:return this.unpack_int64();case 216:return e=this.unpack_uint16(),this.unpack_string(e);case 217:return e=this.unpack_uint32(),this.unpack_string(e);case 218:return e=this.unpack_uint16(),this.unpack_raw(e);case 219:return e=this.unpack_uint32(),this.unpack_raw(e);case 220:return e=this.unpack_uint16(),this.unpack_array(e);case 221:return e=this.unpack_uint32(),this.unpack_array(e);case 222:return e=this.unpack_uint16(),this.unpack_map(e);case 223:return e=this.unpack_uint32(),this.unpack_map(e)}}unpack_uint8(){let e=255&this.dataView[this.index];return this.index++,e}unpack_uint16(){let e=this.read(2),t=(255&e[0])*256+(255&e[1]);return this.index+=2,t}unpack_uint32(){let e=this.read(4),t=((256*e[0]+e[1])*256+e[2])*256+e[3];return this.index+=4,t}unpack_uint64(){let e=this.read(8),t=((((((256*e[0]+e[1])*256+e[2])*256+e[3])*256+e[4])*256+e[5])*256+e[6])*256+e[7];return this.index+=8,t}unpack_int8(){let e=this.unpack_uint8();return e<128?e:e-256}unpack_int16(){let e=this.unpack_uint16();return e<32768?e:e-65536}unpack_int32(){let e=this.unpack_uint32();return e<0x80000000?e:e-0x100000000}unpack_int64(){let e=this.unpack_uint64();return e<0x8000000000000000?e:e-0xffffffffffffffff}unpack_raw(e){if(this.length<this.index+e)throw Error(`BinaryPackFailure: index is out of range ${this.index} ${e} ${this.length}`);let t=this.dataBuffer.slice(this.index,this.index+e);return this.index+=e,t}unpack_string(e){let t,n,r=this.read(e),i=0,s="";for(;i<e;)(t=r[i])<160?(n=t,i++):(192^t)<32?(n=(31&t)<<6|63&r[i+1],i+=2):(224^t)<16?(n=(15&t)<<12|(63&r[i+1])<<6|63&r[i+2],i+=3):(n=(7&t)<<18|(63&r[i+1])<<12|(63&r[i+2])<<6|63&r[i+3],i+=4),s+=String.fromCodePoint(n);return this.index+=e,s}unpack_array(e){let t=Array(e);for(let n=0;n<e;n++)t[n]=this.unpack();return t}unpack_map(e){let t={};for(let n=0;n<e;n++)t[this.unpack()]=this.unpack();return t}unpack_float(){let e=this.unpack_uint32();return(0==e>>31?1:-1)*(8388607&e|8388608)*2**((e>>23&255)-127-23)}unpack_double(){let e=this.unpack_uint32(),t=this.unpack_uint32(),n=(e>>20&2047)-1023;return(0==e>>31?1:-1)*((1048575&e|1048576)*2**(n-20)+t*2**(n-52))}read(e){let t=this.index;if(t+e<=this.length)return this.dataView.subarray(t,t+e);throw Error("BinaryPackFailure: read index out of range")}constructor(e){this.index=0,this.dataBuffer=e,this.dataView=new Uint8Array(this.dataBuffer),this.length=this.dataBuffer.byteLength}}class a{getBuffer(){return this._bufferBuilder.toArrayBuffer()}pack(e){if("string"==typeof e)this.pack_string(e);else if("number"==typeof e)Math.floor(e)===e?this.pack_integer(e):this.pack_double(e);else if("boolean"==typeof e)!0===e?this._bufferBuilder.append(195):!1===e&&this._bufferBuilder.append(194);else if(void 0===e)this._bufferBuilder.append(192);else if("object"==typeof e)if(null===e)this._bufferBuilder.append(192);else{let t=e.constructor;if(e instanceof Array){let t=this.pack_array(e);if(t instanceof Promise)return t.then(()=>this._bufferBuilder.flush())}else if(e instanceof ArrayBuffer)this.pack_bin(new Uint8Array(e));else if("BYTES_PER_ELEMENT"in e)this.pack_bin(new Uint8Array(e.buffer,e.byteOffset,e.byteLength));else if(e instanceof Date)this.pack_string(e.toString());else if(e instanceof Blob)return e.arrayBuffer().then(e=>{this.pack_bin(new Uint8Array(e)),this._bufferBuilder.flush()});else if(t==Object||t.toString().startsWith("class")){let t=this.pack_object(e);if(t instanceof Promise)return t.then(()=>this._bufferBuilder.flush())}else throw Error(`Type "${t.toString()}" not yet supported`)}else throw Error(`Type "${typeof e}" not yet supported`);this._bufferBuilder.flush()}pack_bin(e){let t=e.length;if(t<=15)this.pack_uint8(160+t);else if(t<=65535)this._bufferBuilder.append(218),this.pack_uint16(t);else if(t<=0xffffffff)this._bufferBuilder.append(219),this.pack_uint32(t);else throw Error("Invalid length");this._bufferBuilder.append_buffer(e)}pack_string(e){let t=this._textEncoder.encode(e),n=t.length;if(n<=15)this.pack_uint8(176+n);else if(n<=65535)this._bufferBuilder.append(216),this.pack_uint16(n);else if(n<=0xffffffff)this._bufferBuilder.append(217),this.pack_uint32(n);else throw Error("Invalid length");this._bufferBuilder.append_buffer(t)}pack_array(e){let t=e.length;if(t<=15)this.pack_uint8(144+t);else if(t<=65535)this._bufferBuilder.append(220),this.pack_uint16(t);else if(t<=0xffffffff)this._bufferBuilder.append(221),this.pack_uint32(t);else throw Error("Invalid length");let n=r=>{if(r<t){let t=this.pack(e[r]);return t instanceof Promise?t.then(()=>n(r+1)):n(r+1)}};return n(0)}pack_integer(e){if(e>=-32&&e<=127)this._bufferBuilder.append(255&e);else if(e>=0&&e<=255)this._bufferBuilder.append(204),this.pack_uint8(e);else if(e>=-128&&e<=127)this._bufferBuilder.append(208),this.pack_int8(e);else if(e>=0&&e<=65535)this._bufferBuilder.append(205),this.pack_uint16(e);else if(e>=-32768&&e<=32767)this._bufferBuilder.append(209),this.pack_int16(e);else if(e>=0&&e<=0xffffffff)this._bufferBuilder.append(206),this.pack_uint32(e);else if(e>=-0x80000000&&e<=0x7fffffff)this._bufferBuilder.append(210),this.pack_int32(e);else if(e>=-0x8000000000000000&&e<=0x8000000000000000)this._bufferBuilder.append(211),this.pack_int64(e);else if(e>=0&&e<=0xffffffffffffffff)this._bufferBuilder.append(207),this.pack_uint64(e);else throw Error("Invalid integer")}pack_double(e){let t=0;e<0&&(t=1,e=-e);let n=Math.floor(Math.log(e)/Math.LN2),r=Math.floor((e/2**n-1)*0x10000000000000),i=t<<31|n+1023<<20|r/0x100000000&1048575;this._bufferBuilder.append(203),this.pack_int32(i),this.pack_int32(r%0x100000000)}pack_object(e){let t=Object.keys(e),n=t.length;if(n<=15)this.pack_uint8(128+n);else if(n<=65535)this._bufferBuilder.append(222),this.pack_uint16(n);else if(n<=0xffffffff)this._bufferBuilder.append(223),this.pack_uint32(n);else throw Error("Invalid length");let r=n=>{if(n<t.length){let i=t[n];if(e.hasOwnProperty(i)){this.pack(i);let t=this.pack(e[i]);if(t instanceof Promise)return t.then(()=>r(n+1))}return r(n+1)}};return r(0)}pack_uint8(e){this._bufferBuilder.append(e)}pack_uint16(e){this._bufferBuilder.append(e>>8),this._bufferBuilder.append(255&e)}pack_uint32(e){let t=0|e;this._bufferBuilder.append((0xff000000&t)>>>24),this._bufferBuilder.append((0xff0000&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t)}pack_uint64(e){let t=e/0x100000000,n=e%0x100000000;this._bufferBuilder.append((0xff000000&t)>>>24),this._bufferBuilder.append((0xff0000&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t),this._bufferBuilder.append((0xff000000&n)>>>24),this._bufferBuilder.append((0xff0000&n)>>>16),this._bufferBuilder.append((65280&n)>>>8),this._bufferBuilder.append(255&n)}pack_int8(e){this._bufferBuilder.append(255&e)}pack_int16(e){this._bufferBuilder.append((65280&e)>>8),this._bufferBuilder.append(255&e)}pack_int32(e){this._bufferBuilder.append(e>>>24&255),this._bufferBuilder.append((0xff0000&e)>>>16),this._bufferBuilder.append((65280&e)>>>8),this._bufferBuilder.append(255&e)}pack_int64(e){let t=Math.floor(e/0x100000000),n=e%0x100000000;this._bufferBuilder.append((0xff000000&t)>>>24),this._bufferBuilder.append((0xff0000&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t),this._bufferBuilder.append((0xff000000&n)>>>24),this._bufferBuilder.append((0xff0000&n)>>>16),this._bufferBuilder.append((65280&n)>>>8),this._bufferBuilder.append(255&n)}constructor(){this._bufferBuilder=new r,this._textEncoder=new TextEncoder}}"use strict";let c=!0,p=!0;function d(e,t,n){let r=e.match(t);return r&&r.length>=n&&parseInt(r[n],10)}function l(e,t,n){if(!e.RTCPeerConnection)return;let r=e.RTCPeerConnection.prototype,i=r.addEventListener;r.addEventListener=function(e,r){if(e!==t)return i.apply(this,arguments);let s=e=>{let t=n(e);t&&(r.handleEvent?r.handleEvent(t):r(t))};return this._eventMap=this._eventMap||{},this._eventMap[t]||(this._eventMap[t]=new Map),this._eventMap[t].set(r,s),i.apply(this,[e,s])};let s=r.removeEventListener;r.removeEventListener=function(e,n){if(e!==t||!this._eventMap||!this._eventMap[t]||!this._eventMap[t].has(n))return s.apply(this,arguments);let r=this._eventMap[t].get(n);return this._eventMap[t].delete(n),0===this._eventMap[t].size&&delete this._eventMap[t],0===Object.keys(this._eventMap).length&&delete this._eventMap,s.apply(this,[e,r])},Object.defineProperty(r,"on"+t,{get(){return this["_on"+t]},set(e){this["_on"+t]&&(this.removeEventListener(t,this["_on"+t]),delete this["_on"+t]),e&&this.addEventListener(t,this["_on"+t]=e)},enumerable:!0,configurable:!0})}function h(e){return"boolean"!=typeof e?Error("Argument type: "+typeof e+". Please use a boolean."):(c=e,e?"adapter.js logging disabled":"adapter.js logging enabled")}function u(e){return"boolean"!=typeof e?Error("Argument type: "+typeof e+". Please use a boolean."):(p=!e,"adapter.js deprecation warnings "+(e?"disabled":"enabled"))}function f(){"object"==typeof window&&(c||"undefined"!=typeof console&&"function"==typeof console.log&&console.log.apply(console,arguments))}function m(e,t){p&&console.warn(e+" is deprecated, please use "+t+" instead.")}function _(e){return"[object Object]"===Object.prototype.toString.call(e)}function g(e,t,n){let r=n?"outbound-rtp":"inbound-rtp",i=new Map;if(null===t)return i;let s=[];return e.forEach(e=>{"track"===e.type&&e.trackIdentifier===t.id&&s.push(e)}),s.forEach(t=>{e.forEach(n=>{n.type===r&&n.trackId===t.id&&function e(t,n,r){!n||r.has(n.id)||(r.set(n.id,n),Object.keys(n).forEach(i=>{i.endsWith("Id")?e(t,t.get(n[i]),r):i.endsWith("Ids")&&n[i].forEach(n=>{e(t,t.get(n),r)})}))}(e,n,i)})}),i}"use strict";var y={};function C(e,t){let n=e&&e.navigator;if(!n.mediaDevices)return;let r=function(e){if("object"!=typeof e||e.mandatory||e.optional)return e;let t={};return Object.keys(e).forEach(n=>{if("require"===n||"advanced"===n||"mediaSource"===n)return;let r="object"==typeof e[n]?e[n]:{ideal:e[n]};void 0!==r.exact&&"number"==typeof r.exact&&(r.min=r.max=r.exact);let i=function(e,t){return e?e+t.charAt(0).toUpperCase()+t.slice(1):"deviceId"===t?"sourceId":t};if(void 0!==r.ideal){t.optional=t.optional||[];let e={};"number"==typeof r.ideal?(e[i("min",n)]=r.ideal,t.optional.push(e),(e={})[i("max",n)]=r.ideal):e[i("",n)]=r.ideal,t.optional.push(e)}void 0!==r.exact&&"number"!=typeof r.exact?(t.mandatory=t.mandatory||{},t.mandatory[i("",n)]=r.exact):["min","max"].forEach(e=>{void 0!==r[e]&&(t.mandatory=t.mandatory||{},t.mandatory[i(e,n)]=r[e])})}),e.advanced&&(t.optional=(t.optional||[]).concat(e.advanced)),t},i=function(e,i){if(t.version>=61)return i(e);if((e=JSON.parse(JSON.stringify(e)))&&"object"==typeof e.audio){let t=function(e,t,n){t in e&&!(n in e)&&(e[n]=e[t],delete e[t])};t((e=JSON.parse(JSON.stringify(e))).audio,"autoGainControl","googAutoGainControl"),t(e.audio,"noiseSuppression","googNoiseSuppression"),e.audio=r(e.audio)}if(e&&"object"==typeof e.video){let s=e.video.facingMode;s=s&&("object"==typeof s?s:{ideal:s});let o=t.version<66;if(s&&("user"===s.exact||"environment"===s.exact||"user"===s.ideal||"environment"===s.ideal)&&!(n.mediaDevices.getSupportedConstraints&&n.mediaDevices.getSupportedConstraints().facingMode&&!o)){let t;if(delete e.video.facingMode,"environment"===s.exact||"environment"===s.ideal?t=["back","rear"]:("user"===s.exact||"user"===s.ideal)&&(t=["front"]),t)return n.mediaDevices.enumerateDevices().then(n=>{let o=(n=n.filter(e=>"videoinput"===e.kind)).find(e=>t.some(t=>e.label.toLowerCase().includes(t)));return!o&&n.length&&t.includes("back")&&(o=n[n.length-1]),o&&(e.video.deviceId=s.exact?{exact:o.deviceId}:{ideal:o.deviceId}),e.video=r(e.video),f("chrome: "+JSON.stringify(e)),i(e)})}e.video=r(e.video)}return f("chrome: "+JSON.stringify(e)),i(e)},s=function(e){return t.version>=64?e:{name:({PermissionDeniedError:"NotAllowedError",PermissionDismissedError:"NotAllowedError",InvalidStateError:"NotAllowedError",DevicesNotFoundError:"NotFoundError",ConstraintNotSatisfiedError:"OverconstrainedError",TrackStartError:"NotReadableError",MediaDeviceFailedDueToShutdown:"NotAllowedError",MediaDeviceKillSwitchOn:"NotAllowedError",TabCaptureError:"AbortError",ScreenCaptureError:"AbortError",DeviceCaptureError:"AbortError"})[e.name]||e.name,message:e.message,constraint:e.constraint||e.constraintName,toString(){return this.name+(this.message&&": ")+this.message}}};if(n.getUserMedia=(function(e,t,r){i(e,e=>{n.webkitGetUserMedia(e,t,e=>{r&&r(s(e))})})}).bind(n),n.mediaDevices.getUserMedia){let e=n.mediaDevices.getUserMedia.bind(n.mediaDevices);n.mediaDevices.getUserMedia=function(t){return i(t,t=>e(t).then(e=>{if(t.audio&&!e.getAudioTracks().length||t.video&&!e.getVideoTracks().length)throw e.getTracks().forEach(e=>{e.stop()}),new DOMException("","NotFoundError");return e},e=>Promise.reject(s(e))))}}}"use strict";function v(e){e.MediaStream=e.MediaStream||e.webkitMediaStream}function b(e){if("object"!=typeof e||!e.RTCPeerConnection||"ontrack"in e.RTCPeerConnection.prototype)l(e,"track",e=>(e.transceiver||Object.defineProperty(e,"transceiver",{value:{receiver:e.receiver}}),e));else{Object.defineProperty(e.RTCPeerConnection.prototype,"ontrack",{get(){return this._ontrack},set(e){this._ontrack&&this.removeEventListener("track",this._ontrack),this.addEventListener("track",this._ontrack=e)},enumerable:!0,configurable:!0});let t=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){return this._ontrackpoly||(this._ontrackpoly=t=>{t.stream.addEventListener("addtrack",n=>{let r;r=e.RTCPeerConnection.prototype.getReceivers?this.getReceivers().find(e=>e.track&&e.track.id===n.track.id):{track:n.track};let i=new Event("track");i.track=n.track,i.receiver=r,i.transceiver={receiver:r},i.streams=[t.stream],this.dispatchEvent(i)}),t.stream.getTracks().forEach(n=>{let r;r=e.RTCPeerConnection.prototype.getReceivers?this.getReceivers().find(e=>e.track&&e.track.id===n.id):{track:n};let i=new Event("track");i.track=n,i.receiver=r,i.transceiver={receiver:r},i.streams=[t.stream],this.dispatchEvent(i)})},this.addEventListener("addstream",this._ontrackpoly)),t.apply(this,arguments)}}}function T(e){if("object"==typeof e&&e.RTCPeerConnection&&!("getSenders"in e.RTCPeerConnection.prototype)&&"createDTMFSender"in e.RTCPeerConnection.prototype){let t=function(e,t){return{track:t,get dtmf(){return void 0===this._dtmf&&("audio"===t.kind?this._dtmf=e.createDTMFSender(t):this._dtmf=null),this._dtmf},_pc:e}};if(!e.RTCPeerConnection.prototype.getSenders){e.RTCPeerConnection.prototype.getSenders=function(){return this._senders=this._senders||[],this._senders.slice()};let n=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addTrack=function(e,r){let i=n.apply(this,arguments);return i||(i=t(this,e),this._senders.push(i)),i};let r=e.RTCPeerConnection.prototype.removeTrack;e.RTCPeerConnection.prototype.removeTrack=function(e){r.apply(this,arguments);let t=this._senders.indexOf(e);-1!==t&&this._senders.splice(t,1)}}let n=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(e){this._senders=this._senders||[],n.apply(this,[e]),e.getTracks().forEach(e=>{this._senders.push(t(this,e))})};let r=e.RTCPeerConnection.prototype.removeStream;e.RTCPeerConnection.prototype.removeStream=function(e){this._senders=this._senders||[],r.apply(this,[e]),e.getTracks().forEach(e=>{let t=this._senders.find(t=>t.track===e);t&&this._senders.splice(this._senders.indexOf(t),1)})}}else if("object"==typeof e&&e.RTCPeerConnection&&"getSenders"in e.RTCPeerConnection.prototype&&"createDTMFSender"in e.RTCPeerConnection.prototype&&e.RTCRtpSender&&!("dtmf"in e.RTCRtpSender.prototype)){let t=e.RTCPeerConnection.prototype.getSenders;e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e},Object.defineProperty(e.RTCRtpSender.prototype,"dtmf",{get(){return void 0===this._dtmf&&("audio"===this.track.kind?this._dtmf=this._pc.createDTMFSender(this.track):this._dtmf=null),this._dtmf}})}}function S(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender&&e.RTCRtpReceiver))return;if(!("getStats"in e.RTCRtpSender.prototype)){let t=e.RTCPeerConnection.prototype.getSenders;t&&(e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e});let n=e.RTCPeerConnection.prototype.addTrack;n&&(e.RTCPeerConnection.prototype.addTrack=function(){let e=n.apply(this,arguments);return e._pc=this,e}),e.RTCRtpSender.prototype.getStats=function(){let e=this;return this._pc.getStats().then(t=>g(t,e.track,!0))}}if(!("getStats"in e.RTCRtpReceiver.prototype)){let t=e.RTCPeerConnection.prototype.getReceivers;t&&(e.RTCPeerConnection.prototype.getReceivers=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e}),l(e,"track",e=>(e.receiver._pc=e.srcElement,e)),e.RTCRtpReceiver.prototype.getStats=function(){let e=this;return this._pc.getStats().then(t=>g(t,e.track,!1))}}if(!("getStats"in e.RTCRtpSender.prototype&&"getStats"in e.RTCRtpReceiver.prototype))return;let t=e.RTCPeerConnection.prototype.getStats;e.RTCPeerConnection.prototype.getStats=function(){if(arguments.length>0&&arguments[0]instanceof e.MediaStreamTrack){let e,t,n,r=arguments[0];return(this.getSenders().forEach(t=>{t.track===r&&(e?n=!0:e=t)}),this.getReceivers().forEach(e=>(e.track===r&&(t?n=!0:t=e),e.track===r)),n||e&&t)?Promise.reject(new DOMException("There are more than one sender or receiver for the track.","InvalidAccessError")):e?e.getStats():t?t.getStats():Promise.reject(new DOMException("There is no sender or receiver for the track.","InvalidAccessError"))}return t.apply(this,arguments)}}function k(e){e.RTCPeerConnection.prototype.getLocalStreams=function(){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},Object.keys(this._shimmedLocalStreams).map(e=>this._shimmedLocalStreams[e][0])};let t=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addTrack=function(e,n){if(!n)return t.apply(this,arguments);this._shimmedLocalStreams=this._shimmedLocalStreams||{};let r=t.apply(this,arguments);return this._shimmedLocalStreams[n.id]?-1===this._shimmedLocalStreams[n.id].indexOf(r)&&this._shimmedLocalStreams[n.id].push(r):this._shimmedLocalStreams[n.id]=[n,r],r};let n=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(e){this._shimmedLocalStreams=this._shimmedLocalStreams||{},e.getTracks().forEach(e=>{if(this.getSenders().find(t=>t.track===e))throw new DOMException("Track already exists.","InvalidAccessError")});let t=this.getSenders();n.apply(this,arguments);let r=this.getSenders().filter(e=>-1===t.indexOf(e));this._shimmedLocalStreams[e.id]=[e].concat(r)};let r=e.RTCPeerConnection.prototype.removeStream;e.RTCPeerConnection.prototype.removeStream=function(e){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},delete this._shimmedLocalStreams[e.id],r.apply(this,arguments)};let i=e.RTCPeerConnection.prototype.removeTrack;e.RTCPeerConnection.prototype.removeTrack=function(e){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},e&&Object.keys(this._shimmedLocalStreams).forEach(t=>{let n=this._shimmedLocalStreams[t].indexOf(e);-1!==n&&this._shimmedLocalStreams[t].splice(n,1),1===this._shimmedLocalStreams[t].length&&delete this._shimmedLocalStreams[t]}),i.apply(this,arguments)}}function R(e,t){if(!e.RTCPeerConnection)return;if(e.RTCPeerConnection.prototype.addTrack&&t.version>=65)return k(e);let n=e.RTCPeerConnection.prototype.getLocalStreams;e.RTCPeerConnection.prototype.getLocalStreams=function(){let e=n.apply(this);return this._reverseStreams=this._reverseStreams||{},e.map(e=>this._reverseStreams[e.id])};let r=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(t){if(this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{},t.getTracks().forEach(e=>{if(this.getSenders().find(t=>t.track===e))throw new DOMException("Track already exists.","InvalidAccessError")}),!this._reverseStreams[t.id]){let n=new e.MediaStream(t.getTracks());this._streams[t.id]=n,this._reverseStreams[n.id]=t,t=n}r.apply(this,[t])};let i=e.RTCPeerConnection.prototype.removeStream;function s(e,t){let n=t.sdp;return Object.keys(e._reverseStreams||[]).forEach(t=>{let r=e._reverseStreams[t],i=e._streams[r.id];n=n.replace(RegExp(i.id,"g"),r.id)}),new RTCSessionDescription({type:t.type,sdp:n})}e.RTCPeerConnection.prototype.removeStream=function(e){this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{},i.apply(this,[this._streams[e.id]||e]),delete this._reverseStreams[this._streams[e.id]?this._streams[e.id].id:e.id],delete this._streams[e.id]},e.RTCPeerConnection.prototype.addTrack=function(t,n){if("closed"===this.signalingState)throw new DOMException("The RTCPeerConnection's signalingState is 'closed'.","InvalidStateError");let r=[].slice.call(arguments,1);if(1!==r.length||!r[0].getTracks().find(e=>e===t))throw new DOMException("The adapter.js addTrack polyfill only supports a single  stream which is associated with the specified track.","NotSupportedError");if(this.getSenders().find(e=>e.track===t))throw new DOMException("Track already exists.","InvalidAccessError");this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{};let i=this._streams[n.id];if(i)i.addTrack(t),Promise.resolve().then(()=>{this.dispatchEvent(new Event("negotiationneeded"))});else{let r=new e.MediaStream([t]);this._streams[n.id]=r,this._reverseStreams[r.id]=n,this.addStream(r)}return this.getSenders().find(e=>e.track===t)},["createOffer","createAnswer"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){let e=arguments,t=arguments.length&&"function"==typeof arguments[0];return t?n.apply(this,[t=>{let n=s(this,t);e[0].apply(null,[n])},t=>{e[1]&&e[1].apply(null,t)},arguments[2]]):n.apply(this,arguments).then(e=>s(this,e))}})[t]});let o=e.RTCPeerConnection.prototype.setLocalDescription;e.RTCPeerConnection.prototype.setLocalDescription=function(){var e,t;let n;return arguments.length&&arguments[0].type?(arguments[0]=(e=this,t=arguments[0],n=t.sdp,Object.keys(e._reverseStreams||[]).forEach(t=>{let r=e._reverseStreams[t],i=e._streams[r.id];n=n.replace(RegExp(r.id,"g"),i.id)}),new RTCSessionDescription({type:t.type,sdp:n})),o.apply(this,arguments)):o.apply(this,arguments)};let a=Object.getOwnPropertyDescriptor(e.RTCPeerConnection.prototype,"localDescription");Object.defineProperty(e.RTCPeerConnection.prototype,"localDescription",{get(){let e=a.get.apply(this);return""===e.type?e:s(this,e)}}),e.RTCPeerConnection.prototype.removeTrack=function(e){let t;if("closed"===this.signalingState)throw new DOMException("The RTCPeerConnection's signalingState is 'closed'.","InvalidStateError");if(!e._pc)throw new DOMException("Argument 1 of RTCPeerConnection.removeTrack does not implement interface RTCRtpSender.","TypeError");if(e._pc!==this)throw new DOMException("Sender was not created by this connection.","InvalidAccessError");this._streams=this._streams||{},Object.keys(this._streams).forEach(n=>{this._streams[n].getTracks().find(t=>e.track===t)&&(t=this._streams[n])}),t&&(1===t.getTracks().length?this.removeStream(this._reverseStreams[t.id]):t.removeTrack(e.track),this.dispatchEvent(new Event("negotiationneeded")))}}function P(e,t){!e.RTCPeerConnection&&e.webkitRTCPeerConnection&&(e.RTCPeerConnection=e.webkitRTCPeerConnection),e.RTCPeerConnection&&t.version<53&&["setLocalDescription","setRemoteDescription","addIceCandidate"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){return arguments[0]=new("addIceCandidate"===t?e.RTCIceCandidate:e.RTCSessionDescription)(arguments[0]),n.apply(this,arguments)}})[t]})}function w(e,t){l(e,"negotiationneeded",e=>{let n=e.target;if(!(t.version<72)&&(!n.getConfiguration||"plan-b"!==n.getConfiguration().sdpSemantics)||"stable"===n.signalingState)return e})}"use strict";e(y,"shimMediaStream",()=>v),e(y,"shimOnTrack",()=>b),e(y,"shimGetSendersWithDtmf",()=>T),e(y,"shimSenderReceiverGetStats",()=>S),e(y,"shimAddTrackRemoveTrackWithNative",()=>k),e(y,"shimAddTrackRemoveTrack",()=>R),e(y,"shimPeerConnection",()=>P),e(y,"fixNegotiationNeeded",()=>w),e(y,"shimGetUserMedia",()=>C);var E={};function x(e,t){let n=e&&e.navigator,r=e&&e.MediaStreamTrack;if(n.getUserMedia=function(e,t,r){m("navigator.getUserMedia","navigator.mediaDevices.getUserMedia"),n.mediaDevices.getUserMedia(e).then(t,r)},!(t.version>55&&"autoGainControl"in n.mediaDevices.getSupportedConstraints())){let e=function(e,t,n){t in e&&!(n in e)&&(e[n]=e[t],delete e[t])},t=n.mediaDevices.getUserMedia.bind(n.mediaDevices);if(n.mediaDevices.getUserMedia=function(n){return"object"==typeof n&&"object"==typeof n.audio&&(e((n=JSON.parse(JSON.stringify(n))).audio,"autoGainControl","mozAutoGainControl"),e(n.audio,"noiseSuppression","mozNoiseSuppression")),t(n)},r&&r.prototype.getSettings){let t=r.prototype.getSettings;r.prototype.getSettings=function(){let n=t.apply(this,arguments);return e(n,"mozAutoGainControl","autoGainControl"),e(n,"mozNoiseSuppression","noiseSuppression"),n}}if(r&&r.prototype.applyConstraints){let t=r.prototype.applyConstraints;r.prototype.applyConstraints=function(n){return"audio"===this.kind&&"object"==typeof n&&(e(n=JSON.parse(JSON.stringify(n)),"autoGainControl","mozAutoGainControl"),e(n,"noiseSuppression","mozNoiseSuppression")),t.apply(this,[n])}}}}"use strict";function D(e,t){e.navigator.mediaDevices&&"getDisplayMedia"in e.navigator.mediaDevices||e.navigator.mediaDevices&&(e.navigator.mediaDevices.getDisplayMedia=function(n){if(!(n&&n.video)){let e=new DOMException("getDisplayMedia without video constraints is undefined");return e.name="NotFoundError",e.code=8,Promise.reject(e)}return!0===n.video?n.video={mediaSource:t}:n.video.mediaSource=t,e.navigator.mediaDevices.getUserMedia(n)})}"use strict";function I(e){"object"==typeof e&&e.RTCTrackEvent&&"receiver"in e.RTCTrackEvent.prototype&&!("transceiver"in e.RTCTrackEvent.prototype)&&Object.defineProperty(e.RTCTrackEvent.prototype,"transceiver",{get(){return{receiver:this.receiver}}})}function M(e,t){if("object"!=typeof e||!(e.RTCPeerConnection||e.mozRTCPeerConnection))return;!e.RTCPeerConnection&&e.mozRTCPeerConnection&&(e.RTCPeerConnection=e.mozRTCPeerConnection),t.version<53&&["setLocalDescription","setRemoteDescription","addIceCandidate"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){return arguments[0]=new("addIceCandidate"===t?e.RTCIceCandidate:e.RTCSessionDescription)(arguments[0]),n.apply(this,arguments)}})[t]});let n={inboundrtp:"inbound-rtp",outboundrtp:"outbound-rtp",candidatepair:"candidate-pair",localcandidate:"local-candidate",remotecandidate:"remote-candidate"},r=e.RTCPeerConnection.prototype.getStats;e.RTCPeerConnection.prototype.getStats=function(){let[e,i,s]=arguments;return r.apply(this,[e||null]).then(e=>{if(t.version<53&&!i)try{e.forEach(e=>{e.type=n[e.type]||e.type})}catch(t){if("TypeError"!==t.name)throw t;e.forEach((t,r)=>{e.set(r,Object.assign({},t,{type:n[t.type]||t.type}))})}return e}).then(i,s)}}function O(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender)||e.RTCRtpSender&&"getStats"in e.RTCRtpSender.prototype)return;let t=e.RTCPeerConnection.prototype.getSenders;t&&(e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e});let n=e.RTCPeerConnection.prototype.addTrack;n&&(e.RTCPeerConnection.prototype.addTrack=function(){let e=n.apply(this,arguments);return e._pc=this,e}),e.RTCRtpSender.prototype.getStats=function(){return this.track?this._pc.getStats(this.track):Promise.resolve(new Map)}}function L(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender)||e.RTCRtpSender&&"getStats"in e.RTCRtpReceiver.prototype)return;let t=e.RTCPeerConnection.prototype.getReceivers;t&&(e.RTCPeerConnection.prototype.getReceivers=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e}),l(e,"track",e=>(e.receiver._pc=e.srcElement,e)),e.RTCRtpReceiver.prototype.getStats=function(){return this._pc.getStats(this.track)}}function A(e){!e.RTCPeerConnection||"removeStream"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.removeStream=function(e){m("removeStream","removeTrack"),this.getSenders().forEach(t=>{t.track&&e.getTracks().includes(t.track)&&this.removeTrack(t)})})}function j(e){e.DataChannel&&!e.RTCDataChannel&&(e.RTCDataChannel=e.DataChannel)}function B(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.addTransceiver;t&&(e.RTCPeerConnection.prototype.addTransceiver=function(){this.setParametersPromises=[];let e=arguments[1]&&arguments[1].sendEncodings;void 0===e&&(e=[]);let n=(e=[...e]).length>0;n&&e.forEach(e=>{if("rid"in e&&!/^[a-z0-9]{0,16}$/i.test(e.rid))throw TypeError("Invalid RID value provided.");if("scaleResolutionDownBy"in e&&!(parseFloat(e.scaleResolutionDownBy)>=1))throw RangeError("scale_resolution_down_by must be >= 1.0");if("maxFramerate"in e&&!(parseFloat(e.maxFramerate)>=0))throw RangeError("max_framerate must be >= 0.0")});let r=t.apply(this,arguments);if(n){let{sender:t}=r,n=t.getParameters();"encodings"in n&&(1!==n.encodings.length||0!==Object.keys(n.encodings[0]).length)||(n.encodings=e,t.sendEncodings=e,this.setParametersPromises.push(t.setParameters(n).then(()=>{delete t.sendEncodings}).catch(()=>{delete t.sendEncodings})))}return r})}function U(e){if(!("object"==typeof e&&e.RTCRtpSender))return;let t=e.RTCRtpSender.prototype.getParameters;t&&(e.RTCRtpSender.prototype.getParameters=function(){let e=t.apply(this,arguments);return"encodings"in e||(e.encodings=[].concat(this.sendEncodings||[{}])),e})}function F(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.createOffer;e.RTCPeerConnection.prototype.createOffer=function(){return this.setParametersPromises&&this.setParametersPromises.length?Promise.all(this.setParametersPromises).then(()=>t.apply(this,arguments)).finally(()=>{this.setParametersPromises=[]}):t.apply(this,arguments)}}function N(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.createAnswer;e.RTCPeerConnection.prototype.createAnswer=function(){return this.setParametersPromises&&this.setParametersPromises.length?Promise.all(this.setParametersPromises).then(()=>t.apply(this,arguments)).finally(()=>{this.setParametersPromises=[]}):t.apply(this,arguments)}}"use strict";e(E,"shimOnTrack",()=>I),e(E,"shimPeerConnection",()=>M),e(E,"shimSenderGetStats",()=>O),e(E,"shimReceiverGetStats",()=>L),e(E,"shimRemoveStream",()=>A),e(E,"shimRTCDataChannel",()=>j),e(E,"shimAddTransceiver",()=>B),e(E,"shimGetParameters",()=>U),e(E,"shimCreateOffer",()=>F),e(E,"shimCreateAnswer",()=>N),e(E,"shimGetUserMedia",()=>x),e(E,"shimGetDisplayMedia",()=>D);var z={};function $(e){if("object"==typeof e&&e.RTCPeerConnection){if("getLocalStreams"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.getLocalStreams=function(){return this._localStreams||(this._localStreams=[]),this._localStreams}),!("addStream"in e.RTCPeerConnection.prototype)){let t=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addStream=function(e){this._localStreams||(this._localStreams=[]),this._localStreams.includes(e)||this._localStreams.push(e),e.getAudioTracks().forEach(n=>t.call(this,n,e)),e.getVideoTracks().forEach(n=>t.call(this,n,e))},e.RTCPeerConnection.prototype.addTrack=function(e,...n){return n&&n.forEach(e=>{this._localStreams?this._localStreams.includes(e)||this._localStreams.push(e):this._localStreams=[e]}),t.apply(this,arguments)}}"removeStream"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.removeStream=function(e){this._localStreams||(this._localStreams=[]);let t=this._localStreams.indexOf(e);if(-1===t)return;this._localStreams.splice(t,1);let n=e.getTracks();this.getSenders().forEach(e=>{n.includes(e.track)&&this.removeTrack(e)})})}}function V(e){if("object"==typeof e&&e.RTCPeerConnection&&("getRemoteStreams"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.getRemoteStreams=function(){return this._remoteStreams?this._remoteStreams:[]}),!("onaddstream"in e.RTCPeerConnection.prototype))){Object.defineProperty(e.RTCPeerConnection.prototype,"onaddstream",{get(){return this._onaddstream},set(e){this._onaddstream&&(this.removeEventListener("addstream",this._onaddstream),this.removeEventListener("track",this._onaddstreampoly)),this.addEventListener("addstream",this._onaddstream=e),this.addEventListener("track",this._onaddstreampoly=e=>{e.streams.forEach(e=>{if(this._remoteStreams||(this._remoteStreams=[]),this._remoteStreams.includes(e))return;this._remoteStreams.push(e);let t=new Event("addstream");t.stream=e,this.dispatchEvent(t)})})}});let t=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){let e=this;return this._onaddstreampoly||this.addEventListener("track",this._onaddstreampoly=function(t){t.streams.forEach(t=>{if(e._remoteStreams||(e._remoteStreams=[]),e._remoteStreams.indexOf(t)>=0)return;e._remoteStreams.push(t);let n=new Event("addstream");n.stream=t,e.dispatchEvent(n)})}),t.apply(e,arguments)}}}function G(e){if("object"!=typeof e||!e.RTCPeerConnection)return;let t=e.RTCPeerConnection.prototype,n=t.createOffer,r=t.createAnswer,i=t.setLocalDescription,s=t.setRemoteDescription,o=t.addIceCandidate;t.createOffer=function(e,t){let r=arguments.length>=2?arguments[2]:arguments[0],i=n.apply(this,[r]);return t?(i.then(e,t),Promise.resolve()):i},t.createAnswer=function(e,t){let n=arguments.length>=2?arguments[2]:arguments[0],i=r.apply(this,[n]);return t?(i.then(e,t),Promise.resolve()):i};let a=function(e,t,n){let r=i.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r};t.setLocalDescription=a,t.setRemoteDescription=a=function(e,t,n){let r=s.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r},t.addIceCandidate=function(e,t,n){let r=o.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r}}function J(e){let t=e&&e.navigator;if(t.mediaDevices&&t.mediaDevices.getUserMedia){let e=t.mediaDevices,n=e.getUserMedia.bind(e);t.mediaDevices.getUserMedia=e=>n(W(e))}!t.getUserMedia&&t.mediaDevices&&t.mediaDevices.getUserMedia&&(t.getUserMedia=(function(e,n,r){t.mediaDevices.getUserMedia(e).then(n,r)}).bind(t))}function W(e){return e&&void 0!==e.video?Object.assign({},e,{video:function e(t){return _(t)?Object.keys(t).reduce(function(n,r){let i=_(t[r]),s=i?e(t[r]):t[r],o=i&&!Object.keys(s).length;return void 0===s||o?n:Object.assign(n,{[r]:s})},{}):t}(e.video)}):e}function Y(e){if(!e.RTCPeerConnection)return;let t=e.RTCPeerConnection;e.RTCPeerConnection=function(e,n){if(e&&e.iceServers){let t=[];for(let n=0;n<e.iceServers.length;n++){let r=e.iceServers[n];void 0===r.urls&&r.url?(m("RTCIceServer.url","RTCIceServer.urls"),(r=JSON.parse(JSON.stringify(r))).urls=r.url,delete r.url,t.push(r)):t.push(e.iceServers[n])}e.iceServers=t}return new t(e,n)},e.RTCPeerConnection.prototype=t.prototype,"generateCertificate"in t&&Object.defineProperty(e.RTCPeerConnection,"generateCertificate",{get:()=>t.generateCertificate})}function H(e){"object"==typeof e&&e.RTCTrackEvent&&"receiver"in e.RTCTrackEvent.prototype&&!("transceiver"in e.RTCTrackEvent.prototype)&&Object.defineProperty(e.RTCTrackEvent.prototype,"transceiver",{get(){return{receiver:this.receiver}}})}function K(e){let t=e.RTCPeerConnection.prototype.createOffer;e.RTCPeerConnection.prototype.createOffer=function(e){if(e){void 0!==e.offerToReceiveAudio&&(e.offerToReceiveAudio=!!e.offerToReceiveAudio);let t=this.getTransceivers().find(e=>"audio"===e.receiver.track.kind);!1===e.offerToReceiveAudio&&t?"sendrecv"===t.direction?t.setDirection?t.setDirection("sendonly"):t.direction="sendonly":"recvonly"===t.direction&&(t.setDirection?t.setDirection("inactive"):t.direction="inactive"):!0!==e.offerToReceiveAudio||t||this.addTransceiver("audio",{direction:"recvonly"}),void 0!==e.offerToReceiveVideo&&(e.offerToReceiveVideo=!!e.offerToReceiveVideo);let n=this.getTransceivers().find(e=>"video"===e.receiver.track.kind);!1===e.offerToReceiveVideo&&n?"sendrecv"===n.direction?n.setDirection?n.setDirection("sendonly"):n.direction="sendonly":"recvonly"===n.direction&&(n.setDirection?n.setDirection("inactive"):n.direction="inactive"):!0!==e.offerToReceiveVideo||n||this.addTransceiver("video",{direction:"recvonly"})}return t.apply(this,arguments)}}function X(e){"object"!=typeof e||e.AudioContext||(e.AudioContext=e.webkitAudioContext)}e(z,"shimLocalStreamsAPI",()=>$),e(z,"shimRemoteStreamsAPI",()=>V),e(z,"shimCallbacksAPI",()=>G),e(z,"shimGetUserMedia",()=>J),e(z,"shimConstraints",()=>W),e(z,"shimRTCIceServerUrls",()=>Y),e(z,"shimTrackEventTransceiver",()=>H),e(z,"shimCreateOfferLegacy",()=>K),e(z,"shimAudioContext",()=>X);var Q={};"use strict";e(Q,"shimRTCIceCandidate",()=>ee),e(Q,"shimRTCIceCandidateRelayProtocol",()=>et),e(Q,"shimMaxMessageSize",()=>en),e(Q,"shimSendThrowTypeError",()=>er),e(Q,"shimConnectionState",()=>ei),e(Q,"removeExtmapAllowMixed",()=>es),e(Q,"shimAddIceCandidateNullOrEmpty",()=>eo),e(Q,"shimParameterlessSetLocalDescription",()=>ea);var q={};"use strict";let Z={};function ee(e){if(!e.RTCIceCandidate||e.RTCIceCandidate&&"foundation"in e.RTCIceCandidate.prototype)return;let n=e.RTCIceCandidate;e.RTCIceCandidate=function(e){if("object"==typeof e&&e.candidate&&0===e.candidate.indexOf("a=")&&((e=JSON.parse(JSON.stringify(e))).candidate=e.candidate.substring(2)),e.candidate&&e.candidate.length){let r=new n(e),i=t(q).parseCandidate(e.candidate);for(let e in i)e in r||Object.defineProperty(r,e,{value:i[e]});return r.toJSON=function(){return{candidate:r.candidate,sdpMid:r.sdpMid,sdpMLineIndex:r.sdpMLineIndex,usernameFragment:r.usernameFragment}},r}return new n(e)},e.RTCIceCandidate.prototype=n.prototype,l(e,"icecandidate",t=>(t.candidate&&Object.defineProperty(t,"candidate",{value:new e.RTCIceCandidate(t.candidate),writable:"false"}),t))}function et(e){!e.RTCIceCandidate||e.RTCIceCandidate&&"relayProtocol"in e.RTCIceCandidate.prototype||l(e,"icecandidate",e=>{if(e.candidate){let n=t(q).parseCandidate(e.candidate.candidate);"relay"===n.type&&(e.candidate.relayProtocol=({0:"tls",1:"tcp",2:"udp"})[n.priority>>24])}return e})}function en(e,n){if(!e.RTCPeerConnection)return;"sctp"in e.RTCPeerConnection.prototype||Object.defineProperty(e.RTCPeerConnection.prototype,"sctp",{get(){return void 0===this._sctp?null:this._sctp}});let r=function(e){if(!e||!e.sdp)return!1;let n=t(q).splitSections(e.sdp);return n.shift(),n.some(e=>{let n=t(q).parseMLine(e);return n&&"application"===n.kind&&-1!==n.protocol.indexOf("SCTP")})},i=function(e){let t=e.sdp.match(/mozilla...THIS_IS_SDPARTA-(\d+)/);if(null===t||t.length<2)return -1;let n=parseInt(t[1],10);return n!=n?-1:n},s=function(e){let t=65536;return"firefox"===n.browser&&(t=n.version<57?-1===e?16384:0x7ffffff5:n.version<60?57===n.version?65535:65536:0x7ffffff5),t},o=function(e,r){let i=65536;"firefox"===n.browser&&57===n.version&&(i=65535);let s=t(q).matchPrefix(e.sdp,"a=max-message-size:");return s.length>0?i=parseInt(s[0].substring(19),10):"firefox"===n.browser&&-1!==r&&(i=0x7ffffff5),i},a=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){if(this._sctp=null,"chrome"===n.browser&&n.version>=76){let{sdpSemantics:e}=this.getConfiguration();"plan-b"===e&&Object.defineProperty(this,"sctp",{get(){return void 0===this._sctp?null:this._sctp},enumerable:!0,configurable:!0})}if(r(arguments[0])){let e,t=i(arguments[0]),n=s(t),r=o(arguments[0],t);e=0===n&&0===r?Number.POSITIVE_INFINITY:0===n||0===r?Math.max(n,r):Math.min(n,r);let a={};Object.defineProperty(a,"maxMessageSize",{get:()=>e}),this._sctp=a}return a.apply(this,arguments)}}function er(e){if(!(e.RTCPeerConnection&&"createDataChannel"in e.RTCPeerConnection.prototype))return;function t(e,t){let n=e.send;e.send=function(){let r=arguments[0],i=r.length||r.size||r.byteLength;if("open"===e.readyState&&t.sctp&&i>t.sctp.maxMessageSize)throw TypeError("Message too large (can send a maximum of "+t.sctp.maxMessageSize+" bytes)");return n.apply(e,arguments)}}let n=e.RTCPeerConnection.prototype.createDataChannel;e.RTCPeerConnection.prototype.createDataChannel=function(){let e=n.apply(this,arguments);return t(e,this),e},l(e,"datachannel",e=>(t(e.channel,e.target),e))}function ei(e){if(!e.RTCPeerConnection||"connectionState"in e.RTCPeerConnection.prototype)return;let t=e.RTCPeerConnection.prototype;Object.defineProperty(t,"connectionState",{get(){return({completed:"connected",checking:"connecting"})[this.iceConnectionState]||this.iceConnectionState},enumerable:!0,configurable:!0}),Object.defineProperty(t,"onconnectionstatechange",{get(){return this._onconnectionstatechange||null},set(e){this._onconnectionstatechange&&(this.removeEventListener("connectionstatechange",this._onconnectionstatechange),delete this._onconnectionstatechange),e&&this.addEventListener("connectionstatechange",this._onconnectionstatechange=e)},enumerable:!0,configurable:!0}),["setLocalDescription","setRemoteDescription"].forEach(e=>{let n=t[e];t[e]=function(){return this._connectionstatechangepoly||(this._connectionstatechangepoly=e=>{let t=e.target;if(t._lastConnectionState!==t.connectionState){t._lastConnectionState=t.connectionState;let n=new Event("connectionstatechange",e);t.dispatchEvent(n)}return e},this.addEventListener("iceconnectionstatechange",this._connectionstatechangepoly)),n.apply(this,arguments)}})}function es(e,t){if(!e.RTCPeerConnection||"chrome"===t.browser&&t.version>=71||"safari"===t.browser&&t.version>=605)return;let n=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(t){if(t&&t.sdp&&-1!==t.sdp.indexOf("\na=extmap-allow-mixed")){let n=t.sdp.split("\n").filter(e=>"a=extmap-allow-mixed"!==e.trim()).join("\n");e.RTCSessionDescription&&t instanceof e.RTCSessionDescription?arguments[0]=new e.RTCSessionDescription({type:t.type,sdp:n}):t.sdp=n}return n.apply(this,arguments)}}function eo(e,t){if(!(e.RTCPeerConnection&&e.RTCPeerConnection.prototype))return;let n=e.RTCPeerConnection.prototype.addIceCandidate;n&&0!==n.length&&(e.RTCPeerConnection.prototype.addIceCandidate=function(){return arguments[0]?("chrome"===t.browser&&t.version<78||"firefox"===t.browser&&t.version<68||"safari"===t.browser)&&arguments[0]&&""===arguments[0].candidate?Promise.resolve():n.apply(this,arguments):(arguments[1]&&arguments[1].apply(null),Promise.resolve())})}function ea(e,t){if(!(e.RTCPeerConnection&&e.RTCPeerConnection.prototype))return;let n=e.RTCPeerConnection.prototype.setLocalDescription;n&&0!==n.length&&(e.RTCPeerConnection.prototype.setLocalDescription=function(){let e=arguments[0]||{};if("object"!=typeof e||e.type&&e.sdp)return n.apply(this,arguments);if(!(e={type:e.type,sdp:e.sdp}).type)switch(this.signalingState){case"stable":case"have-local-offer":case"have-remote-pranswer":e.type="offer";break;default:e.type="answer"}return e.sdp||"offer"!==e.type&&"answer"!==e.type?n.apply(this,[e]):("offer"===e.type?this.createOffer:this.createAnswer).apply(this).then(e=>n.apply(this,[e]))})}"use strict";Z.generateIdentifier=function(){return Math.random().toString(36).substring(2,12)},Z.localCName=Z.generateIdentifier(),Z.splitLines=function(e){return e.trim().split("\n").map(e=>e.trim())},Z.splitSections=function(e){return e.split("\nm=").map((e,t)=>(t>0?"m="+e:e).trim()+"\r\n")},Z.getDescription=function(e){let t=Z.splitSections(e);return t&&t[0]},Z.getMediaSections=function(e){let t=Z.splitSections(e);return t.shift(),t},Z.matchPrefix=function(e,t){return Z.splitLines(e).filter(e=>0===e.indexOf(t))},Z.parseCandidate=function(e){let t,n={foundation:(t=0===e.indexOf("a=candidate:")?e.substring(12).split(" "):e.substring(10).split(" "))[0],component:{1:"rtp",2:"rtcp"}[t[1]]||t[1],protocol:t[2].toLowerCase(),priority:parseInt(t[3],10),ip:t[4],address:t[4],port:parseInt(t[5],10),type:t[7]};for(let e=8;e<t.length;e+=2)switch(t[e]){case"raddr":n.relatedAddress=t[e+1];break;case"rport":n.relatedPort=parseInt(t[e+1],10);break;case"tcptype":n.tcpType=t[e+1];break;case"ufrag":n.ufrag=t[e+1],n.usernameFragment=t[e+1];break;default:void 0===n[t[e]]&&(n[t[e]]=t[e+1])}return n},Z.writeCandidate=function(e){let t=[];t.push(e.foundation);let n=e.component;"rtp"===n?t.push(1):"rtcp"===n?t.push(2):t.push(n),t.push(e.protocol.toUpperCase()),t.push(e.priority),t.push(e.address||e.ip),t.push(e.port);let r=e.type;return t.push("typ"),t.push(r),"host"!==r&&e.relatedAddress&&e.relatedPort&&(t.push("raddr"),t.push(e.relatedAddress),t.push("rport"),t.push(e.relatedPort)),e.tcpType&&"tcp"===e.protocol.toLowerCase()&&(t.push("tcptype"),t.push(e.tcpType)),(e.usernameFragment||e.ufrag)&&(t.push("ufrag"),t.push(e.usernameFragment||e.ufrag)),"candidate:"+t.join(" ")},Z.parseIceOptions=function(e){return e.substring(14).split(" ")},Z.parseRtpMap=function(e){let t=e.substring(9).split(" "),n={payloadType:parseInt(t.shift(),10)};return n.name=(t=t[0].split("/"))[0],n.clockRate=parseInt(t[1],10),n.channels=3===t.length?parseInt(t[2],10):1,n.numChannels=n.channels,n},Z.writeRtpMap=function(e){let t=e.payloadType;void 0!==e.preferredPayloadType&&(t=e.preferredPayloadType);let n=e.channels||e.numChannels||1;return"a=rtpmap:"+t+" "+e.name+"/"+e.clockRate+(1!==n?"/"+n:"")+"\r\n"},Z.parseExtmap=function(e){let t=e.substring(9).split(" ");return{id:parseInt(t[0],10),direction:t[0].indexOf("/")>0?t[0].split("/")[1]:"sendrecv",uri:t[1],attributes:t.slice(2).join(" ")}},Z.writeExtmap=function(e){return"a=extmap:"+(e.id||e.preferredId)+(e.direction&&"sendrecv"!==e.direction?"/"+e.direction:"")+" "+e.uri+(e.attributes?" "+e.attributes:"")+"\r\n"},Z.parseFmtp=function(e){let t,n={},r=e.substring(e.indexOf(" ")+1).split(";");for(let e=0;e<r.length;e++)n[(t=r[e].trim().split("="))[0].trim()]=t[1];return n},Z.writeFmtp=function(e){let t="",n=e.payloadType;if(void 0!==e.preferredPayloadType&&(n=e.preferredPayloadType),e.parameters&&Object.keys(e.parameters).length){let r=[];Object.keys(e.parameters).forEach(t=>{void 0!==e.parameters[t]?r.push(t+"="+e.parameters[t]):r.push(t)}),t+="a=fmtp:"+n+" "+r.join(";")+"\r\n"}return t},Z.parseRtcpFb=function(e){let t=e.substring(e.indexOf(" ")+1).split(" ");return{type:t.shift(),parameter:t.join(" ")}},Z.writeRtcpFb=function(e){let t="",n=e.payloadType;return void 0!==e.preferredPayloadType&&(n=e.preferredPayloadType),e.rtcpFeedback&&e.rtcpFeedback.length&&e.rtcpFeedback.forEach(e=>{t+="a=rtcp-fb:"+n+" "+e.type+(e.parameter&&e.parameter.length?" "+e.parameter:"")+"\r\n"}),t},Z.parseSsrcMedia=function(e){let t=e.indexOf(" "),n={ssrc:parseInt(e.substring(7,t),10)},r=e.indexOf(":",t);return r>-1?(n.attribute=e.substring(t+1,r),n.value=e.substring(r+1)):n.attribute=e.substring(t+1),n},Z.parseSsrcGroup=function(e){let t=e.substring(13).split(" ");return{semantics:t.shift(),ssrcs:t.map(e=>parseInt(e,10))}},Z.getMid=function(e){let t=Z.matchPrefix(e,"a=mid:")[0];if(t)return t.substring(6)},Z.parseFingerprint=function(e){let t=e.substring(14).split(" ");return{algorithm:t[0].toLowerCase(),value:t[1].toUpperCase()}},Z.getDtlsParameters=function(e,t){return{role:"auto",fingerprints:Z.matchPrefix(e+t,"a=fingerprint:").map(Z.parseFingerprint)}},Z.writeDtlsParameters=function(e,t){let n="a=setup:"+t+"\r\n";return e.fingerprints.forEach(e=>{n+="a=fingerprint:"+e.algorithm+" "+e.value+"\r\n"}),n},Z.parseCryptoLine=function(e){let t=e.substring(9).split(" ");return{tag:parseInt(t[0],10),cryptoSuite:t[1],keyParams:t[2],sessionParams:t.slice(3)}},Z.writeCryptoLine=function(e){return"a=crypto:"+e.tag+" "+e.cryptoSuite+" "+("object"==typeof e.keyParams?Z.writeCryptoKeyParams(e.keyParams):e.keyParams)+(e.sessionParams?" "+e.sessionParams.join(" "):"")+"\r\n"},Z.parseCryptoKeyParams=function(e){if(0!==e.indexOf("inline:"))return null;let t=e.substring(7).split("|");return{keyMethod:"inline",keySalt:t[0],lifeTime:t[1],mkiValue:t[2]?t[2].split(":")[0]:void 0,mkiLength:t[2]?t[2].split(":")[1]:void 0}},Z.writeCryptoKeyParams=function(e){return e.keyMethod+":"+e.keySalt+(e.lifeTime?"|"+e.lifeTime:"")+(e.mkiValue&&e.mkiLength?"|"+e.mkiValue+":"+e.mkiLength:"")},Z.getCryptoParameters=function(e,t){return Z.matchPrefix(e+t,"a=crypto:").map(Z.parseCryptoLine)},Z.getIceParameters=function(e,t){let n=Z.matchPrefix(e+t,"a=ice-ufrag:")[0],r=Z.matchPrefix(e+t,"a=ice-pwd:")[0];return n&&r?{usernameFragment:n.substring(12),password:r.substring(10)}:null},Z.writeIceParameters=function(e){let t="a=ice-ufrag:"+e.usernameFragment+"\r\na=ice-pwd:"+e.password+"\r\n";return e.iceLite&&(t+="a=ice-lite\r\n"),t},Z.parseRtpParameters=function(e){let t={codecs:[],headerExtensions:[],fecMechanisms:[],rtcp:[]},n=Z.splitLines(e)[0].split(" ");t.profile=n[2];for(let r=3;r<n.length;r++){let i=n[r],s=Z.matchPrefix(e,"a=rtpmap:"+i+" ")[0];if(s){let n=Z.parseRtpMap(s),r=Z.matchPrefix(e,"a=fmtp:"+i+" ");switch(n.parameters=r.length?Z.parseFmtp(r[0]):{},n.rtcpFeedback=Z.matchPrefix(e,"a=rtcp-fb:"+i+" ").map(Z.parseRtcpFb),t.codecs.push(n),n.name.toUpperCase()){case"RED":case"ULPFEC":t.fecMechanisms.push(n.name.toUpperCase())}}}Z.matchPrefix(e,"a=extmap:").forEach(e=>{t.headerExtensions.push(Z.parseExtmap(e))});let r=Z.matchPrefix(e,"a=rtcp-fb:* ").map(Z.parseRtcpFb);return t.codecs.forEach(e=>{r.forEach(t=>{e.rtcpFeedback.find(e=>e.type===t.type&&e.parameter===t.parameter)||e.rtcpFeedback.push(t)})}),t},Z.writeRtpDescription=function(e,t){let n="";n+="m="+e+" ",n+=t.codecs.length>0?"9":"0",n+=" "+(t.profile||"UDP/TLS/RTP/SAVPF")+" ",n+=t.codecs.map(e=>void 0!==e.preferredPayloadType?e.preferredPayloadType:e.payloadType).join(" ")+"\r\n",n+="c=IN IP4 0.0.0.0\r\n",n+="a=rtcp:9 IN IP4 0.0.0.0\r\n",t.codecs.forEach(e=>{n+=Z.writeRtpMap(e),n+=Z.writeFmtp(e),n+=Z.writeRtcpFb(e)});let r=0;return t.codecs.forEach(e=>{e.maxptime>r&&(r=e.maxptime)}),r>0&&(n+="a=maxptime:"+r+"\r\n"),t.headerExtensions&&t.headerExtensions.forEach(e=>{n+=Z.writeExtmap(e)}),n},Z.parseRtpEncodingParameters=function(e){let t,n=[],r=Z.parseRtpParameters(e),i=-1!==r.fecMechanisms.indexOf("RED"),s=-1!==r.fecMechanisms.indexOf("ULPFEC"),o=Z.matchPrefix(e,"a=ssrc:").map(e=>Z.parseSsrcMedia(e)).filter(e=>"cname"===e.attribute),a=o.length>0&&o[0].ssrc,c=Z.matchPrefix(e,"a=ssrc-group:FID").map(e=>e.substring(17).split(" ").map(e=>parseInt(e,10)));c.length>0&&c[0].length>1&&c[0][0]===a&&(t=c[0][1]),r.codecs.forEach(e=>{if("RTX"===e.name.toUpperCase()&&e.parameters.apt){let r={ssrc:a,codecPayloadType:parseInt(e.parameters.apt,10)};a&&t&&(r.rtx={ssrc:t}),n.push(r),i&&((r=JSON.parse(JSON.stringify(r))).fec={ssrc:a,mechanism:s?"red+ulpfec":"red"},n.push(r))}}),0===n.length&&a&&n.push({ssrc:a});let p=Z.matchPrefix(e,"b=");return p.length&&(p=0===p[0].indexOf("b=TIAS:")?parseInt(p[0].substring(7),10):0===p[0].indexOf("b=AS:")?950*parseInt(p[0].substring(5),10)-16e3:void 0,n.forEach(e=>{e.maxBitrate=p})),n},Z.parseRtcpParameters=function(e){let t={},n=Z.matchPrefix(e,"a=ssrc:").map(e=>Z.parseSsrcMedia(e)).filter(e=>"cname"===e.attribute)[0];n&&(t.cname=n.value,t.ssrc=n.ssrc);let r=Z.matchPrefix(e,"a=rtcp-rsize");return t.reducedSize=r.length>0,t.compound=0===r.length,t.mux=Z.matchPrefix(e,"a=rtcp-mux").length>0,t},Z.writeRtcpParameters=function(e){let t="";return e.reducedSize&&(t+="a=rtcp-rsize\r\n"),e.mux&&(t+="a=rtcp-mux\r\n"),void 0!==e.ssrc&&e.cname&&(t+="a=ssrc:"+e.ssrc+" cname:"+e.cname+"\r\n"),t},Z.parseMsid=function(e){let t,n=Z.matchPrefix(e,"a=msid:");if(1===n.length)return{stream:(t=n[0].substring(7).split(" "))[0],track:t[1]};let r=Z.matchPrefix(e,"a=ssrc:").map(e=>Z.parseSsrcMedia(e)).filter(e=>"msid"===e.attribute);if(r.length>0)return{stream:(t=r[0].value.split(" "))[0],track:t[1]}},Z.parseSctpDescription=function(e){let t,n=Z.parseMLine(e),r=Z.matchPrefix(e,"a=max-message-size:");r.length>0&&(t=parseInt(r[0].substring(19),10)),isNaN(t)&&(t=65536);let i=Z.matchPrefix(e,"a=sctp-port:");if(i.length>0)return{port:parseInt(i[0].substring(12),10),protocol:n.fmt,maxMessageSize:t};let s=Z.matchPrefix(e,"a=sctpmap:");if(s.length>0){let e=s[0].substring(10).split(" ");return{port:parseInt(e[0],10),protocol:e[1],maxMessageSize:t}}},Z.writeSctpDescription=function(e,t){let n=[];return n="DTLS/SCTP"!==e.protocol?["m="+e.kind+" 9 "+e.protocol+" "+t.protocol+"\r\n","c=IN IP4 0.0.0.0\r\n","a=sctp-port:"+t.port+"\r\n"]:["m="+e.kind+" 9 "+e.protocol+" "+t.port+"\r\n","c=IN IP4 0.0.0.0\r\n","a=sctpmap:"+t.port+" "+t.protocol+" 65535\r\n"],void 0!==t.maxMessageSize&&n.push("a=max-message-size:"+t.maxMessageSize+"\r\n"),n.join("")},Z.generateSessionId=function(){return Math.random().toString().substr(2,22)},Z.writeSessionBoilerplate=function(e,t,n){return"v=0\r\no="+(n||"thisisadapterortc")+" "+(e||Z.generateSessionId())+" "+(void 0!==t?t:2)+" IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\n"},Z.getDirection=function(e,t){let n=Z.splitLines(e);for(let e=0;e<n.length;e++)switch(n[e]){case"a=sendrecv":case"a=sendonly":case"a=recvonly":case"a=inactive":return n[e].substring(2)}return t?Z.getDirection(t):"sendrecv"},Z.getKind=function(e){return Z.splitLines(e)[0].split(" ")[0].substring(2)},Z.isRejected=function(e){return"0"===e.split(" ",2)[1]},Z.parseMLine=function(e){let t=Z.splitLines(e)[0].substring(2).split(" ");return{kind:t[0],port:parseInt(t[1],10),protocol:t[2],fmt:t.slice(3).join(" ")}},Z.parseOLine=function(e){let t=Z.matchPrefix(e,"o=")[0].substring(2).split(" ");return{username:t[0],sessionId:t[1],sessionVersion:parseInt(t[2],10),netType:t[3],addressType:t[4],address:t[5]}},Z.isValidSDP=function(e){if("string"!=typeof e||0===e.length)return!1;let t=Z.splitLines(e);for(let e=0;e<t.length;e++)if(t[e].length<2||"="!==t[e].charAt(1))return!1;return!0},q=Z;let ec=function({window:e}={},t={shimChrome:!0,shimFirefox:!0,shimSafari:!0}){let n=function(e){let t={browser:null,version:null};if(void 0===e||!e.navigator||!e.navigator.userAgent)return t.browser="Not a browser.",t;let{navigator:n}=e;if(n.userAgentData&&n.userAgentData.brands){let e=n.userAgentData.brands.find(e=>"Chromium"===e.brand);if(e)return{browser:"chrome",version:parseInt(e.version,10)}}return n.mozGetUserMedia?(t.browser="firefox",t.version=d(n.userAgent,/Firefox\/(\d+)\./,1)):n.webkitGetUserMedia||!1===e.isSecureContext&&e.webkitRTCPeerConnection?(t.browser="chrome",t.version=d(n.userAgent,/Chrom(e|ium)\/(\d+)\./,2)):e.RTCPeerConnection&&n.userAgent.match(/AppleWebKit\/(\d+)\./)?(t.browser="safari",t.version=d(n.userAgent,/AppleWebKit\/(\d+)\./,1),t.supportsUnifiedPlan=e.RTCRtpTransceiver&&"currentDirection"in e.RTCRtpTransceiver.prototype):t.browser="Not a supported browser.",t}(e),r={browserDetails:n,commonShim:Q,extractVersion:d,disableLog:h,disableWarnings:u,sdp:q};switch(n.browser){case"chrome":if(!y||!y.shimPeerConnection||!t.shimChrome){f("Chrome shim is not included in this adapter release.");break}if(null===n.version){f("Chrome shim can not determine version, not shimming.");break}f("adapter.js shimming chrome."),r.browserShim=y,eo(e,n),ea(e,n),y.shimGetUserMedia(e,n),y.shimMediaStream(e,n),y.shimPeerConnection(e,n),y.shimOnTrack(e,n),y.shimAddTrackRemoveTrack(e,n),y.shimGetSendersWithDtmf(e,n),y.shimSenderReceiverGetStats(e,n),y.fixNegotiationNeeded(e,n),ee(e,n),et(e,n),ei(e,n),en(e,n),er(e,n),es(e,n);break;case"firefox":if(!E||!E.shimPeerConnection||!t.shimFirefox){f("Firefox shim is not included in this adapter release.");break}f("adapter.js shimming firefox."),r.browserShim=E,eo(e,n),ea(e,n),E.shimGetUserMedia(e,n),E.shimPeerConnection(e,n),E.shimOnTrack(e,n),E.shimRemoveStream(e,n),E.shimSenderGetStats(e,n),E.shimReceiverGetStats(e,n),E.shimRTCDataChannel(e,n),E.shimAddTransceiver(e,n),E.shimGetParameters(e,n),E.shimCreateOffer(e,n),E.shimCreateAnswer(e,n),ee(e,n),ei(e,n),en(e,n),er(e,n);break;case"safari":if(!z||!t.shimSafari){f("Safari shim is not included in this adapter release.");break}f("adapter.js shimming safari."),r.browserShim=z,eo(e,n),ea(e,n),z.shimRTCIceServerUrls(e,n),z.shimCreateOfferLegacy(e,n),z.shimCallbacksAPI(e,n),z.shimLocalStreamsAPI(e,n),z.shimRemoteStreamsAPI(e,n),z.shimTrackEventTransceiver(e,n),z.shimGetUserMedia(e,n),z.shimAudioContext(e,n),ee(e,n),et(e,n),en(e,n),er(e,n),es(e,n);break;default:f("Unsupported browser!")}return r}({window:"undefined"==typeof window?void 0:window}),ep=ec.default||ec,ed=new class{isWebRTCSupported(){return"undefined"!=typeof RTCPeerConnection}isBrowserSupported(){let e=this.getBrowser(),t=this.getVersion();return!!this.supportedBrowsers.includes(e)&&("chrome"===e?t>=this.minChromeVersion:"firefox"===e?t>=this.minFirefoxVersion:"safari"===e&&!this.isIOS&&t>=this.minSafariVersion)}getBrowser(){return ep.browserDetails.browser}getVersion(){return ep.browserDetails.version||0}isUnifiedPlanSupported(){let e,t=this.getBrowser(),n=ep.browserDetails.version||0;if("chrome"===t&&n<this.minChromeVersion)return!1;if("firefox"===t&&n>=this.minFirefoxVersion)return!0;if(!window.RTCRtpTransceiver||!("currentDirection"in RTCRtpTransceiver.prototype))return!1;let r=!1;try{(e=new RTCPeerConnection).addTransceiver("audio"),r=!0}catch(e){}finally{e&&e.close()}return r}toString(){return`Supports:

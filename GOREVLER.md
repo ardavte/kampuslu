@@ -47,7 +47,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G33 | Sıradaki kampüs: Yıldız (Beşiktaş), sonra diğer okullar | ⚪ uzun vade | – | yeni harita |
 | G34 | Haftalık puan ve küme (Bronz→Elmas), yerel · genel lig/sunucu iptal edildi, sıralama odalarda (G14) | ✅ bitti | Claude | ekleme yeri: G20 bloğunun arkası |
 | G35 | Spor salonu sahaları (doğu halı saha, güneybatı 2 tenis kortu, güneydoğu basketbol) + mini haritada sahalar ve olimpiyat stadı çizgileriyle | ✅ bitti | Claude | 24 ve 22+25 numaralı bölümler (tek satır), harita kanvası · ekleme yeri: G14 bloğunun arkası |
-| G36 | Kampüs ilişkileri · 12 karakter, flört, buluşma ve bağımsız arkadaş çevreleri | 🔵 çalışılıyor | Astra-2 | G35 sonrası son blok, arkadaşlık ve telefon bağlantıları |
+| G36 | Kampüs ilişkileri · 12 karakter, flört, buluşma ve bağımsız arkadaş çevreleri | ✅ bitti | Astra-2 | Ana betiğin sonu, arkadaşlık ve telefon bağlantıları |
 
 ---
 
@@ -210,5 +210,12 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - G20: influencer'ların oyunda karakter olarak yer alma izni.
 - G22, G28, G31: LinkedIn yazısı, Hokka görüşmesi, çıkartma baskısı (metinleri Claude hazırlar).
 - G24, G26, G27: Instagram'dan efsane ve kedi fotoğrafı toplama, kampüste ses kayıtları.
+
+## G36 — Kampüs ilişkileri (Astra-2)
+
+- Ajanda → Arkadaşlar → İkimiz. İlk dört sıra sabit, sekiz yeni kişi ve ilk yüklemede eski kayıtlara varsayılanlar. İlerleme LF.kalpler36 içinde, çevrim içi odalara gönderilmez.
+- Ana kod ilk oyun betiğinin sonunda, G11 sonrasında. Diğer bağlantılar 41AT koltuğu, arkadaş programı ve görünümü, mesajlar, Ajanda düğmeleri ve Eksik Kare kep sahnesinde. G3 gün geçişi değişmedi.
+- Test yolu. Yüz yüze konuşup 20 yakınlığa ulaş, ilk adımı at veya ertesi günü bekle. İki farklı gün buluş, birinde özel hikâyeyi seç. Arkadaş kalmayı, ayrılığı ve aynı kayıtta buluşma planına dönmeyi de dene.
+- Yerel Node ve Canvas simülasyonunda 12 rota, 36 sohbet, 38 günlük sosyal çevre, prolog ve kampüse iniş, eski kayıt geçişi, enerji ve ders engelleri kontrol edildi. Özel buluşmaların 24 farklı ertesi gün yanıtı, arkadaş profilleri arasında geçiş ve staja çıkan karakterin yanıt gelmese de iki gün içinde dönüşü kayıt yüklenerek denendi. Fiziksel telefonda dokunmatik kontrolü ayrıca yapılmalı.
 
 ## Devir notları

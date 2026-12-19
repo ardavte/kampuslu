@@ -1,12 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.56",
+ "v": "1.57",
  "tarih": "2026-12-20",
  "notlar": [
-  "Spor salonu çevresi düzeltildi: doğudaki saha halı saha, güneybatıda iki tenis kortu, güneydoğuda basketbol sahası.",
-  "Mini harita ve büyük haritada sahalar ve Olimpiyat Stadı artık çizgileri, pisti ve renkleriyle görünüyor."
+  "Ajanda → Arkadaşlar’da 12 öğrenciyi tanı. Mesajlaş, küçük jestler yap, flört et veya arkadaş kal.",
+  "Hokka’da kahve iç, tek şemsiyeyi paylaş, 41AT’de yan yana otur. Her karakterin özel bir buluşması var.",
+  "Doğum günleri, kırgınlıklar, uzak mesafe ve mezuniyet kararlarını yaşa. Kampüsteki diğer arkadaşlıklar ve ilişkiler de zamanla değişiyor."
  ],
  "gecmis": [
+  {
+   "v": "1.56",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "Spor salonu çevresi düzeltildi: doğudaki saha halı saha, güneybatıda iki tenis kortu, güneydoğuda basketbol sahası.",
+    "Mini harita ve büyük haritada sahalar ve Olimpiyat Stadı artık çizgileri, pisti ve renkleriyle görünüyor."
+   ]
+  },
   {
    "v": "1.55",
    "tarih": "2026-12-20",
