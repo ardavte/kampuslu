@@ -1,11 +1,18 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.49",
+ "v": "1.50",
  "tarih": "2026-12-19",
  "notlar": [
-  "👋 Soner ve Özge artık kampüste! Rastgele dolaşıyorlar; onları bulup konuş, rozetini kap."
+  "YTÜ Store ve Route 95 Coffee'nin yerleri düzeltildi: Route 95 kuzeyde, Store güneyde (cephe, kapı ve tabelalar)."
  ],
  "gecmis": [
+  {
+   "v": "1.49",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "👋 Soner ve Özge artık kampüste! Rastgele dolaşıyorlar; onları bulup konuş, rozetini kap."
+   ]
+  },
   {
    "v": "1.48",
    "tarih": "2026-12-19",
