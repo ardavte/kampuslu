@@ -1,13 +1,23 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.19",
+ "v": "1.20",
  "tarih": "2026-12-19",
  "notlar": [
-  "Karakterler artık 8 yönlü: çapraz yürürken kaymıyor",
-  "Oyuncunun görünüşü (ten, saç, kıyafet, çanta, gözlük) yeni katmanlı karakterle çiziliyor",
-  "Kampüsteki öğrenciler ve Zeynep Hoca, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca yeni çizimleriyle"
+  "İnşaat Fakültesi D, E, F blokları zemin kat krokisine göre: amfiler, derslikler, laboratuvarlar, bilgisayar sınıfları, kafeterya ve konferans salonu; dekanlık tarafında öğrenci girişleri",
+  "FSM ve Gülbahar Hatun yurtlarının ayrı turnikeleri ve arasında çit; her turnike yalnız kendi yurdunun kartını okuyor",
+  "Yurt binaları 8 katlı",
+  "Büyük Ev gerçek haline yakın: açık gri cephe, cam, antrasit çelik; Ortabahçe tarafında cam tavanlı teras"
  ],
  "gecmis": [
+  {
+   "v": "1.19",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Karakterler artık 8 yönlü: çapraz yürürken kaymıyor",
+    "Oyuncunun görünüşü (ten, saç, kıyafet, çanta, gözlük) yeni katmanlı karakterle çiziliyor",
+    "Kampüsteki öğrenciler ve Zeynep Hoca, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca yeni çizimleriyle"
+   ]
+  },
   {
    "v": "1.18",
    "tarih": "2026-12-19",
