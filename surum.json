@@ -1,15 +1,23 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.22",
+ "v": "1.23",
  "tarih": "2026-12-19",
  "notlar": [
-  "Diyaloglarda konuşanın portresi: Annen, Baban, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca ve diğerleri; konuşurken ağız oynuyor, göz kırpıyor",
-  "Bisiklet 8 yönlü, pedal çeviriyor ve senin görünüşünle sürülüyor",
-  "Kampüs kedileri yeni çizimlerle: oturan ve uyuyan kediler",
-  "Fakülte, yurt ve kütüphane kapılarında park etmiş bisikletler ve scooterlar",
-  "Kemal Abi artık ring şoförü kıyafetiyle"
+  "BisiKampüs istasyonlarından scooter da kiralanabiliyor: bisikletin 2 katı ücret, biraz daha hızlı",
+  "Ringde şoför koltuğunda Kemal Abi"
  ],
  "gecmis": [
+  {
+   "v": "1.22",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Diyaloglarda konuşanın portresi: Annen, Baban, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca ve diğerleri; konuşurken ağız oynuyor, göz kırpıyor",
+    "Bisiklet 8 yönlü, pedal çeviriyor ve senin görünüşünle sürülüyor",
+    "Kampüs kedileri yeni çizimlerle: oturan ve uyuyan kediler",
+    "Fakülte, yurt ve kütüphane kapılarında park etmiş bisikletler ve scooterlar",
+    "Kemal Abi artık ring şoförü kıyafetiyle"
+   ]
+  },
   {
    "v": "1.21",
    "tarih": "2026-12-19",
