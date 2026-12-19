@@ -1,16 +1,28 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.14",
+ "v": "1.15",
  "tarih": "2026-12-19",
  "notlar": [
-  "Oyun artık yatay modda oynanıyor; dikey tutunca \"yan çevir\" ekranı çıkıyor, yazılar üst üste binmiyor",
-  "Ringe sadece duraktan binilip iniliyor",
-  "Ringdeyken navigasyon otobüsün yolunu ve ineceğin durağı gösteriyor",
-  "Dersler en az 45 dakika sürüyor (Grammar gibi ağır dersler daha uzun)",
-  "Kış artık her gün kar değil: güneş açıyor, kar eriyor, yerler ıslanıyor",
-  "Yeterlilik Sınavı’ndan kalınca aynı gün tekrar girilemiyor, ertesi gün bütünleme"
+  "Yemekhane girişi Ortabahçe tarafına, taşlı yolun sonuna taşındı; önü ağaçlık",
+  "Hokka ve Kayıntı’ya hem dışarıdan hem yemekhane koridorundan girilebiliyor",
+  "21CO artık yemekhanenin içinde, giriş holünde",
+  "Yemekhane koridorunda banka ATM’leri ve otomatlar",
+  "Seyyar market kaldırıldı",
+  "Store ve Route 95 Coffee: merdivenle çıkılan iki dükkân, yanında basamaklı oturma"
  ],
  "gecmis": [
+  {
+   "v": "1.14",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Oyun artık yatay modda oynanıyor; dikey tutunca \"yan çevir\" ekranı çıkıyor, yazılar üst üste binmiyor",
+    "Ringe sadece duraktan binilip iniliyor",
+    "Ringdeyken navigasyon otobüsün yolunu ve ineceğin durağı gösteriyor",
+    "Dersler en az 45 dakika sürüyor (Grammar gibi ağır dersler daha uzun)",
+    "Kış artık her gün kar değil: güneş açıyor, kar eriyor, yerler ıslanıyor",
+    "Yeterlilik Sınavı’ndan kalınca aynı gün tekrar girilemiyor, ertesi gün bütünleme"
+   ]
+  },
   {
    "v": "1.13",
    "tarih": "2026-12-17",
