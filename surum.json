@@ -1,14 +1,25 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.20",
+ "v": "1.21",
  "tarih": "2026-12-19",
  "notlar": [
-  "İnşaat Fakültesi D, E, F blokları zemin kat krokisine göre: amfiler, derslikler, laboratuvarlar, bilgisayar sınıfları, kafeterya ve konferans salonu; dekanlık tarafında öğrenci girişleri",
-  "FSM ve Gülbahar Hatun yurtlarının ayrı turnikeleri ve arasında çit; her turnike yalnız kendi yurdunun kartını okuyor",
-  "Yurt binaları 8 katlı",
-  "Büyük Ev gerçek haline yakın: açık gri cephe, cam, antrasit çelik; Ortabahçe tarafında cam tavanlı teras"
+  "Prologda 81 ilin hepsi var",
+  "Profilde cinsiyet: Erkek / Kız / Belirtmek istemiyorum",
+  "Yurt tercihi kalktı: KYK başvurusu yapılıyor, yurdu KYK belirliyor; Eylül başında ayrı “KYK yurt sonuçları” sahnesi (çıkmazsa özel yurt ya da ev)",
+  "Memleketten İstanbul’a otobüs mü uçak mı: otobüs ucuz ama ilk güne yorgun başlarsın, uçak rahat ama harçlığın azalır",
+  "Sınav sonucunda sadece TYT ve AYT netleri görünüyor"
  ],
  "gecmis": [
+  {
+   "v": "1.20",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "İnşaat Fakültesi D, E, F blokları zemin kat krokisine göre: amfiler, derslikler, laboratuvarlar, bilgisayar sınıfları, kafeterya ve konferans salonu; dekanlık tarafında öğrenci girişleri",
+    "FSM ve Gülbahar Hatun yurtlarının ayrı turnikeleri ve arasında çit; her turnike yalnız kendi yurdunun kartını okuyor",
+    "Yurt binaları 8 katlı",
+    "Büyük Ev gerçek haline yakın: açık gri cephe, cam, antrasit çelik; Ortabahçe tarafında cam tavanlı teras"
+   ]
+  },
   {
    "v": "1.19",
    "tarih": "2026-12-19",
