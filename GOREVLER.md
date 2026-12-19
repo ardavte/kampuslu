@@ -21,7 +21,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G7 | Son kontrol ve kod dondurma (29–30 Aralık) | 🔵 çalışılıyor | Astra-1 | sadece hata düzeltmeleri |
 | G8 | Hikâye omurgası: hazırlık → 1–4. sınıf → mezuniyet | ✅ bitti | Astra-1 | dönem/hikâye akışı |
 | G9 | Takvim olayları: bahar şenliği, final haftası, kar tatili, kayıt yenileme | ✅ bitti | Astra-2 | takvim ve olaylar |
-| G10 | Kafede yarı zamanlı iş | 🔵 çalışılıyor | Astra-2 | kafe iç mekânları, ekonomi |
+| G10 | Kafede yarı zamanlı iş | ✅ bitti | Astra-2 | kafe iç mekânları, ekonomi |
 | G11 | FSM yurdu iç mekânı (krokiye göre) | ⚪ lansman sonrası | – | bina iç mekânları |
 | G12 | Yurt odaları ve oda eşyaları | ⚪ lansman sonrası | – | yurt iç mekânları, ekonomi |
 | G13 | Karsız kış ağaçları | ⚪ lansman sonrası | – | ağaç çizimi |
@@ -126,6 +126,7 @@ Oyun dosyasına dokunmaz.
   - Kontrol için Ajanda → Eksik Kare → Rotayı göster. Dersler sekmesinden sınav binasına gidilir. Her dönem 12 gün, gerekirse 13. gün bütünleme var. Son geçen dönemin ertesi sabahı bir sonraki dönem başlar.
 - **G9 Takvim olayları:** bahar şenliği, final haftasında kalabalık kütüphane, kar tatili duyurusu, kayıt yenileme.
 - **G10 Yarı zamanlı iş:** kafelerde vardiya; ekonomiyle birlikte dengelenir.
+  - G10 bloğu dosyanın sonunda. Kafe menüsünde G10.menu çağrılır. Ajanda → Yaşam üzerinden rota ve vardiya açılır. G4.receive ücreti cüzdana işler. Kantinle ortak günlük sınır LF.today.shift, yarım iş LF.today.cafe10 içinde tutulur.
 - **G11 FSM yurdu iç mekânı:** kullanıcının verdiği krokiye göre.
 - **G12 Yurt odaları ve oda eşyaları:** kullanıcının oda videoları gelince.
 - **G13 Karsız kış ağaçları:** v1.27'deki mevsimlik ağaçlar bunu karşılıyorsa kapatılır.
