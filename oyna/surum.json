@@ -1,13 +1,22 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.44",
+ "v": "1.45",
  "tarih": "2026-12-19",
  "notlar": [
-  "Telefon dikeyken oyun artık kilitlenmiyor: 'Dikey oyna' ile devam edebilirsin, tabletlerde uyarı hiç çıkmıyor.",
-  "Instagram ve TikTok içinden açanlar için tarayıcıda açma ipucu eklendi.",
-  "iPhone'da yatay oynarken sol ve sağdaki düğmeler artık çentiğin altında kalmıyor."
+  "💾 Kayıt kodu: kaydını kopyalayıp başka cihaza ya da tarayıcıya taşıyabilirsin (Duraklat menüsü ve ana ekran).",
+  "iPhone ve iPad'de oyunu ana ekrana ekleme rehberi; Android'de uygulama olarak yükleme düğmesi.",
+  "Hakkında ekranına gizlilik notu ve sayaç tercihi eklendi."
  ],
  "gecmis": [
+  {
+   "v": "1.44",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Telefon dikeyken oyun artık kilitlenmiyor: 'Dikey oyna' ile devam edebilirsin, tabletlerde uyarı hiç çıkmıyor.",
+    "Instagram ve TikTok içinden açanlar için tarayıcıda açma ipucu eklendi.",
+    "iPhone'da yatay oynarken sol ve sağdaki düğmeler artık çentiğin altında kalmıyor."
+   ]
+  },
   {
    "v": "1.43",
    "tarih": "2026-12-19",
