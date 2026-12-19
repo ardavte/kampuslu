@@ -1,11 +1,19 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.46",
+ "v": "1.47",
  "tarih": "2026-12-19",
  "notlar": [
-  "Oyuncu sayacı açıldı: çerezsiz, ad ve kayıt gönderilmez; Hakkında ekranından kapatabilirsin."
+  "🎯 Kampüs Tahmini: her gün herkese aynı yer! Kareye bak, haritada tahmin et, 5 hakkın var; sonucunu paylaş. #1 1 Ocak'ta.",
+  "👋 Arkadaşını kampüse çağır: gönderdiğin linki açan arkadaşının oyununda Ortabahçe'de seni bekleyen bir karakter olursun."
  ],
  "gecmis": [
+  {
+   "v": "1.46",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Oyuncu sayacı açıldı: çerezsiz, ad ve kayıt gönderilmez; Hakkında ekranından kapatabilirsin."
+   ]
+  },
   {
    "v": "1.45",
    "tarih": "2026-12-19",
