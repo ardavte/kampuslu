@@ -1,12 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.24",
+ "v": "1.25",
  "tarih": "2026-12-19",
  "notlar": [
-  "Ringdeyken otobüs içi görüntü ekranın altında ve daha küçük; otobüsün kendisi görünüyor",
-  "Uçakla gelen artık Esenler Otogarı’na uğramıyor: İstanbul Havalimanı ya da Sabiha Gökçen’e iniyor, danışmadan yol tarifi alıyor"
+  "Prologda yeni sınav salonu: adaylar sıralarında oturuyor, yazıyor, saate bakıyor; gözetmen sıralar arasında dolaşıyor; son 15 dakika uyarısı",
+  "Uçakla gelince memleket havalimanından kalkış ve İstanbul Havalimanı ya da Sabiha Gökçen’de bagaj salonu, ardından doğrudan 41AT",
+  "Kampüs girişi: 41AT artık çimenden değil Yıldız Caddesi’nden geliyor; havuzlu göbek ve yaya köprüsü"
  ],
  "gecmis": [
+  {
+   "v": "1.24",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Ringdeyken otobüs içi görüntü ekranın altında ve daha küçük; otobüsün kendisi görünüyor",
+    "Uçakla gelen artık Esenler Otogarı’na uğramıyor: İstanbul Havalimanı ya da Sabiha Gökçen’e iniyor, danışmadan yol tarifi alıyor"
+   ]
+  },
   {
    "v": "1.23",
    "tarih": "2026-12-19",
