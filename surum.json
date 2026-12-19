@@ -1,12 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.18",
+ "v": "1.19",
  "tarih": "2026-12-19",
  "notlar": [
-  "Tarihi Kışla’ya hem Ortabahçe’den hem dış taraftan 12 yeni kapı: patikanın binaya değdiği her yerden girilebiliyor",
-  "Büyük Ev’in Ortabahçe’ye bakan cephesine ahşap balkon"
+  "Karakterler artık 8 yönlü: çapraz yürürken kaymıyor",
+  "Oyuncunun görünüşü (ten, saç, kıyafet, çanta, gözlük) yeni katmanlı karakterle çiziliyor",
+  "Kampüsteki öğrenciler ve Zeynep Hoca, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca yeni çizimleriyle"
  ],
  "gecmis": [
+  {
+   "v": "1.18",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Tarihi Kışla’ya hem Ortabahçe’den hem dış taraftan 12 yeni kapı: patikanın binaya değdiği her yerden girilebiliyor",
+    "Büyük Ev’in Ortabahçe’ye bakan cephesine ahşap balkon"
+   ]
+  },
   {
    "v": "1.17",
    "tarih": "2026-12-19",
