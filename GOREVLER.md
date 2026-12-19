@@ -17,7 +17,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G3 | Bölümler, sıralama, hazırlık, İYS/SBS, kurlar | ✅ bitti | Claude | ders yoklama döngüsüne tek koşul (s.exam); geri kalanı yeni blokta sarmalayıcılarla · ekleme yeri: "// Erguvan • 16 × 32 hücreler" satırının hemen önü |
 | G4 | Ekonomi dengesi | ✅ bitti | Astra-2 | newDay içindeki +150₺ ve harçlık metni, beginCampusDay içindeki burs, fiyatlar, yeni dükkân · ekleme yeri: dosyanın en sonu (`</script>` satırının hemen önü) |
 | G5 | Lansman paketi: hata bildir, öğrenci kartı, yılbaşı ve rozet | ✅ bitti | Claude | duraklat menüsü, telefon Kart uygulaması, gece efektleri · ekleme yeri: G3 bloğunun hemen arkası |
-| G6 | Tanıtım içerikleri: geri sayım gönderileri, oynanış videosu | ⚪ bekliyor | Claude | oyun dosyasına dokunmaz |
+| G6 | Tanıtım içerikleri: geri sayım gönderileri, oynanış videosu | 🔵 çalışılıyor | Claude | oyun dosyasına dokunmaz |
 | G7 | Son kontrol ve kod dondurma (29–30 Aralık) | 🔵 çalışılıyor | Astra-1 | sadece hata düzeltmeleri |
 | G8 | Hikâye omurgası: hazırlık → 1–4. sınıf → mezuniyet | ✅ bitti | Astra-1 | dönem/hikâye akışı |
 | G9 | Takvim olayları: bahar şenliği, final haftası, kar tatili, kayıt yenileme | ✅ bitti | Astra-2 | takvim ve olaylar |
@@ -104,7 +104,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 Okulun tanınan öğrencileriyle (influencer) tanıtım videoları: her biri için tek önden fotoğraftan piksel portre
 ve ifade paketi, kendi sesleri, her videoda farklı metin ve tema. Kalıp: Zeynep Hoca reels'i (1080×1920,
 oyun penceresi + konuşan portre + alt yazı, sonda 1 Ocak / ücretsiz / kampuslu.com.tr).
-- ✅ Soner (19.12): açık dünya teması · reels 45 sn + iki hikâye kesiti.
+- ✅ Soner, Özge (19.12): açık dünya teması · reels 45 sn + iki hikâye kesiti.
 - Sıradaki temalar: yurt hayatı ve KYK · yemekhane ve para · Stant Haftası ve kulüpler · gece kampüsü ve
   gizli yerler · yılbaşı lansmanı.
 Oyun dosyasına dokunmaz.
