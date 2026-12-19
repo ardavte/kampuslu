@@ -1,11 +1,19 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.55",
+ "v": "1.56",
  "tarih": "2026-12-20",
  "notlar": [
-  "💬 Oda mesajları artık her zaman görünüyor: arkadaşın kampüsün neresinde olursa olsun mesajı ekranda akış olarak çıkar; Oda panelinde son mesajlar listesi var."
+  "Spor salonu çevresi düzeltildi: doğudaki saha halı saha, güneybatıda iki tenis kortu, güneydoğuda basketbol sahası.",
+  "Mini harita ve büyük haritada sahalar ve Olimpiyat Stadı artık çizgileri, pisti ve renkleriyle görünüyor."
  ],
  "gecmis": [
+  {
+   "v": "1.55",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "💬 Oda mesajları artık her zaman görünüyor: arkadaşın kampüsün neresinde olursa olsun mesajı ekranda akış olarak çıkar; Oda panelinde son mesajlar listesi var."
+   ]
+  },
   {
    "v": "1.54",
    "tarih": "2026-12-20",
