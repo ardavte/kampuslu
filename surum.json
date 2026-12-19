@@ -1,12 +1,19 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.53",
+ "v": "1.54",
  "tarih": "2026-12-20",
  "notlar": [
-  "👥 Oda sistemi: telefondaki Oda uygulamasından oda kur, kodu arkadaşlarına gönder; kampüste birbirinizi görün, el sallayın, birbirinizin yanına rota çizin (en fazla 6 kişi).",
-  "Haftalık puan ve küme artık odada: arkadaşlarınla bu haftanın sıralamasını gör."
+  "🧭 Arkadaşına rota artık canlı: arkadaşın yürüdükçe ya da bir binaya girdikçe rota ve hedef kendini günceller; yanına varınca haber verir."
  ],
  "gecmis": [
+  {
+   "v": "1.53",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "👥 Oda sistemi: telefondaki Oda uygulamasından oda kur, kodu arkadaşlarına gönder; kampüste birbirinizi görün, el sallayın, birbirinizin yanına rota çizin (en fazla 6 kişi).",
+    "Haftalık puan ve küme artık odada: arkadaşlarınla bu haftanın sıralamasını gör."
+   ]
+  },
   {
    "v": "1.52",
    "tarih": "2026-12-20",
