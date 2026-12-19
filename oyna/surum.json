@@ -1,11 +1,18 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.54",
+ "v": "1.55",
  "tarih": "2026-12-20",
  "notlar": [
-  "🧭 Arkadaşına rota artık canlı: arkadaşın yürüdükçe ya da bir binaya girdikçe rota ve hedef kendini günceller; yanına varınca haber verir."
+  "💬 Oda mesajları artık her zaman görünüyor: arkadaşın kampüsün neresinde olursa olsun mesajı ekranda akış olarak çıkar; Oda panelinde son mesajlar listesi var."
  ],
  "gecmis": [
+  {
+   "v": "1.54",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "🧭 Arkadaşına rota artık canlı: arkadaşın yürüdükçe ya da bir binaya girdikçe rota ve hedef kendini günceller; yanına varınca haber verir."
+   ]
+  },
   {
    "v": "1.53",
    "tarih": "2026-12-20",
