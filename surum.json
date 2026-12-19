@@ -1,13 +1,22 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.35",
+ "v": "1.36",
  "tarih": "2026-12-19",
  "notlar": [
-  "Eski kayıtları açarken bölüm ve hazırlık bilgilerin artık doğru aktarılıyor.",
-  "Fransızca Mütercim ve Tercümanlık seçiminde hazırlık dili ve FYS bilgisi düzeltildi.",
-  "Tarayıcıda depolama kapalıyken de geri sayım doğru çalışıyor."
+  "Hazırlıktan sonra dört sınıf, sekiz dönem ve mezuniyet seni bekliyor. Karneni Ajanda’daki Dersler sekmesinden takip edebilirsin.",
+  "Kışla’da bulunan mavi defterin sahibi Leyla’ya ne oldu? Ajanda’da Eksik Kare’yi aç, izleri takip et ve son fotoğrafın hikâyesini sen seç.",
+  "Mezuniyet belgeni indirebilir, kampüste kalıp kaçırdığın ipuçlarını toplayabilirsin."
  ],
  "gecmis": [
+  {
+   "v": "1.35",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Eski kayıtları açarken bölüm ve hazırlık bilgilerin artık doğru aktarılıyor.",
+    "Fransızca Mütercim ve Tercümanlık seçiminde hazırlık dili ve FYS bilgisi düzeltildi.",
+    "Tarayıcıda depolama kapalıyken de geri sayım doğru çalışıyor."
+   ]
+  },
   {
    "v": "1.34",
    "tarih": "2026-12-19",
