@@ -1,11 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.39",
+ "v": "1.40",
  "tarih": "2026-12-19",
  "notlar": [
-  "41AT artık A Kapısı’na düz bir yoldan geliyor. Kampüs içindeki duraklar aynı yerde."
+  "Ajandandan dönem kaydını ücretsiz yenile, kar tatili duyurularını telefonundan takip et.",
+  "Bahar şenliğinde Ortabahçe konserine katılıp stresini azalt.",
+  "Final haftasında kalabalık kütüphanelerde çalışma grubuna katıl ve deneyim kazan."
  ],
  "gecmis": [
+  {
+   "v": "1.39",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "41AT artık A Kapısı’na düz bir yoldan geliyor. Kampüs içindeki duraklar aynı yerde."
+   ]
+  },
   {
    "v": "1.38",
    "tarih": "2026-12-19",
