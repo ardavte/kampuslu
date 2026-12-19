@@ -92,9 +92,13 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
   - Eski kayıtlar bozulmasın (yeni alanlar için varsayılan değer).
 
 ## G5 — Lansman paketi
-- **Hata bildir düğmesi:** ayarlar/duraklat menüsünde. Tek dokunuşla hazır bir e-posta taslağı açar.
-  Konu: "Kampüslü hata – vX.YY". Gövde: sürüm, cihaz/tarayıcı, ekran boyutu, oyun günü, konum/bina,
-  son 5 JavaScript hatası. **E-posta adresi kullanıcıdan bekleniyor.**
+- **Hata bildir düğmesi:** ayarlar/duraklat menüsünde. Oyuncuyu öncelikle **Instagram ve TikTok'a
+  (@kampuslugames)** yönlendirir; e-posta ikinci planda kalır (kullanıcı: "mail ile kimse uğraşmaz").
+  - Düğmeye basınca hata bilgisi panoya kopyalanır (sürüm, cihaz/tarayıcı, ekran boyutu, oyun günü,
+    konum/bina, son 5 JavaScript hatası) ve "mesajına yapıştır" denir.
+  - Seçenekler: 1) Instagram'dan yaz (`https://ig.me/m/kampuslugames`), 2) TikTok
+    (`https://www.tiktok.com/@kampuslugames`), 3) e-posta: `kampuslusupport@gmail.com`
+    (konu "Kampüslü hata – vX.YY", gövde aynı bilgi).
 - **Paylaşılabilir öğrenci kartı:** 1080×1920 görsel; oyunun fontu ve stili; karakter portresi, ad, bölüm,
   memleket, sıralama, yurt, kur (G3 sonrası), köşede @kampuslugames. Telefonda doğrudan paylaşım
   (Web Share), olmazsa indirme.
@@ -124,7 +128,6 @@ oynanış videosu. Oyun dosyasına dokunmaz.
 
 ## Kullanıcıdan beklenenler
 - G3: İngilizce Öğretmenliği ve Fransızca Mütercim hazırlık sorusunun cevabı.
-- G5: hata bildirimleri için e-posta adresi.
 - G12: oda videoları.
 - Doku paketleri (kardeş): A101 doğu cephesi vitrinleri (G2), yılbaşı süsleri ve havai fişek (G5).
 
