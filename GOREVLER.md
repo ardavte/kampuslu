@@ -19,7 +19,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G5 | Lansman paketi: hata bildir, öğrenci kartı, yılbaşı ve rozet | ✅ bitti | Claude | duraklat menüsü, telefon Kart uygulaması, gece efektleri · ekleme yeri: G3 bloğunun hemen arkası |
 | G6 | Tanıtım içerikleri: geri sayım gönderileri, oynanış videosu | ⚪ bekliyor | Claude | oyun dosyasına dokunmaz |
 | G7 | Son kontrol ve kod dondurma (29–30 Aralık) | 🔵 çalışılıyor | Astra-1 | sadece hata düzeltmeleri |
-| G8 | Hikâye omurgası: hazırlık → 1–4. sınıf → mezuniyet | ⚪ lansman sonrası | – | dönem/hikâye akışı |
+| G8 | Hikâye omurgası: hazırlık → 1–4. sınıf → mezuniyet | 🔵 çalışılıyor | Astra-1 | dönem/hikâye akışı |
 | G9 | Takvim olayları: bahar şenliği, final haftası, kar tatili, kayıt yenileme | ⚪ lansman sonrası | – | takvim ve olaylar |
 | G10 | Kafede yarı zamanlı iş | ⚪ lansman sonrası | – | kafe iç mekânları, ekonomi |
 | G11 | FSM yurdu iç mekânı (krokiye göre) | ⚪ lansman sonrası | – | bina iç mekânları |
