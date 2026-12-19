@@ -32,7 +32,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G18 | Kampüs Tahmini: herkese aynı günlük konum bulmacası, emojiyle paylaşım | ✅ bitti | Claude | telefon uygulamaları, harita çizimi (yalnız okuma) · ekleme yeri: G17 bloğunun arkası |
 | G19 | Davet linki: arkadaşının oyununda oda arkadaşı olarak görün (sunucusuz) | ✅ bitti | Claude | açılış (`#d=` linki), FSM yurdu, karakter çizimi · ekleme yeri: dosyanın en sonu |
 | G20 | Influencer karakterleri ve "Beni bul" avı | ⚪ bekliyor | Astra-1 | TALK dizisi, diyalog portreleri, başarımlar · ekleme yeri: G8 bloğunun hemen arkası |
-| G21 | Odak modu: kütüphanede gerçek süreli ders çalışma | 🔵 çalışılıyor | Claude | Merkez Kütüphane, Ajanda · ekleme yeri: dosyanın en sonu (G19'un arkası) |
+| G21 | Odak modu: kütüphanede gerçek süreli ders çalışma | ✅ bitti | Claude | Merkez Kütüphane, Ajanda · ekleme yeri: dosyanın en sonu (G19'un arkası) |
 | G22 | Kurucu hikâyesi: LinkedIn, kampüs gazeteleri, basın | ⚪ lansman haftası | Kullanıcı | oyun dosyasına dokunmaz |
 | G23 | Bölüm Kupası: haftanın en çok oynayan bölümü (G17 verisiyle) | ⚪ lansman haftası | Claude | çoğunlukla sosyal medya |
 | G24 | Kampüs Efsaneleri: takipçilerin anlattığı efsaneler gizli görev olur | ⚪ Ocak | Claude | görev verisi · ekleme yeri: G18 bloğunun arkası |

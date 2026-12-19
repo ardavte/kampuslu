@@ -1,12 +1,19 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.47",
+ "v": "1.48",
  "tarih": "2026-12-19",
  "notlar": [
-  "🎯 Kampüs Tahmini: her gün herkese aynı yer! Kareye bak, haritada tahmin et, 5 hakkın var; sonucunu paylaş. #1 1 Ocak'ta.",
-  "👋 Arkadaşını kampüse çağır: gönderdiğin linki açan arkadaşının oyununda Ortabahçe'de seni bekleyen bir karakter olursun."
+  "📚 Odak modu: telefondaki Odak uygulamasıyla Merkez Kütüphane'de 25 ya da 50 dakika gerçek ders çalış; bitince XP ve harçlık kazan, serini koru."
  ],
  "gecmis": [
+  {
+   "v": "1.47",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "🎯 Kampüs Tahmini: her gün herkese aynı yer! Kareye bak, haritada tahmin et, 5 hakkın var; sonucunu paylaş. #1 1 Ocak'ta.",
+    "👋 Arkadaşını kampüse çağır: gönderdiğin linki açan arkadaşının oyununda Ortabahçe'de seni bekleyen bir karakter olursun."
+   ]
+  },
   {
    "v": "1.46",
    "tarih": "2026-12-19",
