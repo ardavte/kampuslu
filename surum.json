@@ -1,12 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.17",
+ "v": "1.18",
  "tarih": "2026-12-19",
  "notlar": [
-  "Kış paketi: kar erirken yamalı kar, yol kenarında kar yığınları, kardan adamlar, ıslak zemin ve su birikintileri",
-  "Hokka ve Kayıntı’nın içi yeni dokularla: tezgâh, vitrin, espresso makinesi, menü panosu, masalar"
+  "Tarihi Kışla’ya hem Ortabahçe’den hem dış taraftan 12 yeni kapı: patikanın binaya değdiği her yerden girilebiliyor",
+  "Büyük Ev’in Ortabahçe’ye bakan cephesine ahşap balkon"
  ],
  "gecmis": [
+  {
+   "v": "1.17",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Kış paketi: kar erirken yamalı kar, yol kenarında kar yığınları, kardan adamlar, ıslak zemin ve su birikintileri",
+    "Hokka ve Kayıntı’nın içi yeni dokularla: tezgâh, vitrin, espresso makinesi, menü panosu, masalar"
+   ]
+  },
   {
    "v": "1.16",
    "tarih": "2026-12-19",
