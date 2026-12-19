@@ -45,6 +45,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G31 | Çıkartmalar ve gerçek Stant Haftası standı | ⚪ bahar dönemi | Kullanıcı | oyun dosyasına dokunmaz (oyundaki Stant Haftası'na tek stant) |
 | G32 | Tercih dönemi kampüs turu: lise öğrencileri için 3 dakikalık rehberli tur | ⚪ yaz | – | prolog, ayrı giriş sayfası |
 | G33 | Sıradaki kampüs: Yıldız (Beşiktaş), sonra diğer okullar | ⚪ uzun vade | – | yeni harita |
+| G34 | Lig sistemi: oyuncular (Bronz→Elmas), bölümler, Kampüs Tahmini · Supabase (`belgeler/lig.sql`) | 🔵 çalışılıyor | Claude | telefon uygulaması · ekleme yeri: G20 bloğunun arkası |
 
 ---
 

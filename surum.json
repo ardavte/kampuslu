@@ -1,11 +1,18 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.50",
+ "v": "1.51",
  "tarih": "2026-12-19",
  "notlar": [
-  "YTÜ Store ve Route 95 Coffee'nin yerleri düzeltildi: Route 95 kuzeyde, Store güneyde (cephe, kapı ve tabelalar)."
+  "🏆 Kampüs Ligi hazırlanıyor: telefondaki Lig uygulamasında haftalık puanını ve kümeni (Bronz → Elmas) görebilirsin; sıralamalar 1 Ocak'ta açılıyor."
  ],
  "gecmis": [
+  {
+   "v": "1.50",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "YTÜ Store ve Route 95 Coffee'nin yerleri düzeltildi: Route 95 kuzeyde, Store güneyde (cephe, kapı ve tabelalar)."
+   ]
+  },
   {
    "v": "1.49",
    "tarih": "2026-12-19",
