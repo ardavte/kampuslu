@@ -26,6 +26,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G12 | Yurt odaları ve oda eşyaları | ⚪ lansman sonrası | – | yurt iç mekânları, ekonomi |
 | G13 | Karsız kış ağaçları | ✅ bitti | Claude | ağaç çizimi |
 | G14 | Çevrim içi mod | ⚪ uzun vade | – | – |
+| G15 | Uyum: iPhone çentiği, dikey ekran, Instagram/TikTok içi tarayıcı | ✅ bitti | Claude | yatay uyarı ekranı, HUD kenar boşlukları · ekleme yeri: G13 bloğunun hemen arkası |
 
 ---
 

@@ -1,11 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.43",
+ "v": "1.44",
  "tarih": "2026-12-19",
  "notlar": [
-  "Kışın kar yokken ağaçlar artık turuncu değil: yapraklı ağaçlar çıplak dallı, çamlar ve her dem yeşiller yeşil."
+  "Telefon dikeyken oyun artık kilitlenmiyor: 'Dikey oyna' ile devam edebilirsin, tabletlerde uyarı hiç çıkmıyor.",
+  "Instagram ve TikTok içinden açanlar için tarayıcıda açma ipucu eklendi.",
+  "iPhone'da yatay oynarken sol ve sağdaki düğmeler artık çentiğin altında kalmıyor."
  ],
  "gecmis": [
+  {
+   "v": "1.43",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Kışın kar yokken ağaçlar artık turuncu değil: yapraklı ağaçlar çıplak dallı, çamlar ve her dem yeşiller yeşil."
+   ]
+  },
   {
    "v": "1.42",
    "tarih": "2026-12-19",
