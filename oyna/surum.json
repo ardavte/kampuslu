@@ -1,13 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.38",
+ "v": "1.39",
  "tarih": "2026-12-19",
  "notlar": [
-  "Haftalık harçlığını ve aylık faturalarını Ajanda’nın Yaşam sekmesinden takip et.",
-  "KYK bursuna başvurabilir veya geri ödemeli kredi seçebilirsin. Kur kitabı artık 95 TL.",
-  "YTÜ Store’da yeni kıyafet ve aksesuarlar, üç kafede yeni lezzetler ve her gün farklı bir etkinlik seni bekliyor."
+  "41AT artık A Kapısı’na düz bir yoldan geliyor. Kampüs içindeki duraklar aynı yerde."
  ],
  "gecmis": [
+  {
+   "v": "1.38",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Haftalık harçlığını ve aylık faturalarını Ajanda’nın Yaşam sekmesinden takip et.",
+    "KYK bursuna başvurabilir veya geri ödemeli kredi seçebilirsin. Kur kitabı artık 95 TL.",
+    "YTÜ Store’da yeni kıyafet ve aksesuarlar, üç kafede yeni lezzetler ve her gün farklı bir etkinlik seni bekliyor."
+   ]
+  },
   {
    "v": "1.37",
    "tarih": "2026-12-19",

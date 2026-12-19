@@ -13,7 +13,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | Kod | İş | Durum | Kimde | Dokunduğu yerler |
 |---|---|---|---|---|
 | G1 | Hızlı düzeltmeler: il listesi, klavye, resim küçültme | ✅ bitti | Claude | prolog il listesi stili, keydown işleyicisi, gömülü PNG satırları |
-| G2 | Harita: 41AT girişi + Store ve Route 95'in A101 binasına taşınması | 🔵 çalışılıyor | Astra-1 | "kampüs girişi" bölümü, IETT rotası, "21: Store + Route 95" bölümü, kampüs verisi (bina 40 ve 72), kapılar · ekleme yeri: değiştirilen harita bölümlerinin içi |
+| G2 | Harita: 41AT girişi + Store ve Route 95'in A101 binasına taşınması | ✅ bitti | Astra-1 | "kampüs girişi" bölümü, IETT rotası, "21: Store + Route 95" bölümü, kampüs verisi (bina 40 ve 72), kapılar · ekleme yeri: değiştirilen harita bölümlerinin içi |
 | G3 | Bölümler, sıralama, hazırlık, İYS/SBS, kurlar | ✅ bitti | Claude | ders yoklama döngüsüne tek koşul (s.exam); geri kalanı yeni blokta sarmalayıcılarla · ekleme yeri: "// Erguvan • 16 × 32 hücreler" satırının hemen önü |
 | G4 | Ekonomi dengesi | ✅ bitti | Astra-2 | newDay içindeki +150₺ ve harçlık metni, beginCampusDay içindeki burs, fiyatlar, yeni dükkân · ekleme yeri: dosyanın en sonu (`</script>` satırının hemen önü) |
 | G5 | Lansman paketi: hata bildir, öğrenci kartı, yılbaşı ve rozet | ✅ bitti | Claude | duraklat menüsü, telefon Kart uygulaması, gece efektleri · ekleme yeri: G3 bloğunun hemen arkası |
@@ -40,16 +40,8 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 
 ## G2 — Harita: 41AT girişi + Store ve Route 95
 ### a) 41AT girişi
-- **Kod:** `// ===== kampüs girişi: 41AT'nin geldiği Yıldız Cd., göbek (havuzlu) ve yaya köprüsü =====` bölümü.
-- **Sorun:** Bu bölüm 41AT'nin kampüse girdiği yolu çizerken kampüsün içindeki sağlam yolun üstüne de çiziyor ve
-  onu bozuyor. Dışarıdaki yolun dokusu içerideki yollarla uyuşmuyor.
-- **İstenen:**
-  - Giriş yolu yalnızca kampüs dışında kalan hücrelere çizilsin (`T==0`). İçerideki yol ve kaldırım
-    hücrelerine (`T==10` asfalt, `T==11` kaldırım/patika) dokunmasın.
-  - Dışarı çıkan yol içerideki yollarla **aynı dokuda** olsun: aynı asfalt, kaldırım ve şerit çizgileri;
-    birleştiği yerde kesinti ya da dikiş görünmesin.
-  - Yerleşim uydu görüntüsündeki gibi: Yıldız Caddesi, havuzlu göbek (dönel kavşak), yaya köprüsü.
-    Uydu görüntüsü kullanıcıda; gerekirse isteyin.
+- 19 Aralık · Kullanıcı isteğiyle 41AT dış girişi düz yola çevrildi. Göbek, havuz ve üst geçit kaldırıldı. Dış yol ve otobüs aynı hattı izler. Kampüs içindeki duraklar ve zemin korunur.
+- Kod konumu `giris41` ve `kampüs girişi: 41AT düz yol`.
 - **Dikkat:** v1.29'daki "41AT için yayaların yol vermesi" mantığı korunmalı. Rota çizgisi (`IETT[0]`)
   değişirse duraklar, varış süreleri ve otobüs içi navigasyon denenmeli.
 
