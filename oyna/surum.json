@@ -1,13 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.42",
+ "v": "1.43",
  "tarih": "2026-12-19",
  "notlar": [
-  "FSM Yurdu’nun A–F bloklarında zemin ve yedi üst katı keşfet. Kat planından odana yürüyebilir, asansör veya merdivenle kat değiştirebilirsin.",
-  "Sosyal tesiste yemek ye, marketten alışveriş yap ve üst kattaki dersliklerde çalış.",
-  "Telefonda Kart bölümünden bloklara, turnikelere ve iki spor sahasına rota çiz."
+  "Kışın kar yokken ağaçlar artık turuncu değil: yapraklı ağaçlar çıplak dallı, çamlar ve her dem yeşiller yeşil."
  ],
  "gecmis": [
+  {
+   "v": "1.42",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "FSM Yurdu’nun A–F bloklarında zemin ve yedi üst katı keşfet. Kat planından odana yürüyebilir, asansör veya merdivenle kat değiştirebilirsin.",
+    "Sosyal tesiste yemek ye, marketten alışveriş yap ve üst kattaki dersliklerde çalış.",
+    "Telefonda Kart bölümünden bloklara, turnikelere ve iki spor sahasına rota çiz."
+   ]
+  },
   {
    "v": "1.41",
    "tarih": "2026-12-19",

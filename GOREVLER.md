@@ -24,7 +24,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G10 | Kafede yarı zamanlı iş | ✅ bitti | Astra-2 | kafe iç mekânları, ekonomi |
 | G11 | FSM yurdu iç mekânı (krokiye göre) | ✅ bitti | Astra-2 | bina iç mekânları |
 | G12 | Yurt odaları ve oda eşyaları | ⚪ lansman sonrası | – | yurt iç mekânları, ekonomi |
-| G13 | Karsız kış ağaçları | 🔵 çalışılıyor | Claude | ağaç çizimi |
+| G13 | Karsız kış ağaçları | ✅ bitti | Claude | ağaç çizimi |
 | G14 | Çevrim içi mod | ⚪ uzun vade | – | – |
 
 ---
