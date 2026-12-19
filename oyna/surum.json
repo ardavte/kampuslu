@@ -1,13 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.28",
+ "v": "1.29",
  "tarih": "2026-12-19",
  "notlar": [
-  "Binalarda dört cepheden giriş ve bitişik bloklar arasında geçiş",
-  "Renkli kapı işaretleri, iç mekân ışıkları ve kat planında çıkışlar",
-  "Ziyaretçi geçişi, daha güvenli köşe dönüşleri ve dokunarak rota"
+  "41AT, Yabancı Diller Okulu yolunda kaldırım kenarındaki bir yaya yüzünden takılı kalmıyor.",
+  "Araçların yolunu kapatan yayalar, boş bir yer bulunca kenara çekiliyor."
  ],
  "gecmis": [
+  {
+   "v": "1.28",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Binalarda dört cepheden giriş ve bitişik bloklar arasında geçiş",
+    "Renkli kapı işaretleri, iç mekân ışıkları ve kat planında çıkışlar",
+    "Ziyaretçi geçişi, daha güvenli köşe dönüşleri ve dokunarak rota"
+   ]
+  },
   {
    "v": "1.27",
    "tarih": "2026-12-19",
