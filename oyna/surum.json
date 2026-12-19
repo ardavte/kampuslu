@@ -1,14 +1,22 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.26",
+ "v": "1.27",
  "tarih": "2026-12-19",
  "notlar": [
-  "Üç kayıt yuvası ve yarım kalan giriş sahnelerine dönüş",
-  "Bölümüne göre rehber, ders soruları ve not takibi",
-  "Yeni arkadaşlar, kampüste buluşmalar ve her güne özel planlar",
-  "Öğrenci işleri, kulüp projeleri ve günlük ihtiyaçlar"
+  "Erguvan doku paketi · 8 yönlü öğrenciler, yeni saç ve kıyafet detayları",
+  "Mevsimlere göre değişen ağaçlar, kır çiçekleri ve uçuşan yapraklar"
  ],
  "gecmis": [
+  {
+   "v": "1.26",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Üç kayıt yuvası ve yarım kalan giriş sahnelerine dönüş",
+    "Bölümüne göre rehber, ders soruları ve not takibi",
+    "Yeni arkadaşlar, kampüste buluşmalar ve her güne özel planlar",
+    "Öğrenci işleri, kulüp projeleri ve günlük ihtiyaçlar"
+   ]
+  },
   {
    "v": "1.25",
    "tarih": "2026-12-19",
