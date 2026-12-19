@@ -1,13 +1,23 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.25",
+ "v": "1.26",
  "tarih": "2026-12-19",
  "notlar": [
-  "Prologda yeni sınav salonu: adaylar sıralarında oturuyor, yazıyor, saate bakıyor; gözetmen sıralar arasında dolaşıyor; son 15 dakika uyarısı",
-  "Uçakla gelince memleket havalimanından kalkış ve İstanbul Havalimanı ya da Sabiha Gökçen’de bagaj salonu, ardından doğrudan 41AT",
-  "Kampüs girişi: 41AT artık çimenden değil Yıldız Caddesi’nden geliyor; havuzlu göbek ve yaya köprüsü"
+  "Üç kayıt yuvası ve yarım kalan giriş sahnelerine dönüş",
+  "Bölümüne göre rehber, ders soruları ve not takibi",
+  "Yeni arkadaşlar, kampüste buluşmalar ve her güne özel planlar",
+  "Öğrenci işleri, kulüp projeleri ve günlük ihtiyaçlar"
  ],
  "gecmis": [
+  {
+   "v": "1.25",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Prologda yeni sınav salonu: adaylar sıralarında oturuyor, yazıyor, saate bakıyor; gözetmen sıralar arasında dolaşıyor; son 15 dakika uyarısı",
+    "Uçakla gelince memleket havalimanından kalkış ve İstanbul Havalimanı ya da Sabiha Gökçen’de bagaj salonu, ardından doğrudan 41AT",
+    "Kampüs girişi: 41AT artık çimenden değil Yıldız Caddesi’nden geliyor; havuzlu göbek ve yaya köprüsü"
+   ]
+  },
   {
    "v": "1.24",
    "tarih": "2026-12-19",
