@@ -27,6 +27,24 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G13 | Karsız kış ağaçları | ✅ bitti | Claude | ağaç çizimi |
 | G14 | Çevrim içi mod | ⚪ uzun vade | – | – |
 | G15 | Uyum: iPhone çentiği, dikey ekran, Instagram/TikTok içi tarayıcı | ✅ bitti | Claude | yatay uyarı ekranı, HUD kenar boşlukları · ekleme yeri: G13 bloğunun hemen arkası |
+| G16 | Kayıt kodu: kaydı kopyala/yükle, iPhone "ana ekrana ekle" rehberi, kalıcı depolama izni | ⚪ bekliyor | Claude | duraklat menüsü, başlık ekranı · ekleme yeri: G15 bloğunun hemen arkası |
+| G17 | Oyuncu sayacı: çerezsiz, kişisel veri toplamayan ölçüm + gizlilik notu | ⚪ bekliyor | Claude | `<head>`, Hakkında ekranı · ekleme yeri: G16 bloğunun arkası |
+| G18 | Kampüs Tahmini: herkese aynı günlük konum bulmacası, emojiyle paylaşım | ⚪ bekliyor | Claude | telefon uygulamaları, harita çizimi (yalnız okuma) · ekleme yeri: G17 bloğunun arkası |
+| G19 | Davet linki: arkadaşının oyununda oda arkadaşı olarak görün (sunucusuz) | ⚪ bekliyor | Astra-2 | açılış (`#d=` linki), FSM yurdu, karakter çizimi · ekleme yeri: dosyanın en sonu |
+| G20 | Influencer karakterleri ve "Beni bul" avı | ⚪ bekliyor | Astra-1 | TALK dizisi, diyalog portreleri, başarımlar · ekleme yeri: G8 bloğunun hemen arkası |
+| G21 | Odak modu: kütüphanede gerçek süreli ders çalışma | ⚪ bekliyor | Astra-2 | Merkez Kütüphane, Ajanda · ekleme yeri: dosyanın en sonu (G19'un arkası) |
+| G22 | Kurucu hikâyesi: LinkedIn, kampüs gazeteleri, basın | ⚪ lansman haftası | Kullanıcı | oyun dosyasına dokunmaz |
+| G23 | Bölüm Kupası: haftanın en çok oynayan bölümü (G17 verisiyle) | ⚪ lansman haftası | Claude | çoğunlukla sosyal medya |
+| G24 | Kampüs Efsaneleri: takipçilerin anlattığı efsaneler gizli görev olur | ⚪ Ocak | Claude | görev verisi · ekleme yeri: G18 bloğunun arkası |
+| G25 | Başlangıç ekranı canlı pencere: gerçek saat, gerçek hava, günün menüsü | ⚪ Ocak | Claude | başlık ekranı, GitHub Actions, `veri/` klasörü |
+| G26 | Kedi atlası: gerçek kampüs kedileri + mama bağışı hedefi | ⚪ Ocak | Claude | kedi verisi, başarımlar |
+| G27 | Gerçek kampüs sesleri: telefonla kayıt, mekâna göre ortam sesi | ⚪ Ocak | Claude | ses sistemi |
+| G28 | Hokka iş birliği: oyunda vardiya, gerçekte indirim kuponu | ⚪ Ocak | Kullanıcı | G10 kafe işi (kupon ekranı) |
+| G29 | Gerçek konumla yürüme: kampüsteyken "Sen buradasın" ve check-in rozetleri | ⚪ bahar dönemi | – | harita, başarımlar |
+| G30 | Teknopark yan hikâyesi: oyunda girişim kur | ⚪ bahar dönemi | – | hikâye, Ajanda |
+| G31 | Çıkartmalar ve gerçek Stant Haftası standı | ⚪ bahar dönemi | Kullanıcı | oyun dosyasına dokunmaz (oyundaki Stant Haftası'na tek stant) |
+| G32 | Tercih dönemi kampüs turu: lise öğrencileri için 3 dakikalık rehberli tur | ⚪ yaz | – | prolog, ayrı giriş sayfası |
+| G33 | Sıradaki kampüs: Yıldız (Beşiktaş), sonra diğer okullar | ⚪ uzun vade | – | yeni harita |
 
 ---
 
@@ -134,8 +152,54 @@ Oyun dosyasına dokunmaz.
 - **G13 Karsız kış ağaçları:** v1.27'deki mevsimlik ağaçlar bunu karşılıyorsa kapatılır.
 - **G14 Çevrim içi mod:** uzun vade; sunucu gerektirir.
 
+## G13 ve G15 (Claude) ✅
+- **G13** v1.43: karsız kışta yapraklı ağaçlar çıplak dallı, her dem yeşiller yeşil. `tree127` sarmalandı (G13 bloğu).
+- **G15** v1.44: dikey ekranda "Dikey oyna" seçeneği (tercih `kampuslu_dikey`), tabletlerde uyarı yok, Instagram/TikTok içi
+  tarayıcı ipucu, yatayda HUD düğmeleri iPhone çentiği kadar içeri (`env(safe-area-inset-*)`). Ana ekrandaki sürüm yazısı `SURUM.v`'den gelir.
+
+## G16–G21 — Lansmandan önce (19 Aralık'taki fikir listesinden)
+Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri ilerlemeyi gerçek takvime bağlamaz.
+- **G16 Kayıt kodu (Claude):** iPhone Safari, 7 gün Safari kullanımı boyunca girilmeyen sitenin depolamasını siler; ana ekrana
+  eklenen uygulama muaftır. Yapılacak: duraklat menüsünde "💾 Kayıt kodu" (sıkıştırılmış metin olarak kopyala / yapıştırıp yükle),
+  `navigator.storage.persist()` isteği, iPhone Safari'de ana ekrana eklenmemişse bir kez "Paylaş → Ana Ekrana Ekle" rehberi,
+  Android'de yükleme düğmesi. Kabul: kod başka tarayıcıda aynı kaydı açar; bozuk kod mevcut kaydı bozmaz.
+- **G17 Oyuncu sayacı (Claude):** çerezsiz bir sayaç (GoatCounter gibi). Olaylar: oyun açıldı, yeni oyun, seçilen bölüm,
+  1./7./30. gün, özellik kullanımı (ring, kafe işi, Eksik Kare). Kişisel veri yok; Hakkında ekranına kısa gizlilik notu.
+  Sayaç yüklenemezse oyun etkilenmez. Sayaç hesabını kullanıcı açar.
+- **G18 Kampüs Tahmini (Claude):** telefonda "Tahmin" uygulaması. Tarihten türeyen tohumla herkes aynı noktayı görür, sunucu yok.
+  Oyunun kendi çiziminden yakın çekim kare → mini haritada tahmin, 5 hak, her yanlışta uzaklaşma + mesafe/yön ipucu.
+  Sonuç metni `Kampüslü #N 🟥🟨🟩 3/5` + paylaş. Günde bir bulmaca, seri sayacı, yalnız kozmetik rozet. #1 = 1 Ocak 2027.
+- **G19 Davet linki (Astra-2):** "Arkadaşını kampüse çağır" → ad (16 karakter), görünüş, bölüm ve hazır mesajlardan biri
+  `kampuslu.com.tr/oyna/#d=…` içine kodlanır. Linki açanın dünyasında davet eden karakter belirir: FSM yurdundaysa oda arkadaşı,
+  değilse Ortabahçe'de bekler ve seçilen mesajı söyler. Serbest metin yok. En fazla 5 arkadaş, karşılıklı davet,
+  "Oda arkadaşı" rozeti, kayıt `LF.davet19`. G14 çevrim içi moda ilk adım.
+- **G20 Influencer karakterleri (Astra-1):** videosu çekilen her influencer gerçekte takıldığı yere karakter olarak konur ve
+  4 ifadeli portresiyle konuşur. Özge YDYO'da günün İngilizce kelimesini sorar (G3 soru bankası). Bulana rozet,
+  başarımlarda "Influencer avcısı". Her yeni videoyla bir karakter eklenir. Portreleri Claude, izin gelince
+  `belgeler/portreler/` altına WebP olarak koyar. Ön koşul: influencer'ların oyunda yer alma izni.
+- **G21 Odak modu (Astra-2, G19'dan sonra):** Merkez Kütüphane'de ya da Ajanda'dan 25/50 dk seçilir, karakter masaya oturur,
+  sade sahne + sayaç. Sayfadan çıkılırsa "Selin Hanım seni uyardı" ve seri bozulur. Bitince küçük ödül (G4 ekonomisini
+  bozmayacak kadar). Yetişmezse Ocak'taki final haftasından önce çıkar.
+
+## G22–G33 — Lansmandan sonra (takvim sırasıyla)
+- **Lansman haftası:** G22 kurucu hikâyesi (LinkedIn'de mezunlara, sponsorlara ve yatırımcılara ulaşır; metinleri Claude hazırlar) ·
+  G23 Bölüm Kupası (G17'deki bölüm verisiyle haftalık paylaşım).
+- **Ocak:** G24 Kampüs Efsaneleri (Instagram hikâye sorusuyla toplanır, katkı verenin adı görevde yazar) · G25 başlangıç ekranı
+  canlı pencere (GitHub Actions saatlik `veri/hava.json`, YTÜ menüyü yayımlıyorsa `veri/menu.json`; oyun içi takvime dokunmaz) ·
+  G26 kedi atlası (takipçilerden fotoğraf + ad; ör. 1000 oyuncu = 10 kg mama) · G27 gerçek sesler (5 sn döngüler) ·
+  G28 Hokka iş birliği (vardiyayı bitirene tarihe göre her gün değişen kupon kodu).
+- **Bahar dönemi:** G29 gerçek konum (3 sabit noktayla GPS → harita; konum telefondan çıkmaz) · G30 Teknopark yan hikâyesi ·
+  G31 çıkartmalar ve bir kulüple ortak gerçek stant.
+- **Yaz:** G32 tercih dönemi kampüs turu (Temmuz–Ağustos, YKS adayları için; YÖK verisi zaten oyunda).
+- **Uzun vade:** G33 sıradaki kampüs. Oluşturma ekranında zaten "🔒 Yıldız (Beşiktaş) · yakında" yazıyor; sonra diğer okullar,
+  talep hedefiyle ("1000 takipçi olursa").
+
 ## Kullanıcıdan beklenenler
 - G12: oda videoları.
 - Doku paketleri (kardeş): A101 doğu cephesi vitrinleri (G2), yılbaşı süsleri ve havai fişek (G5).
+- G17: ücretsiz sayaç hesabı ve gizlilik notunun onayı.
+- G20: influencer'ların oyunda karakter olarak yer alma izni.
+- G22, G28, G31: LinkedIn yazısı, Hokka görüşmesi, çıkartma baskısı (metinleri Claude hazırlar).
+- G24, G26, G27: Instagram'dan efsane ve kedi fotoğrafı toplama, kampüste ses kayıtları.
 
 ## Devir notları
