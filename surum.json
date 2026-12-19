@@ -1,12 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.29",
+ "v": "1.30",
  "tarih": "2026-12-19",
  "notlar": [
-  "41AT, Yabancı Diller Okulu yolunda kaldırım kenarındaki bir yaya yüzünden takılı kalmıyor.",
-  "Araçların yolunu kapatan yayalar, boş bir yer bulunca kenara çekiliyor."
+  "Memleketini seçtiğin il listesi artık telefonda ekrana tam sığıyor",
+  "Oyun ilk açılışta yaklaşık 1,4 MB daha az indiriyor; görüntüde hiçbir değişiklik yok",
+  "Klavyeyle oynarken bazı tuşların yok sayılması düzeltildi"
  ],
  "gecmis": [
+  {
+   "v": "1.29",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "41AT, Yabancı Diller Okulu yolunda kaldırım kenarındaki bir yaya yüzünden takılı kalmıyor.",
+    "Araçların yolunu kapatan yayalar, boş bir yer bulunca kenara çekiliyor."
+   ]
+  },
   {
    "v": "1.28",
    "tarih": "2026-12-19",
