@@ -1,11 +1,18 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.51",
- "tarih": "2026-12-19",
+ "v": "1.52",
+ "tarih": "2026-12-20",
  "notlar": [
-  "🏆 Kampüs Ligi hazırlanıyor: telefondaki Lig uygulamasında haftalık puanını ve kümeni (Bronz → Elmas) görebilirsin; sıralamalar 1 Ocak'ta açılıyor."
+  "👋 Selinay da kampüste! Ekonomi okuyan Selinay'ı bul, bütçe ipuçlarını dinle."
  ],
  "gecmis": [
+  {
+   "v": "1.51",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "🏆 Kampüs Ligi hazırlanıyor: telefondaki Lig uygulamasında haftalık puanını ve kümeni (Bronz → Elmas) görebilirsin; sıralamalar 1 Ocak'ta açılıyor."
+   ]
+  },
   {
    "v": "1.50",
    "tarih": "2026-12-19",
