@@ -1,15 +1,26 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.21",
+ "v": "1.22",
  "tarih": "2026-12-19",
  "notlar": [
-  "Prologda 81 ilin hepsi var",
-  "Profilde cinsiyet: Erkek / Kız / Belirtmek istemiyorum",
-  "Yurt tercihi kalktı: KYK başvurusu yapılıyor, yurdu KYK belirliyor; Eylül başında ayrı “KYK yurt sonuçları” sahnesi (çıkmazsa özel yurt ya da ev)",
-  "Memleketten İstanbul’a otobüs mü uçak mı: otobüs ucuz ama ilk güne yorgun başlarsın, uçak rahat ama harçlığın azalır",
-  "Sınav sonucunda sadece TYT ve AYT netleri görünüyor"
+  "Diyaloglarda konuşanın portresi: Annen, Baban, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca ve diğerleri; konuşurken ağız oynuyor, göz kırpıyor",
+  "Bisiklet 8 yönlü, pedal çeviriyor ve senin görünüşünle sürülüyor",
+  "Kampüs kedileri yeni çizimlerle: oturan ve uyuyan kediler",
+  "Fakülte, yurt ve kütüphane kapılarında park etmiş bisikletler ve scooterlar",
+  "Kemal Abi artık ring şoförü kıyafetiyle"
  ],
  "gecmis": [
+  {
+   "v": "1.21",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Prologda 81 ilin hepsi var",
+    "Profilde cinsiyet: Erkek / Kız / Belirtmek istemiyorum",
+    "Yurt tercihi kalktı: KYK başvurusu yapılıyor, yurdu KYK belirliyor; Eylül başında ayrı “KYK yurt sonuçları” sahnesi (çıkmazsa özel yurt ya da ev)",
+    "Memleketten İstanbul’a otobüs mü uçak mı: otobüs ucuz ama ilk güne yorgun başlarsın, uçak rahat ama harçlığın azalır",
+    "Sınav sonucunda sadece TYT ve AYT netleri görünüyor"
+   ]
+  },
   {
    "v": "1.20",
    "tarih": "2026-12-19",
