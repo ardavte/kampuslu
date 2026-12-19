@@ -28,7 +28,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G14 | Çevrim içi mod | ⚪ uzun vade | – | – |
 | G15 | Uyum: iPhone çentiği, dikey ekran, Instagram/TikTok içi tarayıcı | ✅ bitti | Claude | yatay uyarı ekranı, HUD kenar boşlukları · ekleme yeri: G13 bloğunun hemen arkası |
 | G16 | Kayıt kodu: kaydı kopyala/yükle, iPhone "ana ekrana ekle" rehberi, kalıcı depolama izni | 🔵 çalışılıyor | Claude | duraklat menüsü, başlık ekranı · ekleme yeri: G15 bloğunun hemen arkası |
-| G17 | Oyuncu sayacı: çerezsiz, kişisel veri toplamayan ölçüm + gizlilik notu | ⚪ bekliyor | Claude | `<head>`, Hakkında ekranı · ekleme yeri: G16 bloğunun arkası |
+| G17 | Oyuncu sayacı: çerezsiz, kişisel veri toplamayan ölçüm + gizlilik notu | 🔵 çalışılıyor | Claude | `<head>`, Hakkında ekranı · ekleme yeri: G16 bloğunun arkası |
 | G18 | Kampüs Tahmini: herkese aynı günlük konum bulmacası, emojiyle paylaşım | ⚪ bekliyor | Claude | telefon uygulamaları, harita çizimi (yalnız okuma) · ekleme yeri: G17 bloğunun arkası |
 | G19 | Davet linki: arkadaşının oyununda oda arkadaşı olarak görün (sunucusuz) | ⚪ bekliyor | Astra-2 | açılış (`#d=` linki), FSM yurdu, karakter çizimi · ekleme yeri: dosyanın en sonu |
 | G20 | Influencer karakterleri ve "Beni bul" avı | ⚪ bekliyor | Astra-1 | TALK dizisi, diyalog portreleri, başarımlar · ekleme yeri: G8 bloğunun hemen arkası |
