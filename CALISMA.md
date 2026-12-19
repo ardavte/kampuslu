@@ -1,25 +1,60 @@
 # Ortak çalışma düzeni (Claude + Astra ekibi)
 
-Oyunun **tek kaynağı** `oyna/index.html`, sürüm bilgisinin tek kaynağı `oyna/surum.json`.
-Başka kopya yok; kimse eski bir dosyadan derleyip bunların üstüne yazmaz.
+Oyunun **tek kaynağı** `oyna/index.html`. Başka kopya yok; kimse eski bir dosyadan derleyip bunun üstüne yazmaz.
 
-## Her işe başlamadan
-1. `git pull --rebase origin main` (ya da `python3 araclar/yayinla.py kontrol`)
-2. `oyna/surum.json` içindeki sürüm, depodakiyle aynı olmalı. Değilse önce çekin.
+- **Yapılacak her iş, kimde olduğu ve ayrıntıları:** [GOREVLER.md](GOREVLER.md) (görev panosu)
+- **Ayrıntılı şartnameler ve veriler:** `belgeler/`
+- **Yayın ve pano aracı:** `python3 araclar/yayinla.py` (komut listesi: `python3 araclar/yayinla.py yardim`)
 
-## Yeni sürüm yayınlarken
-1. `oyna/index.html` üzerinde değişikliği yapın.
-2. `oyna/surum.json`: eski `v`, `tarih`, `notlar` üçlüsünü `gecmis` listesinin **başına** taşıyın;
-   `v` değerini bir artırın (1.28 → 1.29), yeni `notlar` yazın (oyuncunun anlayacağı dille, 2–4 madde).
-3. `python3 araclar/yayinla.py "Kısa özet"`
-   Araç: son değişiklikleri çeker, oyun içi sürümü + ana sayfa `surum.json` + `sw.js` önbellek adını eşitler,
-   commit atar ve gönderir. Depoda daha yeni sürüm varsa yayınlamayı reddeder.
+## İki ekip aynı anda çalışabilir
+Oyun tek dosya ama 10.000+ satır. Git, farklı satırlara yapılan değişiklikleri kendiliğinden birleştirir.
+Bunun bozulmaması için:
 
-Sürüm artırmadan küçük düzeltme de gönderilebilir; commit mesajı "vX.YY düzeltme – …" olur.
+1. **İşe başlamadan görevi üstlenin:** `python3 araclar/yayinla.py al G2 Astra`
+   Panoda 🔵 olur; diğer ekip aynı işe başlamaz. Panoda 🔵 olan bir göreve başlamayın.
+2. **Sadece kendi görevinizin "dokunduğu yerler"ine dokunun.** Başka bir bölgeyi değiştirmeniz gerekirse
+   GOREVLER.md'deki görev açıklamasına not düşün.
+3. **Dosyanın tamamını yeniden biçimlendirmeyin:** girinti, tırnak tipi, satır sonu (LF) değişmesin; kodu
+   küçültmeyin/güzelleştirmeyin; gömülü resimleri yeniden kodlamayın. Bunlar binlerce satırı değiştirir ve
+   diğer ekibin işiyle birleştirmeyi imkânsız hâle getirir.
+4. **Küçük ve sık yayınlayın.** Biten her alt işi gönderin; değişikliği saatlerce bekletmeyin.
+5. **Sürüm dosyalarını elle değiştirmeyin** (`oyna/surum.json`, `surum.json`, `oyna/sw.js`, index.html içindeki
+   `SURUM`). Sürüm numarasını yayın anında araç verir.
+6. Depo klasörüne geçici dosya (ekran görüntüsü, test çıktısı) bırakmayın; araç her şeyi gönderir.
+
+## Yayınlamak
+- **Yeni sürüm** (oyuncuya "Neler yeni" notu gösterilir):
+  `python3 araclar/yayinla.py yeni "Oyuncuya not 1" "Not 2" --bitti G2 --kim Astra`
+  Araç sırasıyla: son hâli çeker → sizin değişikliklerinizi üstüne uygular → numarayı verir (o an depodaki
+  sürüm + 1) → oyun içi sürüm, ana sayfa `surum.json` ve önbellek adını eşitler → JavaScript sözdizimini
+  denetler → gönderir → `--bitti` verilen görevi panoda ✅ yapar.
+  Siz hazırlarken diğer ekip de yayınladıysa araç kendiliğinden yeniden birleştirir ve bir sonraki numarayı alır.
+- **Sürüm artırmadan küçük düzeltme:** `python3 araclar/yayinla.py duzeltme "açıklama"`
+- **Durum:** `python3 araclar/yayinla.py kontrol` (sürümler, açık görevler, yarım işler)
+
+Notlar oyuncunun anlayacağı dille, Türkçe, 2–4 madde. Plan adı ("G2") değil, oyuncunun göreceği değişiklik yazılır.
+
+## Çakışma olursa
+Araç **ÇAKIŞMA** derse iki ekip aynı satırlara dokunmuştur. Dosyadaki `<<<<<<<`, `=======`, `>>>>>>>`
+işaretli yerlerde iki tarafın değişikliğini de koruyacak şekilde birleştirin, işaretleri silin,
+`git reset -q && git stash drop` yapın ve komutu tekrar çalıştırın. İşaret kalmışsa ya da JavaScript
+sözdizimi bozuksa araç yayınlamaz.
+
+## Yarım işi devretmek (bayrak yarışı)
+Bir ekip görevi bitiremeden durmak zorundaysa işi yarım hâliyle canlı oyuna göndermez, devreder:
+- **Devreden:** `python3 araclar/yayinla.py devret G3 Claude "Yapılan: … Kalan: … Dokunulan yerler: … Nasıl test edilir: …"`
+  Yarım iş `devir/G3` dalına konur, panoda 🟡 olur, not "Devir notları" bölümüne yazılır.
+- **Devralan:** `python3 araclar/yayinla.py devral G3 Astra`
+  Yarım iş çalışma kopyanıza gelir, devir notu ekrana yazılır. Bitirince `yeni … --bitti G3`.
+Devir notu, işi hiç görmemiş birinin kaldığı yerden devam edebileceği kadar açık olmalı.
+
+## Her yayından sonra
+Oyunu açıp kısa bir deneme yapın: prolog + kampüse iniş + değiştirdiğiniz yer. İki ekibin değişiklikleri
+ilk kez yan yana çalışıyor olabilir.
 
 ## Kurallar
-- Aynı sürüm numarası iki kez kullanılmaz. Önce çeken, bir sonraki numarayı alır.
-- Commit mesajı: `Kampüslü: Davutpaşa v1.29 – kısa özet`
-- Büyük ve riskli değişiklikten önce (harita, kayıt sistemi, prolog) diğer tarafa haber verin.
-- Kayıt (save) biçimi değişirse eski kayıtları bozmayacak şekilde geçiş kodu ekleyin.
-- YTÜ adı/logosu için: oyunda "resmî bağı yoktur" notu kalır.
+- Kayıt (save) biçimi değişirse eski kayıtları bozmayacak varsayılanlar / geçiş kodu ekleyin.
+- Oyunda "Yıldız Teknik Üniversitesi ile resmî bağı yoktur" notu kalır.
+- Yeni resimler WebP olarak gömülür. PNG eklendiyse: `python3 araclar/resimleri_kucult.py`
+- Oyun içi zaman oyuncunun kendi hızında ilerler; ilerleme gerçek takvime yayılmaz.
+- **30 Aralık akşamından sonra kod dondurma:** 31 Aralık'ta yalnızca kritik hata düzeltmesi.

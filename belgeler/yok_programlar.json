@@ -1,0 +1,566 @@
+{
+ "kaynak": "YÖK Atlas 2026, YTÜ İstanbul devlet örgün; 63 kayıttan KKTC uyruklu 7 kontenjan hariç",
+ "not": "dil: İNG=İngilizce, %30=İngilizce %30, TR=Türkçe, FR=Fransızca; TR? = YÖK Türkçe gösteriyor, hazırlık durumu kullanıcıya soruldu",
+ "programlar": [
+  {
+   "kod": "110190096",
+   "ad": "İletişim ve Tasarımı",
+   "fak": "Sanat ve Tasarım Fakültesi",
+   "tur": "SÖZ",
+   "dil": "TR",
+   "kont": 20,
+   "sira": 2162,
+   "puan": 443.0243
+  },
+  {
+   "kod": "110110507",
+   "ad": "İktisat (İngilizce)",
+   "fak": "İktisadi ve İdari Bilimler Fakültesi",
+   "tur": "EA",
+   "dil": "İNG",
+   "kont": 60,
+   "sira": 3384,
+   "puan": 462.36925
+  },
+  {
+   "kod": "110190084",
+   "ad": "İşletme (İngilizce)",
+   "fak": "İktisadi ve İdari Bilimler Fakültesi",
+   "tur": "EA",
+   "dil": "İNG",
+   "kont": 50,
+   "sira": 3690,
+   "puan": 460.10478
+  },
+  {
+   "kod": "110110367",
+   "ad": "Okul Öncesi Öğretmenliği",
+   "fak": "Eğitim Fakültesi",
+   "tur": "SÖZ",
+   "dil": "TR",
+   "kont": 24,
+   "sira": 4110,
+   "puan": 429.69238
+  },
+  {
+   "kod": "110110022",
+   "ad": "İngilizce Öğretmenliği",
+   "fak": "Eğitim Fakültesi",
+   "tur": "DİL",
+   "dil": "TR?",
+   "kont": 36,
+   "sira": 4612,
+   "puan": 467.29723
+  },
+  {
+   "kod": "110190095",
+   "ad": "Fransızca Mütercim ve Tercümanlık",
+   "fak": "Fen-Edebiyat Fakültesi",
+   "tur": "DİL",
+   "dil": "FR",
+   "kont": 40,
+   "sira": 5756,
+   "puan": 459.65335
+  },
+  {
+   "kod": "110110137",
+   "ad": "İşletme",
+   "fak": "İktisadi ve İdari Bilimler Fakültesi",
+   "tur": "EA",
+   "dil": "%30",
+   "kont": 70,
+   "sira": 6520,
+   "puan": 444.47696
+  },
+  {
+   "kod": "110190119",
+   "ad": "İktisat",
+   "fak": "İktisadi ve İdari Bilimler Fakültesi",
+   "tur": "EA",
+   "dil": "TR",
+   "kont": 60,
+   "sira": 10469,
+   "puan": 433.56057
+  },
+  {
+   "kod": "110110394",
+   "ad": "Türkçe Öğretmenliği",
+   "fak": "Eğitim Fakültesi",
+   "tur": "SÖZ",
+   "dil": "TR",
+   "kont": 40,
+   "sira": 11369,
+   "puan": 407.40015
+  },
+  {
+   "kod": "110110119",
+   "ad": "Türk Dili ve Edebiyatı",
+   "fak": "Fen-Edebiyat Fakültesi",
+   "tur": "SÖZ",
+   "dil": "TR",
+   "kont": 30,
+   "sira": 11642,
+   "puan": 406.871
+  },
+  {
+   "kod": "110110349",
+   "ad": "Matematik Mühendisliği (İngilizce)",
+   "fak": "Kimya-Metalurji Fakültesi",
+   "tur": "SAY",
+   "dil": "İNG",
+   "kont": 75,
+   "sira": 13670,
+   "puan": 508.7771
+  },
+  {
+   "kod": "110110597",
+   "ad": "Fotoğraf ve Video",
+   "fak": "Sanat ve Tasarım Fakültesi",
+   "tur": "SÖZ",
+   "dil": "TR",
+   "kont": 20,
+   "sira": 13814,
+   "puan": 402.68403
+  },
+  {
+   "kod": "110110031",
+   "ad": "Bilgisayar Mühendisliği",
+   "fak": "Elektrik-Elektronik Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 100,
+   "sira": 14954,
+   "puan": 506.82082
+  },
+  {
+   "kod": "110110464",
+   "ad": "Endüstri Mühendisliği (İngilizce)",
+   "fak": "Makine Fakültesi",
+   "tur": "SAY",
+   "dil": "İNG",
+   "kont": 55,
+   "sira": 15016,
+   "puan": 506.73464
+  },
+  {
+   "kod": "110190133",
+   "ad": "Yapay Zekâ ve Veri Mühendisliği (İngilizce)",
+   "fak": "Elektrik-Elektronik Fakültesi",
+   "tur": "SAY",
+   "dil": "İNG",
+   "kont": 35,
+   "sira": 15129,
+   "puan": 506.59058
+  },
+  {
+   "kod": "110110058",
+   "ad": "Elektronik ve Haberleşme Mühendisliği",
+   "fak": "Elektrik-Elektronik Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 100,
+   "sira": 15911,
+   "puan": 505.41551
+  },
+  {
+   "kod": "110110207",
+   "ad": "Matematik Mühendisliği",
+   "fak": "Kimya-Metalurji Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 70,
+   "sira": 15944,
+   "puan": 505.37309
+  },
+  {
+   "kod": "110110225",
+   "ad": "Endüstri Mühendisliği",
+   "fak": "Makine Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 60,
+   "sira": 17327,
+   "puan": 503.25614
+  },
+  {
+   "kod": "110110428",
+   "ad": "Kontrol ve Otomasyon Mühendisliği (İngilizce)",
+   "fak": "Elektrik-Elektronik Fakültesi",
+   "tur": "SAY",
+   "dil": "İNG",
+   "kont": 55,
+   "sira": 18650,
+   "puan": 501.39063
+  },
+  {
+   "kod": "110110304",
+   "ad": "Kontrol ve Otomasyon Mühendisliği",
+   "fak": "Elektrik-Elektronik Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 60,
+   "sira": 20390,
+   "puan": 499.01649
+  },
+  {
+   "kod": "110110243",
+   "ad": "Makine Mühendisliği",
+   "fak": "Makine Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 125,
+   "sira": 21066,
+   "puan": 498.06355
+  },
+  {
+   "kod": "110110473",
+   "ad": "Mekatronik Mühendisliği (İngilizce)",
+   "fak": "Makine Fakültesi",
+   "tur": "SAY",
+   "dil": "İNG",
+   "kont": 55,
+   "sira": 23006,
+   "puan": 495.56501
+  },
+  {
+   "kod": "110110385",
+   "ad": "Sosyal Bilgiler Öğretmenliği",
+   "fak": "Eğitim Fakültesi",
+   "tur": "SÖZ",
+   "dil": "TR",
+   "kont": 24,
+   "sira": 23524,
+   "puan": 389.11751
+  },
+  {
+   "kod": "110110049",
+   "ad": "Elektrik Mühendisliği",
+   "fak": "Elektrik-Elektronik Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 100,
+   "sira": 25095,
+   "puan": 492.87269
+  },
+  {
+   "kod": "110110491",
+   "ad": "Kimya Mühendisliği (İngilizce)",
+   "fak": "Kimya-Metalurji Fakültesi",
+   "tur": "SAY",
+   "dil": "İNG",
+   "kont": 50,
+   "sira": 25560,
+   "puan": 492.30591
+  },
+  {
+   "kod": "110190094",
+   "ad": "Sanat ve Kültür Yönetimi",
+   "fak": "Sanat ve Tasarım Fakültesi",
+   "tur": "SÖZ",
+   "dil": "TR",
+   "kont": 45,
+   "sira": 26294,
+   "puan": 386.03713
+  },
+  {
+   "kod": "110110279",
+   "ad": "Mekatronik Mühendisliği",
+   "fak": "Makine Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 65,
+   "sira": 26401,
+   "puan": 491.25636
+  },
+  {
+   "kod": "110110146",
+   "ad": "Siyaset Bilimi ve Uluslararası İlişkiler",
+   "fak": "İktisadi ve İdari Bilimler Fakültesi",
+   "tur": "EA",
+   "dil": "%30",
+   "kont": 60,
+   "sira": 29422,
+   "puan": 410.24728
+  },
+  {
+   "kod": "110110191",
+   "ad": "Kimya Mühendisliği",
+   "fak": "Kimya-Metalurji Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 50,
+   "sira": 30169,
+   "puan": 486.76411
+  },
+  {
+   "kod": "110110234",
+   "ad": "Gemi İnşaatı ve Gemi Makineleri Mühendisliği",
+   "fak": "Gemi İnşaatı ve Denizcilik Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 85,
+   "sira": 31107,
+   "puan": 485.6264
+  },
+  {
+   "kod": "110110455",
+   "ad": "Metalurji ve Malzeme Mühendisliği (İngilizce)",
+   "fak": "Kimya-Metalurji Fakültesi",
+   "tur": "SAY",
+   "dil": "İNG",
+   "kont": 55,
+   "sira": 31809,
+   "puan": 484.77478
+  },
+  {
+   "kod": "110110216",
+   "ad": "Metalurji ve Malzeme Mühendisliği",
+   "fak": "Kimya-Metalurji Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 60,
+   "sira": 33897,
+   "puan": 482.30898
+  },
+  {
+   "kod": "110110076",
+   "ad": "İstatistik",
+   "fak": "Fen-Edebiyat Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 40,
+   "sira": 37105,
+   "puan": 478.72026
+  },
+  {
+   "kod": "110110376",
+   "ad": "Sınıf Öğretmenliği",
+   "fak": "Eğitim Fakültesi",
+   "tur": "EA",
+   "dil": "TR",
+   "kont": 30,
+   "sira": 37753,
+   "puan": 403.64771
+  },
+  {
+   "kod": "110110313",
+   "ad": "Rehberlik ve Psikolojik Danışmanlık",
+   "fak": "Eğitim Fakültesi",
+   "tur": "EA",
+   "dil": "TR",
+   "kont": 30,
+   "sira": 40899,
+   "puan": 401.42537
+  },
+  {
+   "kod": "110110288",
+   "ad": "Gemi Makineleri İşletme Mühendisliği",
+   "fak": "Gemi İnşaatı ve Denizcilik Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 75,
+   "sira": 44144,
+   "puan": 470.87042
+  },
+  {
+   "kod": "110110437",
+   "ad": "İnşaat Mühendisliği (İngilizce)",
+   "fak": "İnşaat Fakültesi",
+   "tur": "SAY",
+   "dil": "İNG",
+   "kont": 40,
+   "sira": 48538,
+   "puan": 466.05565
+  },
+  {
+   "kod": "110110331",
+   "ad": "Biyomühendislik (İngilizce)",
+   "fak": "Kimya-Metalurji Fakültesi",
+   "tur": "SAY",
+   "dil": "İNG",
+   "kont": 70,
+   "sira": 49408,
+   "puan": 465.09191
+  },
+  {
+   "kod": "110110182",
+   "ad": "Biyomühendislik",
+   "fak": "Kimya-Metalurji Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 40,
+   "sira": 53578,
+   "puan": 460.70913
+  },
+  {
+   "kod": "110190089",
+   "ad": "Biyomedikal Mühendisliği (İngilizce)",
+   "fak": "Elektrik-Elektronik Fakültesi",
+   "tur": "SAY",
+   "dil": "İNG",
+   "kont": 50,
+   "sira": 54898,
+   "puan": 459.25728
+  },
+  {
+   "kod": "110110094",
+   "ad": "Matematik",
+   "fak": "Fen-Edebiyat Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 60,
+   "sira": 56760,
+   "puan": 457.2848
+  },
+  {
+   "kod": "110110482",
+   "ad": "Mimarlık (İngilizce)",
+   "fak": "Mimarlık Fakültesi",
+   "tur": "SAY",
+   "dil": "İNG",
+   "kont": 60,
+   "sira": 57974,
+   "puan": 455.9645
+  },
+  {
+   "kod": "110110164",
+   "ad": "İnşaat Mühendisliği",
+   "fak": "İnşaat Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 80,
+   "sira": 60254,
+   "puan": 453.62451
+  },
+  {
+   "kod": "110110401",
+   "ad": "Gıda Mühendisliği",
+   "fak": "Kimya-Metalurji Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 30,
+   "sira": 60816,
+   "puan": 453.04732
+  },
+  {
+   "kod": "110110419",
+   "ad": "Moleküler Biyoloji ve Genetik",
+   "fak": "Fen-Edebiyat Fakültesi",
+   "tur": "SAY",
+   "dil": "TR",
+   "kont": 60,
+   "sira": 61176,
+   "puan": 452.65383
+  },
+  {
+   "kod": "110110446",
+   "ad": "Kimya (İngilizce)",
+   "fak": "Fen-Edebiyat Fakültesi",
+   "tur": "SAY",
+   "dil": "İNG",
+   "kont": 40,
+   "sira": 62040,
+   "puan": 451.77735
+  },
+  {
+   "kod": "110110252",
+   "ad": "Mimarlık",
+   "fak": "Mimarlık Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 70,
+   "sira": 65201,
+   "puan": 448.45161
+  },
+  {
+   "kod": "110110085",
+   "ad": "Kimya",
+   "fak": "Fen-Edebiyat Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 60,
+   "sira": 71180,
+   "puan": 442.22345
+  },
+  {
+   "kod": "110110155",
+   "ad": "Çevre Mühendisliği",
+   "fak": "İnşaat Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 50,
+   "sira": 74029,
+   "puan": 439.32551
+  },
+  {
+   "kod": "110110067",
+   "ad": "Fizik",
+   "fak": "Fen-Edebiyat Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 50,
+   "sira": 82551,
+   "puan": 430.94035
+  },
+  {
+   "kod": "110110297",
+   "ad": "Harita Mühendisliği",
+   "fak": "İnşaat Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 70,
+   "sira": 83829,
+   "puan": 429.70844
+  },
+  {
+   "kod": "110110322",
+   "ad": "İlköğretim Matematik Öğretmenliği",
+   "fak": "Eğitim Fakültesi",
+   "tur": "SAY",
+   "dil": "TR",
+   "kont": 30,
+   "sira": 100172,
+   "puan": 414.44675
+  },
+  {
+   "kod": "110110261",
+   "ad": "Şehir ve Bölge Planlama",
+   "fak": "Mimarlık Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 40,
+   "sira": 121062,
+   "puan": 396.71022
+  },
+  {
+   "kod": "110110013",
+   "ad": "Bilgisayar ve Öğretim Teknolojileri Öğretmenliği",
+   "fak": "Eğitim Fakültesi",
+   "tur": "SAY",
+   "dil": "%30",
+   "kont": 30,
+   "sira": 130439,
+   "puan": 389.26822
+  },
+  {
+   "kod": "110110358",
+   "ad": "Fen Bilgisi Öğretmenliği",
+   "fak": "Eğitim Fakültesi",
+   "tur": "SAY",
+   "dil": "TR",
+   "kont": 18,
+   "sira": 154928,
+   "puan": 371.82116
+  },
+  {
+   "kod": "110190088",
+   "ad": "Kültür Varlıklarını Koruma ve Onarım",
+   "fak": "Mimarlık Fakültesi",
+   "tur": "EA",
+   "dil": "TR",
+   "kont": 45,
+   "sira": 200551,
+   "puan": 333.93491
+  }
+ ]
+}

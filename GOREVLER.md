@@ -1,0 +1,124 @@
+# Görev panosu — Kampüslü: Davutpaşa
+
+Lansman: **1 Ocak 2027 00:00** (Türkiye saati) · Kod dondurma: **30 Aralık akşamı**
+Çalışma kuralları ve komutlar: [CALISMA.md](CALISMA.md) · Şartnameler ve veriler: `belgeler/`
+
+Durum: ⚪ bekliyor · 🔵 çalışılıyor · 🟡 yarım (devir dalında) · ✅ bitti
+Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sıra önemlidir: üstten alta doğru gidin.
+
+| Kod | İş | Durum | Kimde | Dokunduğu yerler |
+|---|---|---|---|---|
+| G1 | Hızlı düzeltmeler: il listesi, klavye, resim küçültme | 🔵 çalışılıyor | Claude | prolog il listesi stili, keydown işleyicisi, gömülü PNG satırları |
+| G2 | Harita: 41AT girişi + Store ve Route 95'in A101 binasına taşınması | ⚪ bekliyor | Astra (önerilen) | "kampüs girişi" bölümü, IETT rotası, "21: Store + Route 95" bölümü, kampüs verisi (bina 40 ve 72), kapılar |
+| G3 | Bölümler, sıralama, hazırlık, İYS/SBS, kurlar | ⚪ bekliyor | – | prolog bölüm seçimi ve sonuç ekranı, FAKS/BOLUM, dönem/hikâye akışı, ders ve ajanda, telefon bildirimleri |
+| G4 | Ekonomi dengesi | ⚪ bekliyor | – | newDay, harçlık ve burs mesajları, fiyatlar, yeni dükkân |
+| G5 | Lansman paketi: hata bildir, öğrenci kartı, yılbaşı ve rozet | ⚪ bekliyor | – | ayarlar/duraklat menüsü, telefon, kamera düğmesi, gece efektleri |
+| G6 | Tanıtım içerikleri: geri sayım gönderileri, oynanış videosu | ⚪ bekliyor | Claude | oyun dosyasına dokunmaz |
+| G7 | Son kontrol ve kod dondurma (29–30 Aralık) | ⚪ bekliyor | – | sadece hata düzeltmeleri |
+| G8 | Hikâye omurgası: hazırlık → 1–4. sınıf → mezuniyet | ⚪ lansman sonrası | – | dönem/hikâye akışı |
+| G9 | Takvim olayları: bahar şenliği, final haftası, kar tatili, kayıt yenileme | ⚪ lansman sonrası | – | takvim ve olaylar |
+| G10 | Kafede yarı zamanlı iş | ⚪ lansman sonrası | – | kafe iç mekânları, ekonomi |
+| G11 | FSM yurdu iç mekânı (krokiye göre) | ⚪ lansman sonrası | – | bina iç mekânları |
+| G12 | Yurt odaları ve oda eşyaları | ⚪ lansman sonrası | – | yurt iç mekânları, ekonomi |
+| G13 | Karsız kış ağaçları | ⚪ lansman sonrası | – | ağaç çizimi |
+| G14 | Çevrim içi mod | ⚪ uzun vade | – | – |
+
+---
+
+## G1 — Hızlı düzeltmeler
+1. **İl listesi taşıyor.** Prologdaki "Memleketin neresi?" listesinde, yatay tutulan telefonlarda (740–860 px
+   genişlik) 81 ilin 27'si (sağdaki sütunun tamamı) panelden taşıyor. Dar ekranda liste iki sütuna insin,
+   hiçbir düğme taşmasın. Tablette 3+ sütun kalabilir. (Stil: `// --- 2: 81 il ---` bölümü.)
+2. **Klavye.** `keydown` işleyicisindeki `e.target.matches(...)`, hedef bir HTML öğesi değilse hata veriyor ve
+   tuşu yutuyor. Koruma eklenir.
+3. **Resim küçültme.** Gömülü PNG'ler kayıpsız WebP'ye çevrilir (`araclar/resimleri_kucult.py`):
+   yaklaşık 1,2 MB küçülme, piksel farkı yok.
+
+## G2 — Harita: 41AT girişi + Store ve Route 95
+### a) 41AT girişi
+- **Kod:** `// ===== kampüs girişi: 41AT'nin geldiği Yıldız Cd., göbek (havuzlu) ve yaya köprüsü =====` bölümü.
+- **Sorun:** Bu bölüm 41AT'nin kampüse girdiği yolu çizerken kampüsün içindeki sağlam yolun üstüne de çiziyor ve
+  onu bozuyor. Dışarıdaki yolun dokusu içerideki yollarla uyuşmuyor.
+- **İstenen:**
+  - Giriş yolu yalnızca kampüs dışında kalan hücrelere çizilsin (`T==0`). İçerideki yol ve kaldırım
+    hücrelerine (`T==10` asfalt, `T==11` kaldırım/patika) dokunmasın.
+  - Dışarı çıkan yol içerideki yollarla **aynı dokuda** olsun: aynı asfalt, kaldırım ve şerit çizgileri;
+    birleştiği yerde kesinti ya da dikiş görünmesin.
+  - Yerleşim uydu görüntüsündeki gibi: Yıldız Caddesi, havuzlu göbek (dönel kavşak), yaya köprüsü.
+    Uydu görüntüsü kullanıcıda; gerekirse isteyin.
+- **Dikkat:** v1.29'daki "41AT için yayaların yol vermesi" mantığı korunmalı. Rota çizgisi (`IETT[0]`)
+  değişirse duraklar, varış süreleri ve otobüs içi navigasyon denenmeli.
+
+### b) Store ve Route 95 → A101 binası
+- **Kod:** `// ===== 21: Store + Route 95 Coffee: merdivenle çıkılan teras, iki dükkân, solda basamaklı oturma =====`
+  bölümü ve kampüs verisindeki bina 72.
+- **Sorun:** Yıldız Teknik Store ve Route 95 Coffee şu an ayrı bir binada (bina 72, yaklaşık x 904–925,
+  y 410–428). Bu yer yanlış.
+- **Doğrusu:** A101'in bulunduğu bina (bina 40, yaklaşık x 536–584, y 595–608). İki dükkân bu binanın
+  **Tarihi Kışla'ya bakan (doğu) cephesinde**, girişleri o cepheden. Dış merdiven (`x_dis_merdiven`), basamaklı
+  oturma (`x_basamak_oturma`), tabelalar ve haritadaki etiket de onlarla birlikte taşınsın.
+- Eski bina 72 kalksın (yerine çim/kaldırım).
+- Kapılar v1.28'deki dört cepheli kapı sistemine uygun olsun; iç mekân ayarları (`VENP`) da taşınsın.
+- A101 doğu cephesi için doku paketi gelirse kullanılır; gelmezse mevcut dokularla yapılır.
+
+## G3 — Bölümler, sıralama, hazırlık sistemi
+**Tam şartname:** `belgeler/hazirlik_sistemi.md` · **Veri:** `belgeler/yok_programlar.json` (56 program)
+- Bölüm seçimi YÖK Atlas'taki 56 programla yenilenir; aynı bölümün İngilizce ve %30 İngilizce hâlleri ayrı seçenek.
+- Sıralama: seçilen programın başarı sırası ±1.500 içinde rastgele; puan ve netler puan türüne uygun.
+- İngilizce ve %30 İngilizce bölümler hazırlıkla, Türkçe bölümler doğrudan bölüm dersleriyle başlar.
+- İlk gün İYS isteğe bağlı (oyuncuya sorulur), SBS zorunlu; 10 soruluk testler; sonuç ertesi gün.
+- P1–P4 kurları, Ocak ve Haziran İYS, tamamlama programları, devamsızlık şartı, beklemeli durumu.
+- **Açık soru (kullanıcıda):** İngilizce Öğretmenliği ve Fransızca Mütercim ve Tercümanlık hazırlıkla mı başlasın?
+
+## G4 — Ekonomi dengesi
+- **Şu an:** Her yeni günde +150₺ (`newDay`), ayrıca babadan harçlık (+150₺) ve burs seçildiyse 3 günde bir
+  +180₺. Harcamalar 15–30₺ (41AT 15₺, simit 15₺). 30 günlük simülasyonda hiç harcamadan ~4.650₺ birikiyor;
+  para anlamını yitiriyor.
+- **İstenen:**
+  - Günlük +150₺ kalkar. Yerine haftalık harçlık (aileden, telefona mesajla) ve aylık KYK bursu/kredisi
+    (seçtiyse).
+  - Aylık giderler: yurt ücreti (yurtta kalıyorsa), telefon faturası. Hazırlığa başlarken kur kitabı.
+  - Para harcanacak yerler: kıyafet ve aksesuar dükkânı (karakter görünümü), kafeler (Hokka, Kayıntı,
+    Route 95), etkinlik biletleri.
+  - Hedef: hiç harcamayan oyuncu ayda ~1.500₺'den fazla biriktirmesin; normal oynayan (yemekhane, ulaşım,
+    ara sıra kafe) ayı küçük bir artıyla kapatsın. 30 günlük simülasyonla doğrulanır.
+  - Eski kayıtlar bozulmasın (yeni alanlar için varsayılan değer).
+
+## G5 — Lansman paketi
+- **Hata bildir düğmesi:** ayarlar/duraklat menüsünde. Tek dokunuşla hazır bir e-posta taslağı açar.
+  Konu: "Kampüslü hata – vX.YY". Gövde: sürüm, cihaz/tarayıcı, ekran boyutu, oyun günü, konum/bina,
+  son 5 JavaScript hatası. **E-posta adresi kullanıcıdan bekleniyor.**
+- **Paylaşılabilir öğrenci kartı:** 1080×1920 görsel; oyunun fontu ve stili; karakter portresi, ad, bölüm,
+  memleket, sıralama, yurt, kur (G3 sonrası), köşede @kampuslugames. Telefonda doğrudan paylaşım
+  (Web Share), olmazsa indirme.
+- **Yılbaşı:** 31 Aralık'ı 1 Ocak'a bağlayan gece kampüste havai fişek, 1–7 Ocak arası süsler.
+  1–7 Ocak 2027 arasında yeni oyun başlatanlara "Kurucu oyuncu" rozeti (öğrenci kartında da görünür).
+
+## G6 — Tanıtım içerikleri
+Oyunun stilinde ve fontuyla: Instagram için 1:1 kare geri sayım gönderileri, TikTok ve Reels için kısa
+oynanış videosu. Oyun dosyasına dokunmaz.
+
+## G7 — Son kontrol (29–30 Aralık)
+- Lansman kilidi 1 Ocak 00:00'da açılıyor mu, test bağlantısı çalışıyor mu, ana sayfadaki geri sayım doğru mu.
+- Eski kayıtlar yeni sürümde açılıyor mu.
+- Prologun bütün yolları: 4 puan türü × hazırlıklı/hazırlıksız × yurt/ev × otobüs/uçak.
+- Bir dönemlik simülasyon; farklı ekran boyutları; iPhone Safari.
+- 30 Aralık akşamı kod dondurma; 31 Aralık'ta yalnızca kritik düzeltme.
+
+## G8–G14 — Lansman sonrası
+- **G8 Hikâye omurgası:** hazırlıktan mezuniyete kadar dönemler; Kışla'daki defter gizemi (ayrıntılar
+  kullanıcıyla netleşecek).
+- **G9 Takvim olayları:** bahar şenliği, final haftasında kalabalık kütüphane, kar tatili duyurusu, kayıt yenileme.
+- **G10 Yarı zamanlı iş:** kafelerde vardiya; ekonomiyle birlikte dengelenir.
+- **G11 FSM yurdu iç mekânı:** kullanıcının verdiği krokiye göre.
+- **G12 Yurt odaları ve oda eşyaları:** kullanıcının oda videoları gelince.
+- **G13 Karsız kış ağaçları:** v1.27'deki mevsimlik ağaçlar bunu karşılıyorsa kapatılır.
+- **G14 Çevrim içi mod:** uzun vade; sunucu gerektirir.
+
+## Kullanıcıdan beklenenler
+- G3: İngilizce Öğretmenliği ve Fransızca Mütercim hazırlık sorusunun cevabı.
+- G5: hata bildirimleri için e-posta adresi.
+- G12: oda videoları.
+- Doku paketleri (kardeş): A101 doğu cephesi vitrinleri (G2), yılbaşı süsleri ve havai fişek (G5).
+
+## Devir notları
