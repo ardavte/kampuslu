@@ -1,13 +1,23 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.36",
+ "v": "1.37",
  "tarih": "2026-12-19",
  "notlar": [
-  "Hazırlıktan sonra dört sınıf, sekiz dönem ve mezuniyet seni bekliyor. Karneni Ajanda’daki Dersler sekmesinden takip edebilirsin.",
-  "Kışla’da bulunan mavi defterin sahibi Leyla’ya ne oldu? Ajanda’da Eksik Kare’yi aç, izleri takip et ve son fotoğrafın hikâyesini sen seç.",
-  "Mezuniyet belgeni indirebilir, kampüste kalıp kaçırdığın ipuçlarını toplayabilirsin."
+  "Leyla’nın izini dört yeni sahnede sür. Yırtık fotoğrafı birleştir ve zarfın şifresini çöz.",
+  "Her dönem bir arkadaşınla farklı bir kampüs projesi yapabilirsin. Ajanda’dan Dersler’e bak.",
+  "Sekizinci dönemin sonunda kepini arkadaşlarınla birlikte at. Töreni Ajanda’dan tekrar izleyebilirsin.",
+  "A101’in cam cephesi, karşıdaki bankamatikler ve Store ile Route 95’in merdivenleri yenilendi."
  ],
  "gecmis": [
+  {
+   "v": "1.36",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Hazırlıktan sonra dört sınıf, sekiz dönem ve mezuniyet seni bekliyor. Karneni Ajanda’daki Dersler sekmesinden takip edebilirsin.",
+    "Kışla’da bulunan mavi defterin sahibi Leyla’ya ne oldu? Ajanda’da Eksik Kare’yi aç, izleri takip et ve son fotoğrafın hikâyesini sen seç.",
+    "Mezuniyet belgeni indirebilir, kampüste kalıp kaçırdığın ipuçlarını toplayabilirsin."
+   ]
+  },
   {
    "v": "1.35",
    "tarih": "2026-12-19",

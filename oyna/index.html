@@ -3005,7 +3005,7 @@ function xs(n,w,h,tw,th,fn){const c=cv(w,h),g=c.getContext('2d');fn(g,(x,y,ww,hh
  xs('x_kilim',48,32,3,2,(g,R)=>{R(0,0,48,32,'#8a2433');R(2,2,44,28,'#b33a3a');for(let y=4;y<28;y+=6)for(let x=4;x<44;x+=8){R(x,y,4,2,'#f2c230');R(x+2,y+2,2,2,'#22336b')}});
  // tabela: koyu tahta üstüne pixel yazı
  function sign(n,txt,bg,fg){const w=Math.max(32,pxW(txt)+10),c=cv(w,14),g=c.getContext('2d');px(g,0,0,'#3b2410',w,14);px(g,1,1,bg,w-2,12);g.fillStyle=fg;g.font='bold 5px monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,w/2,7);XSPR[n]=c;ICJ[n]=[0,0,w,14,Math.ceil(w/16),0]}
- [['x_t_yemek','YEMEKHANE','#2b5a9e','#fff'],['x_t_21co','21CO KAHVE','#1d1d1d','#f2c94c'],['x_t_hokka','HOKKA','#6b2b35','#f6e2b3'],['x_t_a101','A101','#1e4fa8','#fff'],['x_t_buyukev','BUYUK EV','#5a3a22','#f6e2b3'],['x_t_yildiz','YILDIZ PARK CAFE','#2f6b4a','#fff'],['x_t_store','YILDIZ STORE','#22336b','#f2c94c'],['x_t_lounge','ACADEMIC LOUNGE','#3b3f44','#fff'],['x_t_eskafe','ESKAFE','#8a5a3a','#fff'],['x_t_menu','GUNUN MENUSU','#2f4f3a','#dfe8df']].forEach(q=>sign(q[0],q[1],q[2],q[3]))})();
+ [['x_t_yemek','YEMEKHANE','#2b5a9e','#fff'],['x_t_21co','21CO KAHVE','#1d1d1d','#f2c94c'],['x_t_hokka','HOKKA','#6b2b35','#f6e2b3'],['x_t_a101','A101','#147d91','#fff'],['x_t_buyukev','BUYUK EV','#5a3a22','#f6e2b3'],['x_t_yildiz','YILDIZ PARK CAFE','#2f6b4a','#fff'],['x_t_store','YTÜ STORE','#314358','#ffefcc'],['x_t_lounge','ACADEMIC LOUNGE','#3b3f44','#fff'],['x_t_eskafe','ESKAFE','#8a5a3a','#fff'],['x_t_menu','GUNUN MENUSU','#2f4f3a','#dfe8df']].forEach(q=>sign(q[0],q[1],q[2],q[3]))})();
 // ===== mekânlar =====
 var VEN={},VENP={};
 function bAt(x,y){const i=Math.floor(x)+Math.floor(y)*GW;return BI[i]}
@@ -3149,7 +3149,7 @@ const VSG=[];(function(){if(typeof XSPR=='undefined')return;
   g.fillStyle='#1a1a1a';g.fillRect(w/2-13,S.height+3,26,9);g.fillStyle=open?'#3f9b4a':'#b33a3a';g.fillRect(w/2-12,S.height+4,24,7);g.fillStyle='#fff';g.font='bold 5px monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(open?'ACIK':'KAPALI',w/2,S.height+7.5);return c};
  const L=[[YEMB,0,'x_t_yemek',HRS.yem],[YEMB,1,'x_t_21co',HRS.c21],[A101B,0,'x_t_a101',HRS.a101],[BEVB,0,'x_t_buyukev',HRS.bev],[YPCB,0,'x_t_yildiz',HRS.ypc],[STB,0,'x_t_store',HRS.store],[ROUTE95B,0,'x_t_route95',FM.route95.open],[LNGB,0,'x_t_lounge',HRS.lng],[ESKB,0,'x_t_eskafe',HRS.esk]];
  L.forEach(q=>{const b=q[0];if(b==null||b<0||!DOORS[b]||!DOORS[b][q[1]])return;const d=DOORS[b][q[1]];const a=mk(q[2],1),c=mk(q[2],0);if(!a)return;const ka='vs_'+q[2],kc=ka+'_k';PK[ka]={img:a,x:0,y:0,w:a.width,h:a.height};PK[kc]={img:c,x:0,y:0,w:c.width,h:c.height};
-  let pos=b===STB||b===ROUTE95B?[d.x+2.5,d.y-.35]:null;for(const dx of[2.6,-1.6,3.6,-2.6])for(const dy of[1.2,2.2]){const x=d.x+dx,y=d.y+dy,i=Math.floor(x)+Math.floor(y)*GW;if(!pos&&T[i]&&T[i]!=10&&BI[i]<0&&!BLK[i]&&!DOOR[i])pos=[x,y]}
+  let pos=b===A101B?[d.x+1,d.y-.3]:b===STB||b===ROUTE95B?[d.x+2.5,d.y-.35]:null;for(const dx of[2.6,-1.6,3.6,-2.6])for(const dy of[1.2,2.2]){const x=d.x+dx,y=d.y+dy,i=Math.floor(x)+Math.floor(y)*GW;if(!pos&&T[i]&&T[i]!=10&&BI[i]<0&&!BLK[i]&&!DOOR[i])pos=[x,y]}
   if(!pos)return;const o={x:pos[0],y:pos[1],k:'deco',n:ka};objAdd(o);BLK[Math.floor(pos[0])+Math.floor(pos[1])*GW]=1;VSG.push({o,ka,kc,H:q[3]})})})();
 function vsgTick(){VSG.forEach(v=>{v.o.n=hOpen(v.H)?v.ka:v.kc})}
 // ===== tik =====
@@ -3166,7 +3166,7 @@ wpRoute=function(){if(!WP)return;const b=wpGoal(),bs=bsFor(WP.in?WP.bi:-1);let R
  WP.R=R||pfPath(P.x,P.y,b.x,b.y,bs)||[[P.x,P.y],[b.x,b.y]];WP.L=plen(WP.R);WP.t=TIME;WP.tip=transitTip({x:P.x,y:P.y},b,WP.L)};
 
 // ---------- v1.10: sürüm, otomatik güncelleme ve "Neler yeni" ----------
-var SURUM={"oyun": "Kampüslü: Davutpaşa", "v": "1.36", "tarih": "2026-12-19", "notlar": ["Hazırlıktan sonra dört sınıf, sekiz dönem ve mezuniyet seni bekliyor. Karneni Ajanda’daki Dersler sekmesinden takip edebilirsin.", "Kışla’da bulunan mavi defterin sahibi Leyla’ya ne oldu? Ajanda’da Eksik Kare’yi aç, izleri takip et ve son fotoğrafın hikâyesini sen seç.", "Mezuniyet belgeni indirebilir, kampüste kalıp kaçırdığın ipuçlarını toplayabilirsin."], "gecmis": [{"v": "1.35", "tarih": "2026-12-19", "notlar": ["Eski kayıtları açarken bölüm ve hazırlık bilgilerin artık doğru aktarılıyor.", "Fransızca Mütercim ve Tercümanlık seçiminde hazırlık dili ve FYS bilgisi düzeltildi.", "Tarayıcıda depolama kapalıyken de geri sayım doğru çalışıyor."]}, {"v": "1.34", "tarih": "2026-12-19", "notlar": ["41AT artık Yıldız Caddesi’nden havuzlu kavşağı ve yaya köprüsünü geçerek kampüse kesintisiz bir yoldan giriyor.", "Yıldız Teknik Store ve Route 95 Coffee’ye A101 binasının Tarihi Kışla’ya bakan terasından girebilirsin."]}, {"v": "1.33", "tarih": "2026-12-19", "notlar": ["Duraklat menüsünde “Hata bildir”: hata bilgisi panoya kopyalanır; Instagram, TikTok ya da e-postayla bize iletebilirsin", "Telefondaki Kart uygulamasından öğrenci kartını hikâye boyutunda paylaşabilirsin", "1–7 Ocak’ta kampüste yılbaşı ağaçları ve gece havai fişekler; ilk hafta başlayanlara “Kurucu oyuncu” rozeti"]}, {"v": "1.32", "tarih": "2026-12-19", "notlar": ["İngilizce Öğretmenliği ve Fransızca Mütercim ve Tercümanlık artık hazırlıkla başlıyor; muafiyet için 8/10 ve 7/10 doğru gerekiyor", "Fransızca hazırlık öğrencileri seviye ve yeterlik sınavlarında, derslerde Fransızca sorular çözüyor"]}, {"v": "1.31", "tarih": "2026-12-19", "notlar": ["Bölüm seçiminde YÖK Atlas’taki 56 YTÜ programı var; sıralaman ve puanın seçtiğin bölüme göre geliyor", "İngilizce ve %30 İngilizce bölümler hazırlıkla başlıyor: ilk gün isteğe bağlı İYS ile muaf olabilir, zorunlu SBS ile P1–P4 kuruna yerleşirsin", "Hazırlıkta gerçek YDYO dersleri, Ocak ve Haziran İYS, tamamlama programı ve beklemeli dönem; sınav sonuçları ertesi sabah", "Matematik Mühendisliği dersleri artık Kimya-Metalurji Fakültesi’nde"]}, {"v": "1.30", "tarih": "2026-12-19", "notlar": ["Memleketini seçtiğin il listesi artık telefonda ekrana tam sığıyor", "Oyun ilk açılışta yaklaşık 1,4 MB daha az indiriyor; görüntüde hiçbir değişiklik yok", "Klavyeyle oynarken bazı tuşların yok sayılması düzeltildi"]}, {"v": "1.29", "tarih": "2026-12-19", "notlar": ["41AT, Yabancı Diller Okulu yolunda kaldırım kenarındaki bir yaya yüzünden takılı kalmıyor.", "Araçların yolunu kapatan yayalar, boş bir yer bulunca kenara çekiliyor."]}, {"v": "1.28", "tarih": "2026-12-19", "notlar": ["Binalarda dört cepheden giriş ve bitişik bloklar arasında geçiş", "Renkli kapı işaretleri, iç mekân ışıkları ve kat planında çıkışlar", "Ziyaretçi geçişi, daha güvenli köşe dönüşleri ve dokunarak rota"]}, {"v": "1.27", "tarih": "2026-12-19", "notlar": ["Erguvan doku paketi · 8 yönlü öğrenciler, yeni saç ve kıyafet detayları", "Mevsimlere göre değişen ağaçlar, kır çiçekleri ve uçuşan yapraklar"]}, {"v": "1.26", "tarih": "2026-12-19", "notlar": ["Üç kayıt yuvası ve yarım kalan giriş sahnelerine dönüş", "Bölümüne göre rehber, ders soruları ve not takibi", "Yeni arkadaşlar, kampüste buluşmalar ve her güne özel planlar", "Öğrenci işleri, kulüp projeleri ve günlük ihtiyaçlar"]}, {"v": "1.25", "tarih": "2026-12-19", "notlar": ["Prologda yeni sınav salonu: adaylar sıralarında oturuyor, yazıyor, saate bakıyor; gözetmen sıralar arasında dolaşıyor; son 15 dakika uyarısı", "Uçakla gelince memleket havalimanından kalkış ve İstanbul Havalimanı ya da Sabiha Gökçen’de bagaj salonu, ardından doğrudan 41AT", "Kampüs girişi: 41AT artık çimenden değil Yıldız Caddesi’nden geliyor; havuzlu göbek ve yaya köprüsü"]}, {"v": "1.24", "tarih": "2026-12-19", "notlar": ["Ringdeyken otobüs içi görüntü ekranın altında ve daha küçük; otobüsün kendisi görünüyor", "Uçakla gelen artık Esenler Otogarı’na uğramıyor: İstanbul Havalimanı ya da Sabiha Gökçen’e iniyor, danışmadan yol tarifi alıyor"]}, {"v": "1.23", "tarih": "2026-12-19", "notlar": ["BisiKampüs istasyonlarından scooter da kiralanabiliyor: bisikletin 2 katı ücret, biraz daha hızlı", "Ringde şoför koltuğunda Kemal Abi"]}, {"v": "1.22", "tarih": "2026-12-19", "notlar": ["Diyaloglarda konuşanın portresi: Annen, Baban, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca ve diğerleri; konuşurken ağız oynuyor, göz kırpıyor", "Bisiklet 8 yönlü, pedal çeviriyor ve senin görünüşünle sürülüyor", "Kampüs kedileri yeni çizimlerle: oturan ve uyuyan kediler", "Fakülte, yurt ve kütüphane kapılarında park etmiş bisikletler ve scooterlar", "Kemal Abi artık ring şoförü kıyafetiyle"]}, {"v": "1.21", "tarih": "2026-12-19", "notlar": ["Prologda 81 ilin hepsi var", "Profilde cinsiyet: Erkek / Kız / Belirtmek istemiyorum", "Yurt tercihi kalktı: KYK başvurusu yapılıyor, yurdu KYK belirliyor; Eylül başında ayrı “KYK yurt sonuçları” sahnesi (çıkmazsa özel yurt ya da ev)", "Memleketten İstanbul’a otobüs mü uçak mı: otobüs ucuz ama ilk güne yorgun başlarsın, uçak rahat ama harçlığın azalır", "Sınav sonucunda sadece TYT ve AYT netleri görünüyor"]}, {"v": "1.20", "tarih": "2026-12-19", "notlar": ["İnşaat Fakültesi D, E, F blokları zemin kat krokisine göre: amfiler, derslikler, laboratuvarlar, bilgisayar sınıfları, kafeterya ve konferans salonu; dekanlık tarafında öğrenci girişleri", "FSM ve Gülbahar Hatun yurtlarının ayrı turnikeleri ve arasında çit; her turnike yalnız kendi yurdunun kartını okuyor", "Yurt binaları 8 katlı", "Büyük Ev gerçek haline yakın: açık gri cephe, cam, antrasit çelik; Ortabahçe tarafında cam tavanlı teras"]}, {"v": "1.19", "tarih": "2026-12-19", "notlar": ["Karakterler artık 8 yönlü: çapraz yürürken kaymıyor", "Oyuncunun görünüşü (ten, saç, kıyafet, çanta, gözlük) yeni katmanlı karakterle çiziliyor", "Kampüsteki öğrenciler ve Zeynep Hoca, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca yeni çizimleriyle"]}, {"v": "1.18", "tarih": "2026-12-19", "notlar": ["Tarihi Kışla’ya hem Ortabahçe’den hem dış taraftan 12 yeni kapı: patikanın binaya değdiği her yerden girilebiliyor", "Büyük Ev’in Ortabahçe’ye bakan cephesine ahşap balkon"]}, {"v": "1.17", "tarih": "2026-12-19", "notlar": ["Kış paketi: kar erirken yamalı kar, yol kenarında kar yığınları, kardan adamlar, ıslak zemin ve su birikintileri", "Hokka ve Kayıntı’nın içi yeni dokularla: tezgâh, vitrin, espresso makinesi, menü panosu, masalar"]}, {"v": "1.16", "tarih": "2026-12-19", "notlar": ["Olimpiyat Stadı yeniden çizildi: kırmızı pist, çizgili saha, tribün", "Stadyum yoldan aşağıda, çevresi şev; iki yoldan (doğudaki göbek ve batıdaki yol) iniliyor", "Kapalı Spor Salonu artık camlı değil, bordo; yanında YTÜ Kapalı Spor Salonu yazısı", "Salonun yanında 2 tenis kortu, karşısında basketbol sahası ve halı saha (çitli)"]}, {"v": "1.15", "tarih": "2026-12-19", "notlar": ["Yemekhane girişi Ortabahçe tarafına, taşlı yolun sonuna taşındı; önü ağaçlık", "Hokka ve Kayıntı’ya hem dışarıdan hem yemekhane koridorundan girilebiliyor", "21CO artık yemekhanenin içinde, giriş holünde", "Yemekhane koridorunda banka ATM’leri ve otomatlar", "Seyyar market kaldırıldı", "Store ve Route 95 Coffee: merdivenle çıkılan iki dükkân, yanında basamaklı oturma"]}, {"v": "1.14", "tarih": "2026-12-19", "notlar": ["Oyun artık yatay modda oynanıyor; dikey tutunca \"yan çevir\" ekranı çıkıyor, yazılar üst üste binmiyor", "Ringe sadece duraktan binilip iniliyor", "Ringdeyken navigasyon otobüsün yolunu ve ineceğin durağı gösteriyor", "Dersler en az 45 dakika sürüyor (Grammar gibi ağır dersler daha uzun)", "Kış artık her gün kar değil: güneş açıyor, kar eriyor, yerler ıslanıyor", "Yeterlilik Sınavı’ndan kalınca aynı gün tekrar girilemiyor, ertesi gün bütünleme"]}, {"v": "1.13", "tarih": "2026-12-17", "notlar": ["Prolog baştan çizildi ve uzadı: YKS gecesi, sınav salonu, sonuç günü, rehber öğretmen, tercih, yerleşme, yurt başvurusu, yola çıkış", "Yurdunu artık prologda seçiyorsun", "İlk gün 41AT sahnesi durağa varmadan bozulmuyor", "Haritada iki parmakla yakınlaştırma (+/- düğmeleri kalktı)"]}, {"v": "1.12", "tarih": "2026-12-17", "notlar": ["Prolog: YKS sonucu, tercih dönemi, yerleşme ve İstanbul'a geliş", "Memleketini seç; annenden, babandan ve lise kankandan mesajlar gelir", "Telefonda yeni Mesajlar uygulaması", "Yılbaşı gecesi geri sayım ve kampüste havai fişek", "Ayarlarda \"Hata bildir / öneri\" düğmesi"]}, {"v": "1.11", "tarih": "2026-12-17", "notlar": ["Stant Haftası: okulun ilk 3 günü Ortabahçe'de 73 kulüp standı", "Her stantta tanıtım, temsilci ve 30 saniyelik mini etkinlik (6 farklı oyun)", "En fazla 3 kulübe üye olabilirsin", "Stant pasaportu: damga topla, 10-25-50 damgada ödüller", "Telefondaki Kulüpler uygulaması yenilendi"]}, {"v": "1.10", "tarih": "2026-12-17", "notlar": ["Otomatik güncelleme: yeni sürüm çıkınca oyun haber veriyor, tek dokunuşla güncelleniyor", "Navigasyon rotası artık sadece yol ve patikalardan geçiyor", "Binalardan sadece kapılardan çıkılabiliyor (YDYO N Blok duvarı düzeldi)", "Bisikletle dokunarak gitmede hedefin etrafında dönme sorunu giderildi", "Otobüs camları baş hizasında; dışarıda gerçek kampüs bulanık görünüyor, kışın camlar buğulanıyor"]}, {"v": "1.9", "tarih": "2026-12-16", "notlar": ["Yemekhane, Yirmibirco, Hokka, A101, Büyük Ev, Yıldız Park Cafe ve Yıldız Store tasarlandı", "Mekânların açılış saatleri; kapalıyken kapı kilitli", "FSM – Gülbahar Hatun yurt kompleksi: duvar, turnike, yurt kartı", "Herkes sadece kendi yurduna girebiliyor"]}, {"v": "1.8", "tarih": "2026-12-15", "notlar": ["Yeni yol bulma, bina içleri, menüler ve yurt odaları"]}]}||{v:'0',notlar:[],gecmis:[]};
+var SURUM={"oyun": "Kampüslü: Davutpaşa", "v": "1.37", "tarih": "2026-12-19", "notlar": ["Leyla’nın izini dört yeni sahnede sür. Yırtık fotoğrafı birleştir ve zarfın şifresini çöz.", "Her dönem bir arkadaşınla farklı bir kampüs projesi yapabilirsin. Ajanda’dan Dersler’e bak.", "Sekizinci dönemin sonunda kepini arkadaşlarınla birlikte at. Töreni Ajanda’dan tekrar izleyebilirsin.", "A101’in cam cephesi, karşıdaki bankamatikler ve Store ile Route 95’in merdivenleri yenilendi."], "gecmis": [{"v": "1.36", "tarih": "2026-12-19", "notlar": ["Hazırlıktan sonra dört sınıf, sekiz dönem ve mezuniyet seni bekliyor. Karneni Ajanda’daki Dersler sekmesinden takip edebilirsin.", "Kışla’da bulunan mavi defterin sahibi Leyla’ya ne oldu? Ajanda’da Eksik Kare’yi aç, izleri takip et ve son fotoğrafın hikâyesini sen seç.", "Mezuniyet belgeni indirebilir, kampüste kalıp kaçırdığın ipuçlarını toplayabilirsin."]}, {"v": "1.35", "tarih": "2026-12-19", "notlar": ["Eski kayıtları açarken bölüm ve hazırlık bilgilerin artık doğru aktarılıyor.", "Fransızca Mütercim ve Tercümanlık seçiminde hazırlık dili ve FYS bilgisi düzeltildi.", "Tarayıcıda depolama kapalıyken de geri sayım doğru çalışıyor."]}, {"v": "1.34", "tarih": "2026-12-19", "notlar": ["41AT artık Yıldız Caddesi’nden havuzlu kavşağı ve yaya köprüsünü geçerek kampüse kesintisiz bir yoldan giriyor.", "Yıldız Teknik Store ve Route 95 Coffee’ye A101 binasının Tarihi Kışla’ya bakan terasından girebilirsin."]}, {"v": "1.33", "tarih": "2026-12-19", "notlar": ["Duraklat menüsünde “Hata bildir”: hata bilgisi panoya kopyalanır; Instagram, TikTok ya da e-postayla bize iletebilirsin", "Telefondaki Kart uygulamasından öğrenci kartını hikâye boyutunda paylaşabilirsin", "1–7 Ocak’ta kampüste yılbaşı ağaçları ve gece havai fişekler; ilk hafta başlayanlara “Kurucu oyuncu” rozeti"]}, {"v": "1.32", "tarih": "2026-12-19", "notlar": ["İngilizce Öğretmenliği ve Fransızca Mütercim ve Tercümanlık artık hazırlıkla başlıyor; muafiyet için 8/10 ve 7/10 doğru gerekiyor", "Fransızca hazırlık öğrencileri seviye ve yeterlik sınavlarında, derslerde Fransızca sorular çözüyor"]}, {"v": "1.31", "tarih": "2026-12-19", "notlar": ["Bölüm seçiminde YÖK Atlas’taki 56 YTÜ programı var; sıralaman ve puanın seçtiğin bölüme göre geliyor", "İngilizce ve %30 İngilizce bölümler hazırlıkla başlıyor: ilk gün isteğe bağlı İYS ile muaf olabilir, zorunlu SBS ile P1–P4 kuruna yerleşirsin", "Hazırlıkta gerçek YDYO dersleri, Ocak ve Haziran İYS, tamamlama programı ve beklemeli dönem; sınav sonuçları ertesi sabah", "Matematik Mühendisliği dersleri artık Kimya-Metalurji Fakültesi’nde"]}, {"v": "1.30", "tarih": "2026-12-19", "notlar": ["Memleketini seçtiğin il listesi artık telefonda ekrana tam sığıyor", "Oyun ilk açılışta yaklaşık 1,4 MB daha az indiriyor; görüntüde hiçbir değişiklik yok", "Klavyeyle oynarken bazı tuşların yok sayılması düzeltildi"]}, {"v": "1.29", "tarih": "2026-12-19", "notlar": ["41AT, Yabancı Diller Okulu yolunda kaldırım kenarındaki bir yaya yüzünden takılı kalmıyor.", "Araçların yolunu kapatan yayalar, boş bir yer bulunca kenara çekiliyor."]}, {"v": "1.28", "tarih": "2026-12-19", "notlar": ["Binalarda dört cepheden giriş ve bitişik bloklar arasında geçiş", "Renkli kapı işaretleri, iç mekân ışıkları ve kat planında çıkışlar", "Ziyaretçi geçişi, daha güvenli köşe dönüşleri ve dokunarak rota"]}, {"v": "1.27", "tarih": "2026-12-19", "notlar": ["Erguvan doku paketi · 8 yönlü öğrenciler, yeni saç ve kıyafet detayları", "Mevsimlere göre değişen ağaçlar, kır çiçekleri ve uçuşan yapraklar"]}, {"v": "1.26", "tarih": "2026-12-19", "notlar": ["Üç kayıt yuvası ve yarım kalan giriş sahnelerine dönüş", "Bölümüne göre rehber, ders soruları ve not takibi", "Yeni arkadaşlar, kampüste buluşmalar ve her güne özel planlar", "Öğrenci işleri, kulüp projeleri ve günlük ihtiyaçlar"]}, {"v": "1.25", "tarih": "2026-12-19", "notlar": ["Prologda yeni sınav salonu: adaylar sıralarında oturuyor, yazıyor, saate bakıyor; gözetmen sıralar arasında dolaşıyor; son 15 dakika uyarısı", "Uçakla gelince memleket havalimanından kalkış ve İstanbul Havalimanı ya da Sabiha Gökçen’de bagaj salonu, ardından doğrudan 41AT", "Kampüs girişi: 41AT artık çimenden değil Yıldız Caddesi’nden geliyor; havuzlu göbek ve yaya köprüsü"]}, {"v": "1.24", "tarih": "2026-12-19", "notlar": ["Ringdeyken otobüs içi görüntü ekranın altında ve daha küçük; otobüsün kendisi görünüyor", "Uçakla gelen artık Esenler Otogarı’na uğramıyor: İstanbul Havalimanı ya da Sabiha Gökçen’e iniyor, danışmadan yol tarifi alıyor"]}, {"v": "1.23", "tarih": "2026-12-19", "notlar": ["BisiKampüs istasyonlarından scooter da kiralanabiliyor: bisikletin 2 katı ücret, biraz daha hızlı", "Ringde şoför koltuğunda Kemal Abi"]}, {"v": "1.22", "tarih": "2026-12-19", "notlar": ["Diyaloglarda konuşanın portresi: Annen, Baban, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca ve diğerleri; konuşurken ağız oynuyor, göz kırpıyor", "Bisiklet 8 yönlü, pedal çeviriyor ve senin görünüşünle sürülüyor", "Kampüs kedileri yeni çizimlerle: oturan ve uyuyan kediler", "Fakülte, yurt ve kütüphane kapılarında park etmiş bisikletler ve scooterlar", "Kemal Abi artık ring şoförü kıyafetiyle"]}, {"v": "1.21", "tarih": "2026-12-19", "notlar": ["Prologda 81 ilin hepsi var", "Profilde cinsiyet: Erkek / Kız / Belirtmek istemiyorum", "Yurt tercihi kalktı: KYK başvurusu yapılıyor, yurdu KYK belirliyor; Eylül başında ayrı “KYK yurt sonuçları” sahnesi (çıkmazsa özel yurt ya da ev)", "Memleketten İstanbul’a otobüs mü uçak mı: otobüs ucuz ama ilk güne yorgun başlarsın, uçak rahat ama harçlığın azalır", "Sınav sonucunda sadece TYT ve AYT netleri görünüyor"]}, {"v": "1.20", "tarih": "2026-12-19", "notlar": ["İnşaat Fakültesi D, E, F blokları zemin kat krokisine göre: amfiler, derslikler, laboratuvarlar, bilgisayar sınıfları, kafeterya ve konferans salonu; dekanlık tarafında öğrenci girişleri", "FSM ve Gülbahar Hatun yurtlarının ayrı turnikeleri ve arasında çit; her turnike yalnız kendi yurdunun kartını okuyor", "Yurt binaları 8 katlı", "Büyük Ev gerçek haline yakın: açık gri cephe, cam, antrasit çelik; Ortabahçe tarafında cam tavanlı teras"]}, {"v": "1.19", "tarih": "2026-12-19", "notlar": ["Karakterler artık 8 yönlü: çapraz yürürken kaymıyor", "Oyuncunun görünüşü (ten, saç, kıyafet, çanta, gözlük) yeni katmanlı karakterle çiziliyor", "Kampüsteki öğrenciler ve Zeynep Hoca, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca yeni çizimleriyle"]}, {"v": "1.18", "tarih": "2026-12-19", "notlar": ["Tarihi Kışla’ya hem Ortabahçe’den hem dış taraftan 12 yeni kapı: patikanın binaya değdiği her yerden girilebiliyor", "Büyük Ev’in Ortabahçe’ye bakan cephesine ahşap balkon"]}, {"v": "1.17", "tarih": "2026-12-19", "notlar": ["Kış paketi: kar erirken yamalı kar, yol kenarında kar yığınları, kardan adamlar, ıslak zemin ve su birikintileri", "Hokka ve Kayıntı’nın içi yeni dokularla: tezgâh, vitrin, espresso makinesi, menü panosu, masalar"]}, {"v": "1.16", "tarih": "2026-12-19", "notlar": ["Olimpiyat Stadı yeniden çizildi: kırmızı pist, çizgili saha, tribün", "Stadyum yoldan aşağıda, çevresi şev; iki yoldan (doğudaki göbek ve batıdaki yol) iniliyor", "Kapalı Spor Salonu artık camlı değil, bordo; yanında YTÜ Kapalı Spor Salonu yazısı", "Salonun yanında 2 tenis kortu, karşısında basketbol sahası ve halı saha (çitli)"]}, {"v": "1.15", "tarih": "2026-12-19", "notlar": ["Yemekhane girişi Ortabahçe tarafına, taşlı yolun sonuna taşındı; önü ağaçlık", "Hokka ve Kayıntı’ya hem dışarıdan hem yemekhane koridorundan girilebiliyor", "21CO artık yemekhanenin içinde, giriş holünde", "Yemekhane koridorunda banka ATM’leri ve otomatlar", "Seyyar market kaldırıldı", "Store ve Route 95 Coffee: merdivenle çıkılan iki dükkân, yanında basamaklı oturma"]}, {"v": "1.14", "tarih": "2026-12-19", "notlar": ["Oyun artık yatay modda oynanıyor; dikey tutunca \"yan çevir\" ekranı çıkıyor, yazılar üst üste binmiyor", "Ringe sadece duraktan binilip iniliyor", "Ringdeyken navigasyon otobüsün yolunu ve ineceğin durağı gösteriyor", "Dersler en az 45 dakika sürüyor (Grammar gibi ağır dersler daha uzun)", "Kış artık her gün kar değil: güneş açıyor, kar eriyor, yerler ıslanıyor", "Yeterlilik Sınavı’ndan kalınca aynı gün tekrar girilemiyor, ertesi gün bütünleme"]}, {"v": "1.13", "tarih": "2026-12-17", "notlar": ["Prolog baştan çizildi ve uzadı: YKS gecesi, sınav salonu, sonuç günü, rehber öğretmen, tercih, yerleşme, yurt başvurusu, yola çıkış", "Yurdunu artık prologda seçiyorsun", "İlk gün 41AT sahnesi durağa varmadan bozulmuyor", "Haritada iki parmakla yakınlaştırma (+/- düğmeleri kalktı)"]}, {"v": "1.12", "tarih": "2026-12-17", "notlar": ["Prolog: YKS sonucu, tercih dönemi, yerleşme ve İstanbul'a geliş", "Memleketini seç; annenden, babandan ve lise kankandan mesajlar gelir", "Telefonda yeni Mesajlar uygulaması", "Yılbaşı gecesi geri sayım ve kampüste havai fişek", "Ayarlarda \"Hata bildir / öneri\" düğmesi"]}, {"v": "1.11", "tarih": "2026-12-17", "notlar": ["Stant Haftası: okulun ilk 3 günü Ortabahçe'de 73 kulüp standı", "Her stantta tanıtım, temsilci ve 30 saniyelik mini etkinlik (6 farklı oyun)", "En fazla 3 kulübe üye olabilirsin", "Stant pasaportu: damga topla, 10-25-50 damgada ödüller", "Telefondaki Kulüpler uygulaması yenilendi"]}, {"v": "1.10", "tarih": "2026-12-17", "notlar": ["Otomatik güncelleme: yeni sürüm çıkınca oyun haber veriyor, tek dokunuşla güncelleniyor", "Navigasyon rotası artık sadece yol ve patikalardan geçiyor", "Binalardan sadece kapılardan çıkılabiliyor (YDYO N Blok duvarı düzeldi)", "Bisikletle dokunarak gitmede hedefin etrafında dönme sorunu giderildi", "Otobüs camları baş hizasında; dışarıda gerçek kampüs bulanık görünüyor, kışın camlar buğulanıyor"]}, {"v": "1.9", "tarih": "2026-12-16", "notlar": ["Yemekhane, Yirmibirco, Hokka, A101, Büyük Ev, Yıldız Park Cafe ve Yıldız Store tasarlandı", "Mekânların açılış saatleri; kapalıyken kapı kilitli", "FSM – Gülbahar Hatun yurt kompleksi: duvar, turnike, yurt kartı", "Herkes sadece kendi yurduna girebiliyor"]}, {"v": "1.8", "tarih": "2026-12-15", "notlar": ["Yeni yol bulma, bina içleri, menüler ve yurt odaları"]}]}||{v:'0',notlar:[],gecmis:[]};
 const GVER=SURUM.v;
 function verCmp(a,b){const A=String(a).split('.').map(Number),B=String(b).split('.').map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const d=(A[i]||0)-(B[i]||0);if(d)return d>0?1:-1}return 0}
 const UPD={yeni:null,son:0,erte:null,dosya:location.protocol=='file:'};
@@ -3781,32 +3781,79 @@ const _bd25=bDoor;bDoor=function(b){const d=DOORS[b]&&DOORS[b][0];if(d&&d.east)r
 
 // ===== 21: Store + Route 95 Coffee: A101 doğu terası =====
 (function(){
- // Tek çatının altında iki vitrin. Altta aynı sıradaki A101 çatı ve duvar karoları devam eder.
+ // Güneydeki cam giriş ve doğu terası. Aynı çatı altındaki üç mekânın kapı hücreleri sabit.
  const bina=drawBld;
- function vitrin(koyu,acik,cam){
-  const c=cv(32,112),g=c.getContext('2d'),r=(x,y,w,h,k)=>px(g,x,y,k,w,h);
-  r(0,0,32,112,'#343543');r(2,1,28,109,'#c1ad8b');r(3,2,26,107,'#efe0be');
+ const market=cv(47*TS,64),m=market.getContext('2d');
+ function panel(g){return (x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(x,y,w,h)}}
+ const a=panel(m),koyu='#293344',cam='#608696';
+ a(0,0,752,64,'#d5cfc1');a(0,0,752,6,koyu);a(0,1,752,2,'#67727b');
+ a(0,6,752,4,'#b2a99c');a(0,58,752,6,'#7b7471');
+ for(let x=0;x<752;x+=16){
+  a(x,10,1,48,'#c2b9b0');a(x+1,10,1,48,'#e2ded0');
+  if(x%64===0)a(x,6,5,58,koyu);
+  if(x>=304&&x<480)continue;
+  a(x+5,20,10,20,koyu);a(x+6,21,8,18,x%80?cam:'#e1a864');
+  a(x+7,22,6,2,x%80?'#98c0c0':'#fff5b1');a(x+5,35,10,1,'#344757');a(x+4,40,12,2,'#fff0d7')
+ }
+ a(306,14,43,46,koyu);a(302,11,50,5,'#445363');a(302,11,50,1,'#adbdc7');
+ for(let x of [309,328]){a(x,19,17,39,'#b2c7bd');a(x+1,20,15,37,'#24463e');a(x+2,40,13,16,'#417440');a(x+3,26,11,2,'#96b083');a(x+5,30,7,6,'#dfe5d4')}
+ a(352,4,7,60,koyu);a(465,4,15,60,koyu);a(468,5,3,58,'#485364');
+ a(365,27,92,36,koyu);
+ for(let j=0;j<5;j++){
+  const x=368+j*18;
+  a(x,29,16,32,'#b07951');a(x,29,16,4,'#ffedac');a(x+1,30,14,1,'#fffeeb');
+  for(let y=36;y<59;y+=7){
+   for(let i=0;i<4;i++)a(x+1+i*4,y,3,5,['#dd7650','#f4ca70','#82a99c','#f6ead7'][(i+j+y)%4]);
+   a(x,y+5,16,1,'#6e4b42')
+  }
+  if(j===1||j===2){a(x,34,16,27,'#ffc8689c');a(x,44,16,3,'#138796');a(x+(j===1?13:1),46,2,6,'#fff5c3')}
+  for(let k=0;k<10;k++)a(x+k,49-k,3,1,'#ffffff57')
+ }
+ a(441,34,14,23,'#fffbdc');a(442,35,12,7,'#39bbc6');a(444,46,8,5,'#ef7559');a(445,52,6,2,'#4b7397');
+ a(381,62,38,2,'#fff0d7');
+ function vitrin(coffee){
+  const c=cv(32,112),g=c.getContext('2d'),r=panel(g);
+  r(0,0,32,112,koyu);r(2,1,28,110,'#b9b6ad');r(5,1,24,110,'#eee3cf');
   for(let j=0;j<7;j++){
    const y=j*16,kapi=j===3||j===4;
-   r(8,y+1,22,15,koyu);r(10,y+3,18,11,kapi?'#4f7885':cam);
-   for(let a=0;a<9;a++)r(12+a,y+11-a,3,1,'#ffffff68');
-   r(23,y+2,2,13,koyu);r(8,y+14,22,1,'#fff0cd');
-   if(kapi){r(26,j===3?y+12:y+2,3,2,'#ffcb6e');continue}
-   r(1,y+1,10,15,koyu);r(2,y+1,8,7,acik);r(3,y+1,2,15,'#ffffff40');
-   r(10,y+1,2,15,'#20243680')
+   r(7,y,24,16,koyu);r(9,y+1,20,14,coffee?'#995637':'#427589');
+   r(10,y+2,3,12,'#ffe6a0');r(11,y+4,1,8,'#fffee3');
+   r(14,y+2,10,12,coffee?'#de934f':'#85b4bc');
+   if(!kapi){
+    r(18,y+2,1,12,koyu);
+    for(let h=3;h<14;h+=4)r(19,y+h,3,3,coffee?'#ffe0a1':'#325476');
+    r(1,y+1,5,14,'#596373');r(1,y+1,1,14,'#9da6ac')
+   }else r(25,y+(j===3?11:2),4,3,'#ffda85');
+   for(let a=0;a<9;a++)r(14+a,y+11-a,3,1,'#ffffff60');
+   r(29,y,2,16,'#4b4d58')
   }
   return c
  }
- const dukkan=vitrin('#203e67','#426b9b','#76adba'),kahve=vitrin('#573834','#ad6544','#e2a75c');
+ const dukkan=vitrin(false),kahve=vitrin(true);
  drawBld=function(g,i,X,Y,ox,oy){
+  if(X>=536&&X<583&&Y>=605&&Y<=608)return g.drawImage(market,(X-536)*TS,(Y-605)*TS,TS,TS,ox,oy,TS,TS);
   if(X<570||X>584||Y<595||Y>608)return bina(g,i,X,Y,ox,oy);
   if(X<583)return bina(g,566+Y*GW,X,Y,ox,oy);
   g.drawImage(Y<602?dukkan:kahve,(X-583)*TS,(Y-595)%7*TS,TS,TS,ox,oy,TS,TS)
  };
- const st=cv(24,32),g=st.getContext('2d');
- for(let k=0;k<4;k++){g.fillStyle=['#ded8cb','#cdc7b9','#bcb5a7','#aba496'][k];g.fillRect(k*6,0,6,32);g.fillStyle='#756e65';g.fillRect(k*6+5,0,1,32)}
- for(const y of [0,29]){g.fillStyle='#535d67';g.fillRect(0,y,24,3);g.fillStyle='#b1c3ca';g.fillRect(0,y,24,1)}
+ const st=cv(48,46),r=panel(st.getContext('2d'));
+ for(let k=0;k<8;k++){r(k*6,1,6,44,k%2?'#c7c6be':'#dbd9ce');r(k*6+4,1,2,44,'#8b8583');r(k*6,1,1,44,'#fff2dd')}
+ for(const y of [0,41]){
+  r(0,y,48,5,'#323243');r(0,y+1,48,1,'#8c9aab');
+  for(let x=0;x<48;x+=11){r(x,y,3,5,'#182532');r(x,y,2,2,'#c3d5dd')}
+ }
  vspr('x_dis_merdiven',st);
+ // Durak yönündeki yaya şeridini açık bırak.
+ const atm=cv(80,42),z=panel(atm.getContext('2d'));
+ z(0,39,80,3,'#33243675');z(1,3,77,37,koyu);z(0,1,80,6,'#465368');z(2,2,76,1,'#e1edf3');
+ for(let j=0;j<4;j++){
+  const x=3+j*19;
+  z(x,7,17,31,['#b0c7cf','#abc2cb','#459299','#544869'][j]);z(x+1,8,15,3,'#fff4cf');
+  z(x+2,13,13,22,koyu);z(x+4,15,9,7,'#76bfde');z(x+5,16,5,2,'#e8f5ff');
+  z(x+3,24,11,3,'#8c989c');z(x+4,29,9,1,'#f8d667');z(x+1,36,15,2,'#384756')
+ }
+ vspr('x_karsi_atm',atm);objAdd({x:555.5,y:625,k:'deco',n:'x_karsi_atm'});
+ for(let x=553;x<=557;x++)BLK[x+624*GW]=1;
  const ot=cv(48,30),og=ot.getContext('2d');for(let k=0;k<3;k++){const y=k*9;og.fillStyle='#a9a398';og.fillRect(0,y+3,48,7);og.fillStyle='#8f897d';og.fillRect(0,y+9,48,1);og.fillStyle='#b07a45';og.fillRect(2,y,44,3);og.fillStyle='#8a5a30';og.fillRect(2,y+2,44,1)}vspr('x_basamak_oturma',ot);
  VENP[ROUTE95B]={type:()=>'route95',furn:(r,o)=>{o.wput('x_t_route95',o.cx-2,r.y0,24);o.put(r,'x_espresso',r.x0+1,r.y0,{act:{k:'menu',m:'route95'}});o.put(r,'kasa',r.x0+3,r.y0);o.put(r,'buzdolabi_camli',r.x1-1,r.y0);
     for(let y=r.y0+2;y+1<=r.y1-1;y+=3)for(let x=r.x0+1;x+1<=r.x1-1;x+=3){if(o.put(r,'kantin_masa_yuvarlak',x,y)){o.put(r,'sandalye_ahsap_arka',x,y+1,{nb:1});if(o.rn()<.5)o.np.push({x:o.a.x0+x+.5,y:o.a.y0+y+1.85,d:3,sit:1,z:'r95'})}}return true}};
@@ -3816,7 +3863,7 @@ const _bd25=bDoor;bDoor=function(b){const d=DOORS[b]&&DOORS[b][0];if(d&&d.east)r
  foodKind=nm=>nm==='Route 95 Coffee'?'route95':kind(nm);
  computeAct=function(){if(P.inside===ROUTE95B&&!RIDE)return {t:'☕ Route 95 · Menü',f:()=>foodMenu('route95')};return act()};
  for(const b of [STB,ROUTE95B]){
-  const d=DOORS[b][0];objAdd({x:d.x+1.75,y:d.y+2,k:'deco',n:'x_dis_merdiven'});
+  const d=DOORS[b][0];objAdd({x:d.x+2.5,y:d.y+2.45,k:'deco',n:'x_dis_merdiven'});
   const l=LBL.find(q=>q.bi===b);if(l){l.short=b===STB?'YTÜ Store':'Route 95';l.y=b===STB?596:608}
  }
  for(const x of [586,589]){
@@ -9627,7 +9674,7 @@ function face126(i){
 }
 function createFriends(){
  const first=IETT[0].ST.find(s=>s.nm==='Davutpaşa Kampüsü')||gates()[0]||P;
- const anchors=[['A Kapısı',first],['Ortabahçe',poiPos(/Ortabahçe/)],['Kışla',bDoor(bIdx(/Davutpaşa Kışlası/))],['Kütüphane',bDoor(bIdx(/İlhan Varank/))],['Fakülte',campusPoint()],['Yemekhane',bDoor(bIdx(/^Yemekhane$/))]];
+ const anchors=[['A Kapısı',first],['Ortabahçe',poiPos(/Ortabahçe/)],['Kışla',bDoor(bIdx(/Davutpaşa Kışlası$/))],['Kütüphane',bDoor(bIdx(/İlhan Varank/))],['Fakülte',campusPoint()],['Yemekhane',bDoor(bIdx(/^Yemekhane$/))]];
  places126=anchors.map(([name,q])=>({name,...(q&&freeNear(q.x,q.y,1)||q||first)}));
  actors126=peers126.map((p,i)=>{
   const [skin,hairs,hairc,top,pants,bag]=p.look;
@@ -10347,7 +10394,7 @@ const G8=(()=>{
   [1,'Altıncı sandalye','Ece fotoğrafı bugünkü ağaçlarla hizalıyor. Bankın altında kulübün eski metal etiketi duruyor. Üstündeki altı çizgiden biri kırmızı. Ece, “Bu bir ses kaydı numarası. Can’ın arşivinde aynı etiketi görmüştüm.” diyor.'],
   [5,'Tepsi sesleri','Can yemekhanede kaydı dinletiyor. Çatal seslerinin arasında Leyla gülüyor. “Annem hastaneden çıkınca serginin son karesini birlikte çekeceğiz.” Sonra bir anons duyuluyor. “41AT kalkmak üzere.” Kayıt, kayıp ilanından iki gün sonra yapılmış.'],
   [0,'Ters yönde','A Kapısı’nda Ece, kulübün eski başkanından gelen mesajı okuyor. “Leyla annesinin yanına gitmişti. Üç gün sonra bize ulaştı, aramayı durdurduk. O eski ilan sende mi hâlâ?” Mesajla birlikte sararmış bir zarfın fotoğrafı geliyor. Üstünde fakültenin adı var.'],
-  [4,'Gönderilmeyen mektup','Fakülte arşivindeki zarfı açıyorsun. “Okulu dondurdum. Bir daha dönemedim. Boş sandalyeler, vedalaşamadan gidenler içindi. Sonuncusunun benim olacağını bilmiyordum.” Ece, eski başkandan mektubunu Leyla’ya iletmesini istiyor.'],
+  [4,'Gönderilmeyen mektup','Fakülte arşivindeki zarfı açıyorsun. “Okulu dondurdum. Bir daha dönemedim. Boş sandalyeler, vedalaşamadan gidenler içindi. Sonuncusunun benim olacağını bilmiyordum.” Zarfın içinde dört damgalı küçük bir kart var. “Beni buraya getiren yolu hatırla.”'],
   [3,'Bir cevap','Kütüphanede telefonun titriyor. “Ben Leyla. Annem iyi. Şimdi birlikte küçük bir fotoğrafçı işletiyoruz. Beni aramışsınız. Yıllardır ilk kez o sergiyi düşündüm. Kışla’da buluşsak, bana bir sandalye getirir misin?”'],
   [2,'Eksik kare','Kemerin altında boynunda eski bir makineyle bekliyor. “Sen beni ararken ben de bu defteri arıyordum,” diyor Leyla. “Onu en son burada, annemin telefonunu açarken görmüştüm.” Sandalyeyi yerine koyuyorsun. Deklanşör iki kez ses çıkarıyor. “Bir baskı senin. Ötekini ne yapalım?”']
  ];
@@ -10388,19 +10435,26 @@ const G8=(()=>{
   const s=state(),n=s.passed.length;
   if(!GAMECFG?.bolum||n>=8||s.announced===n)return;
   s.announced=n;
-  msgPush('Ece',n===0?'Kışla’da bir defter buldum. Gelip bakar mısın? Ajanda’da Eksik Kare’yi aç.':s.read<n?'Defterde hâlâ bir iz var. Ajanda’dan kaldığın yere dönebilirsin.':hints[n]);
+  msgPush('Ece',n===0?'Kışla’da bir defter buldum. Gelip bakar mısın? Ajanda’da Eksik Kare’yi aç.':puzzle(s)?'Defterde yarım kalan bir ipucu var. Ajanda’dan birlikte çözelim.':s.read<n?'Defterde hâlâ bir iz var. Ajanda’dan kaldığın yere dönebilirsin.':hints[n]);
   dlog('gun',label(n)+' · '+names[n])
  }
  const load=lifeStart;
  lifeStart=function(save){
-  const r=load(save);state();
+  const r=load(save);state();projectRoute=-1;
   // İETT'nin bekleme alanının dışındaki en yakın yaya noktasını kullan.
   const stop=places126[0],walk=stop&&freeNear(stop.x,stop.y-2,1);
   if(walk)state().stop={name:stop.name,...walk};
   announce();return r
  };
  const schedule=rollSched;
- rollSched=function(){return LF.lisans8?.passed.length===8?[]:schedule()};
+ rollSched=function(){
+  const n=LF.lisans8?.passed.length||0;if(n===8)return [];
+  const list=schedule();
+  if(GAMECFG?.bolum&&list[1]&&!list[1].exam&&[1,3].includes(weekday())){
+   list[1].ders=projects[n][0];list[1].lab8=n
+  }
+  return list
+ };
  const morning=storyNewDay;
  storyNewDay=function(first){
   if(!GAMECFG?.bolum)return morning(first);
@@ -10441,7 +10495,7 @@ const G8=(()=>{
   $$('fintext').innerHTML='<b>'+g3Esc(school())+'</b><br>'+(retake?'Bütünleme':'Final')+' · '+score+'/20<br><br>'+status()+(n===7?'<br>'+(s.end!=null?'Leyla, kep attığın anı da fotoğrafladı.':'Eksik Kare’ye Ajanda’dan devam edebilirsin.'):'');
   $$('finstats').textContent=(n+1)+'/8 dönem · '+s.read+'/8 sayfa · '+LF.day+' kampüs günü';
   $$('fincert').style.display='';$$('fincert').textContent=n===7?'Mezuniyet belgesini indir':'Dönem belgesini indir';
-  $$('fin').style.display='flex';confetti()
+  if(n===7)play(0,true);else{$$('fin').style.display='flex';confetti()}
  }
  const exam=examTick;
  examTick=function(){
@@ -10493,7 +10547,7 @@ const G8=(()=>{
  @media(max-width:640px){#kbook nav .ka{font-size:12px;padding:3px 1px}#kbook nav{padding-inline:3px;gap:2px}}
  `;document.head.append(style);
  // Defterin arasındaki baskı. Her iz bir sandalyeyi daha görünür kılar.
- function printPhoto(s){
+ function printPhoto(s,urlOnly=false){
   const c=cv(108,52),g=c.getContext('2d');
   const r=(x,y,w,h,color)=>px(g,x,y,color,w,h);
   r(0,0,108,52,'#d78053');r(0,9,108,13,'#f9b86a');r(85,3,10,10,'#ffe7a0');
@@ -10513,10 +10567,11 @@ const G8=(()=>{
    const color=j===5?'#ad3832':'#442f31';
    r(x,y-2,8,3,color);r(x,y,2,8,color);r(x+6,y,2,8,color);r(x,y+3,8,2,color);r(x,y+3,8,1,'#f3ca85')
   }
+  if(urlOnly)return c.toDataURL();
   return '<figure class="g8photo"><img alt="Kışla avlusundaki sandalyeler" src="'+c.toDataURL()+'"><figcaption>17 Mayıs · Davutpaşa</figcaption></figure>'
  }
  function puzzle(s){
-  return s.read===4&&!s.solved
+  return s.read===4&&!s.solved||s.read===2&&!!s.strips||s.read===6&&!!s.stamps
  }
  function question(){
   return tile126('Kayıttaki ayrıntı','<p>Leyla’nın sesini duyduğun kayıt 19 Mayıs tarihli. Bu, ilandaki hangi bilgiyi değiştiriyor?</p>'+btn126('Son haber alınan günü','g8answer:date','go')+btn126('Kulübün adını','g8answer:club')+btn126('Sandalye sayısını','g8answer:chair'))
@@ -10527,9 +10582,11 @@ const G8=(()=>{
   const cover='<div class="g8cover"><h3>Eksik Kare</h3>Leyla Aksu · '+i+' / 8 sayfa<div class="g8film">'+film+'</div></div>';
   let task;
   if(i===8)task=s.end==null?tile126('İkinci baskı','<p>Son sayfayı nasıl bitireceksin? Seçimin deftere kaydedilecek.</p>'+btn126('Kışla’da sergileyelim','g8share:0','go')+btn126('Leyla’ya kalsın','g8share:1')):tile126(s.end?'Aile albümü':'Yedinci kare',endings[s.end]);
-  else if(puzzle(s))task=question();
+  else if(puzzle(s))task=i===4?question():extraPuzzle(s);
   else if(q)task=tile126((i+1)+'. iz · '+g3Esc(q.name),'<p>'+hints[i]+'</p>'+btn126(here?'Sayfayı oku':'Rotayı göster',here?'g8read':'g8route','go'));
   else task=tile126('Sıradaki iz',GAMECFG.bolum?'Yeni iz '+label(i)+' döneminde açılacak.':'Bölümüne başladığında Kışla’da seni mavi kapaklı bir defter bekliyor.');
+  const replay=Object.keys(scenes).filter(v=>+v<=i).map(v=>btn126(pages[v-1][1],'g8play:'+v)).join('');
+  if(replay)task+=tile126('Sahneleri tekrar izle',replay);
   const letters=i?pages.slice(0,i).reverse().map((p,j)=>j?'<details><summary>'+(i-j)+'. '+p[1]+'</summary>'+p[2]+'</details>':'<h3>'+i+'. '+p[1]+'</h3>'+p[2]).join(''):'<h3>Kayıp ilanı</h3>“17 Mayıs. Leyla Aksu, son kez Davutpaşa Kışlası’nın önünde, boynunda bir fotoğraf makinesiyle görüldü.”<br><br>İlanın arkasında tek bir cümle var.<br>“Fotoğrafı çeken kişi karede görünmez.”';
   return '<div>'+cover+task+tile126(title(),(GAMECFG.bolum?status()+'<br>':'')+'Önceki izler kaybolmaz. Bu hikâyeyi mezun olduktan sonra da bitirebilirsin.')+'</div><article class="g8leaf">'+printPhoto(s)+letters+'</article>'
  }
@@ -10537,15 +10594,24 @@ const G8=(()=>{
   const s=state(),q=current();if(!near(q))return;
   const p=pages[s.read++];LF.xp+=10;dlog('gun','Eksik Kare · '+p[1]);
   if(WP?.nm?.startsWith('Eksik Kare'))wpClear(false);
-  sfx('coin');saveGame();openBook(4)
+  if(s.read===2)s.strips=[2,0,3,1];
+  if(s.read===6)s.stamps=[];
+  sfx('coin');saveGame();if(scenes[s.read])play(s.read);else openBook(4)
  }
  const click=book126.onclick;
  book126.onclick=function(e){
   const key=e.target.closest('[data-do]')?.dataset.do;
   if(!key)return;
   if(key==='restart'&&GAMECFG?.bolum)return;
+  if(key==='g8site'||key.startsWith('g8work:'))return doProject(key);
+  if(key.startsWith('g8strip:')||key.startsWith('g8stamp:'))return solve(key);
+  if(key.startsWith('g8play:')){
+   const id=+key.slice(-1);
+   if(id===0?state().passed.length===8:scenes[id]&&id<=state().read)play(id);
+   return
+  }
   if(key.startsWith('g8answer:')){
-   const s=state();if(!puzzle(s))return;
+   const s=state();if(s.read!==4||!puzzle(s))return;
    if(key!=='g8answer:date')return finish126('İlanda 17 Mayıs yazıyor. Kayıt hangi gün yapılmış?');
    s.solved=true;return finish126('19 Mayıs’ta Leyla hâlâ kampüsteymiş. Sıradaki ipucu 41AT durağında.')
   }
@@ -10565,6 +10631,8 @@ const G8=(()=>{
  const action=computeAct;
  computeAct=function(){
   if(LF.lisans8&&near(current()))return {t:'📓 Eksik Kare · Oku',f:read};
+  const n=LF.lisans8?.passed.length;
+  if(GAMECFG?.bolum&&n<8&&projectRoute===n&&(!WP||WP.nm?.startsWith('Atölye'))&&near(site(n))&&!LF.termDone&&!state().works?.[n])return {t:'Proje · '+projects[n][0],f:()=>openBook(2)};
   return action()
  };
  const paint=overlayDraw;
@@ -10583,15 +10651,16 @@ const G8=(()=>{
   if(!GAMECFG?.bolum)return academics();
   const s=state(),n=s.passed.length;
   const past=s.passed.map((p,i)=>row126(label(i),'<b>'+(p.score??'—')+'/20</b>')).reverse().join('');
-  const record=tile126('Dönem karnesi · '+n+'/8',past||'Geçtiğin dönemler burada yer alacak.');
-  if(n===8)return '<div>'+tile126('Mezun · '+g3Esc(school()),'<p>'+status()+'</p>'+btn126('Mezuniyet belgesi','cert','go')+btn126('Eksik Kare','tab:4'))+'</div><div>'+record+'</div>';
+  const archive=projects.map(([name,p],j)=>s.works?.[j]?row126(name,peers126[p].name+' ✓'):'').join('');
+  const record=tile126('Dönem karnesi · '+n+'/8',past||'Geçtiğin dönemler burada yer alacak.')+(archive?tile126('Proje dosyan',archive):'');
+  if(n===8)return '<div>'+tile126('Mezun · '+g3Esc(school()),'<p>'+status()+'</p>'+btn126('Mezuniyet belgesi','cert','go')+btn126('Kep törenini izle','g8play:0')+btn126('Eksik Kare','tab:4'))+'</div><div>'+record+'</div>';
   const r=readiness(),i=n-(LF.examPass?1:0);
   const next=LF.termDone?(LF.examPass?btn126('Dönem belgesi','cert'):''):btn126('Sınav rotası','exam','go');
   const main=tile126(title()+' · '+names[i],bar126('Lisans',n*12.5,'#579683')+'<p>'+status()+'<br>'+g3Esc(campusLabel())+'</p>'+next+btn126('Eksik Kare','tab:4'));
   const study=tile126('Çalışma masası','<p>3 soru · 20 dk · 5 enerji</p>'+btn126('Alan pratiği','practice','go')+'<p>Bugün '+(LF.today.practice||0)+' doğru</p>');
   const marks=tile126('Dönem puanı',bar126('Puan',r.R,'#579683')+'<small>Devam '+r.A+'/40 · Pratik '+r.E+'/30<br>Çalışma '+r.S+'/15 · Vize '+r.M+'/15</small><p>'+(LF.termDone?'Dönem tamamlandı.':'Geçmek için '+needed()+'/20 doğru gerekiyor.')+'</p>');
   const recent=LF.gradebook.filter(x=>x.day>=LF.termStart).slice(-8).reverse().map(x=>row126(x.day+'. gün · '+g3Esc(x.name),'<b>'+x.r+'/3</b>')).join('');
-  return '<div>'+main+study+tile126('Ders ortalaması · '+grade126()+' / 4',recent||'Kısa sınavların burada görünecek.')+'</div><div>'+marks+record+'</div>'
+  return '<div>'+main+(LF.termDone?'':project(n))+study+tile126('Ders ortalaması · '+grade126()+' / 4',recent||'Kısa sınavların burada görünecek.')+'</div><div>'+marks+record+'</div>'
  };
  const diary=defterHTML;
  defterHTML=function(){
@@ -10599,6 +10668,230 @@ const G8=(()=>{
   const pin='<div class="dpin"><b>'+title()+'</b><br>'+status()+'<br>'+g3Esc(campusLabel())+' · Eksik Kare '+state().read+'/8</div>';
   return pin+h.slice(h.indexOf('</div>')+6)
  };
+ // Defter ve tören aynı sahne oynatıcısını kullanır. Kayıt, sahne başlamadan yapılır.
+ const scenes={
+  1:[['Ece','Bir dakika… Kapaktaki şu ezik, fotoğraf makinemin köşesine tam uyuyor.'],['Sen','Burada bir ilan var. Fotoğraftaki kızın adı Leyla. Onu bulan olmuş mu?'],['Ece','Bilmiyorum. Ama şu fişteki kitap hâlâ kütüphanede olabilir.']],
+  3:[['Ece','Dalın ucunu kemerin üstüne getir. Biraz sola… Dur!'],['Sen','Fotoğrafta altı sandalye var. Burada sadece bir bank.'],['Ece','Altına bak. Bu kırmızı çizgiyi Can’ın kasetlerinde gördüm.']],
+  4:[['Can','Kulüp odasındaki son kasetçaları ödünç aldım. Şu çatal sesinden hemen sonra dinle.'],['Leyla · bant kaydı','Anne, ışığın en güzel olduğu saatte gel. Son kareyi sana sakladım.'],['Can','Kutunun üstünde 19 Mayıs yazıyor. İlanı bir daha açsana.']],
+  8:[['Leyla','Sandalye de gelmiş! Yerini göstereyim.'],['Sen','Bu sefer sen de kadraja gir. Zamanlayıcıyı kurdum.'],['Leyla','Annem buna çok sevinecek. Peki, ikinci baskıyı ne yapalım?']]
+ };
+ const leyla=student127({long:true,hair:'#482a42',top:'#187882',pants:'#533b55',scarf:'#e9a33a',pin:true});
+ const stage=document.createElement('section');
+ stage.id='scene8';stage.setAttribute('role','dialog');stage.setAttribute('aria-label','Davutpaşa');
+ stage.innerHTML='<canvas width="360" height="144" aria-hidden="true"></canvas><div class="lines8" aria-live="polite"><b></b><p></p></div><footer><button id="skip8">Geç</button><button id="next8"></button></footer>';
+ $$('fin').append(stage);
+ style.textContent+=`
+ #scene8,#fin.show8>.paper,#fin.show8>#fincv{display:none}
+ #fin.show8{z-index:160;background:#1a1827ed;padding:5px}
+ #fin.show8 #scene8{display:block;box-sizing:border-box;width:min(96vw,790px,143vh);max-height:96vh;overflow:auto;background:#ffedbe;color:#442335;border:4px solid #372238;box-shadow:0 0 0 2px #eda559,0 7px 0 #29192b}
+ #scene8 canvas{display:block;width:100%;image-rendering:pixelated;border-bottom:3px solid #372238}
+ .lines8{padding:10px 16px 0;font-size:clamp(14px,2.6vh,19px)}
+ .lines8 b{color:#913b2f}.lines8 p{line-height:1.3;min-height:2.6em;margin:4px 0}
+ #scene8 footer{display:flex;justify-content:space-between;padding:4px 14px 12px;gap:6px}
+ #scene8 button{font:inherit;font-weight:bold;background:#fada98;color:#522f2a;border:2px solid #482632;box-shadow:0 2px #482632;padding:7px 12px;min-height:36px;cursor:pointer}
+ #scene8 #next8{background:#21635e;color:#fff4ca}
+ @media(max-height:450px){#fin.show8 #scene8{width:min(97vw,124vh)}.lines8{padding:4px 10px 0;font-size:13px}#scene8 footer{padding:0 10px 7px}#scene8 button{padding:3px 8px;font-size:14px;min-height:32px}}
+ `;
+ function backdrop(id){
+  const c=cv(360,144),g=c.getContext('2d'),r=(x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(x,y,w,h)};
+  const sky=id===1?['#57618d','#967da1','#ea9b90','#ffc18a']:['#699bc3','#98c5cd','#ffce9c','#ffb477'];
+  sky.forEach((color,j)=>r(0,16*j,360,16,color));
+  for(let j=-16;j<=16;j++){const w=Math.round(Math.sqrt(256-j*j));r(270-w,32+j,w*2,1,'#fff3ba')}
+  for(let j=0;j<16;j++){let x=j*31%355,y=8+j*13%32;r(x,y,28,2,'#ffe0b19c');r(x+4,y-3,14,3,'#fff4df6e')}
+  r(0,48,360,63,'#d68a65');r(0,60,360,45,'#ffc57f');r(0,48,360,6,'#7d4140');r(0,54,360,3,'#ffe4a5');
+  for(let x=0;x<360;x+=30){
+   r(x+3,62,24,44,'#94524c');r(x+6,59,18,7,'#94524c');r(x+9,57,12,3,'#94524c');
+   r(x+6,67,18,39,'#51394b');r(x+8,64,14,4,'#51394b');r(x+10,62,10,4,'#51394b');
+   r(x+11,76,9,22,'#ac6460');r(x+12,77,6,12,'#f4af64');r(x+14,77,1,12,'#9d5b52');
+   r(x,66,4,39,'#ffe5a5');r(x-3,66,11,3,'#fff0c0');r(x-3,99,11,6,'#e9b67f')
+  }
+  r(142,35,76,19,'#f4b675');r(139,33,82,4,'#834443');r(145,38,70,2,'#ffdf97');
+  for(let j=0;j<8;j++)r(145+j*4,31-2*j,70-j*8,2,'#904140');
+  r(174,38,12,12,'#fff1bc');r(179,40,2,6,'#573742');r(180,44,4,2,'#573742');
+  r(0,106,360,38,'#e1a66f');r(0,106,360,3,'#ad6262');
+  for(let j=0;j<120;j++)r(j*91%360,111+j*17%33,4+j%12,1,j%3?'#f9c68a':'#c78962');
+  for(let x of [22,336,...(id===3?[88,277]:[])]){
+   r(x-6,43,14,72,'#523442');r(x-5,55,4,57,'#965245');
+   for(let i=0;i<37;i++){
+    const dx=x+Math.round(Math.sin(i*4.7+i/7)*(15+i%26)),y=Math.round(18+Math.cos(i*1.86)*25);
+    const k=['#234555','#3a6461','#74844a','#a0aa55'][i%4];
+    r(dx-18,y+2,36,14,k);r(dx-13,y,26,19,k);r(dx-9,y,10,2,'#e8c663')
+   }
+  }
+  if(id===4){
+   r(0,0,360,108,'#604052');
+   for(let x=0;x<360;x+=60){
+    r(x+4,14,52,78,'#b5755d');r(x+7,17,46,72,'#613d42');r(x+9,20,42,66,'#618696');
+    r(x+11,23,38,20,'#91afad');r(x+28,18,4,70,'#573a48');r(x+8,49,44,3,'#573a48');
+    r(x,93,60,3,'#e5a26b');r(x+29,0,2,25,'#382f43');r(x+22,22,16,7,'#393340');r(x+19,28,22,4,'#ffda80');r(x+23,32,14,2,'#fff9c5')
+   }
+  }
+  if(id===0)for(let x=0;x<360;x++){
+   const y=10+Math.round(18*Math.sin(x*Math.PI/180));r(x,y,1,1,'#624149');
+   if(x%16===0)for(let j=0;j<6;j++)r(x+j,y+j,11-j*2,2,x%32?'#fbe266':'#255084')
+  }
+  return c
+ }
+ function play(id,results=false){
+  const box=$$('fin');if(box.classList.contains('show8'))return;
+  const grad=id===0,back=backdrop(id),g=stage.querySelector('canvas').getContext('2d');
+  const best=LF.friends.reduce((a,f,i)=>f.points>friend126(a).points?i:a,0),pal=friend126(best);
+  const goodbye=pal.memory&&pal.caption?'Ajandadaki o fotoğrafı sakladım. “'+pal.caption+'” demiştin, hatırlıyor musun?':pal.points>=20?
+   ['Sana bir baskı ayırdım. İlk günkü gibi, yine ışığı son anda yakaladık.','Alarmı kapattım. Yarın ringe yetişmek için koşmayacağız.','Kedi evinin içindeki minderi yeniledim. Yarın yine uğrarız, değil mi?','Son şarkıyı beraber söyleriz sanıyordum. Meğer bugüne saklamışız.'][best]:
+   'İlk gün burada yolumuzu kaybetmiştik. Şimdi gözümüz kapalı buluruz.';
+  const lines=grad?[[peers126[best].name,goodbye],['Hep birlikte','Üç… İki… Bir!'],['Sen',state().end!=null?'Leyla deklanşöre bastığında hepimiz havadaydık. Bu kareyi defterin sonuna koyacağım.':'Sekiz dönem, bir sürü sabah dersi… En çok da ders çıkışı burada buluşmayı özleyeceğim.']]:scenes[id];
+  let step=0,raf,thrown=null,started=performance.now();
+  const next=$$('next8'),skip=$$('skip8');
+  function show(){
+   stage.querySelector('b').textContent=lines[step][0];stage.querySelector('p').textContent=lines[step][1];
+   next.textContent=grad&&step===1?'Kep at!':step<lines.length-1?'Devam ›':results?'Belgeme geç':'Ajanda’ya dön'
+  }
+  function end(){
+   cancelAnimationFrame(raf);document.removeEventListener('keydown',key,true);
+   box.classList.remove('show8');next.onclick=skip.onclick=null;
+   if(results)confetti();else{box.style.display='none';openBook(grad?2:4)}
+  }
+  function key(e){
+   if(!['Escape','Enter',' '].includes(e.key))return;
+   e.preventDefault();e.stopPropagation();
+   if(!e.repeat)(e.key==='Escape'||document.activeElement===skip?skip:next).click()
+  }
+  next.onclick=()=>{
+   if(grad&&step===1){thrown=performance.now();sfx('quest');next.disabled=true}
+   if(++step===lines.length)end();else show()
+  };
+  skip.onclick=end;
+  function draw(now){
+   const t=(now-started)/1000,flight=thrown===null?-1:(now-thrown)/1000;
+   if(flight>=1.32)next.disabled=false;
+   g.imageSmoothingEnabled=false;g.drawImage(back,0,0);
+   const r=(x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),w,h)};
+   const group=grad?[2,0,-1,1,3]:[-1,id===8?4:id===4?3:0];
+   group.forEach((a,i)=>{
+    const x=grad?76+i*52:144+i*72,u=Math.max(0,Math.min(1,(flight-i*.045)/1.07));
+    const y=128-Math.round(10*Math.sin(Math.PI*Math.min(1,u*3)))+Math.round(Math.sin(t*2+i));
+    const ink='#222138',gold='#ffcf5b';
+    r(x-16,125,32,4,'#59354669');r(x-12,129,24,1,'#59354669');
+    g.drawImage(a===4?leyla:a<0?HERO:actors126[a].s,0,0,16,32,x-16,y-64,32,64);
+    if(grad){
+     r(x-10,y-30,20,18,ink);r(x-12,y-18,24,8,ink);
+     for(let k=0;k<8;k++){r(x-9+k,y-30+k,3,3,gold);r(x+6-k,y-30+k,3,3,gold)}
+     r(x-1,y-20,2,9,'#4a4b72');
+     g.save();g.translate(x+Math.round((i-2)*6*u),y-60-Math.round(4*u*(1-u)*(39+i%2*7)));
+     g.rotate(Math.PI*2*u);r(-10,0,20,6,ink);r(-16,-2,32,4,'#383852');r(-10,-4,20,2,'#514f6a');
+     r(11,0,1,10,gold);r(10,8,3,4,gold);g.restore()
+    }else if(a===0||a===4){
+     r(x-8,y-28,16,10,ink);r(x-6,y-30,5,2,ink);r(x-3,y-27,7,7,'#aaaaad');r(x-2,y-26,5,5,'#254358');r(x-1,y-25,2,2,'#feffdc')
+    }else if(a<0){
+     r(x-7,y-27,15,17,ink);r(x-6,y-26,13,15,'#3578a4');r(x-5,y-26,2,15,'#73c6e1');r(x-1,y-23,6,3,gold)
+    }
+   });
+   if(id===4){
+    r(85,116,190,10,'#59353b');r(83,114,194,6,'#ecb978');r(176,95,35,20,'#392e43');r(179,98,29,11,'#c5bfae');
+    for(let x of [186,201]){r(x-4,100,8,7,'#3a2c37');r(x+2*Math.cos(t*4),103+2*Math.sin(t*4),2,2,'#fce69a')}
+    for(let i=0;i<8;i++)r(179+i*4,111,2,2,i===1?'#e15244':'#c7a372')
+   }else{
+    for(let i=0;i<(flight>=0?106:18);i++){
+     const w=flight>=0?flight:t;
+     r((i*53+12*Math.sin(w*2+i)+15)%360,(i*67+w*(flight>=0?95:13))%144,2+i%3,2,['#ffc247','#df6043','#ffeac6','#ec93a8'][i%4])
+    }
+    if((id===8&&step===2||grad&&flight>.43)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     if(flight>=.43&&flight<.56)r(0,0,360,144,'#fff5ce77');
+     for(const x of [12,348])for(const y of [11,131]){r(x,y,x===12?15:-15,2,'#fffede');r(x,y,2,y===11?12:-12,'#fffede')}
+    }
+   }
+   raf=requestAnimationFrame(draw)
+  }
+  closeBook();tapStop();box.style.display='flex';box.classList.add('show8');
+  document.addEventListener('keydown',key,true);next.disabled=false;show();next.focus();draw(started)
+ }
+ // Fakülte derslerinin yanında haftada iki öğleden sonra ortak atölye.
+ const projects=[
+  ['Kampüs krokisi',0,2,'İlk kez gelenler Kışla’yı mescitle karıştırıyor. Krokide neyi işaretleyelim?','Ana kemeri ve giriş yönünü','Yalnızca çatı rengini','Kemerin fotoğrafını da ekledim. Artık kaybolanlara bu krokiyi verebiliriz.'],
+  ['Saha notları',2,1,'Bahçede kaç kedi yaşadığını araştırıyoruz. Aynı kediyi iki kere saymayı nasıl önleriz?','Her miyavlamayı sayalım','Tüy desenlerini kaydedelim','Kulağı benekli olanı üç defa görmüşüz. İyi ki not almışız.'],
+  ['Durak verisi',1,0,'Üç yolcu 2, 4 ve 18 dakika bekledi. Uç değerden az etkilenen ortanca süre kaç dakika?','8 dakika','4 dakika','Durak ekranına ortanca süreyi ve en uzun beklemeyi ayrı yazdım.'],
+  ['Ses haritası',3,5,'Tepsi sesini ayırmak için iki kayıt alacağız. Hangisi karşılaştırılabilir?','Aynı yerde tepsili ve tepsisiz kayıt','İki farklı binada tek kayıt','Arkadaki uğultuyu ayırınca birinin ritim tuttuğu bile duyuluyor.'],
+  ['Erişilebilir tasarım',2,3,'Görsel ağırlıklı bir rehberi ekran okuyucuyla kullanılabilir kılalım. Ne ekleyelim?','Daha canlı bir kapak','Görsellere açıklayıcı metin','Rehberi gözüm kapalı denedim. Rafı ilk seferde buldum.'],
+  ['Prototip deneyi',1,4,'Bir düğmeyi taşıdım. Yeni yerinin etkisini nasıl ölçelim?','Aynı görevde sadece konumu değiştirelim','Rengi ve yazıyı da değiştirelim','Deneyenler artık yardım almadan başvuru yapabiliyor.'],
+  ['Sergi hazırlığı',0,3,'Arşivdeki portreyi sergiye koymadan önce ne yapalım?','İzin ve kullanım koşullarını kontrol edelim','Fotoğrafın kenarını keselim','İzin geldi. Fotoğrafı çeken de yarın açılışa gelecek.'],
+  ['Bitirme sunumu',3,2,'İlk provamız 12 dakika sürdü. Jüri 8 dakika veriyor. Ne yapalım?','Her slaytı daha hızlı okuyalım','Ana bulguyu tutup ekleri ayıralım','Sekiz dakika tam! Alkışları da kaydettim.']
+ ];
+ const right=[0,1,1,0,1,0,0,1];
+ const labs=[
+  [['Krokide 1 cm gerçekte 20 m. 4 cm kaç metre?','80','24','40','5'],['Bir gözlem notunda hangisi ölçümdür?','12 kişi geçti','Çok kalabalıktı','Yol uzundu','Hava güzeldi'],['Rota çiziminde simgeleri ne açıklar?','Lejant','Kapak','Önsöz','Dizin']],
+  [['3, 4 ve 8’in aritmetik ortalaması kaçtır?','5','4','6','15'],['Yalnızca ilk ringi ölçmek hangi bilgiyi dışarıda bırakır?','Gün içi değişimi','İlk kalkışı','İlk ringin süresini','Sabah saatini'],['Bir sesin süresini hangi birimle kaydedersin?','Saniye','Metre','Litre','Derece']],
+  [['Bir prototipi en iyi hangi yöntemle sınarsın?','Kullanıcıya görev vererek','Adını değiştirerek','Kapak çizerek','Dosyayı taşıyarak'],['Renge ek olarak ne kullanmak göstergeleri ayırt etmeyi kolaylaştırır?','Farklı simgeler','Düşük kontrast','Aynı şekiller','Dar aralıklar'],['20 denemeden 15’i başarılı. Başarı oranı nedir?','%75','%15','%35','%50']],
+  [['Sunumda bir iddiayı ne destekler?','Kaynağı belirtilmiş veri','Büyük başlık','Süreyi uzatmak','Yüksek ses'],['Bir grafikte ölçü birimi nerede görünmeli?','Eksen etiketinde','Yalnız dosya adında','Sadece ekte','Sunucu notunda'],['Prova 9 dakika sürdü. 7 dakikaya inmek için kaç saniye kısaltmalısın?','120','60','90','180']]
+ ];
+ const baseQuestion=campusQuestion;
+ campusQuestion=function(q){
+  const lab=LF.sched?.find(l=>l.lab8!=null&&q.title.includes(l.ders));
+  if(!lab||!GAMECFG?.bolum)return baseQuestion(q);
+  if(!q.deck?.length)q.deck=[...labs[lab.lab8>>1]].sort(()=>Math.random()-.5);
+  const [title,...o]=q.deck.pop(),answer=o[0];o.sort(()=>Math.random()-.5);
+  return {q:title,o,a:o.indexOf(answer),faculty:true}
+ };
+ function site(i){
+  const j=projects[i][2];return j===0&&state().stop||j===4&&state().faculty||places126[j]
+ }
+ function project(i){
+  const [name,p,,ask,a,b,reply]=projects[i],q=site(i);
+  const who=peers126[p].name;
+  if(state().works?.[i])return tile126('✓ '+name,who+' · '+reply);
+  const here=near(q);
+  return tile126(name+' · '+who,'<p>Bu dönem '+q.name+' noktasında buluşun. İsteğe bağlı · +10 yakınlık</p>'+(here?'<p>'+ask+'</p>'+btn126(a,'g8work:0')+btn126(b,'g8work:1'):btn126('Proje rotası','g8site','go')))
+ }
+ let projectRoute=-1;
+ function doProject(key){
+  const s=state(),i=s.passed.length;
+  if(i>=8||s.works?.[i]||LF.termDone)return;
+  const [name,p,,ask,a,b,reply]=projects[i],q=site(i);
+  if(key==='g8site'){projectRoute=i;closeBook();wpSet(q.x,q.y,'Atölye · '+q.name,true);toast(q.name+' · Varınca Ajanda → Dersler’i aç.');return}
+  if(!near(q))return;
+  if(+key.slice(-1)!==right[i])return finish126(peers126[p].name+' · '+['Gündüz ve gece aynı görünen bir işaret bulalım.','Aynı kedi defalarca seslenebilir.','Süreleri sıraya koyup ortadakini al.','Arka planı sabit tutmalıyız.','Okuyucu yazılı açıklamaları seslendiriyor.','Tek bir özelliği değiştirelim.','Fotoğraftaki kişinin kararını da düşün.','Jürinin sorularına yer kalsın.'][i]);
+  projectRoute=-1;(s.works??={})[i]=LF.day;bond(p,10);addDM(p,true,right[i]?b:a);addDM(p,false,reply);
+  if(WP?.nm?.startsWith('Atölye'))wpClear(false);
+  dlog('ok',name+' · '+peers126[p].name);finish126('Proje tamamlandı · +10 yakınlık')
+ }
+ const conversation=peerLine126;
+ peerLine126=function(i,f){
+  if(!GAMECFG?.bolum||f.chapter<3||LF.day%2)return conversation(i,f);
+  const n=state().passed.length;
+  if(n===8)return ['Mezun buluşması için nereye gidelim?','Kışla’ya','Ortabahçe’ye','Aynı kemerin önünde yine fotoğraf çekeriz.','En sevdiğimiz çınarın altında buluşuruz.'];
+  return [
+   ['İlk yılı bitirince neyi hatırlarız sence?','İlk ringi','Tanıştığımız günü','Yanlış durakta inmiştim!','O gün tanışmasak kampüs çok büyük gelirdi.'],
+   ['İkinci sınıfın atölyeleri başladı. Nasıl paylaşalım?','Ölçümler bende','Sunumu hazırlayayım','Ben de verileri düzenlerim.','Prova için sınıf bulayım.'],
+   ['Üçüncü sınıfta staj aramak yorucu. Sen nereden başladın?','Portfolyodan','Mezunlara yazdım','Birlikte gözden geçirebiliriz.','Ben de geçen yılki ekibi arayayım.'],
+   ['Kep günü yaklaşıyor. Birlikte son kez ne yapalım?','Kampüsü dolaşalım','Yemekhaneye gidelim','Bu sefer ringe binmeden.','O zaman sana yer tutarım.']
+  ][n>>1]
+ };
+ // Fotoğraf parçaları dokunma ve klavyeyle yer değiştirir. Eski kayıtlar geriye kilitlenmez.
+ function extraPuzzle(s){
+  if(s.read===2){
+   const parts=s.strips.map((v,i)=>'<button class="strip8" aria-label="'+(i+1)+'. parça" aria-pressed="'+(s.selected===i)+'" data-do="g8strip:'+i+'"><img alt="" style="margin-left:-'+(v*100)+'%" src="'+photoURL+'"></button>').join('');
+   return tile126('Yırtık baskı','<p>Yerlerini değiştirmek için iki parçaya dokun. Solda çınar, sağda güneş kalmalı.</p><div style="display:flex">'+parts+'</div>')
+  }
+  const labels=['Kışla','Kütüphane','Ortabahçe','Yemekhane'];
+  return tile126('Zarfın şifresi','<p>İlk dört izi sıraya koy. Defter, fiş, sandalye, kayıt…</p><p>'+(s.stamps.map(i=>labels[i]).join(' → ')||'0 / 4')+'</p>'+[3,0,2,1].map(i=>btn126(labels[i],'g8stamp:'+i,s.stamps.includes(i)?'off':'')).join(''))
+ }
+ const photoURL=printPhoto({read:6},true);
+ style.textContent+='.strip8{width:25%;overflow:hidden;padding:0;border:2px solid #fff5df;background:#ccc;cursor:pointer}.strip8 img{width:400%;max-width:none;display:block;image-rendering:pixelated}.strip8[aria-pressed=true]{outline:3px solid #bf3921;z-index:1;transform:translateY(-6px)}';
+ function solve(key){
+  const s=state(),v=+key.slice(-1);
+  if(s.read===2&&s.strips&&key.startsWith('g8strip:')){
+   const a=s.strips,j=s.selected;
+   if(j==null){s.selected=v;return finish126('İkinci parçayı seç.')}
+   s.selected=null;[a[v],a[j]]=[a[j],a[v]];
+   if(a.some((x,i)=>x!==i))return finish126('Kemerlerin birleştiği yerlere bak.');
+   delete s.strips;return finish126('Baskı tamamlandı. Çınar Ortabahçe’de!')
+  }
+  if(s.read===6&&s.stamps&&key.startsWith('g8stamp:')){
+   if(v!==s.stamps.length)return finish126('Sıradaki iz · '+pages[s.stamps.length][1]+'. Önceki sayfaları açabilirsin.');
+   s.stamps.push(v);
+   if(s.stamps.length<4)return finish126('Doğru iz · '+s.stamps.length+'/4');
+   delete s.stamps;return finish126('Zarf açıldı. Ece mektubu kulübe iletti.')
+  }
+ }
  return {page}
 })();
 // ===== G8 BİTİŞ =====

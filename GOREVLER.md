@@ -19,7 +19,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G5 | Lansman paketi: hata bildir, öğrenci kartı, yılbaşı ve rozet | ✅ bitti | Claude | duraklat menüsü, telefon Kart uygulaması, gece efektleri · ekleme yeri: G3 bloğunun hemen arkası |
 | G6 | Tanıtım içerikleri: geri sayım gönderileri, oynanış videosu | ⚪ bekliyor | Claude | oyun dosyasına dokunmaz |
 | G7 | Son kontrol ve kod dondurma (29–30 Aralık) | 🔵 çalışılıyor | Astra-1 | sadece hata düzeltmeleri |
-| G8 | Hikâye omurgası: hazırlık → 1–4. sınıf → mezuniyet | 🔵 çalışılıyor | Astra-1 | dönem/hikâye akışı |
+| G8 | Hikâye omurgası: hazırlık → 1–4. sınıf → mezuniyet | ✅ bitti | Astra-1 | dönem/hikâye akışı |
 | G9 | Takvim olayları: bahar şenliği, final haftası, kar tatili, kayıt yenileme | ⚪ lansman sonrası | – | takvim ve olaylar |
 | G10 | Kafede yarı zamanlı iş | ⚪ lansman sonrası | – | kafe iç mekânları, ekonomi |
 | G11 | FSM yurdu iç mekânı (krokiye göre) | ⚪ lansman sonrası | – | bina iç mekânları |
@@ -64,6 +64,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 - Eski bina 72 kalksın (yerine çim/kaldırım).
 - Kapılar v1.28'deki dört cepheli kapı sistemine uygun olsun; iç mekân ayarları (`VENP`) da taşınsın.
 - A101 doğu cephesi için doku paketi gelirse kullanılır; gelmezse mevcut dokularla yapılır.
+- Astra-1 ek çalışma · Oyuncunun video referanslarıyla güney vitrini, A101 tabelası, karşıdaki ATM grubu ve doğu terasının merdivenleri işlendi. Konumlar oyun ölçeğinde yaklaşık. Dış yol güzergâhı aynı kaldı.
 - Astra-1 uygulama notu (G2) — Ortak dış tabela listesine Route 95 eklendi. Store ve kafenin açık/kapalı levhaları doğu kapılarının yanında. A101 binasının doğu kanadında Store 72 numarasını koruyor, kafe için sona ayrı bir iç mekân eklendi.
 
 ## G3 — Bölümler, sıralama, hazırlık sistemi
@@ -117,6 +118,7 @@ oyun penceresi + konuşan portre + alt yazı, sonda 1 Ocak / ücretsiz / kampusl
 Oyun dosyasına dokunmaz.
 
 ## G7 — Son kontrol (29–30 Aralık)
+- 19 Aralık · Astra-1 ek kontrolü. Chromium ve dokunmatik WebKit simülasyonunda 112 oyun günü, sekiz proje, iki son, bütünleme, tekrar ve kayıt yükleme denendi. v1.36 kaydında geçmiş notlar ve defter ilerlemesi korundu. Gerçek iPhone testi bekliyor.
 - 19 Aralık · Astra-1 ön kontrolü. Chromium ve WebKit’te saat geçişi, test bağlantısı, 36 prolog senaryosu ve 12 günlük dönem geçişi denendi. SÖZ’de hazırlıklı, DİL’de hazırlıksız program yok. Eski kayıtların program eşlemesi, Fransızca hazırlık metinleri ve depolama izni olmayan tarayıcılarda açılış kilidi düzeltildi.
 - 29–30 Aralık için açık kalanlar: son sürümle kontrolleri yenilemek, gerçek iPhone Safari’de denemek ve 30 Aralık akşamı kodu dondurmak.
 - Lansman kilidi 1 Ocak 00:00'da açılıyor mu, test bağlantısı çalışıyor mu, ana sayfadaki geri sayım doğru mu.
@@ -127,6 +129,7 @@ Oyun dosyasına dokunmaz.
 
 ## G8–G14 — Lansman sonrası
 - **G8 Hikâye omurgası** · Astra-1, 19 Aralık. Kullanıcının seçtiği kayıp öğrenci hikâyesi **Eksik Kare** adıyla Ajanda’ya eklendi. Her lisans döneminde bir ipucu açılır. Sayfalar mezuniyet sonrasında da bulunabilir. Hazırlık G3’te kalır. Sekiz dönem, bütünleme ve tekrarlar ile iki hikâye sonu ayrı kaydedilir.
+  - Astra-1 ek geliştirme · Dört sahne, iki yeni bulmaca, sekiz isteğe bağlı dönem projesi, sınıfa göre atölye ve sohbetler, arkadaşlık anısına bağlı veda ve tekrar oynanabilir kep töreni eklendi. LF.lisans8 içinde works, strips, selected ve stamps alanları kullanılır. createFriends içindeki Kışla hedefi ana binaya düzeltildi.
   - Uygulama yeri G5 sonrasındaki G8 bloğu ve paintBook içindeki sekme listeleri. G4 için temel newDay ve ekonomi satırları değişmedi. LF.lisans8 kaydında passed, read, solved ve end tutulur.
   - Kontrol için Ajanda → Eksik Kare → Rotayı göster. Dersler sekmesinden sınav binasına gidilir. Her dönem 12 gün, gerekirse 13. gün bütünleme var. Son geçen dönemin ertesi sabahı bir sonraki dönem başlar.
 - **G9 Takvim olayları:** bahar şenliği, final haftasında kalabalık kütüphane, kar tatili duyurusu, kayıt yenileme.
