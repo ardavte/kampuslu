@@ -107,9 +107,14 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 - **Yılbaşı:** 31 Aralık'ı 1 Ocak'a bağlayan gece kampüste havai fişek, 1–7 Ocak arası süsler.
   1–7 Ocak 2027 arasında yeni oyun başlatanlara "Kurucu oyuncu" rozeti (öğrenci kartında da görünür).
 
-## G6 — Tanıtım içerikleri
-Oyunun stilinde ve fontuyla: Instagram için 1:1 kare geri sayım gönderileri, TikTok ve Reels için kısa
-oynanış videosu. Oyun dosyasına dokunmaz.
+## G6 — Tanıtım içerikleri (Claude)
+Okulun tanınan öğrencileriyle (influencer) tanıtım videoları: her biri için tek önden fotoğraftan piksel portre
+ve ifade paketi, kendi sesleri, her videoda farklı metin ve tema. Kalıp: Zeynep Hoca reels'i (1080×1920,
+oyun penceresi + konuşan portre + alt yazı, sonda 1 Ocak / ücretsiz / kampuslu.com.tr).
+- ✅ Soner (19.12): açık dünya teması · reels 45 sn + iki hikâye kesiti.
+- Sıradaki temalar: yurt hayatı ve KYK · yemekhane ve para · Stant Haftası ve kulüpler · gece kampüsü ve
+  gizli yerler · yılbaşı lansmanı.
+Oyun dosyasına dokunmaz.
 
 ## G7 — Son kontrol (29–30 Aralık)
 - 19 Aralık · Astra-1 ön kontrolü. Chromium ve WebKit’te saat geçişi, test bağlantısı, 36 prolog senaryosu ve 12 günlük dönem geçişi denendi. SÖZ’de hazırlıklı, DİL’de hazırlıksız program yok. Eski kayıtların program eşlemesi, Fransızca hazırlık metinleri ve depolama izni olmayan tarayıcılarda açılış kilidi düzeltildi.
