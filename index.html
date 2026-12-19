@@ -272,5 +272,6 @@ function cdTick(){const d=LAUNCH-Date.now();if(d<=0){cdt.textContent='Çıktı!'
  cdEl.innerHTML=[[D,'gün'],[H,'saat'],[M,'dk'],[S,'sn']].map(q=>'<span>'+String(q[0]).padStart(2,'0')+'<em>'+q[1]+'</em></span>').join('');setTimeout(cdTick,1000)}cdTick();
 document.querySelectorAll('[data-inst]').forEach(b=>b.onclick=()=>document.getElementById('instb').click());
 }</script>
+<script data-goatcounter="https://kampuslu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

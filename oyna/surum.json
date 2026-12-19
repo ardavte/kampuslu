@@ -1,13 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.45",
+ "v": "1.46",
  "tarih": "2026-12-19",
  "notlar": [
-  "💾 Kayıt kodu: kaydını kopyalayıp başka cihaza ya da tarayıcıya taşıyabilirsin (Duraklat menüsü ve ana ekran).",
-  "iPhone ve iPad'de oyunu ana ekrana ekleme rehberi; Android'de uygulama olarak yükleme düğmesi.",
-  "Hakkında ekranına gizlilik notu ve sayaç tercihi eklendi."
+  "Oyuncu sayacı açıldı: çerezsiz, ad ve kayıt gönderilmez; Hakkında ekranından kapatabilirsin."
  ],
  "gecmis": [
+  {
+   "v": "1.45",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "💾 Kayıt kodu: kaydını kopyalayıp başka cihaza ya da tarayıcıya taşıyabilirsin (Duraklat menüsü ve ana ekran).",
+    "iPhone ve iPad'de oyunu ana ekrana ekleme rehberi; Android'de uygulama olarak yükleme düğmesi.",
+    "Hakkında ekranına gizlilik notu ve sayaç tercihi eklendi."
+   ]
+  },
   {
    "v": "1.44",
    "tarih": "2026-12-19",
