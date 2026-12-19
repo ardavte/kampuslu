@@ -82,7 +82,9 @@ ve YTÜ Yabancı Diller Yüksekokulu (YDYO) sayfaları. Veri: `belgeler/yok_prog
 - v1.26'daki ders, not takibi ve ajanda sistemiyle birleşik çalışır.
 - Oyun içi zaman oyuncunun kendi hızında ilerler; gerçek takvime yayılmaz.
 
-## 6. Açık soru (kullanıcıya soruldu)
-İngilizce Öğretmenliği (YÖK'te öğrenim dili "Türkçe" görünüyor) ve Fransızca Mütercim ve Tercümanlık
-(öğrenim dili Fransızca) hazırlıkla mı başlasın? Fransızca için ayrı bir Fransızca hazırlık mı olsun?
-Cevap gelene kadar bu iki program için hazırlık kararı verilmez.
+## 6. DİL bölümleri (kullanıcı kararı, 19.12)
+- **İngilizce Öğretmenliği** ve **Fransızca Mütercim ve Tercümanlık** da hazırlıkla başlar (`G3_HZ_DIL`).
+- Hazırlıktan muafiyet için geçme notu: İngilizce Öğretmenliği **8/10**, Fransızca Mütercim **7/10**, diğer bölümler 6/10
+  (`hzGecme()`). Dönem sonu sınavlarında hazırlık puanı eşiği bu notun altına indiremez.
+- Fransızca Mütercim'in hazırlığı Fransızcadır: sınavın adı **FYS** (Fransızca yeterlik), SBS ve FYS soruları ile
+  ders içi sorular ayrı Fransızca bankadan (`G3QF`) gelir; ana dersin adı "Fransızca Ana Ders".

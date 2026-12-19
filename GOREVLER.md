@@ -72,7 +72,8 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 - İngilizce ve %30 İngilizce bölümler hazırlıkla, Türkçe bölümler doğrudan bölüm dersleriyle başlar.
 - İlk gün İYS isteğe bağlı (oyuncuya sorulur), SBS zorunlu; 10 soruluk testler; sonuç ertesi gün.
 - P1–P4 kurları, Ocak ve Haziran İYS, tamamlama programları, devamsızlık şartı, beklemeli durumu.
-- **Açık soru (kullanıcıda):** İngilizce Öğretmenliği ve Fransızca Mütercim ve Tercümanlık hazırlıkla mı başlasın?
+- **DİL bölümleri:** İngilizce Öğretmenliği (muafiyet 8/10) ve Fransızca Mütercim (Fransızca hazırlık, FYS, 7/10)
+  da hazırlıkla başlar. Ayrıntı: `belgeler/hazirlik_sistemi.md` bölüm 6.
 
 ## G4 — Ekonomi dengesi
 - **Şu an:** Her yeni günde +150₺ (`newDay`), ayrıca babadan harçlık (+150₺) ve burs seçildiyse 3 günde bir
@@ -127,7 +128,6 @@ oynanış videosu. Oyun dosyasına dokunmaz.
 - **G14 Çevrim içi mod:** uzun vade; sunucu gerektirir.
 
 ## Kullanıcıdan beklenenler
-- G3: İngilizce Öğretmenliği ve Fransızca Mütercim hazırlık sorusunun cevabı.
 - G12: oda videoları.
 - Doku paketleri (kardeş): A101 doğu cephesi vitrinleri (G2), yılbaşı süsleri ve havai fişek (G5).
 

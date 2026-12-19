@@ -1,14 +1,22 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.31",
+ "v": "1.32",
  "tarih": "2026-12-19",
  "notlar": [
-  "Bölüm seçiminde YÖK Atlas’taki 56 YTÜ programı var; sıralaman ve puanın seçtiğin bölüme göre geliyor",
-  "İngilizce ve %30 İngilizce bölümler hazırlıkla başlıyor: ilk gün isteğe bağlı İYS ile muaf olabilir, zorunlu SBS ile P1–P4 kuruna yerleşirsin",
-  "Hazırlıkta gerçek YDYO dersleri, Ocak ve Haziran İYS, tamamlama programı ve beklemeli dönem; sınav sonuçları ertesi sabah",
-  "Matematik Mühendisliği dersleri artık Kimya-Metalurji Fakültesi’nde"
+  "İngilizce Öğretmenliği ve Fransızca Mütercim ve Tercümanlık artık hazırlıkla başlıyor; muafiyet için 8/10 ve 7/10 doğru gerekiyor",
+  "Fransızca hazırlık öğrencileri seviye ve yeterlik sınavlarında, derslerde Fransızca sorular çözüyor"
  ],
  "gecmis": [
+  {
+   "v": "1.31",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Bölüm seçiminde YÖK Atlas’taki 56 YTÜ programı var; sıralaman ve puanın seçtiğin bölüme göre geliyor",
+    "İngilizce ve %30 İngilizce bölümler hazırlıkla başlıyor: ilk gün isteğe bağlı İYS ile muaf olabilir, zorunlu SBS ile P1–P4 kuruna yerleşirsin",
+    "Hazırlıkta gerçek YDYO dersleri, Ocak ve Haziran İYS, tamamlama programı ve beklemeli dönem; sınav sonuçları ertesi sabah",
+    "Matematik Mühendisliği dersleri artık Kimya-Metalurji Fakültesi’nde"
+   ]
+  },
   {
    "v": "1.30",
    "tarih": "2026-12-19",
