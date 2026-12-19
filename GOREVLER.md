@@ -3,16 +3,20 @@
 Lansman: **1 Ocak 2027 00:00** (Türkiye saati) · Kod dondurma: **30 Aralık akşamı**
 Çalışma kuralları ve komutlar: [CALISMA.md](CALISMA.md) · Şartnameler ve veriler: `belgeler/`
 
+**Ekip** (`--kim` değerleri): `Claude` · `Astra-1` · `Astra-2`. Hangi Astra hesabının hangisi olduğunu kullanıcı söyler.
+Her görev, yeni kodunu kendi başlıklı bloğunda (`// ===== G4: … =====` gibi) toplar ve tablodaki **ekleme yerine** koyar.
+İki ekip aynı noktaya kod eklerse git çakışma verir.
+
 Durum: ⚪ bekliyor · 🔵 çalışılıyor · 🟡 yarım (devir dalında) · ✅ bitti
 Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sıra önemlidir: üstten alta doğru gidin.
 
 | Kod | İş | Durum | Kimde | Dokunduğu yerler |
 |---|---|---|---|---|
 | G1 | Hızlı düzeltmeler: il listesi, klavye, resim küçültme | ✅ bitti | Claude | prolog il listesi stili, keydown işleyicisi, gömülü PNG satırları |
-| G2 | Harita: 41AT girişi + Store ve Route 95'in A101 binasına taşınması | ⚪ bekliyor | Astra (önerilen) | "kampüs girişi" bölümü, IETT rotası, "21: Store + Route 95" bölümü, kampüs verisi (bina 40 ve 72), kapılar |
-| G3 | Bölümler, sıralama, hazırlık, İYS/SBS, kurlar | 🔵 çalışılıyor | Claude | prolog bölüm seçimi ve sonuç ekranı, FAKS/BOLUM, dönem/hikâye akışı, ders ve ajanda, telefon bildirimleri |
-| G4 | Ekonomi dengesi | ⚪ bekliyor | – | newDay, harçlık ve burs mesajları, fiyatlar, yeni dükkân |
-| G5 | Lansman paketi: hata bildir, öğrenci kartı, yılbaşı ve rozet | ⚪ bekliyor | – | ayarlar/duraklat menüsü, telefon, kamera düğmesi, gece efektleri |
+| G2 | Harita: 41AT girişi + Store ve Route 95'in A101 binasına taşınması | ⚪ bekliyor | Astra-1 | "kampüs girişi" bölümü, IETT rotası, "21: Store + Route 95" bölümü, kampüs verisi (bina 40 ve 72), kapılar · ekleme yeri: değiştirilen harita bölümlerinin içi |
+| G3 | Bölümler, sıralama, hazırlık, İYS/SBS, kurlar | 🔵 çalışılıyor | Claude | ders yoklama döngüsüne tek koşul (s.exam); geri kalanı yeni blokta sarmalayıcılarla · ekleme yeri: "// Erguvan • 16 × 32 hücreler" satırının hemen önü |
+| G4 | Ekonomi dengesi | ⚪ bekliyor | Astra-2 | newDay içindeki +150₺ ve harçlık metni, beginCampusDay içindeki burs, fiyatlar, yeni dükkân · ekleme yeri: dosyanın en sonu (`</script>` satırının hemen önü) |
+| G5 | Lansman paketi: hata bildir, öğrenci kartı, yılbaşı ve rozet | ⚪ bekliyor | Claude (G3'ten sonra) | ayarlar/duraklat menüsü, telefon, kamera düğmesi, gece efektleri |
 | G6 | Tanıtım içerikleri: geri sayım gönderileri, oynanış videosu | ⚪ bekliyor | Claude | oyun dosyasına dokunmaz |
 | G7 | Son kontrol ve kod dondurma (29–30 Aralık) | ⚪ bekliyor | – | sadece hata düzeltmeleri |
 | G8 | Hikâye omurgası: hazırlık → 1–4. sınıf → mezuniyet | ⚪ lansman sonrası | – | dönem/hikâye akışı |
@@ -77,7 +81,10 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 - **İstenen:**
   - Günlük +150₺ kalkar. Yerine haftalık harçlık (aileden, telefona mesajla) ve aylık KYK bursu/kredisi
     (seçtiyse).
-  - Aylık giderler: yurt ücreti (yurtta kalıyorsa), telefon faturası. Hazırlığa başlarken kur kitabı.
+  - Aylık giderler: yurt ücreti (yurtta kalıyorsa), telefon faturası.
+  - Kur kitabı G3'te yapılır (kur belli olunca kitapçıdan alınır). Fiyatı G3'ün tanımladığı `KUR_KITABI_TL`
+    değişkenidir; G4 bu değeri dengeye göre değiştirebilir.
+  - G3, newDay'i kendi bloğunda sarmalar; G4 temel newDay satırını değiştirirken bu sarmalayıcıya dokunmaz.
   - Para harcanacak yerler: kıyafet ve aksesuar dükkânı (karakter görünümü), kafeler (Hokka, Kayıntı,
     Route 95), etkinlik biletleri.
   - Hedef: hiç harcamayan oyuncu ayda ~1.500₺'den fazla biriktirmesin; normal oynayan (yemekhane, ulaşım,

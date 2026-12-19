@@ -10,9 +10,10 @@ Oyunun **tek kaynağı** `oyna/index.html`. Başka kopya yok; kimse eski bir dos
 Oyun tek dosya ama 10.000+ satır. Git, farklı satırlara yapılan değişiklikleri kendiliğinden birleştirir.
 Bunun bozulmaması için:
 
-1. **İşe başlamadan görevi üstlenin:** `python3 araclar/yayinla.py al G2 Astra`
+0. **Ekip adları:** `Claude`, `Astra-1`, `Astra-2`. Komutlarda kendi adınızı kullanın.
+1. **İşe başlamadan görevi üstlenin:** `python3 araclar/yayinla.py al G2 Astra-1`
    Panoda 🔵 olur; diğer ekip aynı işe başlamaz. Panoda 🔵 olan bir göreve başlamayın.
-2. **Sadece kendi görevinizin "dokunduğu yerler"ine dokunun.** Başka bir bölgeyi değiştirmeniz gerekirse
+2. **Sadece kendi görevinizin "dokunduğu yerler"ine dokunun; yeni kodu panodaki "ekleme yeri"ne koyun.** Başka bir bölgeyi değiştirmeniz gerekirse
    GOREVLER.md'deki görev açıklamasına not düşün.
 3. **Dosyanın tamamını yeniden biçimlendirmeyin:** girinti, tırnak tipi, satır sonu (LF) değişmesin; kodu
    küçültmeyin/güzelleştirmeyin; gömülü resimleri yeniden kodlamayın. Bunlar binlerce satırı değiştirir ve
@@ -24,7 +25,7 @@ Bunun bozulmaması için:
 
 ## Yayınlamak
 - **Yeni sürüm** (oyuncuya "Neler yeni" notu gösterilir):
-  `python3 araclar/yayinla.py yeni "Oyuncuya not 1" "Not 2" --bitti G2 --kim Astra`
+  `python3 araclar/yayinla.py yeni "Oyuncuya not 1" "Not 2" --bitti G2 --kim Astra-1`
   Araç sırasıyla: son hâli çeker → sizin değişikliklerinizi üstüne uygular → numarayı verir (o an depodaki
   sürüm + 1) → oyun içi sürüm, ana sayfa `surum.json` ve önbellek adını eşitler → JavaScript sözdizimini
   denetler → gönderir → `--bitti` verilen görevi panoda ✅ yapar.
@@ -44,7 +45,7 @@ sözdizimi bozuksa araç yayınlamaz.
 Bir ekip görevi bitiremeden durmak zorundaysa işi yarım hâliyle canlı oyuna göndermez, devreder:
 - **Devreden:** `python3 araclar/yayinla.py devret G3 Claude "Yapılan: … Kalan: … Dokunulan yerler: … Nasıl test edilir: …"`
   Yarım iş `devir/G3` dalına konur, panoda 🟡 olur, not "Devir notları" bölümüne yazılır.
-- **Devralan:** `python3 araclar/yayinla.py devral G3 Astra`
+- **Devralan:** `python3 araclar/yayinla.py devral G3 Astra-2`
   Yarım iş çalışma kopyanıza gelir, devir notu ekrana yazılır. Bitirince `yeni … --bitti G3`.
 Devir notu, işi hiç görmemiş birinin kaldığı yerden devam edebileceği kadar açık olmalı.
 
