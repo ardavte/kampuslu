@@ -48,6 +48,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G34 | Haftalık puan ve küme (Bronz→Elmas), yerel · genel lig/sunucu iptal edildi, sıralama odalarda (G14) | ✅ bitti | Claude | ekleme yeri: G20 bloğunun arkası |
 | G35 | Spor salonu sahaları (doğu halı saha, güneybatı 2 tenis kortu, güneydoğu basketbol) + mini haritada sahalar ve olimpiyat stadı çizgileriyle | ✅ bitti | Claude | 24 ve 22+25 numaralı bölümler (tek satır), harita kanvası · ekleme yeri: G14 bloğunun arkası |
 | G36 | Kampüs ilişkileri · 12 karakter, flört, buluşma ve bağımsız arkadaş çevreleri | ✅ bitti | Astra-2 | Ana betiğin sonu, arkadaşlık ve telefon bağlantıları |
+| G37 | NPC ve ring sözleri: ~1.070 NPC balonu, ~340 ring/otobüs sözü, karakterlere, röportaja ve fren tepkilerine ek sözler + tekrar etmeme hafızası | ✅ bitti | Claude | ekleme yeri: G35 bloğunun arkası · küçük yerinde düzenlemeler: balon tetikleyici, rcPick, lfPick, rcTick havuzları, ring görünümünde yazı sığdırma |
 
 ---
 
@@ -202,6 +203,12 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - Tanışma PeerJS'in ücretsiz bulut servisiyle (`G14_SIG=null`). Mobil veride bağlantıların bir kısmı TURN olmadan kurulamaz; ileride ücretsiz bir TURN `G14_ICE`'a eklenebilir.
 - Mesajlar: hi/liste/j/l/s(konum)/e(emoji)/p(puan)/bye/kapat/dolu. Ev sahibi çıkınca oda kapanır. Üyeler NPC listesinde `n.oda` ile, aynı yer/katta görünür.
 - Test: yerel PeerServer ile iki tarayıcı (katılma, görünme, konum, emoji, çıkma, kapanma, olmayan kod) ✓. Gerçek ağda arkadaşlarla denenmeli.
+
+## G37 — NPC ve ring sözleri (Claude)
+- Havuzlar `G37` nesnesinde: `genel` + saat (sabah/ogle/aksam/gece), hava (yagmur/kar/karyer/sis/bulut/gunes), mevsim, olay (`ev_*`) ve yer (`yer_*`, NPC'nin yakınındaki kapı/POI/duraktan) havuzları. Ring/otobüs için `BCH`'ye `ring`, `iett`, `gece`, `sis` havuzları eklendi.
+- Tekrar etmeme: görülen sözlerin izi `kampuslu_soz`'da (en fazla 2500). Seçim önce görülmemiş söz kalan havuzlardan yapılır; hepsi görüldüyse en eskisi gelir. Kayıt kodu (G16) bu anahtarı taşımaz.
+- NPC balonları arasında en az 3 sn (`G37_ARA`); binanın içindeyken ve ringdeyken dışarıdaki yayalar konuşmaz. Influencer (`n.g20`) ve oda üyeleri (`n.oda`) rastgele söz söylemez. Şoför sözleri her zaman şoför havuzundan gelir.
+- Yeni söz eklerken: NPC balonu en fazla 44, ring satırı en fazla 50 karakter. Ring dışı havuzlara "ring/Kemal Abi", ring havuzlarına kart/bakiye sözü yazılmaz (ring ücretsiz).
 
 ## Kullanıcıdan beklenenler
 - G12: oda videoları.

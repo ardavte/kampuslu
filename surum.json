@@ -1,13 +1,22 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.57",
+ "v": "1.58",
  "tarih": "2026-12-20",
  "notlar": [
-  "Ajanda → Arkadaşlar’da 12 öğrenciyi tanı. Mesajlaş, küçük jestler yap, flört et veya arkadaş kal.",
-  "Hokka’da kahve iç, tek şemsiyeyi paylaş, 41AT’de yan yana otur. Her karakterin özel bir buluşması var.",
-  "Doğum günleri, kırgınlıklar, uzak mesafe ve mezuniyet kararlarını yaşa. Kampüsteki diğer arkadaşlıklar ve ilişkiler de zamanla değişiyor."
+  "💬 Kampüs çok daha konuşkan: yayaların 1.000'den fazla yeni sözü var; saate, havaya, mevsime, o günkü olaya ve bulundukları yere göre konuşuyorlar.",
+  "🚌 Ring ve 41AT'de 300'e yakın yeni yolcu ve şoför sözü; durağa, saate ve havaya göre değişiyor. Uzun cümleler artık ring ekranına sığıyor.",
+  "🔁 Gördüğün sözleri oyun hatırlıyor: bir söz, o havuzdaki diğerlerinin hepsi görülmeden tekrar karşına çıkmaz. Karakterler, röportaj cevapları ve fren tepkileri de çoğaldı."
  ],
  "gecmis": [
+  {
+   "v": "1.57",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "Ajanda → Arkadaşlar’da 12 öğrenciyi tanı. Mesajlaş, küçük jestler yap, flört et veya arkadaş kal.",
+    "Hokka’da kahve iç, tek şemsiyeyi paylaş, 41AT’de yan yana otur. Her karakterin özel bir buluşması var.",
+    "Doğum günleri, kırgınlıklar, uzak mesafe ve mezuniyet kararlarını yaşa. Kampüsteki diğer arkadaşlıklar ve ilişkiler de zamanla değişiyor."
+   ]
+  },
   {
    "v": "1.56",
    "tarih": "2026-12-20",
