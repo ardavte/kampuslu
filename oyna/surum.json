@@ -1,13 +1,22 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.41",
+ "v": "1.42",
  "tarih": "2026-12-19",
  "notlar": [
-  "Hokka, Kayıntı ve Route 95’te 30 dakika çalışıp 15–50 TL kazan. Ajandada Yaşam sekmesinden kafeye rota çizebilirsin.",
-  "Üç masanın siparişini hatırla, doğru servislerle prim kazan. Yarım kalan vardiyana aynı gün dönebilirsin.",
-  "Her gün kantinde veya kafede bir vardiya yapabilirsin."
+  "FSM Yurdu’nun A–F bloklarında zemin ve yedi üst katı keşfet. Kat planından odana yürüyebilir, asansör veya merdivenle kat değiştirebilirsin.",
+  "Sosyal tesiste yemek ye, marketten alışveriş yap ve üst kattaki dersliklerde çalış.",
+  "Telefonda Kart bölümünden bloklara, turnikelere ve iki spor sahasına rota çiz."
  ],
  "gecmis": [
+  {
+   "v": "1.41",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Hokka, Kayıntı ve Route 95’te 30 dakika çalışıp 15–50 TL kazan. Ajandada Yaşam sekmesinden kafeye rota çizebilirsin.",
+    "Üç masanın siparişini hatırla, doğru servislerle prim kazan. Yarım kalan vardiyana aynı gün dönebilirsin.",
+    "Her gün kantinde veya kafede bir vardiya yapabilirsin."
+   ]
+  },
   {
    "v": "1.40",
    "tarih": "2026-12-19",

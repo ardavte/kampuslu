@@ -22,7 +22,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G8 | Hikâye omurgası: hazırlık → 1–4. sınıf → mezuniyet | ✅ bitti | Astra-1 | dönem/hikâye akışı |
 | G9 | Takvim olayları: bahar şenliği, final haftası, kar tatili, kayıt yenileme | ✅ bitti | Astra-2 | takvim ve olaylar |
 | G10 | Kafede yarı zamanlı iş | ✅ bitti | Astra-2 | kafe iç mekânları, ekonomi |
-| G11 | FSM yurdu iç mekânı (krokiye göre) | 🔵 çalışılıyor | Astra-2 | bina iç mekânları |
+| G11 | FSM yurdu iç mekânı (krokiye göre) | ✅ bitti | Astra-2 | bina iç mekânları |
 | G12 | Yurt odaları ve oda eşyaları | ⚪ lansman sonrası | – | yurt iç mekânları, ekonomi |
 | G13 | Karsız kış ağaçları | ⚪ lansman sonrası | – | ağaç çizimi |
 | G14 | Çevrim içi mod | ⚪ uzun vade | – | – |
@@ -128,6 +128,7 @@ Oyun dosyasına dokunmaz.
 - **G10 Yarı zamanlı iş:** kafelerde vardiya; ekonomiyle birlikte dengelenir.
   - G10 bloğu dosyanın sonunda. Kafe menüsünde G10.menu çağrılır. Ajanda → Yaşam üzerinden rota ve vardiya açılır. G4.receive ücreti cüzdana işler. Kantinle ortak günlük sınır LF.today.shift, yarım iş LF.today.cafe10 içinde tutulur.
 - **G11 FSM yurdu iç mekânı:** kullanıcının verdiği krokiye göre.
+  - G11 bloğu dosyanın sonunda. A–F sırasıyla 114, 118, 117, 53, 52, 54. 113 iki katlı sosyal tesis. Eski FSM kayıtları D Blok 101’e bağlanır. Kat konumu LF.fsm11, plan ve mobilyalar G11 içindeki build fonksiyonunda. Kart → FSM ile rota açılır. G12 için oda videoları bekleniyor.
 - **G12 Yurt odaları ve oda eşyaları:** kullanıcının oda videoları gelince.
 - **G13 Karsız kış ağaçları:** v1.27'deki mevsimlik ağaçlar bunu karşılıyorsa kapatılır.
 - **G14 Çevrim içi mod:** uzun vade; sunucu gerektirir.
