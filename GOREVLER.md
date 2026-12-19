@@ -112,6 +112,8 @@ Oyunun stilinde ve fontuyla: Instagram için 1:1 kare geri sayım gönderileri, 
 oynanış videosu. Oyun dosyasına dokunmaz.
 
 ## G7 — Son kontrol (29–30 Aralık)
+- 19 Aralık · Astra-1 ön kontrolü. Chromium ve WebKit’te saat geçişi, test bağlantısı, 36 prolog senaryosu ve 12 günlük dönem geçişi denendi. SÖZ’de hazırlıklı, DİL’de hazırlıksız program yok. Eski kayıtların program eşlemesi, Fransızca hazırlık metinleri ve depolama izni olmayan tarayıcılarda açılış kilidi düzeltildi.
+- 29–30 Aralık için açık kalanlar: son sürümle kontrolleri yenilemek, gerçek iPhone Safari’de denemek ve 30 Aralık akşamı kodu dondurmak.
 - Lansman kilidi 1 Ocak 00:00'da açılıyor mu, test bağlantısı çalışıyor mu, ana sayfadaki geri sayım doğru mu.
 - Eski kayıtlar yeni sürümde açılıyor mu.
 - Prologun bütün yolları: 4 puan türü × hazırlıklı/hazırlıksız × yurt/ev × otobüs/uçak.
