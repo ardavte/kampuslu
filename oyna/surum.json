@@ -1,12 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.27",
+ "v": "1.28",
  "tarih": "2026-12-19",
  "notlar": [
-  "Erguvan doku paketi · 8 yönlü öğrenciler, yeni saç ve kıyafet detayları",
-  "Mevsimlere göre değişen ağaçlar, kır çiçekleri ve uçuşan yapraklar"
+  "Binalarda dört cepheden giriş ve bitişik bloklar arasında geçiş",
+  "Renkli kapı işaretleri, iç mekân ışıkları ve kat planında çıkışlar",
+  "Ziyaretçi geçişi, daha güvenli köşe dönüşleri ve dokunarak rota"
  ],
  "gecmis": [
+  {
+   "v": "1.27",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Erguvan doku paketi · 8 yönlü öğrenciler, yeni saç ve kıyafet detayları",
+    "Mevsimlere göre değişen ağaçlar, kır çiçekleri ve uçuşan yapraklar"
+   ]
+  },
   {
    "v": "1.26",
    "tarih": "2026-12-19",

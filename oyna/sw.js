@@ -1,5 +1,5 @@
 // Kampüslü: Davutpaşa
-const CACHE='kampuslu-v1.27';
+const CACHE='kampuslu-v1.28';
 const files=['./','index.html','surum.json','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','icon-192-maskable.png','icon-512-maskable.png'];
 const urls=new Set(files.map(file=>new URL(file,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{

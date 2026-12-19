@@ -199,6 +199,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#33502f;font-family:KD
 @media(max-height:540px),(max-width:750px){
  #hud:has(#board[style*="flex"]) #act{bottom:114px!important}
 }
+
+#exit128{position:fixed;top:max(14px,env(safe-area-inset-top));right:132px;z-index:6;padding:0 13px;height:36px;background:#142d39;color:#a0ffda;border:2px solid #6bdbb6;border-radius:9px;box-shadow:0 3px #10213277;font:700 14px KDig,Pixelify Sans,monospace;touch-action:manipulation;cursor:pointer}
+#exit128:active{transform:translateY(2px)}
+#exit128[hidden]{display:none}
 </style></head><body><div id="nojs" style="position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:24px;background:#2f4a2e;font-family:KDig,Pixelify Sans,monospace;color:#fff4d6;text-align:center"><div style="max-width:420px;background:#3b2410;border:4px solid #f2c94c;padding:22px 20px;line-height:1.5"><div style="font-size:22px;font-weight:800;margin-bottom:10px">Kampüslü: Davutpaşa</div><div style="font-size:16px">Bu ekran bir <b>dosya önizlemesi</b>. Önizlemede oyun çalışmaz.</div><div style="font-size:15px;margin-top:12px;opacity:.9">iPhone'da oyunu Safari'de, sana gönderilen <b>oyun linkinden</b> aç. Android'de dosyayı Chrome ile açabilirsin.</div></div></div><script>(function(){var e=document.getElementById('nojs');if(e)e.parentNode.removeChild(e)})()</script>
 <canvas id="c"></canvas>
 <div id="load"><div class="brand">KAMPÜSLÜ GAMES</div><div id="ldtitle">Kampüslü Games</div><canvas id="ldhero" width="48" height="96"></canvas><div id="ldbar"><div id="ldfill"></div></div><div id="ldrow"><span id="ldmsg">…</span><span id="ldpct">0%</span></div><div id="ldtip"></div></div>
@@ -206,7 +210,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#33502f;font-family:KD
  <div id="tlogo"><h1>KAMPÜS<span class="r">LÜ</span></h1><div id="tsign">DAVUTPAŞA</div></div>
  <div style="flex:1"></div><div id="tloc"></div>
  <div id="tmenu"><button class="tb" id="tnew"><i>🌱</i>Yeni Oyun</button><button class="tb" id="tcont"><i>🎒</i>Devam Et<small id="tcontsub">Kayıt yok</small></button><button class="tb" id="tabout"><i>📜</i>Hakkında</button></div>
- <div id="tfoot">Kampüslü Games · v1.27 · Harita © OpenStreetMap katkıda bulunanlar<br>Yıldız Teknik Üniversitesi ile resmî bağı yoktur</div></div>
+ <div id="tfoot">Kampüslü Games · v1.28 · Harita © OpenStreetMap katkıda bulunanlar<br>Yıldız Teknik Üniversitesi ile resmî bağı yoktur</div></div>
 <div id="create"><div class="paper"><h2>Yeni Dünya</h2><div id="cgrid">
  <div id="cleft"><canvas id="cprev" width="160" height="180"></canvas><div class="cbtns" style="margin-top:0"><button class="wb" id="crot">↻ Döndür</button><button class="wb" id="crand">🎲</button></div></div>
  <div id="cright"><h3 style="margin-top:0">Öğrenci</h3>
@@ -484,6 +488,10 @@ function interior(b){if(INT[b])return INT[b];var a=BA[b],w=a.x1-a.x0+1,h=a.y1-a.
    var hz=inB(x,y-1)&&inB(x,y+1)&&((k(x,y-1)==3&&k(x,y+1)==1)||(k(x,y+1)==3&&k(x,y-1)==1)),vt=inB(x-1,y)&&inB(x+1,y)&&((k(x-1,y)==3&&k(x+1,y)==1)||(k(x+1,y)==3&&k(x-1,y)==1));
    if(hz&&((x-a.x0)%RW==5||(x-a.x0)%RW==6))sk(x,y,6);if(vt&&((y-a.y0)%RW==5||(y-a.y0)%RW==6))sk(x,y,6);
    var vw2=inB(x-1,y)&&inB(x+1,y)&&k(x-1,y)==1&&k(x+1,y)==1&&(y-a.y0)%7==3;if(vw2)sk(x,y,6)}}
+ // Yeni atlas yüklüyken ara tuvalleri ve kullanılmayan ilk eşya katmanını üretme.
+ if(ICA&&!['custom','pool','hamam'].includes(bCat(b))){
+  return INT[b]={x0:a.x0,y0:a.y0,K:K,F:[],np:[],c:surface128(w*16,h*16),modern:true}
+ }
  // odalar: bağlı zemin bileşenleri
  var R=new Int16Array(w*h).fill(-1),rooms=[];
  for(y=a.y0;y<=a.y1;y++)for(x=a.x0;x<=a.x1;x++){var j=(x-a.x0)+(y-a.y0)*w;if(K[j]!=1||R[j]>=0)continue;var rm={c:[],x0:x,x1:x,y0:y,y1:y},st=[j];R[j]=rooms.length;
@@ -623,6 +631,12 @@ D.bld.forEach(function(b,i){var S=BS[i],nm=b.nm||'';
  S.roof=S.kit=='taskisla'?'cati_kiremit_kahve':S.kit=='tugla'?'cati_kiremit_kirmizi':'cati_duz_cati';
  if(/Hamam/.test(nm))S.it='hamam'});
 drawBld=function(g,i,X,Y,ox,oy){var b=BI[i],S=BS[b],wr=wallRow(i),k=S.kit;
+ if(wr<0&&DOOR[i]){
+  // Yan ve arka girişler çatı dokusu altında kaybolmasın.
+  px(g,ox,oy,'#383b47',16,16);px(g,ox+1,oy+1,'#cfb98e',14,14);
+  px(g,ox+2,oy+2,'#304256',12,12);px(g,ox+3,oy+3,'#5e8d9e',10,7);
+  px(g,ox+7,oy+2,'#314756',2,12);px(g,ox+3,oy+12,'#efcc7b',10,1);return
+ }
  if(wr<0){var up=BI[i-GW]!=b,bot=wallRow(i+GW)>=0,lf=BI[i-1]!=b,rt=BI[i+1]!=b;
   var v=up?'ust':bot?'alt':'',h=lf?'sol':rt?'sag':'';var n=S.roof+'_'+(v&&h?v+'_'+h:v||h||'orta');dp(g,n,ox,oy);
   if(S.roof=='cati_duz_cati'&&!up&&!bot&&!lf&&!rt){var r=(X*31+Y*17)%97,r2=(X*13+Y*29)%131;if(r==0){px(g,ox+1,oy+3,'#5c6166',14,11);px(g,ox+1,oy+3,'#c9ccd0',14,9);px(g,ox+3,oy+5,'#8b8f94',10,5);px(g,ox+4,oy+6,'#5b6066',8,1);px(g,ox+4,oy+8,'#5b6066',8,1)}else if(r2==0){px(g,ox+4,oy+4,'#5c6166',8,9);px(g,ox+4,oy+4,'#a9adb2',8,7);px(g,ox+6,oy+6,'#3b3f44',4,3)}else if(r2==7){px(g,ox+6,oy+5,'#7a7f85',4,6);px(g,ox+5,oy+4,'#a9adb2',6,2)}else if(r2==21){px(g,ox+2,oy+2,'rgba(0,0,0,.08)',12,12)}}
@@ -640,7 +654,7 @@ drawBld=function(g,i,X,Y,ox,oy){var b=BI[i],S=BS[b],wr=wallRow(i),k=S.kit;
 // ---------- iç mekân: paket zeminleri ve eşyaları ----------
 var _interior=interior;
 var IFLOOR={class:'ic_derslik_zemin',food:'ic_kantin_dama',lib:['ic_parke_a','ic_parke_b'],dorm:'ic_parke_dikey',office:['ic_mermer_a','ic_mermer_b'],lab:'ic_fayans_beyaz',pool:'ic_fayans_beyaz',prayer:'ic_hali_kirmizi',hamam:['ic_hamam_zemin_a','ic_hamam_zemin_b']};
-interior=function(b){if(INT[b])return INT[b];var I=_interior(b),a=BA[b],S=BS[b],g=I.c.getContext('2d'),w=a.x1-a.x0+1,hist=S.kit=='taskisla'||S.kit=='hamam';
+interior=function(b){if(INT[b])return INT[b];var I=_interior(b),a=BA[b],S=BS[b];if(I.modern)return I;var g=I.c.getContext('2d'),w=a.x1-a.x0+1,hist=S.kit=='taskisla'||S.kit=='hamam';
  // zemin ve duvarları yeniden çiz (eşya katmanı korunur: önce ayrı tuvale al)
  var F=I.F||[],c2=cv(I.c.width,I.c.height),g2=c2.getContext('2d');
  for(var y=a.y0;y<=a.y1;y++)for(var x=a.x0;x<=a.x1;x++){var i=x+y*GW;if(BI[i]!=b)continue;var ox=(x-a.x0)*16,oy=(y-a.y0)*16,v=I.K[(x-a.x0)+(y-a.y0)*w];
@@ -1013,16 +1027,16 @@ var P={x:0,y:0,d:0,f:0,ft:0,run:false,inside:-1};
  for(var r=0;r<60;r++)for(var dy=0;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){var x=cx+dx,y=cy+dy;if(!BLK[x+y*GW]){P.x=x+.5;P.y=y+.5;return}}})();
 var cam={x:P.x,y:P.y};
 for(var k=0;k<NN;k++){var n=spawnNPC(false);if(n)NPC.push(n)}
-function cellFree(x,y){var i=Math.floor(x)+Math.floor(y)*GW;if(BI[i]>=0){return IBLK[i]==0&&(DOOR[i]||P.inside==BI[i])}return!BLK[i]}
+function cellFree(x,y){if(x<0||y<0||x>=GW||y>=GH)return false;var i=Math.floor(x)+Math.floor(y)*GW;if(BI[i]>=0){return IBLK[i]==0&&(DOOR[i]||P.inside==BI[i])}return!BLK[i]}
 function free(x,y){var r=.28;if(!(cellFree(x-r,y-.15)&&cellFree(x+r,y-.15)&&cellFree(x-r,y+.15)&&cellFree(x+r,y+.15)))return false;
- if(P.inside<0&&!RIDE){if(inBus(x,y,.3))return false;for(var k=0;k<NPC.length;k++){var n=NPC[k];if(Math.abs(n.x-x)<.55&&Math.abs(n.y-y)<.35&&Math.hypot(n.x-P.x,n.y-P.y)>Math.hypot(n.x-x,n.y-y))return false}}return true}
+ if(P.inside<0&&!RIDE){if(inBus(x,y,.3))return false;if(nearGate128(x,y))return true;for(var k=0;k<NPC.length;k++){var n=NPC[k];if(Math.abs(n.x-x)<.55&&Math.abs(n.y-y)<.35&&Math.hypot(n.x-P.x,n.y-P.y)>Math.hypot(n.x-x,n.y-y))return false}}return true}
 // kapıya yaklaşınca iç mekânı hazırla
 function prepDoors(){var x=Math.floor(P.x),y=Math.floor(P.y);for(var dy=-3;dy<=1;dy++)for(var dx=-2;dx<=2;dx++){var i=(x+dx)+(y+dy)*GW;if(DOOR[i]&&!INT[BI[i]])interior(BI[i])}}
 // ---------- giriş ----------
 var K={},JS={on:false,id:-1,x0:0,y0:0,x:0,y:0};
 addEventListener('keydown',function(e){K[e.key.toLowerCase()]=1;if(e.key=='m'||e.key=='M')toggleMap()});addEventListener('keyup',function(e){K[e.key.toLowerCase()]=0});
 var joy=document.getElementById('joy'),knob=document.getElementById('knob');
-cvs.addEventListener('touchstart',function(e){for(var k=0;k<e.changedTouches.length;k++){var t=e.changedTouches[k];if(!JS.on){JS.on=true;JS.id=t.identifier;JS.x0=JS.x=t.clientX;JS.y0=JS.y=t.clientY;joy.style.display='block';joy.style.left=(t.clientX-60)+'px';joy.style.top=(t.clientY-60)+'px';knob.style.transform='translate(0,0)'}}e.preventDefault()},{passive:false});
+cvs.addEventListener('touchstart',function(e){for(var k=0;k<e.changedTouches.length;k++){var t=e.changedTouches[k];if(JS.id===-7)tapStop();if(!JS.on){JS.on=true;JS.id=t.identifier;JS.x0=JS.x=t.clientX;JS.y0=JS.y=t.clientY;joy.style.display='block';joy.style.left=(t.clientX-60)+'px';joy.style.top=(t.clientY-60)+'px';knob.style.transform='translate(0,0)'}}e.preventDefault()},{passive:false});
 cvs.addEventListener('touchmove',function(e){for(var k=0;k<e.changedTouches.length;k++){var t=e.changedTouches[k];if(t.identifier==JS.id){JS.x=t.clientX;JS.y=t.clientY;var dx=JS.x-JS.x0,dy=JS.y-JS.y0,l=Math.hypot(dx,dy),m=Math.min(l,48)/(l||1);knob.style.transform='translate('+dx*m+'px,'+dy*m+'px)'}}e.preventDefault()},{passive:false});
 function tend(e){for(var k=0;k<e.changedTouches.length;k++)if(e.changedTouches[k].identifier==JS.id){JS.on=false;joy.style.display='none'}}
 cvs.addEventListener('touchend',tend);cvs.addEventListener('touchcancel',tend);
@@ -1058,7 +1072,7 @@ var LBL=[];D.bld.forEach(function(b,i){if(!b.nm||!BA[i].n)return;var a=BA[i];LBL
 D.poi.forEach(function(p){LBL.push({x:p[0],y:p[1],n:p[2],short:shortName(p[2]),big:/Ortabahçe|Yıldızbahçe/.test(p[2]),poi:1})});
 // ---------- yer bilgisi ----------
 var placeEl=document.getElementById('place'),lastPlace='',placeT=0;
-function place(){if(P.inside>=0){var nm=D.bld[P.inside].nm,I=INT[P.inside];if(I&&I.rn){var a=BA[P.inside],q=I.rn[(Math.floor(P.x)-a.x0)+(Math.floor(P.y)-a.y0)*(a.x1-a.x0+1)];if(q>=0)return (I.pfx||'YDYO')+' · '+I.names[q]}return(nm?nm:'Bina')+' (içeride)'}var x=Math.floor(P.x),y=Math.floor(P.y),best=null,bd=1e9;
+function place(){if(P.inside>=0){var nm=name128(P.inside),I=INT[P.inside];if(I&&I.rn){var a=BA[P.inside],q=I.rn[(Math.floor(P.x)-a.x0)+(Math.floor(P.y)-a.y0)*(a.x1-a.x0+1)];if(q>=0)return (I.pfx||(P.inside===YDB?'YDYO':nm))+' · '+I.names[q]}return(nm?nm:'Bina')+' (içeride)'}var x=Math.floor(P.x),y=Math.floor(P.y),best=null,bd=1e9;
  for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var b=BI[(x+dx)+(y+dy)*GW];if(b>=0&&D.bld[b].nm){var d=dx*dx+dy*dy;if(d<bd){bd=d;best=D.bld[b].nm}}}
  if(best)return best;var LST=[[RING,'Ring'],[IETT[0],'41AT'],[IETT[1],'41AT'],[GNG,'Güngören Ringi']],bs=null;LST.forEach(function(L){L[0].ST.forEach(function(st){var d=Math.hypot(st.x-P.x,st.y-P.y);if(d<6&&d<bd){bd=d;bs=st}})});
  if(bs){var ln=[];LST.forEach(function(L){if(L[0].ST.some(function(st){return Math.hypot(st.x-bs.x,st.y-bs.y)<4})&&ln.indexOf(L[1])<0)ln.push(L[1])});best='🚏 '+bs.nm+' · '+ln.join(' / ')}if(best)return best;
@@ -1072,9 +1086,9 @@ function loop(now){if(TITLE_ON||PAUSED()){last=now;requestAnimationFrame(loop);r
  if(JS.on){var dx=JS.x-JS.x0,dy=JS.y-JS.y0,l=Math.hypot(dx,dy);if(l>8){ix=dx/Math.max(l,48);iy=dy/Math.max(l,48)}}
  var il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il;il=1}
  if(RIDE)il=0;
- if(il>.1&&!mapOn){var sp=(run&&ENOK()?7:4)*dt*SPDF(),nx=P.x+ix*sp,ny=P.y+iy*sp;if(free(nx,P.y))P.x=nx;if(free(P.x,ny))P.y=ny;
+ if(il>.1&&!mapOn){var sp=(run&&ENOK()?7:4)*dt*SPDF(),nx=P.x+ix*sp,ny=P.y+iy*sp;walk128(nx-P.x,ny-P.y);
   P.d=(function(){var h=P.d==1||P.d==2,ax=Math.abs(ix),ay=Math.abs(iy),uh=h?ax>ay*.55:ax>ay*1.8;return uh?(ix>0?1:2):(iy>0?0:3)})();P.ft+=dt*(run?11:7.5);P.f=Math.floor(P.ft)%4}else{P.f=0;P.ft=0}
- var ci=Math.floor(P.x)+Math.floor(P.y)*GW;P.inside=BI[ci]>=0?BI[ci]:(BI[Math.floor(P.x)+Math.floor(P.y-.2)*GW]>=0&&P.inside>=0?P.inside:-1);
+ P.inside=BI[Kampus128.cell(P.x,P.y)]??-1;
  prepDoors();
  for(var k=0;k<NPC.length;k++){var n=NPC[k];updNPC(n,dt);if(Math.abs(n.x-P.x)>60||Math.abs(n.y-P.y)>60){if(Math.random()<.002){var m=spawnNPC(true);if(m)NPC[k]=m}}}
  VEH.forEach(function(b){updBus(b,dt)});updRide(dt);
@@ -1115,9 +1129,10 @@ function draw(){var s=Z,u=s,cx=Math.round(cam.x*TS*s-VW/2),cy=Math.round(cam.y*T
   LT.push({x:P.x*ts3-cx,y:(P.y-.5)*ts3-cy,r:2.2,a:.45});nightOverlay(LT,s)}
  // iç mekân (çatı açık)
  if(P.inside>=0){var I=interior(P.inside);ctx.fillStyle='rgba(8,10,18,.55)';ctx.fillRect(0,0,VW,VH);
-  var ix0=I.x0*TS*s-cx,iy0=I.y0*TS*s-cy;ctx.drawImage(I.c,Math.round(ix0),Math.round(iy0),I.c.width*s,I.c.height*s);
+  var ix0=I.x0*TS*s-cx,iy0=I.y0*TS*s-cy;paint128(I.c,ix0,iy0,s);
   var L2=I.np.map(function(n){return{y:n.y,n:n}});L2.push({y:P.y+.05,hero:1});L2.sort(function(a,b){return a.y-b.y});
   L2.forEach(function(o){if(o.hero){heroDraw(P.f,P.d,P.x*TS*s-cx,P.y*TS*s-cy,u);return}var n=o.n,bob=n.sit?0:Math.floor((TIME+n.ph)%2);drawPerson(n.s,0,n.d,n.x*TS*s-cx,n.y*TS*s-cy-(n.sit?3*u:0)+bob*u,u)})}
+ markers128(cx,cy,s);
  breeze127();
  // yakındaki bina adları
  if(P.inside<0){ctx.textAlign='center';ctx.font='bold '+Math.round(11*DPR*Math.max(1,zm*.9))+'px KDig,Pixelify Sans,monospace';
@@ -1608,7 +1623,7 @@ function groupSpr(kind){return cvP(64,44,(g,R)=>{if(kind=='piknik'){R(8,26,48,14
 function roomsOf(I,a,w){const h=a.y1-a.y0+1,R=new Int32Array(w*h).fill(-1),rooms=[];for(let j=0;j<w*h;j++){if(I.K[j]!=1||R[j]>=0)continue;const st=[j],cells=[];R[j]=rooms.length;while(st.length){const q=st.pop();cells.push(q);const qx=q%w,qy=q/w|0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(d=>{const nx=qx+d[0],ny=qy+d[1];if(nx<0||ny<0||nx>=w||ny>=h)return;const n=nx+ny*w;if(I.K[n]==1&&R[n]<0){R[n]=rooms.length;st.push(n)}})}
  let x0=1e9,x1=-1,y0=1e9,y1=-1;cells.forEach(q=>{const x=q%w,y=q/w|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});rooms.push({cells,x0,x1,y0,y1})}return rooms.sort((p,q)=>q.cells.length-p.cells.length)}
 const _intV=interior;
-interior=function(b){if(INT[b])return INT[b];const I=_intV(b),nm=D.bld[b].nm||'';try{if(/Davutpaşa Kışlası$/.test(nm))decoKisla(b,I);else if(/Kütüphane/.test(nm))decoLib(b,I)}catch(e){}return I};
+interior=function(b){if(INT[b])return INT[b];const I=_intV(b),nm=D.bld[b].nm||'';if(I.modern)return I;try{if(/Davutpaşa Kışlası$/.test(nm))decoKisla(b,I);else if(/Kütüphane/.test(nm))decoLib(b,I)}catch(e){}return I};
 function decoKisla(b,I){const a=BA[b],w=a.x1-a.x0+1,g=I.c.getContext('2d'),rs=roomsOf(I,a,w);const blk=(x,y)=>{const j=x+y*w;I.K[j]=4;IBLK[(a.x0+x)+(a.y0+y)*GW]=1};
  const RN=new Int16Array(w*(a.y1-a.y0+1)).fill(-1),NM=['Tonozlu Koridor','Tarihi Salon','Sergi Salonu'];
  for(let j=0;j<I.K.length;j++)if(I.K[j]==3||I.K[j]==5||I.K[j]==6)RN[j]=0;
@@ -2715,10 +2730,10 @@ function pfBase(){const N=GW*GH,W=new Uint8Array(N),CL=new Uint8Array(N);for(let
 function pfOK(i,bs){const b=BI[i];if(b<0)return PF.W[i]===1;if(DOOR[i])return true;return bs.indexOf(b)>=0&&!!INT[b]&&!IBLK[i]}
 function pfCost(i,bs){const b=BI[i];if(b>=0){let c=10;if(!DOOR[i]){if(IBLK[i-1]||IBLK[i+1]||IBLK[i-GW]||IBLK[i+GW])c+=5}return c}const t=T[i];let c=t==11||t==8||t==12?10:t==1?11:t==7?12:t==10?15:12;const cl=PF.CL[i];return c+(cl==1?7:cl==2?2:0)}
 function pfClear(x,y,bs,ix,iy){for(let k=0;k<4;k++){const i=Math.floor(x+(k&1?ix:-ix))+Math.floor(y+(k&2?iy:-iy))*GW;if(!pfOK(i,bs))return false}return true}
-function pfLOS(a,b,bs,wide){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/.2));for(let k=1;k<n;k++){const x=a[0]+(b[0]-a[0])*k/n,y=a[1]+(b[1]-a[1])*k/n;if(!pfClear(x,y,bs,wide?.45:.32,wide?.32:.2))return false;
+function pfLOS(a,b,bs,wide){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/.2));let previous=Kampus128.cell(a[0],a[1]);for(let k=1;k<=n;k++){const x=a[0]+(b[0]-a[0])*k/n,y=a[1]+(b[1]-a[1])*k/n;const current=Kampus128.cell(x,y);if(!cross128(previous,current))return false;previous=current;if(!pfClear(x,y,bs,wide?.45:.32,wide?.32:.2))return false;
   if(!wide)continue;const i=Math.floor(x)+Math.floor(y)*GW;if(BI[i]<0&&T[i]==10&&T[Math.floor(a[0])+Math.floor(a[1])*GW]!=10&&T[Math.floor(b[0])+Math.floor(b[1])*GW]!=10)return false}return true}
 function pfNear(x,y,bs){const cx=Math.floor(x),cy=Math.floor(y);for(let r=0;r<9;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!=r)continue;const X=cx+dx,Y=cy+dy;if(X<1||Y<1||X>=GW-1||Y>=GH-1)continue;const i=X+Y*GW;if(pfOK(i,bs))return i}return-1}
-function pfPath(x0,y0,x1,y1,bs){if(!PF.W)pfBase();bs=bs||[];const s=pfNear(x0,y0,bs),t=pfNear(x1,y1,bs);if(s<0||t<0)return null;if(s===t)return[[x0,y0],[x1,y1]];
+function pfPath(x0,y0,x1,y1,bs){if(!PF.W)pfBase();bs=bs||[];const s=pfNear(x0,y0,bs),t=pfNear(x1,y1,bs);if(s<0||t<0)return null;if(s===t)return[[x0,y0],pfClear(x1,y1,bs,.28,.15)?[x1,y1]:[t%GW+.5,Math.floor(t/GW)+.5]];
  const g=PF.g,par=PF.p,st=PF.st,S=(++PF.stamp)*2,tx=t%GW,ty=(t/GW)|0,far=Math.hypot(x1-x0,y1-y0),wH=far>250?1.6:far>80?1.3:1.1;
  let hp=new Int32Array(4096),hf=new Float32Array(4096),hn=0;
  function push(i,f){if(hn>=hp.length){const a=new Int32Array(hp.length*2);a.set(hp);hp=a;const b=new Float32Array(hf.length*2);b.set(hf);hf=b}let k=hn++;while(k>0){const q=(k-1)>>1;if(hf[q]<=f)break;hp[k]=hp[q];hf[k]=hf[q];k=q}hp[k]=i;hf[k]=f}
@@ -2726,10 +2741,10 @@ function pfPath(x0,y0,x1,y1,bs){if(!PF.W)pfBase();bs=bs||[];const s=pfNear(x0,y0
  function h(i){const dx=Math.abs(i%GW-tx),dy=Math.abs(((i/GW)|0)-ty);return(10*(dx+dy)-5.86*Math.min(dx,dy))*wH}
  g[s]=0;st[s]=S;par[s]=-1;push(s,h(s));let it=0,ok=false;const D8=[1,-1,GW,-GW,GW+1,GW-1,-GW+1,-GW-1],DC=[1,1,1,1,1.414,1.414,1.414,1.414];
  while(hn&&it++<900000){const c=pop();if(st[c]===S+1)continue;st[c]=S+1;if(c===t){ok=true;break}
-  for(let k=0;k<8;k++){const j=c+D8[k];if(st[j]===S+1||!pfOK(j,bs))continue;if(k>=4){if(!pfOK(c+(k==4||k==6?1:-1),bs)||!pfOK(c+(k<6?GW:-GW),bs))continue}
+  for(let k=0;k<8;k++){const j=c+D8[k];if(st[j]===S+1||!pfOK(j,bs)||!cross128(c,j))continue;if(k>=4){if(!pfOK(c+(k==4||k==6?1:-1),bs)||!pfOK(c+(k<6?GW:-GW),bs))continue}
    const ng=g[c]+DC[k]*(pfCost(c,bs)+pfCost(j,bs))*.5;if(st[j]!==S||ng<g[j]){st[j]=S;g[j]=ng;par[j]=c;push(j,ng+h(j))}}}
  if(!ok)return null;const pts=[];for(let c=t;c>=0;c=par[c])pts.push([(c%GW)+.5,((c/GW)|0)+.5]);pts.reverse();pts[0]=[x0,y0];
- const end=pfOK(Math.floor(x1)+Math.floor(y1)*GW,bs)?[x1,y1]:pts[pts.length-1];pts.push(end);
+ const end=pfClear(x1,y1,bs,.28,.15)?[x1,y1]:pts[pts.length-1];pts.push(end);
  // ip çekme: önce geniş (kenarlardan uzak), olmazsa dar
  const out=[pts[0]];let a=0;while(a<pts.length-1){let b=a+1;for(let k=Math.min(pts.length-1,a+60);k>a+1;k--){if(pfLOS(pts[a],pts[k],bs,true)){b=k;break}}if(b==a+1){for(let k=Math.min(pts.length-1,a+30);k>a+1;k--){if(pfLOS(pts[a],pts[k],bs,false)){b=k;break}}}out.push(pts[b]);a=b}
  return out}
@@ -2741,15 +2756,16 @@ let TP2={on:false,R:null,i:0,goal:null,act:null,bus:false,run:false,follow:false
 tapStop=function(){if(TP2.on&&TP2.run)K.shift=0;TP2.on=false;TP2.R=null;TAP.on=false;if(JS.id==-7||AY.ctl=='tap')JS.on=false};
 function tp2Plan(){const g=TP2.goal;TP2.bs=bsFor(TP2.tb);const R=pfPath(P.x,P.y,g.x,g.y,TP2.bs);TP2.R=R||[[P.x,P.y],[g.x,g.y]];TP2.i=1;TP2.lt=TIME;TP2.lx=P.x;TP2.ly=P.y}
 tapGo=function(x,y,follow){if(RIDE||mapOn)return;const w=scr2w(x,y),now=performance.now();
- if(follow){TP2.on=true;TP2.follow=true;TP2.fx=x;TP2.fy=y;TP2.goal={x:w.x,y:w.y};TP2.lp=0;TP2.R=null;TP2.act=null;TP2.bus=false;TAP.on=true;TAP.mode='follow';return}
+ if(follow){TP2.tb=-1;TP2.on=true;TP2.follow=true;TP2.fx=x;TP2.fy=y;TP2.goal={x:w.x,y:w.y};TP2.lp=0;TP2.R=null;TP2.act=null;TP2.bus=false;TAP.on=true;TAP.mode='follow';return}
  const dbl=now-lastTap.t<330&&Math.hypot(x-lastTap.x,y-lastTap.y)<50;lastTap={t:now,x:x,y:y};
  TP2.on=true;TP2.follow=false;TP2.act=null;TP2.bus=false;TP2.run=dbl;TP2.rep=0;TP2.wait=0;TP2.tb=-1;TAP.on=true;TAP.mode='path';
  let gx=w.x,gy=w.y,best=null,bd=1.4;XOBJ.concat(VX||[]).forEach(o=>{if(o.x==null)return;const d=Math.hypot(o.x-w.x,o.y-.4-w.y);if(d<bd){bd=d;best=o}});NPC.forEach(n=>{const d=Math.hypot(n.x-w.x,n.y-.5-w.y);if(d<1&&d<bd){bd=d;best=n}});
  if(typeof BST!='undefined')BST.forEach(s=>{const d=Math.hypot(s.x-w.x,s.y-w.y);if(d<2&&d<bd){bd=d;best=s}});
  if(P.inside>=0){const I=INT[P.inside];if(I&&I.acts)I.acts.forEach(q=>{const d=Math.hypot(q.x-w.x,q.y-w.y);if(d<1.4&&d<bd){bd=d;best=q}})}
  const ci=Math.floor(w.x)+Math.floor(w.y)*GW;
+ if(BI[ci]>=0&&BI[ci]!==P.inside)best=null;
  if(best){TP2.act=best;gx=best.x;gy=best.y+(best.k?0:.6)}else if(P.inside<0&&inBus(w.x,w.y,.3))TP2.bus=true;
- else if(T[ci]==13&&BI[ci]>=0&&BI[ci]!==P.inside){const dp=bDoor(BI[ci]);if(dp){gx=dp.x;gy=dp.y-1.2;TP2.tb=BI[ci]}}
+ else if(T[ci]==13&&BI[ci]>=0&&BI[ci]!==P.inside){const dp=Kampus128.target(BI[ci],gateAt128(BI[ci],w));if(dp){gx=dp.x;gy=dp.y;TP2.tb=BI[ci]}}
  else if(BI[ci]>=0)TP2.tb=BI[ci];
  TP2.goal={x:gx,y:gy};TP2.mind=null;tp2Plan();TAPFX={x:gx,y:gy,t:0}};
 function tp2Look(){const R=TP2.R;if(!R||R.length<2)return null;let bi=Math.max(0,TP2.i-1),bd=1e9,bt=0;for(let k=Math.max(0,TP2.i-2);k<Math.min(R.length-1,TP2.i+3);k++){const q=segD(P.x,P.y,R[k],R[k+1]);if(q.d<bd){bd=q.d;bi=k;bt=q.t}}
@@ -2760,11 +2776,11 @@ tapTick=function(dt){if(!TP2.on){return}if(RIDE||mapOn||($$('dlg').style.display
  if(TP2.bus&&typeof nearBus=='function'&&nearBus()){tapStop();boardPress();return}
  const g0=TP2.goal,E=(!TP2.follow&&TP2.R&&TP2.R.length)?{x:TP2.R[TP2.R.length-1][0],y:TP2.R[TP2.R.length-1][1]}:g0,dg=Math.hypot(E.x-P.x,E.y-P.y),dgo=Math.hypot(g0.x-P.x,g0.y-P.y),arr=TP2.act?1.3:TP2.bus?2.2:.4;
  if(!TP2.follow){if(TP2.mind==null||dg<TP2.mind)TP2.mind=dg;const fin=()=>{const ac=TP2.act;tapStop();TP2.mind=null;if(ac){if(ac.y<P.y-.2)P.d=3;setTimeout(()=>{if(ACT)ACT.f()},60)}};
-  if(dg<arr||(TP2.act&&dgo<1.3)||(TP2.mind<1.3&&dg>TP2.mind+.35)){fin();return}
+  if((dg<arr&&(TP2.tb<0||P.inside===TP2.tb||TP2.act))||(TP2.act&&dgo<1.3)||(TP2.mind<1.3&&dg>TP2.mind+.35)){fin();return}
   if(dg<1.4&&(!TP2.R||TP2.i>=TP2.R.length-1)){const dx=E.x-P.x,dy=E.y-P.y,d=Math.hypot(dx,dy)||1,m=Math.max(14,Math.min(60,d*55));JS.on=true;JS.id=-7;JS.x0=0;JS.y0=0;JS.x=dx/d*m;JS.y=dy/d*m;return}}
  const g=E;
  if(TP2.follow&&dg<.45){JS.on=false;return}
- const L=tp2Look();let tx=g.x,ty=g.y;if(L){tx=L.x;ty=L.y;if(L.off>1.8&&TIME-TP2.lt>.8){tp2Plan()}}
+ const L=tp2Look();if(L&&TP2.R&&TP2.i<TP2.R.length&&!pfLOS([P.x,P.y],[L.x,L.y],TP2.bs,false)){const q=TP2.R[TP2.i];L.x=q[0];L.y=q[1]}let tx=g.x,ty=g.y;if(L){tx=L.x;ty=L.y;if(L.off>1.8&&TIME-TP2.lt>.8){tp2Plan()}}
  const dx=tx-P.x,dy=ty-P.y,d=Math.hypot(dx,dy)||1;JS.on=true;JS.id=-7;JS.x0=0;JS.y0=0;JS.x=dx/d*60;JS.y=dy/d*60;if(TP2.run)K.shift=1;
  // takılma kontrolü
  if(TIME-TP2.lt>.5){const m=Math.hypot(P.x-TP2.lx,P.y-TP2.ly);TP2.lx=P.x;TP2.ly=P.y;TP2.lt=TIME;
@@ -2809,6 +2825,7 @@ function restyle(b,I){const a=BA[b],w=a.x1-a.x0+1,h=a.y1-a.y0+1,K=I.K,cat=bCat(b
  const items=[],wall=[],acts=[],np=[],cls=[];const RM=new Int16Array(w*h).fill(-1),rooms=[];
  if(!keep){for(let j=0;j<w*h;j++)if(K[j]==4)K[j]=1;I.F=[]}
  const VP=(typeof VENP!='undefined'&&VENP[b])||null;if(VP&&VP.pre)VP.pre(K,w,h,kk,sk);
+ connect128(b,I,w,h,null);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const j=x+y*w;if((K[j]!=1&&!(keep&&K[j]==4))||RM[j]>=0)continue;const r={id:rooms.length,c:[],x0:x,x1:x,y0:y,y1:y};const st=[j];RM[j]=r.id;
   while(st.length){const q=st.pop(),qx=q%w,qy=(q/w)|0;r.c.push(q);if(qx<r.x0)r.x0=qx;if(qx>r.x1)r.x1=qx;if(qy<r.y0)r.y0=qy;if(qy>r.y1)r.y1=qy;
    [[1,0],[-1,0],[0,1],[0,-1]].forEach(d=>{const nx=qx+d[0],ny=qy+d[1];if(nx<0||ny<0||nx>=w||ny>=h)return;const n2=nx+ny*w;if((K[n2]==1||(keep&&K[n2]==4))&&RM[n2]<0){RM[n2]=r.id;st.push(n2)}})}rooms.push(r)}
@@ -2832,7 +2849,7 @@ function restyle(b,I){const a=BA[b],w=a.x1-a.x0+1,h=a.y1-a.y0+1,K=I.K,cat=bCat(b
  function put(r,ad,x,y,o){o=o||{};const it=ICJ[ad];if(!it)return false;const tw=Math.max(1,it[4]),th=Math.max(1,it[5]);if(!o.nb&&!can(r,x,y,tw,th))return false;
   if(o.nb){for(let yy=y;yy<y+th;yy++)for(let xx=x;xx<x+tw;xx++)if(kk(xx,yy)!=1&&kk(xx,yy)!=3)return false}
   if(!o.nb)for(let yy=y;yy<y+th;yy++)for(let xx=x;xx<x+tw;xx++)sk(xx,yy,4);
-  items.push({ad:ad,x:x*16+(tw*16-it[2])/2,y:(y+th)*16-it[3],z:(y+th)*16+(o.nb?-1:0)+(o.z||0)});if(o.act)acts.push(Object.assign({x:a.x0+x+tw/2,y:a.y0+y+th+.6},o.act));return true}
+  items.push({foot:o.nb?null:[x,y,tw,th],ad:ad,x:x*16+(tw*16-it[2])/2,y:(y+th)*16-it[3],z:(y+th)*16+(o.nb?-1:0)+(o.z||0)});if(o.act)acts.push(Object.assign({x:a.x0+x+tw/2,y:a.y0+y+th+.6},o.act));return true}
  function wput(ad,x,y,altY){const it=ICJ[ad];if(!it)return;const up=kk(x,y-2);if(up!=2&&up!=0)return;wall.push({ad:ad,x:x*16,y:(y-1)*16-16+(altY==null?30:altY)-it[3]})}// y: odanın ilk satırı (duvar bir üstte)
  const north=(r)=>{const L=[];for(let x=r.x0;x<=r.x1;x++)if(kk(x,r.y0-1)==2&&RM[x+r.y0*w]===r.id)L.push(x);return L};
  const col=['mavi','kirmizi','gri','turuncu','yesil','siyah'][b%6];
@@ -2880,29 +2897,38 @@ function restyle(b,I){const a=BA[b],w=a.x1-a.x0+1,h=a.y1-a.y0+1,K=I.K,cat=bCat(b
  let ck=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(kk(x,y)!=3||kk(x,y-1)!=2)continue;if(nearOpen(x-1,y)&&kk(x-1,y)!=3){}const s=(ck++)%7;
   const wide=kk(x,y+1)==3&&kk(x,y+2)==3&&kk(x+1,y)==3&&kk(x+2,y)==3&&kk(x+1,y+1)==3;if(!keep&&wide&&s==2&&kk(x-1,y)==3&&kk(x+3,y)==3&&kk(x,y-1)==2&&kk(x+1,y-1)==2){sk(x,y,4);sk(x+1,y,4);items.push({ad:rn()<.5?'otomat_icecek':'otomat_atistirmalik',x:x*16+4,y:(y+1)*16-38,z:(y+1)*16});acts.push({x:a.x0+x+1,y:a.y0+y+1.6,k:'menu',m:'otomat'});continue}
   if(s==0)wput(['ilan_panosu','afis_kulup','afis_etkinlik','afis_sinav','afis_kariyer','afis_konser'][Math.floor(rn()*6)],x,y,20);else if(s==4)wput('yangin_dolabi',x,y,30);else if(s==5&&!keep&&wide&&kk(x-1,y)==3){items.push({ad:'saksi_ficus',x:x*16-1,y:(y+1)*16-32,z:(y+1)*16});sk(x,y,4)}}
+ connect128(b,I,w,h,items);
  // çizim
  const c=I.c,g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;
  const fl=(x,y)=>{let r=RM[x+y*w];const v=kk(x,y);if(r<0&&(v==4)){for(const d of[[0,-1],[-1,0],[1,0],[0,1]]){const q=RM[(x+d[0])+(y+d[1])*w];if(q>=0){r=q;break}}}
   if(v==5)return'paspas';if(v==3||v==6||r<0)return cat=='tarihi'?'dama_mermer':cat=='dorm'?'granit_bej':cat=='lib'?'parke_acik':'mermer_krem';return(RSTY[rooms[r].t]||RSTY.sinif)[0]};
  const ws=(x,y)=>{const r=RM[x+(y+1)*w];if(r>=0)return(RSTY[rooms[r].t]||RSTY.sinif)[1];const v=kk(x,y+1);if(v==3||v==6||v==5)return cat=='tarihi'?'taskisla':'koridor';return cat=='tarihi'?'taskisla':cat=='dorm'?'tugla':'beton'};
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=kk(x,y);if(!v||v==2)continue;const f=fl(x,y),n=['hali_mescit','dama_mermer','kantin_karo','paspas','balikkilcigi'].indexOf(f)>=0?3:4;icD(g,'zemin_'+f+'_'+'abcd'[(x*7+y*13+((x*y)&3))%n],x*16,y*16)||icD(g,'zemin_'+f+'_a',x*16,y*16)}
+ detail128(g,b,cat,w,h,kk,rooms,items,wall);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(kk(x,y)!=2)continue;const m=(kk(x,y-1)==2?1:0)|(kk(x+1,y)==2?2:0)|(kk(x,y+1)==2?4:0)|(kk(x-1,y)==2?8:0),st=ws(x,y);icD(g,'bolme_tepe_'+st+'_m'+String(m).padStart(2,'0'),x*16,y*16)}
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(kk(x,y)!=2)continue;const bl=kk(x,y+1);if(!bl||bl==2)continue;const st=ws(x,y),ad='duvar_'+st+'_'+'abc'[[0,0,0,1,2][(x*3+y)%5]];if(kk(x,y-1)==2||kk(x,y-1)==0)icD(g,ad,x*16,y*16-16);else icD(g,ad,x*16,y*16,16,16)}
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(kk(x,y)!=6||kk(x-1,y)!=2||kk(x+1,y)!=2)continue;icD(g,'kapi_sinif_acik',x*16,y*16-16)}
  wall.forEach(q=>icD(g,q.ad,q.x,q.y));
+ trim128(g,w,h,kk,b,cat,wall);
  // korunan eski eşyalar (havuz, hamam, YDYO planı): eski tuvalden kopyala
  if(keep&&I.c0){(I.F||[]).forEach(f=>{const ox=(f.x-a.x0)*16,oy=(f.y-a.y0)*16,W3=f.w*16,H3=f.h*16;g.drawImage(I.c0,ox,Math.max(0,oy-16),W3,H3+16,ox,Math.max(0,oy-16),W3,H3+16)})}
  items.sort((p,q)=>p.z-q.z).forEach(q=>icD(g,q.ad,q.x,q.y));
+ thresholds128(g,b);
  // çarpışma ve oda adları
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=kk(x,y);if(!v)continue;IBLK[(a.x0+x)+(a.y0+y)*GW]=(v==2||v==4)?1:0}
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=kk(x,y);if(!v||BI[(a.x0+x)+(a.y0+y)*GW]!==b)continue;IBLK[(a.x0+x)+(a.y0+y)*GW]=(v==2||v==4)?1:0}
  if(!keep){I.np=np.map((n,q)=>({x:n.x,y:n.y,d:n.d,sit:n.sit,s:PEOPLE[(b*7+q)%PEOPLE.length],ph:q*1.7}))}
  I.acts=acts;const my=rooms.find(r=>r.myBed);I.myBed=my?my.myBed:null;
  if(!I.rn){const mm=nm.match(/\b([A-Z])\d? Blok|Blok ([A-Z])\b|^([A-Z])\d?\b/);const pf=mm?(mm[1]||mm[2]||mm[3]):(shortName(nm)[0]||'B').toLocaleUpperCase('tr-TR');const names=[];let num=101;
-  rooms.forEach(r=>{let n=r.nmx||RNAME[r.t]||'Oda';if(!r.nmx&&(r.t=='sinif'||r.t=='amfi'||r.t=='lab'||r.t=='bilg'||r.t=='hoca'||r.t=='ofis'||r.t=='yurt'))n=pf+(num++)+' '+n;if(r.mine)n='Senin odan';names.push(n);
-   if(r.cl){const cc=r.c[Math.floor(r.c.length/2)];cls.push({nm:n,x:a.x0+(r.x0+r.x1)/2+.5,y:a.y0+(r.y0+r.y1)/2+.5})}});
-  const rn2=new Int16Array(w*h).fill(-1);for(let j=0;j<w*h;j++)rn2[j]=RM[j];I.rn=rn2;I.names=names;I.pfx=shortName(nm)}
+  rooms.forEach(r=>{let n=r.nmx||RNAME[r.t]||'Oda';if(r.t==='tarihi')n='Tarihi Salon';if(!r.nmx&&(r.t=='sinif'||r.t=='amfi'||r.t=='lab'||r.t=='bilg'||r.t=='hoca'||r.t=='ofis'||r.t=='yurt'))n=pf+(num++)+' '+n;if(r.mine)n='Yurt odası';names.push(n);
+   if(r.cl){
+    const cx=(r.x0+r.x1)/2,cy=(r.y0+r.y1)/2;
+    let best=-1,dist=Infinity;
+    for(const j of r.c)if(K[j]===1){const cost=(j%w-cx)**2+(Math.floor(j/w)-cy)**2;if(cost<dist){dist=cost;best=j}}
+    if(best>=0)cls.push({nm:n,x:a.x0+best%w+.5,y:a.y0+Math.floor(best/w)+.5})
+   }});
+  const rn2=new Int16Array(w*h).fill(-1);for(let j=0;j<w*h;j++)rn2[j]=RM[j];I.rn=rn2;I.names=names;I.pfx=shortName(nm)||name128(b)}
  I.cls=cls;I.cat=cat;I.mm=null;I.rtype=rooms.map(r=>r.t);I.rmap=RM;I.npAll=I.np}
-const _int19=interior;interior=function(b){if(INT[b])return INT[b];const I=_int19(b);if(!ICA||!ICJ||!I||I._v25)return I;I._v25=1;try{const c0=cv(I.c.width,I.c.height);c0.getContext('2d').drawImage(I.c,0,0);I.c0=c0;restyle(b,I)}catch(e){console.warn('restyle',e)}return I};
+const _int19=interior;interior=function(b){if(INT[b])return INT[b];const I=_int19(b);if(!ICA||!ICJ||!I||I._v25)return I;I._v25=1;try{if(!I.modern){I.c0=I.c;I.c=cv(I.c0.width,I.c0.height)}restyle(b,I);I.c0=null;I.fc=null}catch(e){console.warn('restyle',e)}return I};
 
 // ===== menüler =====
 const FM={kantin:{t:'Kantin',open:[7.5,21],it:[['Çay',8,4],['Türk kahvesi',20,6],['Simit',12,10],['Poğaça',15,10],['Kaşarlı tost',35,18],['Karışık tost',45,22],['Sandviç',45,20],['Ayran',12,6],['Meyve suyu',18,6],['Su',6,2],['Çikolata',18,7],['Islak kek',20,8]]},
@@ -2926,7 +2952,7 @@ const _ca19=computeAct;computeAct=function(){let a=_ca19();if(RIDE)return a;
  if(P.inside>=0){const I=INT[P.inside];let best=null,bd=1.8;if(I&&I.acts)I.acts.forEach(q=>{const d=Math.hypot(q.x-P.x,q.y-P.y);if(d<bd){bd=d;best=q}});
   const l=LF.lodge,myDorm=l&&l.type=='campus'&&l.b===P.inside;
   if(best&&best.k=='menu')return{t:'🍽️ Menü',f:()=>foodMenu(best.m,best.m=='otomat'?null:D.bld[P.inside].nm)};
-  if(best&&best.k=='bed'){if(myDorm&&best.mine)return{t:'🛏️ Uyu · günü bitir',f:()=>endDayAsk('sleep')};if(!best.mine)return{t:'🛏️ Bu senin yatağın değil',f:()=>toast('Burası başkasının odası. Senin odan: '+(I&&I.myBed?'yurt girişine yakın, mavi yatak':'—'))}}
+  if(best&&best.k=='bed'){if(!myDorm)return {t:'Ziyaretçi',f:()=>toast('Geceyi kendi odanda geçirebilirsin.')};if(myDorm&&best.mine)return{t:'🛏️ Uyu · günü bitir',f:()=>endDayAsk('sleep')};if(!best.mine)return{t:'🛏️ Bu senin yatağın değil',f:()=>toast('Burası başkasının odası. Senin odan: '+(I&&I.myBed?'yurt girişine yakın, mavi yatak':'—'))}}
   if(a&&/Uyu/.test(a.t)&&I&&I.myBed){const d=Math.hypot(I.myBed.x-P.x,I.myBed.y-P.y);if(d>2)return{t:'🛏️ Odana git ('+Math.round(d)+' m)',f:()=>goRoom(P.inside,I.myBed.x,I.myBed.y,'Odan')}}
   if(a&&/Yemek ye|Çay-simit/.test(a.t)){const nm=D.bld[P.inside].nm||'';return{t:'🍽️ Menü',f:()=>foodMenu(foodKind(nm),nm)}}}
  else if(!a){if(!FDOORS){FDOORS=[];for(let b=0;b<D.bld.length;b++){if(!BS[b]||BS[b].it!='food')continue;const d0=bDoor(b);if(d0)FDOORS.push({x:d0.x,y:d0.y,nm:D.bld[b].nm||'Kantin'})}}for(const f of FDOORS){if(Math.hypot(f.x-P.x,f.y-P.y)<3){const nm=f.nm;return{t:'🍽️ '+shortName(nm)+' menüsü',f:()=>foodMenu(foodKind(nm),nm)}}}}
@@ -2941,6 +2967,11 @@ const _dm19=drawMini;drawMini=function(){if(P.inside<0||!INT[P.inside])return _d
  const b=P.inside,I=INT[b],a=BA[b],w=a.x1-a.x0+1,h=a.y1-a.y0+1;if(!I.mm){const pc=cv(w,h),pg=pc.getContext('2d'),im=pg.createImageData(w,h);for(let j=0;j<w*h;j++){const v=I.K[j],col=v==2?[74,71,68]:v==4?[154,123,85]:v==3||v==6?[232,226,212]:v==5?[58,143,214]:v==1?[217,205,180]:null;if(!col)continue;im.data[j*4]=col[0];im.data[j*4+1]=col[1];im.data[j*4+2]=col[2];im.data[j*4+3]=255}pg.putImageData(im,0,0);I.mm=pc}
  const S=c.width,g=c.getContext('2d'),k=3.4*S/104,cx=S/2,cy=S/2;g.save();g.fillStyle='#2f4a2e';g.fillRect(0,0,S,S);g.imageSmoothingEnabled=false;g.drawImage(I.mm,cx-(P.x-a.x0)*k,cy-(P.y-a.y0)*k,w*k,h*k);
  const W=(x,y)=>[cx+(x-P.x)*k,cy+(y-P.y)*k];if(WP&&WP.R){g.strokeStyle='rgba(196,59,208,.8)';g.lineWidth=3*k/3.4*1.6;g.lineCap='round';g.beginPath();const q0=W(P.x,P.y);g.moveTo(q0[0],q0[1]);WP.R.forEach((p,i)=>{if(i){const q=W(p[0],p[1]);g.lineTo(q[0],q[1])}});g.stroke()}
+ for(const gate of Kampus128.exits[b]){
+  const v=Kampus128.pos(gate.i),pt=W(v.x,v.y);
+  g.fillStyle='#172e39';g.fillRect(pt[0]-4,pt[1]-4,8,8);
+  g.fillStyle=gate.parent<0?'#68f8c6':'#ffcf67';g.fillRect(pt[0]-3,pt[1]-3,6,6)
+ }
  if(I.myBed&&LF.lodge&&LF.lodge.b===b){const q=W(I.myBed.x,I.myBed.y);g.fillStyle='#3a8fd6';g.fillRect(q[0]-4,q[1]-4,8,8)}(I.acts||[]).forEach(q0=>{if(q0.k!='menu')return;const q=W(q0.x,q0.y);g.fillStyle='#e8843a';g.beginPath();g.arc(q[0],q[1],4,0,6.29);g.fill()});
  g.translate(cx,cy);g.rotate(MMH.a);g.fillStyle='#fff';g.strokeStyle='#1a1a1a';g.lineWidth=2;g.beginPath();g.moveTo(9,0);g.lineTo(-6,-6);g.lineTo(-3,0);g.lineTo(-6,6);g.closePath();g.fill();g.stroke();g.setTransform(1,0,0,1,0,0);
  const mx=P.x-MMH.x,my=P.y-MMH.y;if(Math.hypot(mx,my)>.05)MMH.a=Math.atan2(my,mx);MMH.x=P.x;MMH.y=P.y;g.restore()};
@@ -3014,17 +3045,21 @@ Object.assign(FM,{hokka:{t:'Hokka',open:HRS.hok,it:[['Çay',10,4],['Türk kahves
  lounge:{t:'Academic Lounge',open:HRS.lng,it:[['Filtre kahve',45,10],['Çay',12,4],['Kurabiye',25,8],['Sandviç',60,20]]},eskafe:{t:'Eskafe',open:HRS.esk,it:[['Çay',10,4],['Tost',45,18],['Köfte ekmek',70,26],['Ayran',15,6],['Su',8,2]]}});
 FM.yemekhane.open=HRS.yem;
 const _fk20=foodKind;foodKind=function(nm){if(/Büyük Ev/.test(nm))return'buyukev';if(/A101/.test(nm))return'a101';if(/Yıldız Park/.test(nm))return'yildiz';if(/Lounge/.test(nm))return'lounge';if(/Eskafe/.test(nm))return'eskafe';return _fk20(nm)};
-// ===== kapı kilitleri: saatler + yurtlar =====
+// ===== İşletme saatleri ve yurtlar =====
 const DORMOK=new Set();let CPLX=new Set(),CPLXFSM=new Set(),GULB=bName(/Gülbahar Hatun/),FSMB=bName(/Fatih Sultan Mehmet/);
 function dormAllowed(b){const l=LF.lodge;if(!l||l.type!='campus')return false;if(l.b===b)return true;if(CPLXFSM.has(l.b)&&CPLXFSM.has(b))return true;return false}
 function zoneH(b,i){if(b===YEMB){const z=YDZ[i];return z=='c21'?HRS.c21:HRS.yem}const v=VEN[b];return v&&v.H}
-function doorLocked(i){const b=BI[i];if(b==null||b<0||!BS[b])return null;if(BS[b].it=='dorm')return dormAllowed(b)?null:(/Yurd|Yurt/i.test(D.bld[b].nm||'')||CPLX.has(b)?'dorm':'lojman');
- const H=zoneH(b,i);if(H&&!hOpen(H))return'closed';return null}
-const _cf20=cellFree;cellFree=function(x,y){const i=Math.floor(x)+Math.floor(y)*GW;if(DOOR[i]&&P.inside!==BI[i]&&doorLocked(i))return false;if(TURN[i]&&!turnPass())return false;return _cf20(x,y)};
-const _po20=pfOK;pfOK=function(i,bs){if(DOOR[i]&&P.inside!==BI[i]&&doorLocked(i))return false;if(TURN[i]&&!turnRes())return false;return _po20(i,bs)};
-let lockT=0;function lockTick(){if(P.inside>=0||RIDE||TIME-lockT<3.5)return;const x=Math.floor(P.x),y=Math.floor(P.y);for(let dy=-2;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const i=(x+dx)+(y+dy)*GW;if(!DOOR[i])continue;const why=doorLocked(i);if(!why)continue;
-  if(Math.hypot(x+dx+.5-P.x,y+dy+.5-P.y)>1.5)continue;lockT=TIME;const b=BI[i],nm=D.bld[b].nm||'Bina';
-  if(why=='dorm')toast(LF.lodge&&LF.lodge.type=='campus'?'Bu yurtta kalmıyorsun, giremezsin.':'Yurtta kalmıyorsun, yurtlara giremezsin.');else if(why=='lojman')toast((D.bld[b].nm?shortName(D.bld[b].nm)+' · ':'')+'Burası konut/lojman, giremezsin.');else{const H=zoneH(b,i),no=nextOpen(H);toast(shortName(b===YEMB&&YDZ[i]=='c21'?'Yirmibirco Kahve':nm)+' kapalı · açılış '+String(Math.floor(no)).padStart(2,'0')+':'+(no%1?'30':'00'))}sfx('bad');return}}
+// Kapılar ve turnikeler ziyaretçilere açık. Servisler kendi saatlerine bağlı.
+function lockTick(){
+ const b=P.inside;
+ if(b===lastVenue128)return;
+ lastVenue128=b;
+ if(b<0)return;
+ const H=zoneH(b,Math.floor(P.x)+Math.floor(P.y)*GW);
+ if(H&&!hOpen(H))toast('Şu an servis yok · İçeriyi gezebilirsin.');
+ else if(BS[b].it==='dorm'&&!dormAllowed(b))toast('Ziyaretçi girişi · Konaklama yalnızca yurt sakinleri için')
+}
+let lastVenue128=-1;
 // kapalıyken içeride kimse oturmasın
 let npT=0;function npTick(){if(TIME-npT<1)return;npT=TIME;for(const k in INT){const I=INT[k],b=+k;if(!I.npAll||!VEN[b]&&b!==YEMB)continue;
   I.np=I.npAll.filter(n=>{const a=BA[b],w=a.x1-a.x0+1,j=Math.floor(n.x-a.x0)+Math.floor(n.y-a.y0)*w,t=I.rtype&&I.rmap?I.rtype[I.rmap[j]]:null;
@@ -3074,8 +3109,7 @@ const _df20=drawFence;drawFence=function(g,X,Y,ox,oy){const i=X+Y*GW;if(!CWALL[i
  // demir korkuluk
  g.fillStyle='#22262b';N.forEach(d=>{for(let t=0;t<=8;t++)g.fillRect(ox+7+d[0]*t,oy+1+d[1]*t,2,1)});g.fillRect(ox+7,oy+1,2,1);if((X+Y)%2==0){g.fillRect(ox+7,oy+1,2,5)}};
 // turnike: yurtlular kartı okutunca (otomatik) geçer, diğerlerini güvenlik çevirir
-let turnMsgT=0;function turnTick(){if(RIDE||P.inside>=0)return;for(const t of TURNS){const d=Math.hypot(t.x-P.x,t.y-P.y);if(d>1.6)continue;if(turnRes()){if(!turnPass()){TURNOPEN=TIME+5;sfx('coin');toast('Bip! Yurt kartın okundu, geçebilirsin.');const h=CLOCK/60;if(h>=23&&LF.lateDay!==LF.day){LF.lateDay=LF.day;dlog('uy','Yurda geç giriş ('+fmtT(CLOCK)+')');toast('Yurda geç giriş · deftere işlendi')}}}
-  else if(TIME-turnMsgT>6){turnMsgT=TIME;dialog('Güvenlik',LF.lodge&&LF.lodge.type=='campus'?'Kardeşim kartın bu yurda ait değil, giremezsin. Kendi yurduna geç.':'Burası yurt, sadece burada kalanlar girebilir. Kartın yoksa giremezsin.')}}}
+function turnTick(){} // Turnikeler 22-kampus-bolgeleri içinde kurulur.
 // telefondaki Kart: yurt kartı
 const _pa20=phoneApp;phoneApp=function(a){_pa20(a);if(a!='kart')return;const l=LF.lodge;if(!l||l.type!='campus')return;const I=INT[l.b];const card=document.createElement('div');card.className='qrow';card.style.cssText='margin-top:10px;border:3px solid #22336b;background:#e8f0ff;color:#1d2433;padding:10px';
  card.innerHTML='<b>YURT KARTI</b><br>'+(l.nm||'Yurt')+'<br><small>Turnikeye yaklaşınca otomatik okutulur · Giriş saati 23:00</small>';$$('phbody').appendChild(card)};
@@ -3090,7 +3124,10 @@ BCH.oglen.push('Yemekhane sırası uzamadan inelim.','Yirmibirco\'da latte içec
 BCH.sabah.push('Yirmibirco açıldı mı acaba, kahvesiz ders olmaz.','A101\'den bir simit alacağım.');BCH.aksam.push('Yıldız Park Cafe\'de buluşuyoruz.','Hokka\'da maç izleyelim mi?','Yurda dönmeden A101\'e uğrayacağım.');
 BCH.genel.push('Store\'da YTÜ kupası almışlar.','Büyük Ev\'in çayı bitmez.','FSM\'nin turnikesi kartı bazen okumuyor.','Gülbahar Hatun\'da yemek güzelmiş.');
 // başlık tekrarını önle (ör. "21CO Kahve · 21CO Kahve")
-const _fm20=foodMenu;foodMenu=function(k,nm){const M=FM[k];if(M&&nm&&shortName(nm)==shortName(M.t))nm=null;return _fm20(k,nm)};
+const _fm20=foodMenu;foodMenu=function(k,nm){
+ const h=P.inside===YEMB?(k==='c21'?HRS.c21:k==='hokka'?HRS.hok:HRS.yem):VEN[P.inside]?.H;
+ if(k!=='otomat'&&h&&!hOpen(h)){toast('Servis şu an kapalı.');return}
+ const M=FM[k];if(M&&nm&&shortName(nm)==shortName(M.t))nm=null;return _fm20(k,nm)};
 // dış tabelalar + AÇIK/KAPALI levhası
 const VSG=[];(function(){if(typeof XSPR=='undefined')return;
  const mk=(sgn,open)=>{const S=XSPR[sgn];if(!S)return null;const w=Math.max(S.width,30),c=cv(w,S.height+22),g=c.getContext('2d');g.fillStyle='rgba(0,0,0,.22)';g.fillRect(w/2-6,S.height+19,12,3);g.fillStyle='#3b3f45';g.fillRect(w/2-1,S.height,2,20);g.drawImage(S,(w-S.width)/2,0);
@@ -3105,9 +3142,7 @@ const _vt20=vidTick;vidTick=function(dt){_vt20(dt);lockTick();npTick();turnTick(
 // dokunarak yürüme her karede güncellensin (önceden 0.4 sn'de bir çalışıyordu: bisiklette hedefin etrafında dönme)
 const _od20=overlayDraw;overlayDraw=function(dt){_od20(dt);if(!TITLE_ON)tapTick(dt||0)};
 // binadan sadece kapıdan çıkılabilsin: kapısı olmayan dış kenar hücreleri duvar sayılır
-const _int20=interior;interior=function(b){const was=INT[b];const I=_int20(b);if(!I||I._edge)return I;I._edge=1;const a=BA[b];
- for(let y=a.y0;y<=a.y1;y++)for(let x=a.x0;x<=a.x1;x++){const i=x+y*GW;if(BI[i]!==b||DOOR[i]||IBLK[i])continue;if(I.K&&!I.K[(x-a.x0)+(y-a.y0)*(a.x1-a.x0+1)]){IBLK[i]=1;continue}if(BI[i-1]===b&&BI[i+1]===b&&BI[i-GW]===b&&BI[i+GW]===b)continue;
-  let d=false;for(let dy=-1;dy<=1&&!d;dy++)for(let dx=-1;dx<=1;dx++)if(DOOR[i+dx+dy*GW]){d=true;break}if(!d)IBLK[i]=1}return I};
+// Geçiş denetimi ve plan hazırlığı 32-kapilar.js içinde yapılır.
 // navigasyon rotası sadece yol, patika, meydan ve merdivenlerden geçsin (başta/sonda kısa bağlantı hariç)
 const NAVT=new Set([1,7,8,10,11,12]);let NAV=null;
 const _po20b=pfOK;pfOK=function(i,bs){if(NAV&&BI[i]<0&&!NAVT.has(T[i])){const x=i%GW,y=(i/GW)|0;if(Math.hypot(x-NAV.x0,y-NAV.y0)>NAV.r&&Math.hypot(x-NAV.x1,y-NAV.y1)>NAV.r)return false}return _po20b(i,bs)};
@@ -3116,7 +3151,7 @@ wpRoute=function(){if(!WP)return;const b=wpGoal(),bs=bsFor(WP.in?WP.bi:-1);let R
  WP.R=R||pfPath(P.x,P.y,b.x,b.y,bs)||[[P.x,P.y],[b.x,b.y]];WP.L=plen(WP.R);WP.t=TIME;WP.tip=transitTip({x:P.x,y:P.y},b,WP.L)};
 
 // ---------- v1.10: sürüm, otomatik güncelleme ve "Neler yeni" ----------
-var SURUM={"oyun": "Kampüslü: Davutpaşa", "v": "1.27", "tarih": "2026-12-19", "notlar": ["Erguvan doku paketi · 8 yönlü öğrenciler, yeni saç ve kıyafet detayları", "Mevsimlere göre değişen ağaçlar, kır çiçekleri ve uçuşan yapraklar"], "gecmis": [{"v": "1.26", "tarih": "2026-12-19", "notlar": ["Üç kayıt yuvası ve yarım kalan giriş sahnelerine dönüş", "Bölümüne göre rehber, ders soruları ve not takibi", "Yeni arkadaşlar, kampüste buluşmalar ve her güne özel planlar", "Öğrenci işleri, kulüp projeleri ve günlük ihtiyaçlar"]}, {"v": "1.25", "tarih": "2026-12-19", "notlar": ["Prologda yeni sınav salonu: adaylar sıralarında oturuyor, yazıyor, saate bakıyor; gözetmen sıralar arasında dolaşıyor; son 15 dakika uyarısı", "Uçakla gelince memleket havalimanından kalkış ve İstanbul Havalimanı ya da Sabiha Gökçen’de bagaj salonu, ardından doğrudan 41AT", "Kampüs girişi: 41AT artık çimenden değil Yıldız Caddesi’nden geliyor; havuzlu göbek ve yaya köprüsü"]}, {"v": "1.24", "tarih": "2026-12-19", "notlar": ["Ringdeyken otobüs içi görüntü ekranın altında ve daha küçük; otobüsün kendisi görünüyor", "Uçakla gelen artık Esenler Otogarı’na uğramıyor: İstanbul Havalimanı ya da Sabiha Gökçen’e iniyor, danışmadan yol tarifi alıyor"]}, {"v": "1.23", "tarih": "2026-12-19", "notlar": ["BisiKampüs istasyonlarından scooter da kiralanabiliyor: bisikletin 2 katı ücret, biraz daha hızlı", "Ringde şoför koltuğunda Kemal Abi"]}, {"v": "1.22", "tarih": "2026-12-19", "notlar": ["Diyaloglarda konuşanın portresi: Annen, Baban, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca ve diğerleri; konuşurken ağız oynuyor, göz kırpıyor", "Bisiklet 8 yönlü, pedal çeviriyor ve senin görünüşünle sürülüyor", "Kampüs kedileri yeni çizimlerle: oturan ve uyuyan kediler", "Fakülte, yurt ve kütüphane kapılarında park etmiş bisikletler ve scooterlar", "Kemal Abi artık ring şoförü kıyafetiyle"]}, {"v": "1.21", "tarih": "2026-12-19", "notlar": ["Prologda 81 ilin hepsi var", "Profilde cinsiyet: Erkek / Kız / Belirtmek istemiyorum", "Yurt tercihi kalktı: KYK başvurusu yapılıyor, yurdu KYK belirliyor; Eylül başında ayrı “KYK yurt sonuçları” sahnesi (çıkmazsa özel yurt ya da ev)", "Memleketten İstanbul’a otobüs mü uçak mı: otobüs ucuz ama ilk güne yorgun başlarsın, uçak rahat ama harçlığın azalır", "Sınav sonucunda sadece TYT ve AYT netleri görünüyor"]}, {"v": "1.20", "tarih": "2026-12-19", "notlar": ["İnşaat Fakültesi D, E, F blokları zemin kat krokisine göre: amfiler, derslikler, laboratuvarlar, bilgisayar sınıfları, kafeterya ve konferans salonu; dekanlık tarafında öğrenci girişleri", "FSM ve Gülbahar Hatun yurtlarının ayrı turnikeleri ve arasında çit; her turnike yalnız kendi yurdunun kartını okuyor", "Yurt binaları 8 katlı", "Büyük Ev gerçek haline yakın: açık gri cephe, cam, antrasit çelik; Ortabahçe tarafında cam tavanlı teras"]}, {"v": "1.19", "tarih": "2026-12-19", "notlar": ["Karakterler artık 8 yönlü: çapraz yürürken kaymıyor", "Oyuncunun görünüşü (ten, saç, kıyafet, çanta, gözlük) yeni katmanlı karakterle çiziliyor", "Kampüsteki öğrenciler ve Zeynep Hoca, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca yeni çizimleriyle"]}, {"v": "1.18", "tarih": "2026-12-19", "notlar": ["Tarihi Kışla’ya hem Ortabahçe’den hem dış taraftan 12 yeni kapı: patikanın binaya değdiği her yerden girilebiliyor", "Büyük Ev’in Ortabahçe’ye bakan cephesine ahşap balkon"]}, {"v": "1.17", "tarih": "2026-12-19", "notlar": ["Kış paketi: kar erirken yamalı kar, yol kenarında kar yığınları, kardan adamlar, ıslak zemin ve su birikintileri", "Hokka ve Kayıntı’nın içi yeni dokularla: tezgâh, vitrin, espresso makinesi, menü panosu, masalar"]}, {"v": "1.16", "tarih": "2026-12-19", "notlar": ["Olimpiyat Stadı yeniden çizildi: kırmızı pist, çizgili saha, tribün", "Stadyum yoldan aşağıda, çevresi şev; iki yoldan (doğudaki göbek ve batıdaki yol) iniliyor", "Kapalı Spor Salonu artık camlı değil, bordo; yanında YTÜ Kapalı Spor Salonu yazısı", "Salonun yanında 2 tenis kortu, karşısında basketbol sahası ve halı saha (çitli)"]}, {"v": "1.15", "tarih": "2026-12-19", "notlar": ["Yemekhane girişi Ortabahçe tarafına, taşlı yolun sonuna taşındı; önü ağaçlık", "Hokka ve Kayıntı’ya hem dışarıdan hem yemekhane koridorundan girilebiliyor", "21CO artık yemekhanenin içinde, giriş holünde", "Yemekhane koridorunda banka ATM’leri ve otomatlar", "Seyyar market kaldırıldı", "Store ve Route 95 Coffee: merdivenle çıkılan iki dükkân, yanında basamaklı oturma"]}, {"v": "1.14", "tarih": "2026-12-19", "notlar": ["Oyun artık yatay modda oynanıyor; dikey tutunca \"yan çevir\" ekranı çıkıyor, yazılar üst üste binmiyor", "Ringe sadece duraktan binilip iniliyor", "Ringdeyken navigasyon otobüsün yolunu ve ineceğin durağı gösteriyor", "Dersler en az 45 dakika sürüyor (Grammar gibi ağır dersler daha uzun)", "Kış artık her gün kar değil: güneş açıyor, kar eriyor, yerler ıslanıyor", "Yeterlilik Sınavı’ndan kalınca aynı gün tekrar girilemiyor, ertesi gün bütünleme"]}, {"v": "1.13", "tarih": "2026-12-17", "notlar": ["Prolog baştan çizildi ve uzadı: YKS gecesi, sınav salonu, sonuç günü, rehber öğretmen, tercih, yerleşme, yurt başvurusu, yola çıkış", "Yurdunu artık prologda seçiyorsun", "İlk gün 41AT sahnesi durağa varmadan bozulmuyor", "Haritada iki parmakla yakınlaştırma (+/- düğmeleri kalktı)"]}, {"v": "1.12", "tarih": "2026-12-17", "notlar": ["Prolog: YKS sonucu, tercih dönemi, yerleşme ve İstanbul'a geliş", "Memleketini seç; annenden, babandan ve lise kankandan mesajlar gelir", "Telefonda yeni Mesajlar uygulaması", "Yılbaşı gecesi geri sayım ve kampüste havai fişek", "Ayarlarda \"Hata bildir / öneri\" düğmesi"]}, {"v": "1.11", "tarih": "2026-12-17", "notlar": ["Stant Haftası: okulun ilk 3 günü Ortabahçe'de 73 kulüp standı", "Her stantta tanıtım, temsilci ve 30 saniyelik mini etkinlik (6 farklı oyun)", "En fazla 3 kulübe üye olabilirsin", "Stant pasaportu: damga topla, 10-25-50 damgada ödüller", "Telefondaki Kulüpler uygulaması yenilendi"]}, {"v": "1.10", "tarih": "2026-12-17", "notlar": ["Otomatik güncelleme: yeni sürüm çıkınca oyun haber veriyor, tek dokunuşla güncelleniyor", "Navigasyon rotası artık sadece yol ve patikalardan geçiyor", "Binalardan sadece kapılardan çıkılabiliyor (YDYO N Blok duvarı düzeldi)", "Bisikletle dokunarak gitmede hedefin etrafında dönme sorunu giderildi", "Otobüs camları baş hizasında; dışarıda gerçek kampüs bulanık görünüyor, kışın camlar buğulanıyor"]}, {"v": "1.9", "tarih": "2026-12-16", "notlar": ["Yemekhane, Yirmibirco, Hokka, A101, Büyük Ev, Yıldız Park Cafe ve Yıldız Store tasarlandı", "Mekânların açılış saatleri; kapalıyken kapı kilitli", "FSM – Gülbahar Hatun yurt kompleksi: duvar, turnike, yurt kartı", "Herkes sadece kendi yurduna girebiliyor"]}, {"v": "1.8", "tarih": "2026-12-15", "notlar": ["Yeni yol bulma, bina içleri, menüler ve yurt odaları"]}]}||{v:'0',notlar:[],gecmis:[]};
+var SURUM={"oyun": "Kampüslü: Davutpaşa", "v": "1.28", "tarih": "2026-12-19", "notlar": ["Binalarda dört cepheden giriş ve bitişik bloklar arasında geçiş", "Renkli kapı işaretleri, iç mekân ışıkları ve kat planında çıkışlar", "Ziyaretçi geçişi, daha güvenli köşe dönüşleri ve dokunarak rota"], "gecmis": [{"v": "1.27", "tarih": "2026-12-19", "notlar": ["Erguvan doku paketi · 8 yönlü öğrenciler, yeni saç ve kıyafet detayları", "Mevsimlere göre değişen ağaçlar, kır çiçekleri ve uçuşan yapraklar"]}, {"v": "1.26", "tarih": "2026-12-19", "notlar": ["Üç kayıt yuvası ve yarım kalan giriş sahnelerine dönüş", "Bölümüne göre rehber, ders soruları ve not takibi", "Yeni arkadaşlar, kampüste buluşmalar ve her güne özel planlar", "Öğrenci işleri, kulüp projeleri ve günlük ihtiyaçlar"]}, {"v": "1.25", "tarih": "2026-12-19", "notlar": ["Prologda yeni sınav salonu: adaylar sıralarında oturuyor, yazıyor, saate bakıyor; gözetmen sıralar arasında dolaşıyor; son 15 dakika uyarısı", "Uçakla gelince memleket havalimanından kalkış ve İstanbul Havalimanı ya da Sabiha Gökçen’de bagaj salonu, ardından doğrudan 41AT", "Kampüs girişi: 41AT artık çimenden değil Yıldız Caddesi’nden geliyor; havuzlu göbek ve yaya köprüsü"]}, {"v": "1.24", "tarih": "2026-12-19", "notlar": ["Ringdeyken otobüs içi görüntü ekranın altında ve daha küçük; otobüsün kendisi görünüyor", "Uçakla gelen artık Esenler Otogarı’na uğramıyor: İstanbul Havalimanı ya da Sabiha Gökçen’e iniyor, danışmadan yol tarifi alıyor"]}, {"v": "1.23", "tarih": "2026-12-19", "notlar": ["BisiKampüs istasyonlarından scooter da kiralanabiliyor: bisikletin 2 katı ücret, biraz daha hızlı", "Ringde şoför koltuğunda Kemal Abi"]}, {"v": "1.22", "tarih": "2026-12-19", "notlar": ["Diyaloglarda konuşanın portresi: Annen, Baban, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca ve diğerleri; konuşurken ağız oynuyor, göz kırpıyor", "Bisiklet 8 yönlü, pedal çeviriyor ve senin görünüşünle sürülüyor", "Kampüs kedileri yeni çizimlerle: oturan ve uyuyan kediler", "Fakülte, yurt ve kütüphane kapılarında park etmiş bisikletler ve scooterlar", "Kemal Abi artık ring şoförü kıyafetiyle"]}, {"v": "1.21", "tarih": "2026-12-19", "notlar": ["Prologda 81 ilin hepsi var", "Profilde cinsiyet: Erkek / Kız / Belirtmek istemiyorum", "Yurt tercihi kalktı: KYK başvurusu yapılıyor, yurdu KYK belirliyor; Eylül başında ayrı “KYK yurt sonuçları” sahnesi (çıkmazsa özel yurt ya da ev)", "Memleketten İstanbul’a otobüs mü uçak mı: otobüs ucuz ama ilk güne yorgun başlarsın, uçak rahat ama harçlığın azalır", "Sınav sonucunda sadece TYT ve AYT netleri görünüyor"]}, {"v": "1.20", "tarih": "2026-12-19", "notlar": ["İnşaat Fakültesi D, E, F blokları zemin kat krokisine göre: amfiler, derslikler, laboratuvarlar, bilgisayar sınıfları, kafeterya ve konferans salonu; dekanlık tarafında öğrenci girişleri", "FSM ve Gülbahar Hatun yurtlarının ayrı turnikeleri ve arasında çit; her turnike yalnız kendi yurdunun kartını okuyor", "Yurt binaları 8 katlı", "Büyük Ev gerçek haline yakın: açık gri cephe, cam, antrasit çelik; Ortabahçe tarafında cam tavanlı teras"]}, {"v": "1.19", "tarih": "2026-12-19", "notlar": ["Karakterler artık 8 yönlü: çapraz yürürken kaymıyor", "Oyuncunun görünüşü (ten, saç, kıyafet, çanta, gözlük) yeni katmanlı karakterle çiziliyor", "Kampüsteki öğrenciler ve Zeynep Hoca, Selin Hanım, Burak, Hasan Abi, Ayten Abla, Kemal Abi, Ramazan Amca yeni çizimleriyle"]}, {"v": "1.18", "tarih": "2026-12-19", "notlar": ["Tarihi Kışla’ya hem Ortabahçe’den hem dış taraftan 12 yeni kapı: patikanın binaya değdiği her yerden girilebiliyor", "Büyük Ev’in Ortabahçe’ye bakan cephesine ahşap balkon"]}, {"v": "1.17", "tarih": "2026-12-19", "notlar": ["Kış paketi: kar erirken yamalı kar, yol kenarında kar yığınları, kardan adamlar, ıslak zemin ve su birikintileri", "Hokka ve Kayıntı’nın içi yeni dokularla: tezgâh, vitrin, espresso makinesi, menü panosu, masalar"]}, {"v": "1.16", "tarih": "2026-12-19", "notlar": ["Olimpiyat Stadı yeniden çizildi: kırmızı pist, çizgili saha, tribün", "Stadyum yoldan aşağıda, çevresi şev; iki yoldan (doğudaki göbek ve batıdaki yol) iniliyor", "Kapalı Spor Salonu artık camlı değil, bordo; yanında YTÜ Kapalı Spor Salonu yazısı", "Salonun yanında 2 tenis kortu, karşısında basketbol sahası ve halı saha (çitli)"]}, {"v": "1.15", "tarih": "2026-12-19", "notlar": ["Yemekhane girişi Ortabahçe tarafına, taşlı yolun sonuna taşındı; önü ağaçlık", "Hokka ve Kayıntı’ya hem dışarıdan hem yemekhane koridorundan girilebiliyor", "21CO artık yemekhanenin içinde, giriş holünde", "Yemekhane koridorunda banka ATM’leri ve otomatlar", "Seyyar market kaldırıldı", "Store ve Route 95 Coffee: merdivenle çıkılan iki dükkân, yanında basamaklı oturma"]}, {"v": "1.14", "tarih": "2026-12-19", "notlar": ["Oyun artık yatay modda oynanıyor; dikey tutunca \"yan çevir\" ekranı çıkıyor, yazılar üst üste binmiyor", "Ringe sadece duraktan binilip iniliyor", "Ringdeyken navigasyon otobüsün yolunu ve ineceğin durağı gösteriyor", "Dersler en az 45 dakika sürüyor (Grammar gibi ağır dersler daha uzun)", "Kış artık her gün kar değil: güneş açıyor, kar eriyor, yerler ıslanıyor", "Yeterlilik Sınavı’ndan kalınca aynı gün tekrar girilemiyor, ertesi gün bütünleme"]}, {"v": "1.13", "tarih": "2026-12-17", "notlar": ["Prolog baştan çizildi ve uzadı: YKS gecesi, sınav salonu, sonuç günü, rehber öğretmen, tercih, yerleşme, yurt başvurusu, yola çıkış", "Yurdunu artık prologda seçiyorsun", "İlk gün 41AT sahnesi durağa varmadan bozulmuyor", "Haritada iki parmakla yakınlaştırma (+/- düğmeleri kalktı)"]}, {"v": "1.12", "tarih": "2026-12-17", "notlar": ["Prolog: YKS sonucu, tercih dönemi, yerleşme ve İstanbul'a geliş", "Memleketini seç; annenden, babandan ve lise kankandan mesajlar gelir", "Telefonda yeni Mesajlar uygulaması", "Yılbaşı gecesi geri sayım ve kampüste havai fişek", "Ayarlarda \"Hata bildir / öneri\" düğmesi"]}, {"v": "1.11", "tarih": "2026-12-17", "notlar": ["Stant Haftası: okulun ilk 3 günü Ortabahçe'de 73 kulüp standı", "Her stantta tanıtım, temsilci ve 30 saniyelik mini etkinlik (6 farklı oyun)", "En fazla 3 kulübe üye olabilirsin", "Stant pasaportu: damga topla, 10-25-50 damgada ödüller", "Telefondaki Kulüpler uygulaması yenilendi"]}, {"v": "1.10", "tarih": "2026-12-17", "notlar": ["Otomatik güncelleme: yeni sürüm çıkınca oyun haber veriyor, tek dokunuşla güncelleniyor", "Navigasyon rotası artık sadece yol ve patikalardan geçiyor", "Binalardan sadece kapılardan çıkılabiliyor (YDYO N Blok duvarı düzeldi)", "Bisikletle dokunarak gitmede hedefin etrafında dönme sorunu giderildi", "Otobüs camları baş hizasında; dışarıda gerçek kampüs bulanık görünüyor, kışın camlar buğulanıyor"]}, {"v": "1.9", "tarih": "2026-12-16", "notlar": ["Yemekhane, Yirmibirco, Hokka, A101, Büyük Ev, Yıldız Park Cafe ve Yıldız Store tasarlandı", "Mekânların açılış saatleri; kapalıyken kapı kilitli", "FSM – Gülbahar Hatun yurt kompleksi: duvar, turnike, yurt kartı", "Herkes sadece kendi yurduna girebiliyor"]}, {"v": "1.8", "tarih": "2026-12-15", "notlar": ["Yeni yol bulma, bina içleri, menüler ve yurt odaları"]}]}||{v:'0',notlar:[],gecmis:[]};
 const GVER=SURUM.v;
 function verCmp(a,b){const A=String(a).split('.').map(Number),B=String(b).split('.').map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const d=(A[i]||0)-(B[i]||0);if(d)return d>0?1:-1}return 0}
 const UPD={yeni:null,son:0,erte:null,dosya:location.protocol=='file:'};
@@ -3874,12 +3909,18 @@ const _rm25=roadMarks;roadMarks=function(g,cx,cy){_rm25(g,cx,cy);const X0=cx*CH,
   objAdd({x:t.x+3,y:t.y+3,k:'deco',n:'cplx_sign_g'})}
  const s2=cv(44,30),g2=s2.getContext('2d');g2.fillStyle='#5a6068';g2.fillRect(20,14,3,16);g2.fillStyle='#3b2410';g2.fillRect(0,0,44,15);g2.fillStyle='#2f5a8a';g2.fillRect(1,1,42,13);g2.fillStyle='#fff';g2.font='bold 5px monospace';g2.textAlign='center';g2.textBaseline='middle';g2.fillText('FATIH SULTAN',22,5);g2.fillText('MEHMET YURDU',22,10);PK.cplx_sign={img:s2,x:0,y:0,w:44,h:30};
  CACHE.clear();if(typeof PF!='undefined')PF.W=null})();
-// turnike: her turnike kendi yurdunun kartını okur
-turnRes=function(){const l=LF.lodge;return!!(l&&l.type=='campus'&&CPLX.has(l.b))};
-turnTick=function(){if(RIDE||P.inside>=0)return;for(const t of TURNS){const d=Math.hypot(t.x-P.x,t.y-P.y);if(d>1.6)continue;const l=LF.lodge,ok=l&&l.type=='campus'&&(t.dorm=='gul'?l.b===GULB:CPLXFSM.has(l.b));
-  if(ok){if(!turnPass()){TURNOPEN=TIME+5;sfx('coin');toast('Bip! Yurt kartın okundu, geçebilirsin.');const h=CLOCK/60;if(h>=23&&LF.lateDay!==LF.day){LF.lateDay=LF.day;dlog('uy','Yurda geç giriş ('+fmtT(CLOCK)+')');toast('Yurda geç giriş · deftere işlendi')}}}
-  else if(TIME-turnMsgT>6){turnMsgT=TIME;dialog('Güvenlik',l&&l.type=='campus'&&CPLX.has(l.b)?(t.dorm=='gul'?'Burası Gülbahar Hatun Kız Yurdu. Senin girişin FSM turnikesinden.':'Burası FSM yurdunun girişi. Gülbahar\'ın turnikesi güney tarafta.'):'Burası yurt, sadece burada kalanlar girebilir. Kartın yoksa giremezsin.')}}};
-
+// Ziyaretçi geçişi. Yurtta kalanların gece giriş kaydı korunur.
+turnTick=function(){
+ if(RIDE||P.inside>=0)return;
+ for(const t of TURNS){
+  if(Math.hypot(t.x-P.x,t.y-P.y)>1.8)continue;
+  const l=LF.lodge,ok=l&&l.type==='campus'&&(t.dorm==='gul'?l.b===GULB:CPLXFSM.has(l.b));
+  if(!turnPass()){
+   TURNOPEN=TIME+5;sfx('coin');toast(ok?'Yurt kartın okundu.':'Ziyaretçi geçişi açık.');
+   if(ok&&CLOCK>=1380&&LF.lateDay!==LF.day){LF.lateDay=LF.day;dlog('uy','Yurda geç giriş ('+fmtT(CLOCK)+')')}
+  }
+ }
+};
 // ===== kampüs girişi: 41AT'nin geldiği Yıldız Cd., göbek (havuzlu) ve yaya köprüsü =====
 (function(){if(typeof IETT=='undefined')return;const r=IETT[0],k=r.ST.findIndex(s=>s.nm=='Davutpaşa Kampüsü');if(k<0)return;const st=r.ST[k];
  const P2=[];for(let s=st.s-175;s<=st.s+2;s+=1.5){const p=r.pos(s);P2.push([p[0],p[1]])}
@@ -9953,6 +9994,444 @@ function breeze127(){
   const a=Math.floor(t*2)%3;
   px(ctx,x,y,sun?'#fff1acaa':fall?'#ed8b38':'#ffadbc',s*(1+a),s);
   px(ctx,x+s,y-s,fall?'#ffce5c':sun?'#fffbd5':'#ffe3d7',s,s)
+ }
+}
+// v1.28 | Tek kapı ağı. Dışarıdaki yollar, iki bina arasındaki geçitler ve kapı yönleri.
+const Kampus128 = (function(){
+ const directions=[GW,-GW,1,-1], routes=[], exits=BA.map(()=>[]), joins=new Map(), alias=[];
+ const cell=(x,y)=>Math.floor(x)+Math.floor(y)*GW;
+ const pos=i=>({x:i%GW+.5,y:Math.floor(i/GW)+.5});
+ function each(b,fn){
+  const a=BA[b];for(let y=a.y0;y<=a.y1;y++)for(let x=a.x0;x<=a.x1;x++){
+   const i=x+y*GW;if(BI[i]===b)fn(i,x,y)
+  }
+ }
+ // Batıdaki iki avlunun kesintiye uğrayan yaya bağlantıları.
+ for(const [x,y] of [[14,386],[14,387],[32,387],[33,387]]){
+  const i=cell(x,y);if(BI[i]<0&&T[i]&&T[i]!==9){T[i]=11;BLK[i]=0;EDGE[i]=0;CWALL[i]=0}
+ }
+ function flood(){
+  const seen=new Uint8Array(T.length),q=new Int32Array(T.length);
+  const start=bDoor(YDB);q[0]=cell(start.x,start.y);seen[q[0]]=1;
+  let n=1;
+  for(let k=0;k<n;k++){const i=q[k];for(let r=0;r<4;r++){
+   const j=i+directions[r];if(seen[j]===0&&!BLK[j]&&BI[j]<0&&T[j]){seen[j]=1;q[n++]=j}
+  }}
+  return seen
+ }
+ const reachable=flood();
+ // Üst üste gelen eski harita kayıtlarını, aynı yerdeki geçerli oturuma bağla.
+ BA.forEach((a,b)=>{
+  if(a.n){alias[b]=b;return}
+  const count={};fillRings(D.bld[b].p,(x,y)=>{const k=BI[cell(x,y)];if(k>=0)count[k]=(count[k]||0)+1});
+  alias[b]=Number(Object.keys(count).sort((x,y)=>count[y]-count[x])[0])
+ });
+ function add(b,i,d,parent,wide){
+  const j=i+d,t=Math.abs(d)===1?GW:1,span=wide?[0,t]:[0];
+  const gate={b,i,d,parent,wide};
+  for(const o of span){
+   DOOR[i+o]=1;
+   if(parent>=0){DOOR[j+o]=1;joins.set(i+o,j+o);joins.set(j+o,i+o)}
+  }
+  function register(k,u,v){
+   if(!DOORS[k].some(p=>cell(p.x,p.y)===u || (p.east&&cell(p.x+1,p.y)===u)))
+    DOORS[k].push({x:u%GW,y:Math.floor(u/GW),side:v===GW?'s':v===-GW?'n':v===1?'e':'w',north:v===-GW,passage:true})
+  }
+  register(b,i,d);
+  if(parent>=0){register(parent,j,-d);exits[parent].push({b:parent,i:j,d:-d,parent:b,wide,reverse:true})}
+  exits[b].push(gate);return gate
+ }
+ function find(b,via){
+  const a=BA[b];let best=null,score=-Infinity;
+  each(b,(i,x,y)=>{
+   for(const d of directions){
+    const j=i+d,p=BI[j],t=Math.abs(d)===1?GW:1;
+    if(via?!(p>=0&&p!==b&&routes[p]&&BI[j+d]===p):!reachable[j])continue;
+    const wide=BI[i+t]===b&&(via?BI[j+t]===p:reachable[j+t])&&BI[i-d+t]===b;
+    const old=DOOR[i]&&(!via||DOOR[j]);
+    const v=1000*Number(old)+100*(BI[i-d]===b)+20*Number(wide)+10*(BI[i-d*2]===b)+6*(d===GW)+4*(T[j]===11)+
+      3*(via||!!reachable[j+d])-Math.hypot(x-a.sx/a.n,y-a.sy/a.n)*.03;
+    if(v>score){score=v;best=[b,i,d,p,wide&&(!old||!!DOOR[i+t])]}
+   }
+  });
+  return best&&add(...best)
+ }
+ for(let b=0;b<BA.length;b++)if(BA[b].n)routes[b]=find(b,false);
+ for(let pass=0;pass<BA.length;pass++){
+  let changed=false;
+  BA.forEach((a,b)=>{if(a.n&&!routes[b]){routes[b]=find(b,true);if(routes[b])changed=true}});
+  if(!changed)break
+ }
+ // Kışla ve diğer özel planlardaki ek girişleri koru. Aynı eşiği iki kez çizme.
+ BA.forEach((a,b)=>{
+  if(!a.n)return;
+  each(b,i=>{
+   if(!DOOR[i])return;
+   for(const d of directions){
+    const j=i+d,p=BI[j];if(p===b)continue;
+    if(p>=0&&DOOR[j]){joins.set(i,j);joins.set(j,i)}
+    if(!reachable[j]&&!(p>=0&&DOOR[j]))continue;
+    if(exits[b].some(g=>g.i===i||g.wide&&g.i+(Math.abs(g.d)===1?GW:1)===i))break;
+    const t=Math.abs(d)===1?GW:1;
+    exits[b].push({b,i,d,parent:p,wide:!!(DOOR[i+t]&&BI[i+t]===b&&BI[j+t]===p),extra:true});break
+   }
+  });
+  // İç kapıya geçiş yaparken komşu plan da hazırlanır.
+  delete INT[b]
+ });
+ function chain(b){let bs=[];for(let g=routes[alias[b]];g;g=routes[g.parent])bs.push(g.b);return bs}
+ function outside(b){const list=chain(b),g=routes[list[list.length-1]];return g?pos(g.i+g.d):null}
+ function target(b,at){
+  b=alias[b];if(!routes[b])return null;
+  const g=at||routes[b];interior(b);
+  return pos(BI[g.i-g.d]===b&&!IBLK[g.i-g.d]?g.i-g.d:g.i)
+ }
+ CACHE.clear();PF.W=null;
+ return {routes,alias,exits,joins,chain,cell,pos,outside,target,each}
+})();
+
+// Harita kayıtları aynı bina üzerindeyse tek iç plan kullanılır.
+const baseDoor128=bDoor,makePlan128=interior;
+bDoor=function(b){return Kampus128.outside(b)||baseDoor128(b)};
+bsFor=function(tb){
+ const ids=[...new Set([...Kampus128.chain(P.inside),...Kampus128.chain(tb)])];
+ for(const b of ids)if(!INT[b])interior(b);
+ return ids
+};
+function nearGate128(x,y){
+ const i=Kampus128.cell(x,y);return DOOR[i]||DOOR[i+1]||DOOR[i-1]||DOOR[i+GW]||DOOR[i-GW]
+}
+// Yüksek hızda ince duvarları atlama. Bina sınırı yalnızca ortak eşikten geçilebilir.
+function cross128(i,j){
+ if(BI[i]===BI[j])return true;
+ const d=Math.abs(i-j);
+ if(d!==1&&d!==GW)return false;
+ return (BI[i]<0||!!DOOR[i])&&(BI[j]<0||!!DOOR[j])
+}
+function gateAt128(b,p){
+ let best,dist=3;
+ for(const g of Kampus128.exits[b]){
+  if(g.parent>=0&&g.parent!==P.inside)continue;
+  const q=Kampus128.pos(g.i),d=Math.hypot(q.x-p.x,q.y-p.y);
+  if(d<dist){best=g;dist=d}
+ }
+ return best
+}
+function walk128(dx,dy){
+ const n=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/.16)),cell=Kampus128.cell;
+ function step(x,y){
+  const i=cell(P.x,P.y),j=cell(x,y),b=BI[j];
+  if(x<.28||x>=GW-.28||y<.15||y>=GH-.15)return;
+  if(b!==BI[i]){
+   if(!cross128(i,j))return;
+   if(b>=0&&!INT[b])interior(b)
+  }
+  if(free(x,y)){P.x=x;P.y=y;P.inside=b}
+ }
+ for(let k=0;k<n;k++){
+  if(dx)step(P.x+dx/n,P.y);
+  if(dy)step(P.x,P.y+dy/n)
+ }
+}
+function surface128(width,height){
+ if(width*height<=4000000)return cv(width,height);
+ // Büyük avlulu yapılarda boş alanlar için piksel belleği ayırma.
+ const tiles=new Map(),size=512;
+ function render(x,y,w,h,fn){
+  for(let j=Math.max(0,Math.floor(y/size));j*size<Math.min(y+h,height);j++)
+   for(let i=Math.max(0,Math.floor(x/size));i*size<Math.min(x+w,width);i++){
+    const id=i+','+j;let t=tiles.get(id);
+    if(!t){const c=cv(Math.min(size,width-i*size),Math.min(size,height-j*size));
+     const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.translate(-i*size,-j*size);
+     tiles.set(id,t={c,g,x:i*size,y:j*size})}
+    fn(t.g)
+   }
+ }
+ const pen={
+  clearRect(){tiles.clear()},
+  fillRect(x,y,w,h){render(x,y,w,h,g=>{g.fillStyle=pen.fillStyle;g.fillRect(x,y,w,h)})},
+  drawImage(im,...a){
+   let [x,y,w,h]=a.length===8?a.slice(4):a;
+   render(x,y,w||im.width,h||im.height,g=>g.drawImage(im,...a))
+  }
+ };
+ return {width,height,tiles,getContext:()=>pen}
+}
+function paint128(c,x,y,s){
+ if(!c.tiles){ctx.drawImage(c,Math.round(x),Math.round(y),c.width*s,c.height*s);return}
+ for(const t of c.tiles.values()){
+  const l=Math.round(x+t.x*s),r=Math.round(x+(t.x+t.c.width)*s),u=Math.round(y+t.y*s),v=Math.round(y+(t.y+t.c.height)*s);
+  if(r>0&&l<VW&&u<VH&&v>0)ctx.drawImage(t.c,l,u,r-l,v-u)
+ }
+}
+// Oda ve çıkışların aynı yürünebilir alanda kalması için kapalı bileşenleri bul.
+// Önce bölme duvarında açıklık seç. Mobilya yalnızca başka yol yoksa yerinden kalkar.
+function connect128(b,I,w,h,items){
+ const a=BA[b],K=I.K,n=K.length,root=Kampus128.routes[b];
+ if(!root)return;
+ const local=i=>i%GW-a.x0+(Math.floor(i/GW)-a.y0)*w;
+ const start=local(root.i),D4=[-1,1,-w,w];
+ const isWalk=j=>K[j]&&K[j]!==2&&K[j]!==4;
+ const valid=(j,k)=>k>=0&&k<n&&K[k]&&Math.abs(j%w-k%w)<=1;
+ Kampus128.each(b,(i,x,y)=>{if(DOOR[i])K[local(i)]=5});
+ for(const gate of Kampus128.exits[b]){
+  const j=local(gate.i-gate.d);
+  if(BI[gate.i-gate.d]===b&&K[j]===2)K[j]=6
+ }
+ const cost=new Int32Array(n).fill(0x3fffffff),parent=new Int32Array(n).fill(-1);
+ const todo=[start],pending=new Uint8Array(n);cost[start]=0;
+ for(let z=0;z<todo.length;z++){
+  const j=todo[z];pending[j]=0;
+  for(const d of D4){
+   const k=j+d;if(!valid(j,k))continue;
+   let penalty=1;
+   if(K[k]===2)penalty=D4.some(r=>!valid(k,k+r))?8000:160;
+   if(K[k]===4)penalty=2400;
+   const value=cost[j]+penalty;
+   if(value<cost[k]){cost[k]=value;parent[k]=j;if(!pending[k]){pending[k]=1;todo.push(k)}}
+  }
+ }
+ const seen=new Uint8Array(n),cut=new Set();
+ for(let i=0;i<n;i++){
+  if(!isWalk(i)||seen[i])continue;
+  const group=[i];seen[i]=1;let at=i;
+  for(let z=0;z<group.length;z++){
+   const j=group[z];if(cost[j]<cost[at])at=j;
+   for(const d of D4){const k=j+d;if(valid(j,k)&&!seen[k]&&isWalk(k)){group.push(k);seen[k]=1}}
+  }
+  if(at===start||parent[at]<0)continue;
+  for(let j=at;j>=0;j=parent[j]){
+   if(K[j]===2||K[j]===4){if(K[j]===4)cut.add(j);K[j]=6}
+  }
+ }
+ if(items&&cut.size){
+  for(let k=items.length-1;k>=0;k--){
+   const item=items[k];if(!item.foot)continue;
+   const [x,y,tw,th]=item.foot;let remove=false;
+   for(let v=y;v<y+th;v++)for(let u=x;u<x+tw;u++)if(cut.has(u+v*w))remove=true;
+   if(remove){
+    for(let v=y;v<y+th;v++)for(let u=x;u<x+tw;u++)if(K[u+v*w]===4)K[u+v*w]=1;
+    items.splice(k,1)
+   }
+  }
+ }
+}
+const planUse128=new Map();
+interior=function(b){
+ b=Kampus128.alias[b]??b;
+ if(!BA[b]?.n)return null;
+ const I=makePlan128(b);
+ if(I.ready128){return I}
+ const a=BA[b],w=a.x1-a.x0+1,h=a.y1-a.y0+1;
+ if(!I._v25)connect128(b,I,w,h,null);
+ Kampus128.each(b,(i,x,y)=>{
+  const k=I.K[x-a.x0+(y-a.y0)*w];IBLK[i]=(!k||k===2||k===4)?1:0
+ });
+ // Ders ve etkileşim hedeflerini masa merkezleri yerine boş ayak izlerine taşı.
+ function nearest(p,room,radius){
+  if(!p)return;
+  let min=Infinity,pos;
+  const X=Math.floor(p.x),Y=Math.floor(p.y);
+  for(let y=Y-radius;y<=Y+radius;y++)for(let x=X-radius;x<=X+radius;x++){
+   const i=x+y*GW,k=x-a.x0+(y-a.y0)*w;
+   if(BI[i]!==b||IBLK[i]||DOOR[i])continue;
+   const d=(p.x-x-.5)**2+(p.y-y-.5)**2+(room>=0&&I.rn[k]!==room?1e4:0);
+   if(d<min){min=d;pos=i}
+  }
+  if(pos!=null)Object.assign(p,Kampus128.pos(pos))
+ }
+ for(const c of I.cls||[])if(IBLK[Kampus128.cell(c.x,c.y)])nearest(c,I.names.indexOf(c.nm),8);
+ for(const q of I.acts||[])nearest(q,-1,2);
+ nearest(I.myBed,-1,3);
+ // Ayakta bekleyen ziyaretçiler duvarların veya kapıların üstünde kalmasın.
+ I.np=I.np.filter(n=>{
+  const j=Kampus128.cell(n.x,n.y);
+  return BI[j]===b&&!DOOR[j]&&(n.sit||!IBLK[j])
+ });
+ I.npAll=I.np;
+ I.ready128=true;
+ planUse128.delete(b);planUse128.set(b,I.c.tiles?I.c.tiles.size*512*512:I.c.width*I.c.height);
+ let total=0;for(const [id,z] of planUse128){if(INT[id])total+=z;else planUse128.delete(id)}
+ const held=new Set([...Kampus128.chain(P.inside),...Kampus128.chain(b),...(TP2.bs||[])]);
+ for(const [id,z] of planUse128){
+  if(total<23000000)break;
+  if(held.has(id))continue;
+  const old=INT[id];if(old.c.tiles)old.c.tiles.clear();else old.c.width=1;
+  delete INT[id];planUse128.delete(id);total-=z
+ }
+ return I
+};
+// İç mekân paletleri. Zemin dokusu ile ışıklar her plan üretildiğinde bir kere işlenir.
+const roomColor128={
+ class:['#254665','#4887a0','#ffe0a1'],lab:['#155265','#41a8ad','#cdf5ee'],
+ custom:['#253962','#4b71a6','#f4c968'],lib:['#20483e','#498768','#ffdb86'],
+ dorm:['#733e48','#b96a60','#ffe4b1'],food:['#863e2b','#c96a45','#fbd98d'],
+ tarihi:['#692e45','#a04949','#f1c675'],office:['#354161','#596a94','#f7d595'],
+ spor:['#233556','#3364a0','#fbc84b'],mescit:['#1d5952','#347260','#f2d597']
+};
+function detail128(g,b,cat,w,h,kk,rooms,items,wall){
+ const pal=roomColor128[cat]||roomColor128.class;
+ function rect(x,y,u,v,color){g.fillStyle=color;g.fillRect(x,y,u,v)}
+ // Eşik, süpürgelik, yumuşak duvar gölgesi ve parke yansımaları.
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const v=kk(x,y);if(!v||v===2||v===5)continue;
+  const X=x*16,Y=y*16;
+  if(kk(x,y-1)===2){rect(X,Y,16,1,'#2f1c2070');rect(X,Y+1,16,2,'#35223237');rect(X,Y+3,16,2,'#4d334211')}
+  if(kk(x-1,y)===2){rect(X,Y,2,16,'#37273932');rect(X+2,Y,1,16,'#4830381a')}
+  if(kk(x+1,y)===2)rect(X+15,Y,1,16,'#fff6c657');
+  if(v===3){
+   for(const d of [-1,1]){
+    if(kk(x+d,y)===2){rect(X+(d<0?1:13),Y,2,16,pal[0]);rect(X+(d<0?3:12),Y,1,16,pal[2])}
+    if(kk(x,y+d)===2){rect(X,Y+(d<0?1:13),16,2,pal[0]);rect(X,Y+(d<0?3:12),16,1,pal[2])}
+   }
+   if((x+y)%6===0){rect(X+7,Y+5,2,6,pal[1]);rect(X+5,Y+7,6,2,pal[1]);rect(X+7,Y+7,2,2,pal[2])}
+  }
+  if(v===6){const vertical=kk(x-1,y)===2||kk(x+1,y)===2;
+   if(vertical){rect(X,Y+7,16,2,pal[0]);rect(X,Y+7,16,1,pal[2])}
+   else{rect(X+7,Y,2,16,pal[0]);rect(X+7,Y,1,16,pal[2])}
+  }
+ }
+ // Okuma, bekleme ve dinlenme alanlarında sandalyeleri örtmeyen dokuma kilimler.
+ for(const r of rooms){
+  if(!['salon','yurt','ofis','toplanti','calisma','kutuphane','tarihi','hoca','kantin','hokka','kayinti','depo'].includes(r.t))continue;
+  let choice,dist=Infinity;
+  for(const j of r.c){
+   let x=j%w,y=Math.floor(j/w);if(x+2>r.x1||y+1>r.y1)continue;
+   if([0,1,2].some(d=>kk(x+d,y)!==1||kk(x+d,y+1)!==1))continue;
+   const score=Math.abs(x+1-(r.x0+r.x1)/2)+Math.abs(y+.5-(r.y0+r.y1)/2);
+   if(score<dist){choice=[x*16+2,y*16+2];dist=score}
+  }
+  if(!choice)continue;
+  const [x,y]=choice;
+  rect(x,y+1,44,28,'#241f284a');rect(x,y,44,28,pal[0]);rect(x+2,y+2,40,24,pal[2]);rect(x+3,y+3,38,22,pal[1]);
+  for(let i=0;i<3;i++){
+   const cx=x+10+i*12;
+   for(let k=-5;k<=5;k++){const t=5-Math.abs(k);rect(cx-t,y+14+k,1+2*t,1,pal[0]);if(t>1)rect(cx-t+2,y+14+k,2*t-3,1,pal[2])}
+   rect(cx-1,y+13,3,3,pal[1])
+  }
+  for(let i=2;i<27;i+=3){rect(x-2,y+i,2,1,pal[2]);rect(x+44,y+i,2,1,pal[2])}
+ }
+ // Pencere ışığı duvarda kesilir. Gece daha kısa, sıcak ışık kullanılır.
+ for(const pane of wall){
+  if(!pane.ad.startsWith('pencere'))continue;
+  const night=pane.ad.includes('gece'),x0=pane.x,y0=Math.round((pane.y+ICJ[pane.ad][3]+2)/16)*16;
+  for(let i=0;i<(night?7:17);i++){
+   const y=y0+i*2,x=x0+Math.floor(i*.65);
+   for(let k=0;k<2;k++){
+    const xx=x+2+k*14,ty=Math.floor(y/16);
+    if([1,3,4].includes(kk(Math.floor(xx/16),ty))&&[1,3,4].includes(kk(Math.floor((xx+11)/16),ty)))
+     rect(xx,y,12,2,night?'#ffb76526':i<8?'#fff5bb4d':'#fff5bb26')
+   }
+  }
+ }
+ for(const q of items){
+  if(!q.foot)continue;
+  const [x,y,u,v]=q.foot,X=x*16,Y=(y+v)*16;
+  rect(X+1,Y-3,u*16-1,4,'#24182850');rect(X+2,Y+1,u*16-1,1,'#27173329')
+ }
+}
+// Eller serbest gezi için gerçek geçişin yönünü gösteren paspaslar.
+function thresholds128(g,b){
+ const a=BA[b];
+ for(const gate of Kampus128.exits[b]){
+  const {i,d}=gate,vert=Math.abs(d)===GW;
+  const x=(i%GW-a.x0)*16,y=(Math.floor(i/GW)-a.y0)*16;
+  const w=vert&&gate.wide?32:16,h=!vert&&gate.wide?32:16;
+  const col=gate.parent<0?'#85f5cb':'#ffda82';
+  px(g,x+1,y+1,'#182d3a',w-2,h-2);px(g,x+2,y+2,col,w-4,h-4);
+  px(g,x+3,y+3,'#245260',w-6,h-6);
+  for(let k=-4;k<=4;k++){
+   const v=(3-Math.abs(k))*Math.sign(d);
+   px(g,x+w/2+(vert?k:v)-1,y+h/2+(vert?v:k)-1,col,2,2)
+  }
+ }
+}
+function markers128(cx,cy,s){
+ const b=P.inside;
+ if(exit128.hidden!==(b<0||mapOn||!!RIDE||TITLE_ON))exit128.hidden=b<0||mapOn||!!RIDE||TITLE_ON;
+ if(RIDE)return;
+ if(b>=0){
+  if(b===YDB||Kampus128.exits[b].length===0)return;
+  let point,dist=5;
+  for(const g of Kampus128.exits[b]){
+   if(g.parent<0)continue;
+   const p=Kampus128.pos(g.i),r=Math.hypot(P.x-p.x,P.y-p.y);
+   if(r<dist){dist=r;point={...p,k:g.parent}}
+  }
+  if(point){
+   const text='→ '+name128(point.k);
+   ctx.save();ctx.font='bold '+Math.round(12*DPR)+'px KDig,Pixelify Sans,monospace';
+   const w=Math.ceil(ctx.measureText(text).width)+18*DPR;
+   const x=Math.max(w/2,Math.min(VW-w/2,point.x*16*s-cx)),y=point.y*16*s-cy-34*s;
+   ctx.textAlign='center';ctx.textBaseline='middle';px(ctx,x-w/2,y-11*DPR,'#152435ed',w,22*DPR);
+   ctx.fillStyle='#ffdc92';ctx.fillText(text,x,y);ctx.restore()
+  }
+  return
+ }
+ ctx.save();
+ for(const list of Kampus128.exits)for(const gate of list){
+  if(gate.parent>=0)continue;
+  const {i,d}=gate,vert=Math.abs(d)===GW;
+  const x=i%GW+.5+(gate.wide&&vert?.5:0),y=Math.floor(i/GW)+.5+(gate.wide&&!vert?.5:0);
+  const delta=Math.hypot(x-P.x,y-P.y);if(delta>16||delta<.85)continue;
+  const X=Math.round(x*16*s-cx),Y=Math.round(y*16*s-cy);
+  if(X<-22||X>VW+22||Y<-24||Y>VH+24)continue;
+  // Giriş yönü, koyu lacivert zemin üzerinde mint yeşili ok.
+  const u=Math.max(1,Math.round(s*.82));
+  ctx.save();ctx.translate(X,Y);ctx.rotate(d===GW?0:d===-GW?Math.PI:d===1?-Math.PI/2:Math.PI/2);
+  ctx.globalAlpha=Math.min(1,(16-delta)/4);
+  px(ctx,-7*u,-5*u,'#142932',14*u,10*u);px(ctx,-6*u,-6*u,'#142932',12*u,12*u);
+  px(ctx,-5*u,-5*u,'#22665f',10*u,10*u);
+  for(let k=-3;k<=3;k++)px(ctx,k*u,(-3+Math.abs(k))*u,'#acffe1',u,2*u);
+  px(ctx,-u,-u,'#acffe1',2*u,4*u);ctx.restore()
+ }
+ ctx.restore()
+}
+const exit128=document.createElement('button');
+exit128.id='exit128';exit128.hidden=true;exit128.type='button';exit128.textContent='Çıkışa git';
+exit128.title='Açık alana yürü (Ç)';$$('hud').append(exit128);
+function goOut128(){
+ const b=P.inside;if(b<0||RIDE||mapOn||TITLE_ON||PAUSED())return;
+ const goal=Kampus128.outside(b);if(!goal)return;
+ tapStop();TP2.on=TAP.on=true;TP2.follow=false;TP2.tb=-1;TP2.act=null;TP2.bus=false;
+ TP2.run=false;TP2.rep=TP2.wait=0;TP2.goal=goal;TP2.mind=null;TAP.mode='path';tp2Plan();
+ TAPFX={x:goal.x,y:goal.y,t:0}
+}
+exit128.onclick=goOut128;
+addEventListener('keydown',e=>{if(e.key==='ç'||e.key==='Ç')goOut128()});
+
+function name128(b){
+ const rec=D.bld[b];if(rec?.nm)return shortName(rec.nm);
+ if([11,12,15,18,58,59,105].includes(b))return 'Bağlantı holü '+b;
+ const title=({dorm:'Yurt',office:'Ofis',lab:'Laboratuvar',food:'Kantin'})[BS[b]?.it]||
+  (rec?.k==='roof'?'Geçit':BA[b].n<95?'Ek yapı':'Blok');
+ return title+' '+(b+1)
+}
+// Sınır taşları, aplikler ve pencere altı çiçeklikleri. Geçiş hattına eşya konmaz.
+function trim128(g,w,h,kk,b,cat,wall){
+ const pal=roomColor128[cat]||roomColor128.class;
+ const busy=new Set();
+ for(const q of wall){
+  const img=ICJ[q.ad];if(!img)continue;
+  for(let x=Math.floor(q.x/16);x<Math.ceil((q.x+img[2])/16);x++)
+   for(let y=Math.floor(q.y/16);y<Math.ceil((q.y+img[3])/16);y++)busy.add(x+y*w)
+ }
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const v=kk(x,y);if(!v||v===5)continue;
+  const X=x*16,Y=y*16;
+  if(!kk(x,y+1)){px(g,X,Y+13,'#2b2632',16,3);px(g,X,Y+13,pal[2],16,1)}
+  if(!kk(x-1,y))px(g,X,Y,'#39293699',2,16);
+  if(!kk(x+1,y))px(g,X+14,Y,'#39293699',2,16);
+  if(v!==2||![1,3].includes(kk(x,y+1))||busy.has(x+y*w))continue;
+  if((x+y+b)%6===0){
+   px(g,X+5,Y+4,'#3c3036',6,9);px(g,X+3,Y+4,pal[0],10,2);
+   px(g,X+6,Y+6,'#ffc26d',4,5);px(g,X+5,Y+6,'#fff4c5',6,3);
+   px(g,X+2,Y+3,'#ffe49d33',12,10);px(g,X,Y,'#ffe69e1f',16,16)
+  }else if((x+y+b)%6===3){
+   px(g,X+2,Y+2,'#372639',12,11);px(g,X+3,Y+3,pal[2],10,9);
+   px(g,X+4,Y+4,'#6aaba4',8,7);px(g,X+9,Y+5,'#fff1a5',2,2);
+   for(let k=0;k<8;k++){const n=1+(k+2)%4;px(g,X+4+k,Y+11-n,'#215461',1,n)}
+  }
  }
 }
 </script></body></html>
