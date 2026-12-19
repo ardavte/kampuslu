@@ -1,12 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.23",
+ "v": "1.24",
  "tarih": "2026-12-19",
  "notlar": [
-  "BisiKampüs istasyonlarından scooter da kiralanabiliyor: bisikletin 2 katı ücret, biraz daha hızlı",
-  "Ringde şoför koltuğunda Kemal Abi"
+  "Ringdeyken otobüs içi görüntü ekranın altında ve daha küçük; otobüsün kendisi görünüyor",
+  "Uçakla gelen artık Esenler Otogarı’na uğramıyor: İstanbul Havalimanı ya da Sabiha Gökçen’e iniyor, danışmadan yol tarifi alıyor"
  ],
  "gecmis": [
+  {
+   "v": "1.23",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "BisiKampüs istasyonlarından scooter da kiralanabiliyor: bisikletin 2 katı ücret, biraz daha hızlı",
+    "Ringde şoför koltuğunda Kemal Abi"
+   ]
+  },
   {
    "v": "1.22",
    "tarih": "2026-12-19",
