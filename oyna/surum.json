@@ -1,14 +1,22 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.16",
+ "v": "1.17",
  "tarih": "2026-12-19",
  "notlar": [
-  "Olimpiyat Stadı yeniden çizildi: kırmızı pist, çizgili saha, tribün",
-  "Stadyum yoldan aşağıda, çevresi şev; iki yoldan (doğudaki göbek ve batıdaki yol) iniliyor",
-  "Kapalı Spor Salonu artık camlı değil, bordo; yanında YTÜ Kapalı Spor Salonu yazısı",
-  "Salonun yanında 2 tenis kortu, karşısında basketbol sahası ve halı saha (çitli)"
+  "Kış paketi: kar erirken yamalı kar, yol kenarında kar yığınları, kardan adamlar, ıslak zemin ve su birikintileri",
+  "Hokka ve Kayıntı’nın içi yeni dokularla: tezgâh, vitrin, espresso makinesi, menü panosu, masalar"
  ],
  "gecmis": [
+  {
+   "v": "1.16",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Olimpiyat Stadı yeniden çizildi: kırmızı pist, çizgili saha, tribün",
+    "Stadyum yoldan aşağıda, çevresi şev; iki yoldan (doğudaki göbek ve batıdaki yol) iniliyor",
+    "Kapalı Spor Salonu artık camlı değil, bordo; yanında YTÜ Kapalı Spor Salonu yazısı",
+    "Salonun yanında 2 tenis kortu, karşısında basketbol sahası ve halı saha (çitli)"
+   ]
+  },
   {
    "v": "1.15",
    "tarih": "2026-12-19",
