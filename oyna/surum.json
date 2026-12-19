@@ -1,13 +1,23 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.30",
+ "v": "1.31",
  "tarih": "2026-12-19",
  "notlar": [
-  "Memleketini seçtiğin il listesi artık telefonda ekrana tam sığıyor",
-  "Oyun ilk açılışta yaklaşık 1,4 MB daha az indiriyor; görüntüde hiçbir değişiklik yok",
-  "Klavyeyle oynarken bazı tuşların yok sayılması düzeltildi"
+  "Bölüm seçiminde YÖK Atlas’taki 56 YTÜ programı var; sıralaman ve puanın seçtiğin bölüme göre geliyor",
+  "İngilizce ve %30 İngilizce bölümler hazırlıkla başlıyor: ilk gün isteğe bağlı İYS ile muaf olabilir, zorunlu SBS ile P1–P4 kuruna yerleşirsin",
+  "Hazırlıkta gerçek YDYO dersleri, Ocak ve Haziran İYS, tamamlama programı ve beklemeli dönem; sınav sonuçları ertesi sabah",
+  "Matematik Mühendisliği dersleri artık Kimya-Metalurji Fakültesi’nde"
  ],
  "gecmis": [
+  {
+   "v": "1.30",
+   "tarih": "2026-12-19",
+   "notlar": [
+    "Memleketini seçtiğin il listesi artık telefonda ekrana tam sığıyor",
+    "Oyun ilk açılışta yaklaşık 1,4 MB daha az indiriyor; görüntüde hiçbir değişiklik yok",
+    "Klavyeyle oynarken bazı tuşların yok sayılması düzeltildi"
+   ]
+  },
   {
    "v": "1.29",
    "tarih": "2026-12-19",
