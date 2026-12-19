@@ -10,7 +10,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 |---|---|---|---|---|
 | G1 | Hızlı düzeltmeler: il listesi, klavye, resim küçültme | ✅ bitti | Claude | prolog il listesi stili, keydown işleyicisi, gömülü PNG satırları |
 | G2 | Harita: 41AT girişi + Store ve Route 95'in A101 binasına taşınması | ⚪ bekliyor | Astra (önerilen) | "kampüs girişi" bölümü, IETT rotası, "21: Store + Route 95" bölümü, kampüs verisi (bina 40 ve 72), kapılar |
-| G3 | Bölümler, sıralama, hazırlık, İYS/SBS, kurlar | ⚪ bekliyor | – | prolog bölüm seçimi ve sonuç ekranı, FAKS/BOLUM, dönem/hikâye akışı, ders ve ajanda, telefon bildirimleri |
+| G3 | Bölümler, sıralama, hazırlık, İYS/SBS, kurlar | 🔵 çalışılıyor | Claude | prolog bölüm seçimi ve sonuç ekranı, FAKS/BOLUM, dönem/hikâye akışı, ders ve ajanda, telefon bildirimleri |
 | G4 | Ekonomi dengesi | ⚪ bekliyor | – | newDay, harçlık ve burs mesajları, fiyatlar, yeni dükkân |
 | G5 | Lansman paketi: hata bildir, öğrenci kartı, yılbaşı ve rozet | ⚪ bekliyor | – | ayarlar/duraklat menüsü, telefon, kamera düğmesi, gece efektleri |
 | G6 | Tanıtım içerikleri: geri sayım gönderileri, oynanış videosu | ⚪ bekliyor | Claude | oyun dosyasına dokunmaz |
