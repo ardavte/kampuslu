@@ -1,11 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.68",
+ "v": "1.69",
  "tarih": "2026-12-20",
  "notlar": [
-  "🚌 Ring, Güngören Ringi ve 41AT otobüsleri artık 32 yönde dönüyor. Virajlarda ve kavşaklarda dönüşler iki kat daha yumuşak."
+  "🔊 Kampüs artık sesleriyle canlı: rüzgâr ve yapraklar, Yıldız Parkı'nda kuşlar ve gölet, meydanlarda kalabalık uğultusu, yağmur ve gece cırcır böcekleri.",
+  "🚌 Otobüs ve arabaların sesi yönüne, uzaklığına ve hızına göre değişiyor; ringe binince kabinin içinden duyuluyor.",
+  "👣 Adım sesleri zemine göre değişiyor: taş, çim, çakıl, kar ve ıslak zemin. Ayarlar'da Ambiyans, Araçlar ve Adımlar ayrı ayrı açılıp kısılabiliyor."
  ],
  "gecmis": [
+  {
+   "v": "1.68",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "🚌 Ring, Güngören Ringi ve 41AT otobüsleri artık 32 yönde dönüyor. Virajlarda ve kavşaklarda dönüşler iki kat daha yumuşak."
+   ]
+  },
   {
    "v": "1.67",
    "tarih": "2026-12-20",
