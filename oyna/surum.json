@@ -1,11 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.75",
+ "v": "1.76",
  "tarih": "2026-12-20",
  "notlar": [
-  "🚲 Bisiklet ve scooter sürenler artık yürürkenki karakter çizimleriyle görünüyor: aynı kafa, yüz, saç ve kıyafet. Senin karakterin de mağaza kıyafetleriyle öyle."
+  "🎨 Karakterler canlandı: konuşma portrelerinin hepsi baştan çizildi. Kafalar büyük, gözler parlak, saçlar ışıltılı, 7 ifadenin hepsi yeni.",
+  "🧑‍🎓 Kampüsteki herkesin renkleri canlı: sıcak ışık, soğuk gölge, renkli kontür, iki piksel gözler ve pembe yanaklar. Senin karakterin de öyle.",
+  "🚌 Kemal Abi'nin portresi artık bir şoför (önceden yanlışlıkla aşçıydı)."
  ],
  "gecmis": [
+  {
+   "v": "1.75",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "🚲 Bisiklet ve scooter sürenler artık yürürkenki karakter çizimleriyle görünüyor: aynı kafa, yüz, saç ve kıyafet. Senin karakterin de mağaza kıyafetleriyle öyle."
+   ]
+  },
   {
    "v": "1.74",
    "tarih": "2026-12-20",

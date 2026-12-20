@@ -58,6 +58,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G44 | YTÜ Overheard haftalık seçki, yer ve saate bağlı renkli NPC balonları ve iki kişilik konuşmalar | ✅ bitti | Astra-2 | Arda’nın isteğiyle Astra-1’den devir. oyna/index.html G46 sonrası, NPC balonları ve telefon, oyna/overheard.json, araclar ve belgeler. |
 | G45 | Bisiklet ve scooterı istasyondan alıp bırakan öğrenciler, sürüşte karakter görünümünü koruma | ✅ bitti | Claude | oyna/index.html BisiKampüs, NPC hareketi ve çizimi, sürücü katmanları (v1.23), araclar/g45_test.cjs |
 | G46 | Binalarda hayat: iç mekân kişileri saate göre dolup boşalır (dersler 09:00/13:30), koridorlarda yürüyenler, her yerde konuşma baloncuğu | ✅ bitti | Claude | v1.72. oyna/index.html G46 bloğu (G42 sonrası), iç mekân çizimi g46Liste, dış baloncuklara G20 dahil. |
+| G47 | Canlı karakterler: 19 portre × 7 ifade yeniden çizildi, oyundaki karakter çizimlerinde sıcak ışık/soğuk gölge, renkli kontür, iki piksel göz ve allık | ✅ bitti | Claude | v1.76. Portre atlası (PORIM) ve K8 atlası yenilendi; G47 bloğu: renkli katmanlar için renk rampası (k8tint). Portre üretici: Claude çalışma alanında, parametrik. |
 
 ---
 
