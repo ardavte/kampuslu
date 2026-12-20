@@ -1,12 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.73",
+ "v": "1.74",
  "tarih": "2026-12-20",
  "notlar": [
-  "Kampüste YTÜ Overheard sözlerine kulak ver. İki kişilik konuşmalarda lacivert veya altın renkli balon, sözü alan öğrenciye geçiyor.",
-  "Telefondaki Overheard uygulamasından haftanın seçkisine bakabilir, sözün duyulduğu yere rota çizebilir ve asıl kartı açabilirsin."
+  "🚲 Kampüste öğrenciler artık BisiKampüs'ü kullanıyor: istasyona yürüyüp bisiklet ya da scooter alıyor, sürüp başka bir istasyona bırakıyor. İstasyonlardaki sayılar da buna göre değişiyor.",
+  "🧑‍🎓 Bisiklete binen öğrenci yürürkenki hâliyle aynı: saçı, teni, üstü ve altı değişmiyor.",
+  "🧥 Mağazadan aldığın kıyafet sürüşte de üzerinde kalıyor."
  ],
  "gecmis": [
+  {
+   "v": "1.73",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "Kampüste YTÜ Overheard sözlerine kulak ver. İki kişilik konuşmalarda lacivert veya altın renkli balon, sözü alan öğrenciye geçiyor.",
+    "Telefondaki Overheard uygulamasından haftanın seçkisine bakabilir, sözün duyulduğu yere rota çizebilir ve asıl kartı açabilirsin."
+   ]
+  },
   {
    "v": "1.72",
    "tarih": "2026-12-20",

@@ -56,7 +56,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G42 | Mesafeli araçlar, doğa ve kampüs sesleri, zemin ve kabin, ses ayarları | ✅ bitti | Claude | G33 sonuna G42, ses başlatma ve Ayarlar, araclar/g42_test.cjs. G27 saha kayıtları ayrı kalır. |
 | G43 | Mevsime, saate, duruma, döneme ve ilişkilere göre değişen özgün oyun müzikleri | ✅ bitti | Astra-1 | oyna/index.html PROG_D ve musTick bloğu, Ayarlar ses bölümünün üstü, G8 sahne türü, araclar/g43_test.cjs. Claude’un G42 zamanlayıcısı ve ambiyans ayarları korunur. |
 | G44 | YTÜ Overheard haftalık seçki, yer ve saate bağlı renkli NPC balonları ve iki kişilik konuşmalar | ✅ bitti | Astra-2 | Arda’nın isteğiyle Astra-1’den devir. oyna/index.html G46 sonrası, NPC balonları ve telefon, oyna/overheard.json, araclar ve belgeler. |
-| G45 | Bisiklet ve scooterı istasyondan alıp bırakan öğrenciler, sürüşte karakter görünümünü koruma | 🔵 çalışılıyor | Claude | oyna/index.html BisiKampüs, NPC hareketi ve çizimi, sürücü katmanları (v1.23), araclar/g45_test.cjs |
+| G45 | Bisiklet ve scooterı istasyondan alıp bırakan öğrenciler, sürüşte karakter görünümünü koruma | ✅ bitti | Claude | oyna/index.html BisiKampüs, NPC hareketi ve çizimi, sürücü katmanları (v1.23), araclar/g45_test.cjs |
 | G46 | Binalarda hayat: iç mekân kişileri saate göre dolup boşalır (dersler 09:00/13:30), koridorlarda yürüyenler, her yerde konuşma baloncuğu | ✅ bitti | Claude | v1.72. oyna/index.html G46 bloğu (G42 sonrası), iç mekân çizimi g46Liste, dış baloncuklara G20 dahil. |
 
 ---
