@@ -86,3 +86,7 @@ Konu önerileri (Arda seçer): kampüs ligi ve bölümler arası rekabet · Kamp
 ## 8. (İsteğe bağlı, yalnız Arda isterse) Berfin'i oyuna eklemek
 
 Soner, Özge, Selinay G20 kapsamında kampüste dolaşan karakterler olarak oyunda (sponsor/influencer NPC). Berfin de eklenecekse bu ayrı bir iştir; Arda'ya sor. Ekleme yapılırsa G20 bloğundaki mevcut üçünün yapısını izle (özel çizim, 4 ifadeli portre, kampüste rastgele dolaşma, konuşma satırları).
+
+## Teslim · 21.12.2026 · Astra-1
+
+Kulüp etkinlikleri ve YTÜ Overheard temalı müzikli Reels (51,3 sn) ile iki hikâye (22,9 ve 28,4 sn) 1080 × 1920, 30 kare/sn olarak hazırlandı. Sekiz kaydın özgün hızı korundu. Portredeki tek diş görünümü düzeltildi. Üç videoda ses ve görüntü eşleşmesi doğrulandı. Dosyalar özel olarak teslim edildi. Oyun kodu değişmedi.
