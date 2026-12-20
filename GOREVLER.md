@@ -51,7 +51,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G37 | NPC ve ring sözleri: ~1.070 NPC balonu, ~340 ring/otobüs sözü, karakterlere, röportaja ve fren tepkilerine ek sözler + tekrar etmeme hafızası | ✅ bitti | Claude | ekleme yeri: G35 bloğunun arkası · küçük yerinde düzenlemeler: balon tetikleyici, rcPick, lfPick, rcTick havuzları, ring görünümünde yazı sığdırma |
 | G38 | Kampüs ilişkileri düzeltmeleri: Selin → Nehir, Zeynep → Nazlı (Selin Hanım ve Zeynep Hoca'yla karışmasın), Ece Fizik'e geçti + gizli ve rastgele yönelim (her oyunda 2 kız, 2 erkek karakter aynı cinsiyete de açık) | ✅ bitti | Claude | G36 bloğunun içinde `G38` işaretli küçük değişiklikler (yardımcılar `pair` tanımının altında), Ece'nin unvanı `peers126` içinde |
 | G39 | Bölümler yerli yerinde: Makine, Mimarlık ve Gemi İnşaatı fakülteleri Yıldız Kampüsü'nde → hazırlık yılı Davutpaşa'da oynanır, ardından G33 ile Yıldız’da lisans, KVKO doğrudan açık · Sanat ve Tasarım dersleri İnşaat Fakültesi'nde; Eren Kimya Müh., Nehir RPD | ✅ bitti | Claude | ana betiğin en sonu (G36 sonrası) + G36 bloğunda iki unvan + öğrenci kartı satırı |
-| G40 | Yıldız ve koruyu Davutpaşa motoruna taşı, harita, kontroller, ölçek ve kayıtları birleştir | 🔵 çalışılıyor | Claude | G33, dünya verisi ve bölge geçişi |
+| G40 | Yıldız ve koruyu Davutpaşa motoruna taşı, harita, kontroller, ölçek ve kayıtları birleştir | ✅ bitti | Claude | `D` verisinin sonu (G40 veri bloğu, `var GW` satırından hemen önce) + G33 bloğunun yerine ortak motor sürümü + dört küçük yerinde düzenleme |
 | G41 | Yıldız bina ve girişlerinin bağımsız konum denetimi, farkların belgelenmesi | ✅ bitti | Claude | belgeler/G41.md |
 
 ---
@@ -202,12 +202,24 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - **Uzun vade:** Talebe göre diğer okullar.
 
 ## G33 — Yıldız Kampüsü ve Yıldız Parkı (Astra-1)
+- **G40 güncellemesi:** Ayrı çizim ve arayüz kalktı, Yıldız ve koru Davutpaşa motorunda. Güncel yapı G40 bölümünde.
 - Arda’nın isteğiyle lansmana alındı. Oyun adı aynı. Ajanda → Bugün → Yıldız’a git. İki yönlü ring ve aktarma ücretsiz. Yolculuk süreleri oyun içi tahmin. Parka Saray yolu ya da Yıldız Parkı düğmesiyle geçilir.
 - Ana betikte G39 sonrasındaki G33 bloğu. Kampüs ve park ayrı çizilir. Arda’nın dört uydu görüntüsü ve © OpenStreetMap katkıda bulunanlar, ODbL 1.0 (https://www.openstreetmap.org/copyright) referans alındı. Kuzey yukarı. Park ölçeği sıkıştırıldı. Durak, kapılar, bazı bağlantılar ve iç mekânlar oyun için uyarlandı.
 - `LF.yildiz33` konum, oda, ziyaretler, atölyeler, 12 sır ve taç bilgisini tutar. Davutpaşa’daki `P` ve hücre kimlikleri ayrı. Çok oyunculu oda Davutpaşa ile sınırlı. Yıldız için ileride G14 ağ mesajlarına bölge ve iç mekân eşlemesi eklenebilir.
 - G39 geçici bekleme kilidi kalktı. YDYO Davutpaşa’da, Makine, Mimarlık ve Gemi İnşaatı lisansı Yıldız’da. KVKO doğrudan lisansa başlar. Eski `hz='yildiz'` kayıtları `migrate` ile lisansa döner. G3 program verisi, G39 İİBF konumu ve Sanat ve Tasarım eşlemesi korunur.
 - G33 dışında karakter ekranı, ana döngü, ortak yoklama ve ihtiyaçlar (`lessons33`, `needs33`), G3 sınav konumu, arkadaş yakınlığı, G8 fakülte izi ve G39 geçici kilit bölümü güncellendi.
 - Kontrol için KVKO seç, Ajanda’dan Mimarlık’a git, ders ve sınavı dene. Parkta 12 izi bul, kayıt aç ve geri dön. Hazırlıktan Makine’ye geçişi ve bir Davutpaşa programının 41AT girişini de denetle.
+
+## G40 — Yıldız ve koru Davutpaşa motorunda (Claude)
+- Astra-1 başlattı, Astra-2 inceledi, Arda'nın isteğiyle tamamı Claude'a devredildi. G41 bulguları uygulandı (belgeler/G41.md).
+- **Dünya:** G33'ün `campusGeo` ve `parkGeo` verisi (© OpenStreetMap katkıda bulunanlar, ODbL) Davutpaşa ızgarasının altına, yeni satırlara eklendi (`Y40`). `GW` aynı (1806), Davutpaşa satırları 0–1333, Yıldız ve koru 1374 sonrası. Eski hücre numaraları ve 0–139 arası bina numaraları değişmedi; Yıldız binaları 140'tan başlıyor. Ölçek Davutpaşa'yla aynı: 1,03 hücre/m. Koru, G33'teki sıkıştırılmış ölçeğiyle ayrı bölge.
+- **Motor:** G33'ün ayrı çizimi, ayrı arayüzü, tuşları ve dokunma katmanı kalktı. Yıldız'da Davutpaşa'nın çizimi, dokuları, ağaç ve lambaları, yön tuşları, joystick, dokunarak yürüme, koşu, yakınlaştırma, mini harita, büyük harita, rota (`WP`), iç mekânlar, NPC'ler, hava ve gece kullanılır. Büyük harita yalnızca bulunduğun bölgeyi gösterir.
+- **Kurallar (G33 bloğu):** ring ve aktarma (ders/sınav uyarısıyla), park geçişi (Palanga kapısı), 12 sır ve taç, atölyeler, kütüphane, bölüm dersleri ve yoklama (ders binası artık gerçek bina: `s.b`), Ajanda → Bugün → Yerler / İpucu, Davutpaşa A Kapısı'nda Yıldız ringi, çok oyunculu oda Davutpaşa ile sınırlı.
+- **Kayıt:** konum artık `P` ile kaydedilir. v1.62–1.63 kayıtlarında `LF.yildiz33` içindeki eski konum bir kez dünya konumuna çevrilir (`g40:1`), ziyaretler, atölyeler, sırlar ve taç korunur.
+- **G41'den uygulananlar:** "Barbaros girişi · Ring", "Palanga kapısı", "Yıldız Parkı yolu" (Saray adı kaldırıldı), "Orta Bahçe", "Tarihî Rektörlük Binası", "Şehzade Köşkleri Bahçesi" etiketi; Malta ve Çadır köşkleri restorasyon nedeniyle kapalı (içeri girilmez, önünde soluklanılır). Ring durağının gerçek yeri hâlâ kaynaksız.
+- **Yerinde düzenlemeler:** ana döngüdeki `G33.frame` erken dönüşü silindi; köprüler için bir `bridge` çizgi satırı; Yıldız'da ağaç yoğunluğu; `Kampus128` erişim taramasına Yıldız ve koru tohumları.
+- **NPC sözleri:** Yıldız'da Davutpaşa'ya özgü yer adı geçen G37 sözleri atlanır; Şevket Sabancı genel kütüphane sözlerini alır.
+- **Test:** `python3 araclar/g40_test.py` (Playwright). Astra-2'nin `g40-kontrol.cjs` aracı kaldırılan G33 iç işlevlerine bağlı olduğu için silindi.
 
 ## G14 — Oda sistemi (Claude)
 - Kullanıcı kararı (20.12): genel sunucu yok. Oda kuran telefon ev sahibi; diğerleri WebRTC ile doğrudan bağlanır (PeerJS 1.5.5, MIT, dosyanın sonunda ayrı script).

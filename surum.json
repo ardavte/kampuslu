@@ -1,11 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.63",
+ "v": "1.64",
  "tarih": "2026-12-20",
  "notlar": [
-  "📚 Kütüphane sohbetleri yerli yerinde: Selin Hanım ve Pamuk lafları İlhan Varank'ta, cam bina sohbetleri Merkez Kütüphane'de."
+  "🏛️ Yıldız Kampüsü ve Yıldız Parkı artık Davutpaşa ile aynı dünyada: aynı kontroller, harita, mini harita, rota, iç mekânlar ve kalabalık.",
+  "🎓 Makine, Mimarlık ve Gemi öğrencileri fakülte binasına yürüyerek giriyor; ders ve yoklama binanın içinde.",
+  "📍 Yeni yer adları: Barbaros girişi, Palanga kapısı, Orta Bahçe. Malta ve Çadır köşkleri restorasyon nedeniyle kapalı."
  ],
  "gecmis": [
+  {
+   "v": "1.63",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "📚 Kütüphane sohbetleri yerli yerinde: Selin Hanım ve Pamuk lafları İlhan Varank'ta, cam bina sohbetleri Merkez Kütüphane'de."
+   ]
+  },
   {
    "v": "1.62",
    "tarih": "2026-12-20",
