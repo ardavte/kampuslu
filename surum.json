@@ -1,13 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.60",
+ "v": "1.61",
  "tarih": "2026-12-20",
  "notlar": [
-  "🏛️ Bölümler yerli yerinde: Makine, Mimarlık ve Gemi İnşaatı fakülteleri gerçekte Yıldız Kampüsü'nde. Bu bölümleri seçersen hazırlık yılını Davutpaşa'da oynarsın; bölüm derslerin Kampüslü: Yıldız ile gelecek.",
-  "🎨 Sanat ve Tasarım dersleri artık İnşaat Fakültesi binasında.",
-  "👥 Eren artık Kimya Mühendisliği, Nehir de Rehberlik ve Psikolojik Danışmanlık okuyor."
+  "🏢 İİBF artık doğru binada: kampüsün kuzey ucundaki büyük avlulu bina. İİBF dersleri ve haritadaki İİBF etiketi orada."
  ],
  "gecmis": [
+  {
+   "v": "1.60",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "🏛️ Bölümler yerli yerinde: Makine, Mimarlık ve Gemi İnşaatı fakülteleri gerçekte Yıldız Kampüsü'nde. Bu bölümleri seçersen hazırlık yılını Davutpaşa'da oynarsın; bölüm derslerin Kampüslü: Yıldız ile gelecek.",
+    "🎨 Sanat ve Tasarım dersleri artık İnşaat Fakültesi binasında.",
+    "👥 Eren artık Kimya Mühendisliği, Nehir de Rehberlik ve Psikolojik Danışmanlık okuyor."
+   ]
+  },
   {
    "v": "1.59",
    "tarih": "2026-12-20",

@@ -227,6 +227,7 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - Eski kayıtlar: Yıldız bölümünde ders gören kayıt açılışta Yıldız moduna alınır ve bir kez bilgilendirilir.
 - Sanat ve Tasarım dersleri İnşaat Fakültesi binasında (Ekim 2026'da güvenlik gerekçesiyle Taş Bina'dan taşındı; Evrensel, 17.10.2026). Matematik Mühendisliği zaten Kimya-Metalurji'deydi (G3), değişmedi.
 - Kampüs ilişkileri: Eren → Kimya Mühendisliği, Nehir → Rehberlik ve Psikolojik Danışmanlık (ikisi de Davutpaşa'da).
+- İİBF binası (20.12): Google Haritalar'daki İİBF konumu (41.02945, 28.89249), YDYO, Eğitim, Spor Salonu ve Ortabahçe ile kurulan konum eşlemesinde (ölçek ~1,03 kare/m, dönüş ~38,5°, hata ~10–50 m) kuzey uçtaki adsız, avlulu büyük binaya düşüyor (oyun verisinde girişi olan bina, `G39_IIBF`). Ad, "İİBF" etiketi ve İİBF dersleri oraya taşındı; eskiden "Blok B"deydi. Aynı eşleme Yeni Kütüphane'yi (oyunda "Merkez Kütüphanesi") 14 kare hatayla doğruluyor; A1–D2 binaları Teknopark blokları.
 
 ## Kullanıcıdan beklenenler
 - G12: oda videoları.
