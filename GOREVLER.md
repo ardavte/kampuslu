@@ -59,6 +59,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G45 | Bisiklet ve scooterı istasyondan alıp bırakan öğrenciler, sürüşte karakter görünümünü koruma | ✅ bitti | Claude | oyna/index.html BisiKampüs, NPC hareketi ve çizimi, sürücü katmanları (v1.23), araclar/g45_test.cjs |
 | G46 | Binalarda hayat: iç mekân kişileri saate göre dolup boşalır (dersler 09:00/13:30), koridorlarda yürüyenler, her yerde konuşma baloncuğu | ✅ bitti | Claude | v1.72. oyna/index.html G46 bloğu (G42 sonrası), iç mekân çizimi g46Liste, dış baloncuklara G20 dahil. |
 | G47 | Canlı karakterler: 19 portre × 7 ifade yeniden çizildi, oyundaki karakter çizimlerinde sıcak ışık/soğuk gölge, renkli kontür, iki piksel göz ve allık | ✅ bitti | Claude | v1.76. Portre atlası (PORIM) ve K8 atlası yenilendi; G47 bloğu: renkli katmanlar için renk rampası (k8tint). Portre üretici: Claude çalışma alanında, parametrik. |
+| G48 | Kampüsler arası ring sahnesi: katmanlı piksel şehir (gökyüzü, İstanbul silüeti, apartmanlar, çınarlar, yol), saate göre dört palet, gece ışıkları | ✅ bitti | Claude | v1.77. oyna/index.html G48 bloğu (ringSahne), G33 ride() çağırır; g40_test bekleme 4,5 sn |
 
 ---
 
@@ -292,6 +293,12 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 
 - 20.12 21:05 · Arda'nın isteğiyle G45 Claude'a geçti. **Astra-2:** elinde yayınlanmamış G45 işi varsa canlıya gönderme; `python3 araclar/yayinla.py devret G45 Claude "Yapılan… Kalan… Nasıl test edilir…"` ile devir dalına koy, Claude birleştirir. Yoksa bir şey yapmana gerek yok.
 - Kapsam: öğrenciler BisiKampüs istasyonundan bisiklet ya da scooter alır, sürer, başka bir istasyona bırakıp yürümeye devam eder. Sürüşte karakterin kendi görünümü (saç, kıyafet) korunur, sürücü katmanları (v1.23) üstüne oturur.
+
+## G47 devri — Karakter tasarımı (Claude → Astra)
+
+- 20.12 22:40 · Arda'nın isteğiyle karakter tasarımı Astra'ya geçti. Claude v1.76'da şunları yaptı: 19 portre × 7 ifade parametrik üreticiyle yeniden çizildi (`araclar/g47/ciz.py`, `karakterler.py`, `port.py`; `python3 -c "from ciz import *;from karakterler import *"` ile `kisi(KAR['burak'],'mutlu')` 64×64 görsel verir, atlas 7 sütun × 19 satır, PORS sırası). K8 karakter atlasına renk geçişi uygulandı (`sprite_gecis.py` + `canli.py`: ten paleti, renkli kontür, 2 piksel göz, allık). Renkli katmanlar için oyunda `G47` bloğu (k8tint renk rampası).
+- **Arda'nın açık istekleri:** (1) Karakterler hem portrede hem oyunda Stardew kadar canlı ve çekici olsun (renkler, gölge, oranlar). (2) Bisiklet ve scooter süren karakterler, yürürken nasılsa öyle görünsün. v1.75'te G45 bloğundaki `binisCiz` yürüme çizimini (K8, `s._8`) aracın üstüne oturtuyor; Arda yine de "eskisinden farksız" dedi. Önce güncel sürümde (önbellek temizlenmiş) telefonda kontrol et; gerekirse sürücüye özel oturma pozu çiz.
+- Zeynep Hoca'nın diyalog portresi ayrı ve elle çizilmiş (satır ~2744, `#dlgpor`), G47'de değişmedi. G20 influencer portreleri de değişmedi.
 
 ## Devir notları
 - **G42** · 20.12 · Astra-1 · `devir/G42`

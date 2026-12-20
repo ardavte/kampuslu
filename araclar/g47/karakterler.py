@@ -1,0 +1,24 @@
+# 19 portre: PORS sırasıyla (oyundaki çizimlerle uyumlu)
+KAR={
+ 'oyuncu':dict(ten=2,sac='#5a3822',ust='#2b3f7a',goz='#6b4423',model='kisa',yaka='kapusonlu'),
+ 'zeynep_hoca':dict(ten=2,sac='#8a5530',ust='#27396b',ic='#dfe8f5',goz='#5a8a3a',model='uzun',cins='k',yaka='ceket',gozluk=1),
+ 'selin_hanim':dict(ten=1,sac='#e2b450',ust='#3f8a4f',ic='#f4f1e8',goz='#3f7ab0',model='uzun',cins='k',yaka='hirka',gozluk=1,gozluk_renk='#6b3a24'),
+ 'burak':dict(ten=3,sac='#5a3420',ust='#ee8530',goz='#6b4423',model='dik',yaka='bisiklet'),
+ 'hasan_abi':dict(ten=3,sac='#2b1d12',ust='#1f2330',yelek='#f07a28',serit='#d8dde6',goz='#4a3020',model='kisa',sapka='#22336b',arma='#f2c94c',biyik='#2b1d12'),
+ 'ayten_abla':dict(ten=2,ortu='#a7a9c4',ust='#3a73c9',goz='#6b4423',cins='k',yaka='bisiklet',onluk='#22336b'),
+ 'kemal_abi':dict(ten=4,sac='#1c1614',ust='#1f3a7a',goz='#3a2418',model='kisa',yaka='gomlek',rozet='#f2c94c',sakal='#1c1614'),
+ 'ramazan_amca':dict(ten=3,sac='#c9c9cc',ust='#c83a3a',goz='#4a3020',model='kisa',yaka='bisiklet',onluk='#f2efe6',sapka='#8d8f96',sapka_tip='kasket',biyik='#e6e6e8',yasli=1,kas='#d0d0d4'),
+ 'anne':dict(ten=1,sac='#6b4423',ust='#3a7bd5',goz='#6b4423',model='dalga',cins='k',yaka='bisiklet'),
+ 'baba':dict(ten=4,sac='#1c1614',ust='#8a8f99',ic='#e8eef5',goz='#3a2418',model='kisa',yaka='ceket',sakal='#1c1614'),
+ 'lise_kankasi':dict(ten=1,sac='#c4502a',ust='#d8443e',goz='#3f7a5a',model='dik',yaka='kapusonlu',cil=1),
+ 'rehber_ogretmen':dict(ten=2,sac='#a8a8ad',ust='#7a808c',ic='#dfe8f5',goz='#4a5a7a',model='kisa',yaka='ceket',gozluk=1,sakal='#b8b8bd',yasli=1),
+ 'otogar_gorevlisi':dict(ten=3,sac='#2b1d12',ust='#22336b',yelek='#f2d22e',serit='#d8dde6',goz='#4a3020',model='kisa',sapka='#22336b',biyik='#2b1d12'),
+ 'yolcu_a':dict(ten=1,sac='#1e1a1a',ust='#f2f2ee',goz='#3a2a20',model='kisa',yaka='gomlek',aski='#3f8a4f'),
+ 'yolcu_b':dict(ten=3,sac='#6b4423',ust='#8a8f99',goz='#6b4423',model='dik',yaka='kapusonlu'),
+ 'ogrenci_01':dict(ten=1,sac='#1e1a1a',ust='#8a8f99',goz='#3a2a20',model='kisa',yaka='kapusonlu',aski='#3e83d8'),
+ 'ogrenci_02':dict(ten=2,sac='#7a4a2b',ust='#f08fb0',goz='#6b4423',model='uzun',cins='k',yaka='bisiklet',gozluk=1),
+ 'ogrenci_04':dict(ten=2,ortu='#b9c4dc',ust='#283b72',goz='#6b4423',cins='k',yaka='ceket',ic='#283b72'),
+ 'ogrenci_05':dict(ten=4,sac='#1c1614',ust='#d8443e',goz='#3a2418',model='kivircik',yaka='kapusonlu'),
+}
+PORS=['oyuncu','zeynep_hoca','selin_hanim','burak','hasan_abi','ayten_abla','kemal_abi','ramazan_amca','anne','baba','lise_kankasi','rehber_ogretmen','otogar_gorevlisi','yolcu_a','yolcu_b','ogrenci_01','ogrenci_02','ogrenci_04','ogrenci_05']
+PIF=['normal','mutlu','uzgun','saskin','kizgin','konusan','goz_kapali']

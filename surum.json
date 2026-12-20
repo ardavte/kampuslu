@@ -1,13 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.76",
+ "v": "1.77",
  "tarih": "2026-12-20",
  "notlar": [
-  "🎨 Karakterler canlandı: konuşma portrelerinin hepsi baştan çizildi. Kafalar büyük, gözler parlak, saçlar ışıltılı, 7 ifadenin hepsi yeni.",
-  "🧑‍🎓 Kampüsteki herkesin renkleri canlı: sıcak ışık, soğuk gölge, renkli kontür, iki piksel gözler ve pembe yanaklar. Senin karakterin de öyle.",
-  "🚌 Kemal Abi'nin portresi artık bir şoför (önceden yanlışlıkla aşçıydı)."
+  "🚌 Kampüsler arası ring yolculuğu yenilendi: gökyüzü, İstanbul silüeti, kubbeler ve minareler, apartmanlar, çınarlar ve yolda giden ring. Hepsi ışıklı ve gölgeli piksel çizim.",
+  "🌅 Sahne saate göre değişiyor: sabah, gündüz, akşam ve gece. Gece pencereler, dükkânlar, sokak lambaları ve ringin farları yanıyor."
  ],
  "gecmis": [
+  {
+   "v": "1.76",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "🎨 Karakterler canlandı: konuşma portrelerinin hepsi baştan çizildi. Kafalar büyük, gözler parlak, saçlar ışıltılı, 7 ifadenin hepsi yeni.",
+    "🧑‍🎓 Kampüsteki herkesin renkleri canlı: sıcak ışık, soğuk gölge, renkli kontür, iki piksel gözler ve pembe yanaklar. Senin karakterin de öyle.",
+    "🚌 Kemal Abi'nin portresi artık bir şoför (önceden yanlışlıkla aşçıydı)."
+   ]
+  },
   {
    "v": "1.75",
    "tarih": "2026-12-20",

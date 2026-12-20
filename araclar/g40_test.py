@@ -32,7 +32,7 @@ async def yolculuk(pg):
     await bas(pg, 'Şimdi git')
     await pg.wait_for_timeout(200)
     await bas(pg, 'Yine de')
-    await pg.wait_for_timeout(3300)
+    await pg.wait_for_timeout(4500)
     await pg.evaluate(KAPAT)
 
 async def main():
