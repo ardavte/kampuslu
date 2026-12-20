@@ -137,6 +137,7 @@ oyun penceresi + konuşan portre + alt yazı, sonda 1 Ocak / ücretsiz / kampusl
 Oyun dosyasına dokunmaz.
 
 ## G7 — Son kontrol (29–30 Aralık)
+- 20 Aralık · Astra-1. [Uzun test ve sonuçlar](belgeler/G7-TEST-2026-12-20.md). Deneme dalında yaya sayısının artması, 128 numaralı yapıya rota, haritanın iki kez çizilmesi ve bölge dışına işaret konması düzeltildi. Araç çarpışmaları, kulüp stantları ve yol maliyetleri denetlendi. Tekrar için `python3 araclar/g7_uzun_test.py`. Yıldız’da yağmurlu gece performansı ve gerçek cihaz kontrolü açık. Canlıya alınmadı.
 - 19 Aralık · Astra-1 ek kontrolü. Chromium ve dokunmatik WebKit simülasyonunda 112 oyun günü, sekiz proje, iki son, bütünleme, tekrar ve kayıt yükleme denendi. v1.36 kaydında geçmiş notlar ve defter ilerlemesi korundu. Gerçek iPhone testi bekliyor.
 - 19 Aralık · Astra-1 ön kontrolü. Chromium ve WebKit’te saat geçişi, test bağlantısı, 36 prolog senaryosu ve 12 günlük dönem geçişi denendi. SÖZ’de hazırlıklı, DİL’de hazırlıksız program yok. Eski kayıtların program eşlemesi, Fransızca hazırlık metinleri ve depolama izni olmayan tarayıcılarda açılış kilidi düzeltildi.
 - 29–30 Aralık için açık kalanlar: son sürümle kontrolleri yenilemek, gerçek iPhone Safari’de denemek ve 30 Aralık akşamı kodu dondurmak.
