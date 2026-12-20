@@ -1,11 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.66",
+ "v": "1.67",
  "tarih": "2026-12-20",
  "notlar": [
-  "🪧 Tabelalardaki bulanık yazılar kaldırıldı: Yıldız ring tabelasında artık piksel bir yıldız var; yurt, durak, mağaza ve stant levhaları yazısız ve daha temiz."
+  "🗺️ Harita düzeltmesi: İki parmakla yakınlaştırırken haritanın sağa sola zıplaması giderildi. Yakınlaştırma artık iki parmağının ortasını sabit tutuyor; iki parmakla dokunmak yanlışlıkla işaret de koymuyor.",
+  "🚶 Uzun oyunlarda kampüsteki kalabalık arka planda sürekli büyüyor ve oyunu yavaşlatıyordu. Düzeldi: karakter sayısı artık sabit kalıyor.",
+  "📱 Telefondaki Tahmin, Odak ve Oda uygulamalarına piksel ikonlar eklendi; oyun biraz daha az bellek kullanıyor."
  ],
  "gecmis": [
+  {
+   "v": "1.66",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "🪧 Tabelalardaki bulanık yazılar kaldırıldı: Yıldız ring tabelasında artık piksel bir yıldız var; yurt, durak, mağaza ve stant levhaları yazısız ve daha temiz."
+   ]
+  },
   {
    "v": "1.65",
    "tarih": "2026-12-20",
