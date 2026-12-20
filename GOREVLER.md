@@ -53,7 +53,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G39 | Bölümler yerli yerinde: Makine, Mimarlık ve Gemi İnşaatı fakülteleri Yıldız Kampüsü'nde → hazırlık yılı Davutpaşa'da oynanır, ardından G33 ile Yıldız’da lisans, KVKO doğrudan açık · Sanat ve Tasarım dersleri İnşaat Fakültesi'nde; Eren Kimya Müh., Nehir RPD | ✅ bitti | Claude | ana betiğin en sonu (G36 sonrası) + G36 bloğunda iki unvan + öğrenci kartı satırı |
 | G40 | Yıldız ve koruyu Davutpaşa motoruna taşı, harita, kontroller, ölçek ve kayıtları birleştir | ✅ bitti | Claude | `D` verisinin sonu (G40 veri bloğu, `var GW` satırından hemen önce) + G33 bloğunun yerine ortak motor sürümü + dört küçük yerinde düzenleme |
 | G41 | Yıldız bina ve girişlerinin bağımsız konum denetimi, farkların belgelenmesi | ✅ bitti | Claude | belgeler/G41.md |
-| G42 | Mesafeli araçlar, doğa ve kampüs sesleri, zemin ve kabin, ses ayarları | 🔵 çalışılıyor | Astra-1 | G33 sonuna G42, ses başlatma ve Ayarlar, araclar/g42_test.cjs. G27 saha kayıtları ayrı kalır. |
+| G42 | Mesafeli araçlar, doğa ve kampüs sesleri, zemin ve kabin, ses ayarları | 🔵 çalışılıyor | Claude | G33 sonuna G42, ses başlatma ve Ayarlar, araclar/g42_test.cjs. G27 saha kayıtları ayrı kalır. |
 
 ---
 
