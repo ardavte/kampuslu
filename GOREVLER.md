@@ -60,7 +60,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G46 | Binalarda hayat: iç mekân kişileri saate göre dolup boşalır (dersler 09:00/13:30), koridorlarda yürüyenler, her yerde konuşma baloncuğu | ✅ bitti | Claude | v1.72. oyna/index.html G46 bloğu (G42 sonrası), iç mekân çizimi g46Liste, dış baloncuklara G20 dahil. |
 | G47 | Canlı karakterler: 19 portre × 7 ifade yeniden çizildi, oyundaki karakter çizimlerinde sıcak ışık/soğuk gölge, renkli kontür, iki piksel göz ve allık | ✅ bitti | Claude | v1.76. Portre atlası (PORIM) ve K8 atlası yenilendi; G47 bloğu: renkli katmanlar için renk rampası (k8tint). Portre üretici: Claude çalışma alanında, parametrik. |
 | G48 | Kampüsler arası ring sahnesi: katmanlı piksel şehir (gökyüzü, İstanbul silüeti, apartmanlar, çınarlar, yol), saate göre dört palet, gece ışıkları | ✅ bitti | Claude | v1.77. oyna/index.html G48 bloğu (ringSahne), G33 ride() çağırır; g40_test bekleme 4,5 sn |
-| G49 | Berfin influencer reklam videosu (reels 45 sn + 2 hikâye, müzikli) · taslaklardaki tek diş düzeltmesi | 🔵 çalışılıyor | Astra-1 | Talimat: belgeler/G49_BERFIN_REELS.md · araçlar: araclar/reels/ |
+| G49 | Berfin influencer reklam videosu (reels 45 sn + 2 hikâye, müzikli) · taslaklardaki tek diş düzeltmesi | ✅ bitti | Astra-1 | Talimat: belgeler/G49_BERFIN_REELS.md · araçlar: araclar/reels/ |
 
 ---
 
