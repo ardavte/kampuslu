@@ -54,6 +54,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G40 | Yıldız ve koruyu Davutpaşa motoruna taşı, harita, kontroller, ölçek ve kayıtları birleştir | ✅ bitti | Claude | `D` verisinin sonu (G40 veri bloğu, `var GW` satırından hemen önce) + G33 bloğunun yerine ortak motor sürümü + dört küçük yerinde düzenleme |
 | G41 | Yıldız bina ve girişlerinin bağımsız konum denetimi, farkların belgelenmesi | ✅ bitti | Claude | belgeler/G41.md |
 | G42 | Mesafeli araçlar, doğa ve kampüs sesleri, zemin ve kabin, ses ayarları | 🔵 çalışılıyor | Claude | G33 sonuna G42, ses başlatma ve Ayarlar, araclar/g42_test.cjs. G27 saha kayıtları ayrı kalır. |
+| G43 | Mevsime, saate, duruma, döneme ve ilişkilere göre değişen özgün oyun müzikleri | 🔵 çalışılıyor | Astra-1 | oyna/index.html PROG_D ve musTick bloğu, müzik kaydırıcısının altı, araclar/g43_test.cjs. Claude’un G42 zamanlayıcısı ve ambiyans ayarları korunur. |
 
 ---
 
