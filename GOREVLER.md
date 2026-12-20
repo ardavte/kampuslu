@@ -52,7 +52,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G38 | Kampüs ilişkileri düzeltmeleri: Selin → Nehir, Zeynep → Nazlı (Selin Hanım ve Zeynep Hoca'yla karışmasın), Ece Fizik'e geçti + gizli ve rastgele yönelim (her oyunda 2 kız, 2 erkek karakter aynı cinsiyete de açık) | ✅ bitti | Claude | G36 bloğunun içinde `G38` işaretli küçük değişiklikler (yardımcılar `pair` tanımının altında), Ece'nin unvanı `peers126` içinde |
 | G39 | Bölümler yerli yerinde: Makine, Mimarlık ve Gemi İnşaatı fakülteleri Yıldız Kampüsü'nde → hazırlık yılı Davutpaşa'da oynanır, ardından G33 ile Yıldız’da lisans, KVKO doğrudan açık · Sanat ve Tasarım dersleri İnşaat Fakültesi'nde; Eren Kimya Müh., Nehir RPD | ✅ bitti | Claude | ana betiğin en sonu (G36 sonrası) + G36 bloğunda iki unvan + öğrenci kartı satırı |
 | G40 | Yıldız ve koruyu Davutpaşa motoruna taşı, harita, kontroller, ölçek ve kayıtları birleştir | 🔵 çalışılıyor | Astra-1 | G33, dünya verisi ve bölge geçişi |
-| G41 | Yıldız bina ve girişlerinin bağımsız konum denetimi, farkların belgelenmesi | ⚪ sırada | Claude | belgeler/G41.md |
+| G41 | Yıldız bina ve girişlerinin bağımsız konum denetimi, farkların belgelenmesi | 🟡 yarım | Claude | belgeler/G41.md |
 
 ---
 
@@ -256,3 +256,5 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - Yerel Node ve Canvas simülasyonunda 12 rota, 36 sohbet, 38 günlük sosyal çevre, prolog ve kampüse iniş, eski kayıt geçişi, enerji ve ders engelleri kontrol edildi. Özel buluşmaların 24 farklı ertesi gün yanıtı, arkadaş profilleri arasında geçiş ve staja çıkan karakterin yanıt gelmese de iki gün içinde dönüşü kayıt yüklenerek denendi. Fiziksel telefonda dokunmatik kontrolü ayrıca yapılmalı.
 
 ## Devir notları
+- **G41** · 20.12 04:00 · Claude · dal: `devir/G41`
+  Yapılan — 12 yapının kaynak kimlikleri ve koordinat tablosu hazır. Kalan — Claude, G40 ile paralel olarak bina ve kapı konumlarını bağımsız kaynaklardan doğrula, eksik yapıları da yaz. Sadece belgeler/G41.md üzerinde çalış. Test — Ajanda → Bugün → Yıldız’a git.
