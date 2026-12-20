@@ -50,6 +50,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G36 | Kampüs ilişkileri · 12 karakter, flört, buluşma ve bağımsız arkadaş çevreleri | ✅ bitti | Astra-2 | Ana betiğin sonu, arkadaşlık ve telefon bağlantıları |
 | G37 | NPC ve ring sözleri: ~1.070 NPC balonu, ~340 ring/otobüs sözü, karakterlere, röportaja ve fren tepkilerine ek sözler + tekrar etmeme hafızası | ✅ bitti | Claude | ekleme yeri: G35 bloğunun arkası · küçük yerinde düzenlemeler: balon tetikleyici, rcPick, lfPick, rcTick havuzları, ring görünümünde yazı sığdırma |
 | G38 | Kampüs ilişkileri düzeltmeleri: Selin → Nehir, Zeynep → Nazlı (Selin Hanım ve Zeynep Hoca'yla karışmasın), Ece Fizik'e geçti + gizli ve rastgele yönelim (her oyunda 2 kız, 2 erkek karakter aynı cinsiyete de açık) | ✅ bitti | Claude | G36 bloğunun içinde `G38` işaretli küçük değişiklikler (yardımcılar `pair` tanımının altında), Ece'nin unvanı `peers126` içinde |
+| G39 | Bölümler yerli yerinde: Makine, Mimarlık ve Gemi İnşaatı fakülteleri Yıldız Kampüsü'nde → hazırlık yılı Davutpaşa'da oynanır, sonra "Yıldız modu"; KVKO (hazırlıksız) şimdilik kapalı; Sanat ve Tasarım dersleri İnşaat Fakültesi'nde; Eren Kimya Müh., Nehir RPD | ✅ bitti | Claude | ana betiğin en sonu (G36 sonrası) + G36 bloğunda iki unvan + öğrenci kartı satırı |
 
 ---
 
@@ -218,6 +219,14 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - Aynı cinsiyetten oyuncu, yakınlık 20'ye ulaşınca "Hoşlandığımı söyle" diyebilir. Karakter listedeyse sevindiğini söyler ve normal akış başlar (`EVET38`). Değilse nazikçe tercihini söyler, dostluk sürer, bir daha yakınlaşma düğmesi çıkmaz (`HAYIR38`, `r.yok`).
 - Aynı cinsiyetten karakterler ilk adımı kendiliğinden atmaz. NPC'ler arası çiftler hep farklı cinsiyetten kurulur ki kimin açık olduğu ele verilmesin. Cinsiyetini "Belirtmek istemiyorum" seçen oyuncuda kısıt yok.
 - Eski kayıtlar: aynı cinsiyetten süren bir ilişki varsa o karakter listeye zorunlu girer, ilişki bozulmaz. Sürüm notlarına bilerek yazılmadı (sürpriz kalsın).
+
+## G39 — Bölümler yerli yerinde (Claude)
+- Kaynak: YÖK tercih kılavuzundaki fakülte konumları (univeriler.com özeti). Beşiktaş (Yıldız Kampüsü): Makine Fakültesi (Makine, Mekatronik, Endüstri), Gemi İnşaatı ve Denizcilik Fakültesi, Mimarlık Fakültesi. Diğer fakülteler Esenler (Davutpaşa).
+- Kullanıcı kararı (20.12): bu bölümler seçilebilsin, hazırlık yılı Davutpaşa YDYO'da oynansın (kullanıcı doğruladı: tüm bölümler hazırlığı Davutpaşa'da okuyor). Hazırlık bitince (muafiyet ya da kur sonu) oyuncu "Yıldız modu"na geçer: `GAMECFG.bolum=0`, `LF.hz='yildiz'`, dönem/ders/sınav açılmaz, Ajanda ve Dönem ekranı "Bölüm · Yıldız Kampüsü" kartını gösterir.
+- Hazırlığı olmayan Yıldız programı (Kültür Varlıklarını Koruma ve Onarım) karakter oluşturmada "yakında" diye kapalı. Fakülte başlıklarında "· Yıldız Kampüsü" yazar.
+- Eski kayıtlar: Yıldız bölümünde ders gören kayıt açılışta Yıldız moduna alınır ve bir kez bilgilendirilir.
+- Sanat ve Tasarım dersleri İnşaat Fakültesi binasında (Ekim 2026'da güvenlik gerekçesiyle Taş Bina'dan taşındı; Evrensel, 17.10.2026). Matematik Mühendisliği zaten Kimya-Metalurji'deydi (G3), değişmedi.
+- Kampüs ilişkileri: Eren → Kimya Mühendisliği, Nehir → Rehberlik ve Psikolojik Danışmanlık (ikisi de Davutpaşa'da).
 
 ## Kullanıcıdan beklenenler
 - G12: oda videoları.

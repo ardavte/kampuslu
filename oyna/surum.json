@@ -1,13 +1,22 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.59",
+ "v": "1.60",
  "tarih": "2026-12-20",
  "notlar": [
-  "👥 İsim karışıklığı giderildi: voleybolcu Selin artık Nehir, kafede çalışan Zeynep artık Nazlı. Kütüphaneci Selin Hanım ve Zeynep Hoca'yla karışmasınlar diye.",
-  "📷 Ece artık Fizik okuyor; Mimarlık Fakültesi Davutpaşa'da değil, Yıldız Kampüsü'nde.",
-  "💞 Kampüs ilişkilerinde küçük iyileştirmeler."
+  "🏛️ Bölümler yerli yerinde: Makine, Mimarlık ve Gemi İnşaatı fakülteleri gerçekte Yıldız Kampüsü'nde. Bu bölümleri seçersen hazırlık yılını Davutpaşa'da oynarsın; bölüm derslerin Kampüslü: Yıldız ile gelecek.",
+  "🎨 Sanat ve Tasarım dersleri artık İnşaat Fakültesi binasında.",
+  "👥 Eren artık Kimya Mühendisliği, Nehir de Rehberlik ve Psikolojik Danışmanlık okuyor."
  ],
  "gecmis": [
+  {
+   "v": "1.59",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "👥 İsim karışıklığı giderildi: voleybolcu Selin artık Nehir, kafede çalışan Zeynep artık Nazlı. Kütüphaneci Selin Hanım ve Zeynep Hoca'yla karışmasınlar diye.",
+    "📷 Ece artık Fizik okuyor; Mimarlık Fakültesi Davutpaşa'da değil, Yıldız Kampüsü'nde.",
+    "💞 Kampüs ilişkilerinde küçük iyileştirmeler."
+   ]
+  },
   {
    "v": "1.58",
    "tarih": "2026-12-20",
