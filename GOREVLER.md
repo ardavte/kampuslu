@@ -44,7 +44,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G30 | Teknopark yan hikâyesi: oyunda girişim kur | ⚪ bahar dönemi | – | hikâye, Ajanda |
 | G31 | Çıkartmalar ve gerçek Stant Haftası standı | ⚪ bahar dönemi | Kullanıcı | oyun dosyasına dokunmaz (oyundaki Stant Haftası'na tek stant) |
 | G32 | Tercih dönemi kampüs turu: lise öğrencileri için 3 dakikalık rehberli tur | ⚪ yaz | – | prolog, ayrı giriş sayfası |
-| G33 | Sıradaki kampüs: Yıldız (Beşiktaş), sonra diğer okullar | ⚪ uzun vade | – | yeni harita |
+| G33 | Sıradaki kampüs: Yıldız (Beşiktaş), sonra diğer okullar | 🔵 çalışılıyor | Astra-1 | yeni harita |
 | G34 | Haftalık puan ve küme (Bronz→Elmas), yerel · genel lig/sunucu iptal edildi, sıralama odalarda (G14) | ✅ bitti | Claude | ekleme yeri: G20 bloğunun arkası |
 | G35 | Spor salonu sahaları (doğu halı saha, güneybatı 2 tenis kortu, güneydoğu basketbol) + mini haritada sahalar ve olimpiyat stadı çizgileriyle | ✅ bitti | Claude | 24 ve 22+25 numaralı bölümler (tek satır), harita kanvası · ekleme yeri: G14 bloğunun arkası |
 | G36 | Kampüs ilişkileri · 12 karakter, flört, buluşma ve bağımsız arkadaş çevreleri | ✅ bitti | Astra-2 | Ana betiğin sonu, arkadaşlık ve telefon bağlantıları |
