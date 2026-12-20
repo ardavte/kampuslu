@@ -1,11 +1,18 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.65",
+ "v": "1.66",
  "tarih": "2026-12-20",
  "notlar": [
-  "🚌 Düzeltme: Rehber açıkken Yıldız'dan dönüşte ring ekranı kapanmıyor ve oyun takılıyordu. Artık ✕ ile kapanıyor; mor rota seni önce Yıldız'daki ring durağına götürüyor."
+  "🪧 Tabelalardaki bulanık yazılar kaldırıldı: Yıldız ring tabelasında artık piksel bir yıldız var; yurt, durak, mağaza ve stant levhaları yazısız ve daha temiz."
  ],
  "gecmis": [
+  {
+   "v": "1.65",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "🚌 Düzeltme: Rehber açıkken Yıldız'dan dönüşte ring ekranı kapanmıyor ve oyun takılıyordu. Artık ✕ ile kapanıyor; mor rota seni önce Yıldız'daki ring durağına götürüyor."
+   ]
+  },
   {
    "v": "1.64",
    "tarih": "2026-12-20",
