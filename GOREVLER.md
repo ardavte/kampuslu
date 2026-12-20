@@ -56,6 +56,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G42 | Mesafeli araçlar, doğa ve kampüs sesleri, zemin ve kabin, ses ayarları | ✅ bitti | Claude | G33 sonuna G42, ses başlatma ve Ayarlar, araclar/g42_test.cjs. G27 saha kayıtları ayrı kalır. |
 | G43 | Mevsime, saate, duruma, döneme ve ilişkilere göre değişen özgün oyun müzikleri | ✅ bitti | Astra-1 | oyna/index.html PROG_D ve musTick bloğu, Ayarlar ses bölümünün üstü, G8 sahne türü, araclar/g43_test.cjs. Claude’un G42 zamanlayıcısı ve ambiyans ayarları korunur. |
 | G44 | Kampüs telefonuna haftalık YTÜ Overheard seçkisi | 🔵 çalışılıyor | Astra-1 | G42 sonrasına telefon eklentisi, oyna/overheard.json, araclar ve belgeler. |
+| G45 | Bisiklet ve scooterı istasyondan alıp bırakan öğrenciler, sürüşte karakter görünümünü koruma | 🔵 çalışılıyor | Astra-2 | oyna/index.html BisiKampüs, NPC hareketi ve çizimi, sürücü katmanları (v1.23), araclar/g45_test.cjs |
 
 ---
 
