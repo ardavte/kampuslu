@@ -44,13 +44,13 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G30 | Teknopark yan hikâyesi: oyunda girişim kur | ⚪ bahar dönemi | – | hikâye, Ajanda |
 | G31 | Çıkartmalar ve gerçek Stant Haftası standı | ⚪ bahar dönemi | Kullanıcı | oyun dosyasına dokunmaz (oyundaki Stant Haftası'na tek stant) |
 | G32 | Tercih dönemi kampüs turu: lise öğrencileri için 3 dakikalık rehberli tur | ⚪ yaz | – | prolog, ayrı giriş sayfası |
-| G33 | Sıradaki kampüs: Yıldız (Beşiktaş), sonra diğer okullar | 🔵 çalışılıyor | Astra-1 | yeni harita |
+| G33 | Yıldız Kampüsü ve Yıldız Parkı · ulaşım, lisans, keşif ve kayıt | ✅ bitti | Astra-1 | yeni harita |
 | G34 | Haftalık puan ve küme (Bronz→Elmas), yerel · genel lig/sunucu iptal edildi, sıralama odalarda (G14) | ✅ bitti | Claude | ekleme yeri: G20 bloğunun arkası |
 | G35 | Spor salonu sahaları (doğu halı saha, güneybatı 2 tenis kortu, güneydoğu basketbol) + mini haritada sahalar ve olimpiyat stadı çizgileriyle | ✅ bitti | Claude | 24 ve 22+25 numaralı bölümler (tek satır), harita kanvası · ekleme yeri: G14 bloğunun arkası |
 | G36 | Kampüs ilişkileri · 12 karakter, flört, buluşma ve bağımsız arkadaş çevreleri | ✅ bitti | Astra-2 | Ana betiğin sonu, arkadaşlık ve telefon bağlantıları |
 | G37 | NPC ve ring sözleri: ~1.070 NPC balonu, ~340 ring/otobüs sözü, karakterlere, röportaja ve fren tepkilerine ek sözler + tekrar etmeme hafızası | ✅ bitti | Claude | ekleme yeri: G35 bloğunun arkası · küçük yerinde düzenlemeler: balon tetikleyici, rcPick, lfPick, rcTick havuzları, ring görünümünde yazı sığdırma |
 | G38 | Kampüs ilişkileri düzeltmeleri: Selin → Nehir, Zeynep → Nazlı (Selin Hanım ve Zeynep Hoca'yla karışmasın), Ece Fizik'e geçti + gizli ve rastgele yönelim (her oyunda 2 kız, 2 erkek karakter aynı cinsiyete de açık) | ✅ bitti | Claude | G36 bloğunun içinde `G38` işaretli küçük değişiklikler (yardımcılar `pair` tanımının altında), Ece'nin unvanı `peers126` içinde |
-| G39 | Bölümler yerli yerinde: Makine, Mimarlık ve Gemi İnşaatı fakülteleri Yıldız Kampüsü'nde → hazırlık yılı Davutpaşa'da oynanır, sonra "Yıldız modu"; KVKO (hazırlıksız) şimdilik kapalı; Sanat ve Tasarım dersleri İnşaat Fakültesi'nde; Eren Kimya Müh., Nehir RPD | ✅ bitti | Claude | ana betiğin en sonu (G36 sonrası) + G36 bloğunda iki unvan + öğrenci kartı satırı |
+| G39 | Bölümler yerli yerinde: Makine, Mimarlık ve Gemi İnşaatı fakülteleri Yıldız Kampüsü'nde → hazırlık yılı Davutpaşa'da oynanır, ardından G33 ile Yıldız’da lisans, KVKO doğrudan açık · Sanat ve Tasarım dersleri İnşaat Fakültesi'nde; Eren Kimya Müh., Nehir RPD | ✅ bitti | Claude | ana betiğin en sonu (G36 sonrası) + G36 bloğunda iki unvan + öğrenci kartı satırı |
 
 ---
 
@@ -187,7 +187,7 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
   sade sahne + sayaç. Sayfadan çıkılırsa "Selin Hanım seni uyardı" ve seri bozulur. Bitince küçük ödül (G4 ekonomisini
   bozmayacak kadar). Yetişmezse Ocak'taki final haftasından önce çıkar.
 
-## G22–G33 — Lansmandan sonra (takvim sırasıyla)
+## G22–G32 — Lansmandan sonra (takvim sırasıyla)
 - **Lansman haftası:** G22 kurucu hikâyesi (LinkedIn'de mezunlara, sponsorlara ve yatırımcılara ulaşır; metinleri Claude hazırlar) ·
   G23 Bölüm Kupası (G17'deki bölüm verisiyle haftalık paylaşım).
 - **Ocak:** G24 Kampüs Efsaneleri (Instagram hikâye sorusuyla toplanır, katkı verenin adı görevde yazar) · G25 başlangıç ekranı
@@ -197,8 +197,15 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - **Bahar dönemi:** G29 gerçek konum (3 sabit noktayla GPS → harita; konum telefondan çıkmaz) · G30 Teknopark yan hikâyesi ·
   G31 çıkartmalar ve bir kulüple ortak gerçek stant.
 - **Yaz:** G32 tercih dönemi kampüs turu (Temmuz–Ağustos, YKS adayları için; YÖK verisi zaten oyunda).
-- **Uzun vade:** G33 sıradaki kampüs. Oluşturma ekranında zaten "🔒 Yıldız (Beşiktaş) · yakında" yazıyor; sonra diğer okullar,
-  talep hedefiyle ("1000 takipçi olursa").
+- **Uzun vade:** Talebe göre diğer okullar.
+
+## G33 — Yıldız Kampüsü ve Yıldız Parkı (Astra-1)
+- Arda’nın isteğiyle lansmana alındı. Oyun adı aynı. Ajanda → Bugün → Yıldız’a git. İki yönlü ring ve aktarma ücretsiz. Yolculuk süreleri oyun içi tahmin. Parka Saray yolu ya da Yıldız Parkı düğmesiyle geçilir.
+- Ana betikte G39 sonrasındaki G33 bloğu. Kampüs ve park ayrı çizilir. Arda’nın dört uydu görüntüsü ve © OpenStreetMap katkıda bulunanlar, ODbL 1.0 (https://www.openstreetmap.org/copyright) referans alındı. Kuzey yukarı. Park ölçeği sıkıştırıldı. Durak, kapılar, bazı bağlantılar ve iç mekânlar oyun için uyarlandı.
+- `LF.yildiz33` konum, oda, ziyaretler, atölyeler, 12 sır ve taç bilgisini tutar. Davutpaşa’daki `P` ve hücre kimlikleri ayrı. Çok oyunculu oda Davutpaşa ile sınırlı. Yıldız için ileride G14 ağ mesajlarına bölge ve iç mekân eşlemesi eklenebilir.
+- G39 geçici bekleme kilidi kalktı. YDYO Davutpaşa’da, Makine, Mimarlık ve Gemi İnşaatı lisansı Yıldız’da. KVKO doğrudan lisansa başlar. Eski `hz='yildiz'` kayıtları `migrate` ile lisansa döner. G3 program verisi, G39 İİBF konumu ve Sanat ve Tasarım eşlemesi korunur.
+- G33 dışında karakter ekranı, ana döngü, ortak yoklama ve ihtiyaçlar (`lessons33`, `needs33`), G3 sınav konumu, arkadaş yakınlığı, G8 fakülte izi ve G39 geçici kilit bölümü güncellendi.
+- Kontrol için KVKO seç, Ajanda’dan Mimarlık’a git, ders ve sınavı dene. Parkta 12 izi bul, kayıt aç ve geri dön. Hazırlıktan Makine’ye geçişi ve bir Davutpaşa programının 41AT girişini de denetle.
 
 ## G14 — Oda sistemi (Claude)
 - Kullanıcı kararı (20.12): genel sunucu yok. Oda kuran telefon ev sahibi; diğerleri WebRTC ile doğrudan bağlanır (PeerJS 1.5.5, MIT, dosyanın sonunda ayrı script).
@@ -221,6 +228,7 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - Eski kayıtlar: aynı cinsiyetten süren bir ilişki varsa o karakter listeye zorunlu girer, ilişki bozulmaz. Sürüm notlarına bilerek yazılmadı (sürpriz kalsın).
 
 ## G39 — Bölümler yerli yerinde (Claude)
+- **G33 güncellemesi** Aşağıdaki ilk sürümün geçici Yıldız modu ve KVKO kısıtlaması kalktı. Güncel akış G33 bölümünde.
 - Kaynak: YÖK tercih kılavuzundaki fakülte konumları (univeriler.com özeti). Beşiktaş (Yıldız Kampüsü): Makine Fakültesi (Makine, Mekatronik, Endüstri), Gemi İnşaatı ve Denizcilik Fakültesi, Mimarlık Fakültesi. Diğer fakülteler Esenler (Davutpaşa).
 - Kullanıcı kararı (20.12): bu bölümler seçilebilsin, hazırlık yılı Davutpaşa YDYO'da oynansın (kullanıcı doğruladı: tüm bölümler hazırlığı Davutpaşa'da okuyor). Hazırlık bitince (muafiyet ya da kur sonu) oyuncu "Yıldız modu"na geçer: `GAMECFG.bolum=0`, `LF.hz='yildiz'`, dönem/ders/sınav açılmaz, Ajanda ve Dönem ekranı "Bölüm · Yıldız Kampüsü" kartını gösterir.
 - Hazırlığı olmayan Yıldız programı (Kültür Varlıklarını Koruma ve Onarım) karakter oluşturmada "yakında" diye kapalı. Fakülte başlıklarında "· Yıldız Kampüsü" yazar.
