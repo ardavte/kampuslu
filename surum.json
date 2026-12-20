@@ -1,13 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.74",
+ "v": "1.75",
  "tarih": "2026-12-20",
  "notlar": [
-  "🚲 Kampüste öğrenciler artık BisiKampüs'ü kullanıyor: istasyona yürüyüp bisiklet ya da scooter alıyor, sürüp başka bir istasyona bırakıyor. İstasyonlardaki sayılar da buna göre değişiyor.",
-  "🧑‍🎓 Bisiklete binen öğrenci yürürkenki hâliyle aynı: saçı, teni, üstü ve altı değişmiyor.",
-  "🧥 Mağazadan aldığın kıyafet sürüşte de üzerinde kalıyor."
+  "🚲 Bisiklet ve scooter sürenler artık yürürkenki karakter çizimleriyle görünüyor: aynı kafa, yüz, saç ve kıyafet. Senin karakterin de mağaza kıyafetleriyle öyle."
  ],
  "gecmis": [
+  {
+   "v": "1.74",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "🚲 Kampüste öğrenciler artık BisiKampüs'ü kullanıyor: istasyona yürüyüp bisiklet ya da scooter alıyor, sürüp başka bir istasyona bırakıyor. İstasyonlardaki sayılar da buna göre değişiyor.",
+    "🧑‍🎓 Bisiklete binen öğrenci yürürkenki hâliyle aynı: saçı, teni, üstü ve altı değişmiyor.",
+    "🧥 Mağazadan aldığın kıyafet sürüşte de üzerinde kalıyor."
+   ]
+  },
   {
    "v": "1.73",
    "tarih": "2026-12-20",
