@@ -42,6 +42,9 @@ işaretli yerlerde iki tarafın değişikliğini de koruyacak şekilde birleşti
 sözdizimi bozuksa araç yayınlamaz.
 
 ## Yarım işi devretmek (bayrak yarışı)
+
+G42 ses sistemi için [ortak çalışma notu ve test durumu](GOREVLER.md#g42--kampüs-sesleri) ile [ara kayıt](https://github.com/ardavte/kampuslu/tree/devir/G42) mevcut.
+
 Bir ekip görevi bitiremeden durmak zorundaysa işi yarım hâliyle canlı oyuna göndermez, devreder:
 - **Devreden:** `python3 araclar/yayinla.py devret G3 Claude "Yapılan: … Kalan: … Dokunulan yerler: … Nasıl test edilir: …"`
   Yarım iş `devir/G3` dalına konur, panoda 🟡 olur, not "Devir notları" bölümüne yazılır.

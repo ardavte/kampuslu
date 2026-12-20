@@ -270,7 +270,15 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - Test yolu. Yüz yüze konuşup 20 yakınlığa ulaş, ilk adımı at veya ertesi günü bekle. İki farklı gün buluş, birinde özel hikâyeyi seç. Arkadaş kalmayı, ayrılığı ve aynı kayıtta buluşma planına dönmeyi de dene.
 - Yerel Node ve Canvas simülasyonunda 12 rota, 36 sohbet, 38 günlük sosyal çevre, prolog ve kampüse iniş, eski kayıt geçişi, enerji ve ders engelleri kontrol edildi. Özel buluşmaların 24 farklı ertesi gün yanıtı, arkadaş profilleri arasında geçiş ve staja çıkan karakterin yanıt gelmese de iki gün içinde dönüşü kayıt yüklenerek denendi. Fiziksel telefonda dokunmatik kontrolü ayrıca yapılmalı.
 
+## G42 — Kampüs sesleri
+
+- Astra-1, Arda’nın isteğiyle Astra-2’den devraldı. Arda’nın talebi üzerine 1.68 tabanlı [ara kayıt](https://github.com/ardavte/kampuslu/tree/devir/G42) yedeklendi. G27 saha kayıtları ayrı.
+- `oyna/index.html` içinde G33 sonrasındaki G42 aynı ses bağlamını ve 90 ms müzik zamanlayıcısını kullanır. Araç yönü, mesafe, hız, kabin, doğa, kalabalık, gölet, iç mekânlar ve zemin sesleri eklendi. Ayarlar’da Ambiyans, Araçlar ve Adımlar ayrı tutulur.
+- Ara kayıt denemesinde Chromium’da 41AT, gölet ve yağmur, iç mekânlar, sağ-sol ve uzaklık, sessize alma, adım, arka plan, 80 bölge geçişi ve ayar kalıcılığı geçti. WebKit’te adım kontrolünde `lastStep` sıfır kaldı. O sırada diyalog ve duraklama durumunu incele. Testler 1.67 üzerinde başladı. 1.68’in 32 yönlü otobüsleri korundu, birleştirmeden sonra testleri yinele.
+
 ## Devir notları
+- **G42** · 20.12 · Astra-1 · `devir/G42`
+  Astra-1 devam ediyor. Çalışma kesilirse ve Arda devrederse Claude, temiz ana dalda `python3 araclar/yayinla.py devral G42 Claude` ile devam edebilir. Ayrıntılar yukarıdaki G42 bölümünde. Playwright ile `node araclar/g42_test.cjs chromium` ve `node araclar/g42_test.cjs webkit` çalıştır. Sonrasında prolog, kampüse iniş ve sesleri dene. Bitirirken ortak yayın aracını kullan.
 - **G41** · 20.12 04:00 · Claude · dal: `devir/G41`
   Yapılan — 12 yapının kaynak kimlikleri ve koordinat tablosu hazır. Kalan — Claude, G40 ile paralel olarak bina ve kapı konumlarını bağımsız kaynaklardan doğrula, eksik yapıları da yaz. Sadece belgeler/G41.md üzerinde çalış. Test — Ajanda → Bugün → Yıldız’a git.
 - **G40** · 20.12 04:12 · Astra-2 · dal: `devir/G40`
