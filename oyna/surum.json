@@ -1,13 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.67",
+ "v": "1.68",
  "tarih": "2026-12-20",
  "notlar": [
-  "🗺️ Harita düzeltmesi: İki parmakla yakınlaştırırken haritanın sağa sola zıplaması giderildi. Yakınlaştırma artık iki parmağının ortasını sabit tutuyor; iki parmakla dokunmak yanlışlıkla işaret de koymuyor.",
-  "🚶 Uzun oyunlarda kampüsteki kalabalık arka planda sürekli büyüyor ve oyunu yavaşlatıyordu. Düzeldi: karakter sayısı artık sabit kalıyor.",
-  "📱 Telefondaki Tahmin, Odak ve Oda uygulamalarına piksel ikonlar eklendi; oyun biraz daha az bellek kullanıyor."
+  "🚌 Ring, Güngören Ringi ve 41AT otobüsleri artık 32 yönde dönüyor. Virajlarda ve kavşaklarda dönüşler iki kat daha yumuşak."
  ],
  "gecmis": [
+  {
+   "v": "1.67",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "🗺️ Harita düzeltmesi: İki parmakla yakınlaştırırken haritanın sağa sola zıplaması giderildi. Yakınlaştırma artık iki parmağının ortasını sabit tutuyor; iki parmakla dokunmak yanlışlıkla işaret de koymuyor.",
+    "🚶 Uzun oyunlarda kampüsteki kalabalık arka planda sürekli büyüyor ve oyunu yavaşlatıyordu. Düzeldi: karakter sayısı artık sabit kalıyor.",
+    "📱 Telefondaki Tahmin, Odak ve Oda uygulamalarına piksel ikonlar eklendi; oyun biraz daha az bellek kullanıyor."
+   ]
+  },
   {
    "v": "1.66",
    "tarih": "2026-12-20",
