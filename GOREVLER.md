@@ -54,7 +54,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G40 | Yıldız ve koruyu Davutpaşa motoruna taşı, harita, kontroller, ölçek ve kayıtları birleştir | ✅ bitti | Claude | `D` verisinin sonu (G40 veri bloğu, `var GW` satırından hemen önce) + G33 bloğunun yerine ortak motor sürümü + dört küçük yerinde düzenleme |
 | G41 | Yıldız bina ve girişlerinin bağımsız konum denetimi, farkların belgelenmesi | ✅ bitti | Claude | belgeler/G41.md |
 | G42 | Mesafeli araçlar, doğa ve kampüs sesleri, zemin ve kabin, ses ayarları | ✅ bitti | Claude | G33 sonuna G42, ses başlatma ve Ayarlar, araclar/g42_test.cjs. G27 saha kayıtları ayrı kalır. |
-| G43 | Mevsime, saate, duruma, döneme ve ilişkilere göre değişen özgün oyun müzikleri | 🔵 çalışılıyor | Astra-1 | oyna/index.html PROG_D ve musTick bloğu, müzik kaydırıcısının altı, araclar/g43_test.cjs. Claude’un G42 zamanlayıcısı ve ambiyans ayarları korunur. |
+| G43 | Mevsime, saate, duruma, döneme ve ilişkilere göre değişen özgün oyun müzikleri | ✅ bitti | Astra-1 | oyna/index.html PROG_D ve musTick bloğu, Ayarlar ses bölümünün üstü, G8 sahne türü, araclar/g43_test.cjs. Claude’un G42 zamanlayıcısı ve ambiyans ayarları korunur. |
 
 ---
 
@@ -276,6 +276,13 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - Astra-1, Arda’nın isteğiyle Astra-2’den devraldı. Arda’nın talebi üzerine 1.68 tabanlı [ara kayıt](https://github.com/ardavte/kampuslu/tree/devir/G42) yedeklendi. G27 saha kayıtları ayrı.
 - `oyna/index.html` içinde G33 sonrasındaki G42 aynı ses bağlamını ve 90 ms müzik zamanlayıcısını kullanır. Araç yönü, mesafe, hız, kabin, doğa, kalabalık, gölet, iç mekânlar ve zemin sesleri eklendi. Ayarlar’da Ambiyans, Araçlar ve Adımlar ayrı tutulur.
 - Ara kayıt denemesinde Chromium’da 41AT, gölet ve yağmur, iç mekânlar, sağ-sol ve uzaklık, sessize alma, adım, arka plan, 80 bölge geçişi ve ayar kalıcılığı geçti. WebKit’te adım kontrolünde `lastStep` sıfır kaldı. O sırada diyalog ve duraklama durumunu incele. Testler 1.67 üzerinde başladı. 1.68’in 32 yönlü otobüsleri korundu, birleştirmeden sonra testleri yinele.
+
+## G43 — Kampüs müzikleri
+
+- Astra-1 · 20.12.2026 · 10 özgün tema, 240 ölçü. Mevsim sırasıyla Erguvan Avlusu, Çınar Gölgesi, Kışla Merdivenleri, Gölette İlk Kar. Karsız kış günlerinde de takvim geçerli. Açılış ve ulaşımda İlk Durak, ders ve sınavlarda Kenar Notları, şenlikte Ortabahçe Valsi, ilişkilerde İki Kişilik Bank ve Gönderilmemiş Mektup, mezuniyette Son Fotoğraf.
+- Saat, hava, hazırlık ve lisans dönemi, yakın arkadaş ve ilişki evresi tempo, eşlik, solist ve ses düzeyini etkiler. G8 sahnesinde yalnız mezuniyet kep temasını açar. G42 ile aynı AudioContext ve 90 ms zamanlayıcı, ayrı müzik çıkışı. Kayıt şeması değişmedi.
+- Çalgılar [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/) (CC0, Versilian Studios, piyano Simon Dalzell / Ivy Audio). Kısa piyano, çello ve flüt kayıtları ile sentez çan tek dosyada. MP3 açılamazsa aynı notalar sentezle çalınır.
+- Playwright ile `node araclar/g43_test.cjs chromium` ve `node araclar/g43_test.cjs webkit`. Müzik ve ambiyans birlikte değiştiğinde G42 testlerini de çalıştır. Uygulama dışında test için kayıtlı oyun gerekmez.
 
 ## Devir notları
 - **G42** · 20.12 · Astra-1 · `devir/G42`
