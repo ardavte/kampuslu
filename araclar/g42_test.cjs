@@ -37,7 +37,7 @@ async function run(browser) {
  console.log(engine,'41AT',await p.evaluate(()=>[GVER,AC.state,G42.info()]));
  await p.evaluate(()=>{
   RIDE=INTRO=null;LF.arrival=false;LF.prologDone=true;LF.introDone=1;LF.lodge={type:'home'};
-  LF.tutDone=true;LF.tut=-1;tutBanner();P.inside=-1;CLOCK=600;LF.sched=[];
+  LF.tutDone=true;LF.tut=-1;tutBanner();P.inside=-1;CLOCK=600;LF.y40park=1;LF.sched=[];
   LF.weather='gunes';LF.islak=0;LF.kar=0;STQ.length=0;
   window.dismiss=()=>{
    STQ.length=0;$$('dlg').style.display='none';
