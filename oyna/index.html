@@ -1216,8 +1216,8 @@ function draw(){var s=Z,u=s,cx=Math.round(cam.x*TS*s-VW/2),cy=Math.round(cam.y*T
  // iç mekân (çatı açık)
  if(P.inside>=0){var I=interior(P.inside);ctx.fillStyle='rgba(8,10,18,.55)';ctx.fillRect(0,0,VW,VH);
   var ix0=I.x0*TS*s-cx,iy0=I.y0*TS*s-cy;paint128(I.c,ix0,iy0,s);
-  var L2=(window.g44Liste?g44Liste(I,P.inside):I.np).map(function(n){return{y:n.y,n:n}});L2.push({y:P.y+.05,hero:1});L2.sort(function(a,b){return a.y-b.y});
-  L2.forEach(function(o){if(o.hero){heroDraw(P.f,P.d,P.x*TS*s-cx,P.y*TS*s-cy,u);return}var n=o.n,bob=n.sit||n.w44?0:Math.floor((TIME+n.ph)%2),X=n.x*TS*s-cx,Y=n.y*TS*s-cy-(n.sit?3*u:0)+bob*u;drawPerson(n.s,n.mv?Math.floor(TIME*7+n.ph)%4:0,n.d,X,Y,u);if(n.sayT>0)bubbleAt(n.say,X,Y-32*u)})}
+  var L2=(window.g46Liste?g46Liste(I,P.inside):I.np).map(function(n){return{y:n.y,n:n}});L2.push({y:P.y+.05,hero:1});L2.sort(function(a,b){return a.y-b.y});
+  L2.forEach(function(o){if(o.hero){heroDraw(P.f,P.d,P.x*TS*s-cx,P.y*TS*s-cy,u);return}var n=o.n,bob=n.sit||n.w46?0:Math.floor((TIME+n.ph)%2),X=n.x*TS*s-cx,Y=n.y*TS*s-cy-(n.sit?3*u:0)+bob*u;drawPerson(n.s,n.mv?Math.floor(TIME*7+n.ph)%4:0,n.d,X,Y,u);if(n.sayT>0)bubbleAt(n.say,X,Y-32*u)})}
  markers128(cx,cy,s);
  breeze127();
  // yakındaki bina adları
@@ -14688,7 +14688,7 @@ const G42=(()=>{
   layers:[...loops.keys()],vehicles:[...traffic.values()].map(v=>({level:v.level,pan:v.stereo.pan?.value||0}))})}
 })();
 // ===== G42 sonu =====
-// ===== G44 · Binalarda hayat: saate göre dolup boşalan iç mekânlar, koridorlarda yürüyenler, baloncuklar (Claude) =====
+// ===== G46 · Binalarda hayat: saate göre dolup boşalan iç mekânlar, koridorlarda yürüyenler, baloncuklar (Claude) =====
 (function(){
  const hash=(x,y)=>{const v=Math.sin(x*12.9898+y*78.233)*43758.5453;return v-Math.floor(v)};
  const h=(H,M)=>H*60+(M||0);
@@ -14717,16 +14717,16 @@ const G42=(()=>{
  }
  function bos(b,x,y){const i=Kampus128.cell(x,y);return BI[i]===b&&!IBLK[i]&&!DOOR[i]}
  function yuruyenler(I,b){
-  if(I.g44w)return I.g44w;
-  const a=BA[b];if(!a)return I.g44w=[];
+  if(I.g46w)return I.g46w;
+  const a=BA[b];if(!a)return I.g46w=[];
   const w=a.x1-a.x0+1,hh=a.y1-a.y0+1,L=[],N=Math.max(2,Math.min(7,Math.round(w*hh/260)));
   for(let k=0;k<w*hh*3&&L.length<N;k++){
    const j=Math.floor(hash(k*1.7+b,k*.31)*w*hh),x=a.x0+j%w+.5,y=a.y0+Math.floor(j/w)+.5;
    if(!bos(b,x,y)||(!bos(b,x+1,y)&&!bos(b,x,y+1)))continue;
    if(L.some(n=>Math.hypot(n.x-x,n.y-y)<4))continue;
-   L.push({x,y,d:0,s:PEOPLE[(b*5+L.length*11+3)%PEOPLE.length],ph:k*.37,w44:1,mv:0,dx:0,dy:1,bek:0,sayT:0,say:''})
+   L.push({x,y,d:0,s:PEOPLE[(b*5+L.length*11+3)%PEOPLE.length],ph:k*.37,w46:1,mv:0,dx:0,dy:1,bek:0,sayT:0,say:''})
   }
-  return I.g44w=L
+  return I.g46w=L
  }
  const YON=[[0,1,0],[1,0,1],[-1,0,2],[0,-1,3]];   // dx, dy, yön (0 aşağı, 1 sağ, 2 sol, 3 yukarı)
  function yuru(n,b,dt){
@@ -14754,7 +14754,7 @@ const G42=(()=>{
  }
  let son={b:-2,t:-9,I:null,np:null,list:[]};
  // Çizilecek iç mekân kişileri: oyunun yerleştirdikleri (saate göre) + koridorda yürüyenler
- window.g44Liste=function(I,b){
+ window.g46Liste=function(I,b){
   if(!I)return [];
   if(b==null||b<0||!BA[b])return I.np||[];
   const dk=Math.floor(CLOCK);
@@ -14767,12 +14767,12 @@ const G42=(()=>{
  };
  const od=overlayDraw;overlayDraw=function(dt){
   const r=od(dt);
-  try{const b=P.inside;if(b>=0&&!RIDE&&INT[b]){const list=g44Liste(INT[b],b),st=Math.min(dt||1/60,.1);for(const n of list)if(n.w44)yuru(n,b,st);baloncuk(list,st)}}catch(e){}
+  try{const b=P.inside;if(b>=0&&!RIDE&&INT[b]){const list=g46Liste(INT[b],b),st=Math.min(dt||1/60,.1);for(const n of list)if(n.w46)yuru(n,b,st);baloncuk(list,st)}}catch(e){}
   return r
  };
- window.G44={tur,oran,liste:b=>g44Liste(INT[b],b)};
+ window.G46={tur,oran,liste:b=>g46Liste(INT[b],b)};
 })();
-// ===== G44 sonu =====
+// ===== G46 sonu =====
 
 </script>
 <script>/* PeerJS 1.5.5 · MIT · https://peerjs.com (G14 oda sistemi) */

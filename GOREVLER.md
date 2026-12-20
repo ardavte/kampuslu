@@ -57,6 +57,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G43 | Mevsime, saate, duruma, döneme ve ilişkilere göre değişen özgün oyun müzikleri | ✅ bitti | Astra-1 | oyna/index.html PROG_D ve musTick bloğu, Ayarlar ses bölümünün üstü, G8 sahne türü, araclar/g43_test.cjs. Claude’un G42 zamanlayıcısı ve ambiyans ayarları korunur. |
 | G44 | Kampüs telefonuna haftalık YTÜ Overheard seçkisi | 🔵 çalışılıyor | Astra-1 | G42 sonrasına telefon eklentisi, oyna/overheard.json, araclar ve belgeler. |
 | G45 | Bisiklet ve scooterı istasyondan alıp bırakan öğrenciler, sürüşte karakter görünümünü koruma | 🔵 çalışılıyor | Astra-2 | oyna/index.html BisiKampüs, NPC hareketi ve çizimi, sürücü katmanları (v1.23), araclar/g45_test.cjs |
+| G46 | Binalarda hayat: iç mekân kişileri saate göre dolup boşalır (dersler 09:00/13:30), koridorlarda yürüyenler, her yerde konuşma baloncuğu | ✅ bitti | Claude | v1.72. oyna/index.html G46 bloğu (G42 sonrası), iç mekân çizimi g46Liste, dış baloncuklara G20 dahil. |
 
 ---
 
