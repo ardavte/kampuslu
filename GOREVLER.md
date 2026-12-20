@@ -217,6 +217,7 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - Havuzlar `G37` nesnesinde: `genel` + saat (sabah/ogle/aksam/gece), hava (yagmur/kar/karyer/sis/bulut/gunes), mevsim, olay (`ev_*`) ve yer (`yer_*`, NPC'nin yakınındaki kapı/POI/duraktan) havuzları. Ring/otobüs için `BCH`'ye `ring`, `iett`, `gece`, `sis` havuzları eklendi.
 - Tekrar etmeme: görülen sözlerin izi `kampuslu_soz`'da (en fazla 2500). Seçim önce görülmemiş söz kalan havuzlardan yapılır; hepsi görüldüyse en eskisi gelir. Kayıt kodu (G16) bu anahtarı taşımaz.
 - NPC balonları arasında en az 3 sn (`G37_ARA`); binanın içindeyken ve ringdeyken dışarıdaki yayalar konuşmaz. Influencer (`n.g20`) ve oda üyeleri (`n.oda`) rastgele söz söylemez. Şoför sözleri her zaman şoför havuzundan gelir.
+- Kütüphaneler (kullanıcı, 20.12): cam bina (FSM ve Gülbahar yurtlarına yakın) Merkez Kütüphane; aşağıdaki İlhan Varank Kütüphanesi'nin başka adı yok. Oyundaki adlar doğru. Selin Hanım ve Pamuk sözleri yalnızca İlhan Varank'ta (`yer_ilhan`), cam bina sözleri Merkez Kütüphane'de (`yer_merkezkut`), ortak sözler ikisinde de.
 - Yeni söz eklerken: NPC balonu en fazla 44, ring satırı en fazla 50 karakter. Ring dışı havuzlara "ring/Kemal Abi", ring havuzlarına kart/bakiye sözü yazılmaz (ring ücretsiz).
 
 ## G38 — Kampüs ilişkileri: isimler, bölüm ve yönelim (Claude)

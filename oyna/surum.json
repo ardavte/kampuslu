@@ -1,13 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.62",
+ "v": "1.63",
  "tarih": "2026-12-20",
  "notlar": [
-  "Yıldız Kampüsü açıldı! Ajanda → Bugün’den ringe bin. Yürümek için haritadan bir hedef seç veya yola dokun.",
-  "Makine, Mimarlık ve Gemi İnşaatı öğrencileri lisans derslerine ve sınavlarına Yıldız’da giriyor. Hazırlık Davutpaşa’da devam ediyor.",
-  "Yıldız Parkı’nda iki göleti, köprüleri ve köşkleri keşfet. Haritadaki ipuçlarıyla 12 sırrı bul ve yıldız tacını kazan."
+  "📚 Kütüphane sohbetleri yerli yerinde: Selin Hanım ve Pamuk lafları İlhan Varank'ta, cam bina sohbetleri Merkez Kütüphane'de."
  ],
  "gecmis": [
+  {
+   "v": "1.62",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "Yıldız Kampüsü açıldı! Ajanda → Bugün’den ringe bin. Yürümek için haritadan bir hedef seç veya yola dokun.",
+    "Makine, Mimarlık ve Gemi İnşaatı öğrencileri lisans derslerine ve sınavlarına Yıldız’da giriyor. Hazırlık Davutpaşa’da devam ediyor.",
+    "Yıldız Parkı’nda iki göleti, köprüleri ve köşkleri keşfet. Haritadaki ipuçlarıyla 12 sırrı bul ve yıldız tacını kazan."
+   ]
+  },
   {
    "v": "1.61",
    "tarih": "2026-12-20",
