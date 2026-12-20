@@ -219,6 +219,7 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - **G41'den uygulananlar:** "Barbaros girişi · Ring", "Palanga kapısı", "Yıldız Parkı yolu" (Saray adı kaldırıldı), "Orta Bahçe", "Tarihî Rektörlük Binası", "Şehzade Köşkleri Bahçesi" etiketi; Malta ve Çadır köşkleri restorasyon nedeniyle kapalı (içeri girilmez, önünde soluklanılır). Ring durağının gerçek yeri hâlâ kaynaksız.
 - **Yerinde düzenlemeler:** ana döngüdeki `G33.frame` erken dönüşü silindi; köprüler için bir `bridge` çizgi satırı; Yıldız'da ağaç yoğunluğu; `Kampus128` erişim taramasına Yıldız ve koru tohumları.
 - **NPC sözleri:** Yıldız'da Davutpaşa'ya özgü yer adı geçen G37 sözleri atlanır; Şevket Sabancı genel kütüphane sözlerini alır.
+- **v1.65 düzeltmesi (Arda'nın bildirimi):** Rehberin 3/3 adımı açıkken Yıldız'a giden hazırlık öğrencisinde ring menüsü kapanmıyordu. Sebep: rehber mor rotayı her karede yeniden istiyor, `goClass` ise öbür kampüste ring menüsünü açıyordu; ✕ ile kapanan menü bir sonraki karede yeniden açılıyordu. Artık `guideRoute126` ders öbür kampüsteyse menü açmadan rotayı bulunduğun kampüsün ring durağına çiziyor; `travel()` başka bir pencere açıkken açılmıyor.
 - **Test:** `python3 araclar/g40_test.py` (Playwright). Astra-2'nin `g40-kontrol.cjs` aracı kaldırılan G33 iç işlevlerine bağlı olduğu için silindi.
 
 ## G14 — Oda sistemi (Claude)
