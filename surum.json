@@ -1,13 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.70",
+ "v": "1.71",
  "tarih": "2026-12-20",
  "notlar": [
-  "🎵 Kampüse 10 özgün beste geldi. Mevsim ve saat değiştikçe piyano, çello ve flüt birbirine eşlik ediyor.",
-  "📚 Yolculuk, sınav, şenlik ve mezuniyetin kendi temaları var. Dönem ilerledikçe ve arkadaşlıkların geliştikçe müzik de değişiyor.",
-  "🎧 Ayarlar’da çalan parçayı görebilir, müziğin sesini ortam seslerinden ayrı ayarlayabilirsin."
+  "🌳 Yıldız Kampüsü'ne ilk geldiğinde Zeynep Hoca, Yıldız Parkı'na nasıl gidileceğini anlatıyor: kampüsün en altındaki Park yolu'ndan Koru'ya geçebilir, Palanga kapısından dönebilirsin."
  ],
  "gecmis": [
+  {
+   "v": "1.70",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "🎵 Kampüse 10 özgün beste geldi. Mevsim ve saat değiştikçe piyano, çello ve flüt birbirine eşlik ediyor.",
+    "📚 Yolculuk, sınav, şenlik ve mezuniyetin kendi temaları var. Dönem ilerledikçe ve arkadaşlıkların geliştikçe müzik de değişiyor.",
+    "🎧 Ayarlar’da çalan parçayı görebilir, müziğin sesini ortam seslerinden ayrı ayarlayabilirsin."
+   ]
+  },
   {
    "v": "1.69",
    "tarih": "2026-12-20",
