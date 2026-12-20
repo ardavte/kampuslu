@@ -1,11 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.71",
+ "v": "1.72",
  "tarih": "2026-12-20",
  "notlar": [
-  "🌳 Yıldız Kampüsü'ne ilk geldiğinde Zeynep Hoca, Yıldız Parkı'na nasıl gidileceğini anlatıyor: kampüsün en altındaki Park yolu'ndan Koru'ya geçebilir, Palanga kapısından dönebilirsin."
+  "🏫 Binaların içi artık yaşıyor: sabah erkenden fakülteler ve YDYO boş, dersten önce öğrenciler gelmeye başlıyor. Ders başlayınca çoğu sınıfa giriyor, teneffüste koridorlar kalabalıklaşıyor, akşam bina boşalıyor.",
+  "🚶 Her binada koridorlarda dolaşan kişiler var. Yurt, kütüphane, kafe ve yemekhanenin de kendi saatleri var.",
+  "💬 İçerideki kişiler ve kampüsteki herkes, influencer'lar dahil, artık konuşma baloncuğu çıkarıyor."
  ],
  "gecmis": [
+  {
+   "v": "1.71",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "🌳 Yıldız Kampüsü'ne ilk geldiğinde Zeynep Hoca, Yıldız Parkı'na nasıl gidileceğini anlatıyor: kampüsün en altındaki Park yolu'ndan Koru'ya geçebilir, Palanga kapısından dönebilirsin."
+   ]
+  },
   {
    "v": "1.70",
    "tarih": "2026-12-20",
