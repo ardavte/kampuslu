@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "updated": "2026-12-20",
+ "cards": [
+  {
+   "id": 1182, "place": "fsm", "location": "FSM", "when": "19 Aralık 22.50", "at": "22:50",
+   "tone": "gold", "adapted": true,
+   "lines": ["Olum sen ayrılmadın mı kızdan niye hâlâ yazıyon?", "Lisansını iptal etmeyi unuttum kanki."]
+  },
+  {
+   "id": 1178, "place": "yemekOn", "location": "Yemekhane önü", "when": "16 Aralık sabah", "period": "sabah",
+   "tone": "navy", "adapted": true,
+   "lines": ["Diplomayı alırken en çok KYK bursuna veda etmek zor gelecek."]
+  },
+  {
+   "id": 1174, "place": "eef", "location": "EEF", "when": "EMAT vize çıkışı",
+   "tone": "navy", "adapted": true,
+   "lines": ["Bu dersi tekrar mı aldın, not yükseltmek için mi?", "Benim hedef biraz farklı. Mezun olmak."]
+  },
+  {
+   "id": 1166, "place": "yemek", "location": "Yemekhane sırası", "when": "14 Aralık 17.00", "at": "17:00",
+   "tone": "navy", "adapted": true,
+   "lines": ["Bir dakika, hayatımızı yoluna koyma işimiz de var daha."]
+  },
+  {
+   "id": 1167, "place": "yemek", "location": "Yemekhane", "when": "15 Aralık",
+   "tone": "gold", "adapted": false,
+   "lines": ["Cehennemin kontenjanı yok."]
+  },
+  {
+   "id": 1169, "place": "orta", "location": "Ortabahçe", "when": "1 Aralık 13.28", "at": "13:28",
+   "tone": "navy", "adapted": false,
+   "lines": ["Şurada o kadar mühendissiniz bi silecekli gözlük üretemediniz."]
+  },
+  {
+   "id": 1160, "place": "orta", "location": "Orta Bahçe", "when": "14 Aralık 12.20", "at": "12:20",
+   "tone": "gold", "adapted": true,
+   "lines": ["Bu yıl ağacın başına bir şey gelmedi ya, ona şaşırdım."]
+  }
+ ]
+}
