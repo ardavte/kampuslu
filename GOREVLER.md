@@ -49,6 +49,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G35 | Spor salonu sahaları (doğu halı saha, güneybatı 2 tenis kortu, güneydoğu basketbol) + mini haritada sahalar ve olimpiyat stadı çizgileriyle | ✅ bitti | Claude | 24 ve 22+25 numaralı bölümler (tek satır), harita kanvası · ekleme yeri: G14 bloğunun arkası |
 | G36 | Kampüs ilişkileri · 12 karakter, flört, buluşma ve bağımsız arkadaş çevreleri | ✅ bitti | Astra-2 | Ana betiğin sonu, arkadaşlık ve telefon bağlantıları |
 | G37 | NPC ve ring sözleri: ~1.070 NPC balonu, ~340 ring/otobüs sözü, karakterlere, röportaja ve fren tepkilerine ek sözler + tekrar etmeme hafızası | ✅ bitti | Claude | ekleme yeri: G35 bloğunun arkası · küçük yerinde düzenlemeler: balon tetikleyici, rcPick, lfPick, rcTick havuzları, ring görünümünde yazı sığdırma |
+| G38 | Kampüs ilişkileri düzeltmeleri: Selin → Nehir, Zeynep → Nazlı (Selin Hanım ve Zeynep Hoca'yla karışmasın), Ece Fizik'e geçti + gizli ve rastgele yönelim (her oyunda 2 kız, 2 erkek karakter aynı cinsiyete de açık) | ✅ bitti | Claude | G36 bloğunun içinde `G38` işaretli küçük değişiklikler (yardımcılar `pair` tanımının altında), Ece'nin unvanı `peers126` içinde |
 
 ---
 
@@ -209,6 +210,14 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - Tekrar etmeme: görülen sözlerin izi `kampuslu_soz`'da (en fazla 2500). Seçim önce görülmemiş söz kalan havuzlardan yapılır; hepsi görüldüyse en eskisi gelir. Kayıt kodu (G16) bu anahtarı taşımaz.
 - NPC balonları arasında en az 3 sn (`G37_ARA`); binanın içindeyken ve ringdeyken dışarıdaki yayalar konuşmaz. Influencer (`n.g20`) ve oda üyeleri (`n.oda`) rastgele söz söylemez. Şoför sözleri her zaman şoför havuzundan gelir.
 - Yeni söz eklerken: NPC balonu en fazla 44, ring satırı en fazla 50 karakter. Ring dışı havuzlara "ring/Kemal Abi", ring havuzlarına kart/bakiye sözü yazılmaz (ring ücretsiz).
+
+## G38 — Kampüs ilişkileri: isimler, bölüm ve yönelim (Claude)
+- İsimler: voleybolcu Selin → Nehir, kafeci Zeynep → Nazlı (kayıtlar sıra numarasıyla tutulduğu için ilerleme bozulmaz). Ece'nin bölümü Mimarlık → Fizik (Mimarlık Fakültesi Yıldız Kampüsü'nde).
+- Kullanıcı kararı (20.12): bazı karakterler aynı cinsiyetten ilişkiye de açık olsun, rastgele seçilsin, başta hiçbir yerde görünmesin; ilişki ilerleyip oyuncu gerçekten istediğini gösterince karakter tercihini kendisi söylesin.
+- Uygulama: her yeni oyunda rastgele 2 kız ve 2 erkek karakter `LF.kalpler36.acik` listesine girer (kayıtta saklanır, hiçbir ekranda gösterilmez). Karakterlerin cinsiyeti `CINS38` dizisinde.
+- Aynı cinsiyetten oyuncu, yakınlık 20'ye ulaşınca "Hoşlandığımı söyle" diyebilir. Karakter listedeyse sevindiğini söyler ve normal akış başlar (`EVET38`). Değilse nazikçe tercihini söyler, dostluk sürer, bir daha yakınlaşma düğmesi çıkmaz (`HAYIR38`, `r.yok`).
+- Aynı cinsiyetten karakterler ilk adımı kendiliğinden atmaz. NPC'ler arası çiftler hep farklı cinsiyetten kurulur ki kimin açık olduğu ele verilmesin. Cinsiyetini "Belirtmek istemiyorum" seçen oyuncuda kısıt yok.
+- Eski kayıtlar: aynı cinsiyetten süren bir ilişki varsa o karakter listeye zorunlu girer, ilişki bozulmaz. Sürüm notlarına bilerek yazılmadı (sürpriz kalsın).
 
 ## Kullanıcıdan beklenenler
 - G12: oda videoları.

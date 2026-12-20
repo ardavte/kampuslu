@@ -1,13 +1,22 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.58",
+ "v": "1.59",
  "tarih": "2026-12-20",
  "notlar": [
-  "💬 Kampüs çok daha konuşkan: yayaların 1.000'den fazla yeni sözü var; saate, havaya, mevsime, o günkü olaya ve bulundukları yere göre konuşuyorlar.",
-  "🚌 Ring ve 41AT'de 300'e yakın yeni yolcu ve şoför sözü; durağa, saate ve havaya göre değişiyor. Uzun cümleler artık ring ekranına sığıyor.",
-  "🔁 Gördüğün sözleri oyun hatırlıyor: bir söz, o havuzdaki diğerlerinin hepsi görülmeden tekrar karşına çıkmaz. Karakterler, röportaj cevapları ve fren tepkileri de çoğaldı."
+  "👥 İsim karışıklığı giderildi: voleybolcu Selin artık Nehir, kafede çalışan Zeynep artık Nazlı. Kütüphaneci Selin Hanım ve Zeynep Hoca'yla karışmasınlar diye.",
+  "📷 Ece artık Fizik okuyor; Mimarlık Fakültesi Davutpaşa'da değil, Yıldız Kampüsü'nde.",
+  "💞 Kampüs ilişkilerinde küçük iyileştirmeler."
  ],
  "gecmis": [
+  {
+   "v": "1.58",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "💬 Kampüs çok daha konuşkan: yayaların 1.000'den fazla yeni sözü var; saate, havaya, mevsime, o günkü olaya ve bulundukları yere göre konuşuyorlar.",
+    "🚌 Ring ve 41AT'de 300'e yakın yeni yolcu ve şoför sözü; durağa, saate ve havaya göre değişiyor. Uzun cümleler artık ring ekranına sığıyor.",
+    "🔁 Gördüğün sözleri oyun hatırlıyor: bir söz, o havuzdaki diğerlerinin hepsi görülmeden tekrar karşına çıkmaz. Karakterler, röportaj cevapları ve fren tepkileri de çoğaldı."
+   ]
+  },
   {
    "v": "1.57",
    "tarih": "2026-12-20",
