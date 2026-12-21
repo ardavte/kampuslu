@@ -63,6 +63,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G49 | Berfin influencer reklam videosu (reels 45 sn + 2 hikâye, müzikli) · taslaklardaki tek diş düzeltmesi | ✅ bitti | Astra-1 | Talimat: belgeler/G49_BERFIN_REELS.md · araçlar: araclar/reels/ |
 | G50 | Kulaklık modu · telefondan takıp çıkar, karakterde görünür kulaklık, oyun müziği susar ve ortam sesleri boğuklaşır | 🔵 çalışılıyor | Astra-2 | oyna/index.html · telefon, oyuncu çizimi, G42 ve G43 ses çıkışları, ana betiğin sonuna G50 · araclar/g50_test.cjs |
 | G51 | Hareketle dönen ring ve bisiklet tekerleri | ✅ bitti | Astra-1 | Harita ve kampüsler arası ring, BisiKampüs oyuncu ve NPC çizimi, araclar/g51_test.cjs |
+| G52 | YTÜ Rehberi · harita ve rota bildirimleri | 🔵 çalışılıyor | Astra-1 | oyna/index.html G52, wpRoute, wpTick, harita ve mini harita, araclar/g52_test.cjs |
 
 ---
 
