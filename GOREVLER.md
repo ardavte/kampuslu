@@ -62,7 +62,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G48 | Kampüsler arası ring sahnesi: katmanlı piksel şehir (gökyüzü, İstanbul silüeti, apartmanlar, çınarlar, yol), saate göre dört palet, gece ışıkları | ✅ bitti | Claude | v1.77. oyna/index.html G48 bloğu (ringSahne), G33 ride() çağırır; g40_test bekleme 4,5 sn |
 | G49 | Berfin influencer reklam videosu (reels 45 sn + 2 hikâye, müzikli) · taslaklardaki tek diş düzeltmesi | ✅ bitti | Astra-1 | Talimat: belgeler/G49_BERFIN_REELS.md · araçlar: araclar/reels/ |
 | G50 | Kulaklık modu · telefondan takıp çıkar, karakterde görünür kulaklık, oyun müziği susar ve ortam sesleri boğuklaşır | 🔵 çalışılıyor | Astra-2 | oyna/index.html · telefon, oyuncu çizimi, G42 ve G43 ses çıkışları, ana betiğin sonuna G50 · araclar/g50_test.cjs |
-| G51 | Hareketle dönen ring ve bisiklet tekerleri | 🔵 çalışılıyor | Astra-1 | Harita ve kampüsler arası ring, BisiKampüs oyuncu ve NPC çizimi, araclar/g51_test.cjs |
+| G51 | Hareketle dönen ring ve bisiklet tekerleri | ✅ bitti | Astra-1 | Harita ve kampüsler arası ring, BisiKampüs oyuncu ve NPC çizimi, araclar/g51_test.cjs |
 
 ---
 

@@ -1,12 +1,20 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.77",
- "tarih": "2026-12-20",
+ "v": "1.78",
+ "tarih": "2026-12-21",
  "notlar": [
-  "🚌 Kampüsler arası ring yolculuğu yenilendi: gökyüzü, İstanbul silüeti, kubbeler ve minareler, apartmanlar, çınarlar ve yolda giden ring. Hepsi ışıklı ve gölgeli piksel çizim.",
-  "🌅 Sahne saate göre değişiyor: sabah, gündüz, akşam ve gece. Gece pencereler, dükkânlar, sokak lambaları ve ringin farları yanıyor."
+  "Ringin, Güngören servisinin ve 41AT’nin tekerleri artık hızlarına göre dönüyor ve durakta duruyor. Kampüsler arası yolculukta da dönüşü görebilirsin.",
+  "BisiKampüs’te sen ve diğer öğrenciler pedal çevirdikçe iki tekerin de jant telleri ve reflektörleri dönüyor."
  ],
  "gecmis": [
+  {
+   "v": "1.77",
+   "tarih": "2026-12-20",
+   "notlar": [
+    "🚌 Kampüsler arası ring yolculuğu yenilendi: gökyüzü, İstanbul silüeti, kubbeler ve minareler, apartmanlar, çınarlar ve yolda giden ring. Hepsi ışıklı ve gölgeli piksel çizim.",
+    "🌅 Sahne saate göre değişiyor: sabah, gündüz, akşam ve gece. Gece pencereler, dükkânlar, sokak lambaları ve ringin farları yanıyor."
+   ]
+  },
   {
    "v": "1.76",
    "tarih": "2026-12-20",
