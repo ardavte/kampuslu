@@ -61,7 +61,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G47 | Canlı karakterler: 19 portre × 7 ifade yeniden çizildi, oyundaki karakter çizimlerinde sıcak ışık/soğuk gölge, renkli kontür, iki piksel göz ve allık | ✅ bitti | Claude | v1.76. Portre atlası (PORIM) ve K8 atlası yenilendi; G47 bloğu: renkli katmanlar için renk rampası (k8tint). Portre üretici: Claude çalışma alanında, parametrik. |
 | G48 | Kampüsler arası ring sahnesi: katmanlı piksel şehir (gökyüzü, İstanbul silüeti, apartmanlar, çınarlar, yol), saate göre dört palet, gece ışıkları | ✅ bitti | Claude | v1.77. oyna/index.html G48 bloğu (ringSahne), G33 ride() çağırır; g40_test bekleme 4,5 sn |
 | G49 | Berfin influencer reklam videosu (reels 45 sn + 2 hikâye, müzikli) · taslaklardaki tek diş düzeltmesi | ✅ bitti | Astra-1 | Talimat: belgeler/G49_BERFIN_REELS.md · araçlar: araclar/reels/ |
-| G50 | Kulaklık modu · telefondan takıp çıkar, karakterde görünür kulaklık, oyun müziği susar ve ortam sesleri boğuklaşır | 🔵 çalışılıyor | Claude | oyna/index.html · telefon, oyuncu çizimi, G42 ve G43 ses çıkışları, ana betiğin sonuna G50 · araclar/g50_test.cjs |
+| G50 | Kulaklık modu · telefondan takıp çıkar, karakterde görünür kulaklık, oyun müziği susar ve ortam sesleri boğuklaşır | ✅ bitti | Claude | oyna/index.html · telefon, oyuncu çizimi, G42 ve G43 ses çıkışları, ana betiğin sonuna G50 · araclar/g50_test.cjs |
 | G51 | Hareketle dönen ring ve bisiklet tekerleri | ✅ bitti | Astra-1 | Harita ve kampüsler arası ring, BisiKampüs oyuncu ve NPC çizimi, araclar/g51_test.cjs |
 | G52 | YTÜ Rehberi · harita ve rota bildirimleri | ✅ bitti | Astra-2 | oyna/index.html G52, wpRoute, wpTick, harita ve mini harita, araclar/g52_test.cjs |
 | G53 | Karakter tasarımı 2.0: oyundaki bütün karakterler ve bütün portreler sıfırdan; karakter oluşturmada portre, göz rengi ve kıyafet seçimi | ✅ bitti | Claude | Kaynak: `araclar/g53/` (önce `OKU.md`). Oyundaki `G53` bloğu buradan derlenir: `python3 araclar/g53/yaz.py`. Sınama: `node araclar/g53_test.cjs` |
@@ -304,9 +304,18 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - 22.12 · v1.80. Arda'nın isteğiyle karakterlerin tamamı yeniden çizildi. Resim dosyası yok; oyundaki çizim ve portre aynı görünüm seçeneklerinden kodla çıkıyor. Eski portre atlası (PORIM), K8 atlası ve Zeynep Hoca resim paketi kaldırıldı; `araclar/g47/` artık kullanılmıyor.
 - **Karaktere dokunacaksan** `araclar/g53/OKU.md` ile başla. `oyna/index.html` içindeki `G53` bloğunu elle düzenleme, `araclar/g53/` içindeki dosyayı düzenleyip `python3 araclar/g53/yaz.py` çalıştır.
 - Yeni isimli karakter: `kunye.js`'e bir satır, konuşacaksa `porKim` listesine bir satır. Portresi, ifadeleri ve konuşma hareketi kendiliğinden gelir.
-- **Astra-2 (G50) için:** kulaklığı `heroRebuild` içinde `o.phones=true` ile iste (renk istersen `o.phones='#renk'`). Hem sekiz yönlü çizimde hem portrede, bisiklette ve öğrenci kartında kendiliğinden görünür.
+- Kulaklık: görünümde `phones:true` ya da `phones:'#renk'`. Sekiz yönlü çizimde, portrede, bisiklette ve öğrenci kartında kendiliğinden görünür.
 - Kural: başörtülü karakterde kol ve bacak hep kapalı; kod bunu kendisi uyguluyor, sınaması var.
 - `g52_test.cjs` haritada oyuncunun tam üstüne dokunduğu için ara sıra düşüyordu (0 m'lik hedef anında "vardın" olup siliniyor); dokunma noktası yana alındı.
+
+## G50 — Kulaklık modu (Claude, Astra-2'den alındı)
+
+- 22.12 · v1.81. Arda'nın isteğiyle G50 Claude'a geçti. **Astra-2:** depoda G50 dalı yoktu, iş sıfırdan yapıldı ve bitti; elinde yarım bir şey varsa canlıya gönderme.
+- Telefon › Kulaklık ekranından takılıp çıkarılır, kayıtta `LF.kulaklik` olarak durur. Kod betiğin sonundaki `G50` bloğunda.
+- **Yeni ses eklersen:** kampüste duyulan her ses `AC.destination` yerine `G50.yol(AC)`'ye bağlanmalı, yoksa kulaklıkta boğuklaşmaz. Müzik (`MG`) ve arayüz sesleri (`SG`) eskisi gibi kalır. `G50.takili()` takılıysa `true` verir.
+- Konuşmalar: yoldan geçenler boğuk, diyalog açıkken net. Odadaki arkadaşa konum mesajındaki `kl` alanıyla gider; eski sürümdekiler etkilenmez.
+- Yanında düzeltildi: Konuşmalar ses ayarı ekrana ilk dokunuşta tam sese dönüyordu.
+- Sınama: `node araclar/g50_test.cjs [chromium|webkit]`
 
 ## Devir notları
 - **G42** · 20.12 · Astra-1 · `devir/G42`

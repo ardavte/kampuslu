@@ -4,7 +4,7 @@ const KB=.86,HF=([x,y])=>[31.9+(x-33)*KB,.9+(y-2)*KB];
 const gz=(x,y,cx,cy,sx,sy,a)=>{const u=(x-cx)/sx,v=(y-cy)/sy,d=u*u+v*v;return d>6?0:a*Math.exp(-d)};
 const hat=(x,y,p,q,w,a)=>{const vx=q[0]-p[0],vy=q[1]-p[1],t=Math.max(0,Math.min(1,((x-p[0])*vx+(y-p[1])*vy)/(vx*vx+vy*vy||1e-6))),d=((x-p[0]-vx*t)**2+(y-p[1]-vy*t)**2)/(w*w);return d>6?0:a*Math.exp(-d)};
 function palet(o){const h=rampa(o.hair||'#573325'),t=rampa(o.top||'#297387'),n=ten(o.skin||'#edb58d'),g=rampa(o.goz||'#6b4423',{lo:.46,doy:1.75}),q=rampa(o.ikinci||'#f2efe6'),k=rampa(o.sleeve||o.top||'#297387'),kd=o.kadin,B=karP,D=B(h[0],[52,8,48],.62);
- const R={sac:h,ust:t,ten:n,boyun:n,kol:k,iki:q,ortu:h,sapka:rampa(o.cap||o.bere||'#b33a3a'),kasket:rampa(o.kasket||'#8d8f96'),kul:rampa(typeof o.phones=='string'?o.phones:'#ffcf4a'),atki:rampa(o.scarf||'#c0392b'),onluk:rampa(o.onluk||'#f2efe6'),yelek:rampa(o.yelek||'#f07a28'),toka:rampa(o.toka||'#ff6860'),canta:rampa(o.bag||'#6b4b2a'),kravat:rampa(o.kravat||'#8a3324'),
+ const R={sac:h,ust:t,ten:n,boyun:n,kol:k,iki:q,ortu:h,sapka:rampa(o.cap||o.bere||'#b33a3a'),kasket:rampa(o.kasket||'#8d8f96'),kul:rampa(typeof o.phones=='string'?o.phones:'#ffcf4a'),yastik:rampa('#5d5870'),atki:rampa(o.scarf||'#c0392b'),onluk:rampa(o.onluk||'#f2efe6'),yelek:rampa(o.yelek||'#f07a28'),toka:rampa(o.toka||'#ff6860'),canta:rampa(o.bag||'#6b4b2a'),kravat:rampa(o.kravat||'#8a3324'),
   serit:[[110,114,130],[150,156,172],[200,206,218],[232,236,242],[250,252,255],[255,255,255]],
   // 0 bebek, 1 iris, 2 iris ışığı, 3 ak, 4 akın mavi gölgesi, 5 parıltı
   goz:[B(g[0],[40,8,48],.4),B(g[1],g[2],.55),B(g[3],g[4],.35),[255,255,255],[172,186,244],[255,255,255]],kapak:[D,B(n[1],D,.3)],
@@ -83,7 +83,6 @@ function sacOn(F,o){const Q=SAC[o.sac]||SAC['Kısa'],kapali=o.cap||o.bere||o.kas
   C([[32,11.8],[39,12.4],[45,13.8],[48.6,16.6],[47,18.4],[41,16.4],[32,15.6]],'sapka',-.06);F.cizgi([[20,14.4],[26,13.2],[32,12.8],[37,13.2]],'sapka',4);if(o.yelek)F.damga(['.aa.','abba','.aa.'],30,6,{a:['metal',1],b:['metal',2]})}
  if(o.kasket){C([[32,1.6],[40,2.2],[46.4,5.6],[49,10.4],[47.4,14.4],[40,13.2],[32,12.8]],'kasket');iki([[17.4,12],[22,8],[28,6.4]],'kasket',2);F.cizgi([[19,9],[23,5.4],[29,3.6]],'kasket',4);C([[32,11.8],[39.4,12.2],[45,13.6],[46.4,16.4],[39.6,15.6],[32,15.2]],'kasket',-.14);F.cizgi([[20,14.2],[26,13.4],[33,13]],'kasket',3)}
  if(o.bere){C([[32,-.2],[38.6,.8],[43.8,4.8],[46,10.4],[46.4,13],[32,11]],'sapka');for(const p of[[[23.4,10],[24,5],[27.6,1]],[[28,9.6],[28.6,5],[30,.8]]])iki(p,'sapka',2);C([[32,8.8],[40,9.2],[46.8,10.8],[47.2,16],[40.4,14.8],[32,14.4]],'sapka',.1);for(let x=17;x<48;x+=3)F.cizgi([[x,9.4+Math.abs(x-32)*.09],[x,14.2+Math.abs(x-32)*.1]],'sapka',x>38?1:2,{egrisel:false,yalniz:'sapka'})}
- if(o.phones){const d=F.msk(cift([[32,-1],[40,.2],[46.4,5.4],[49.4,13],[49.6,23],[32,23]])),i=F.msk(cift([[32,1.8],[38.8,2.8],[44,7.4],[46.4,14],[46.6,24],[32,24]]));F.yuzey(d.map((v,q)=>v&&!i[q]?1:0),'kul');for(const s of[0,1])F.gor(([x,y])=>s?[64-x,y]:[x,y],1).yuzey([[14.4,21.6],[17.4,19],[20.6,19.6],[21.8,23.6],[21.2,28.4],[18.4,30.6],[15.2,29],[13.8,25]],'kul',s?-.14:.06);F.cizgi([[20.4,21],[21,24.6],[20,29]],'kul',1);F.cizgi([[16.4,22],[15.8,25]],'kul',5)}
  if(o.pin&&!kapali)F.damga(['..a..','.aba.','abbba','.aba.','..a..'],20,11,{a:['metal',1],b:['metal',2]})}
 // ================= YÜZ =================
 function yuzTaban(T,o){
@@ -120,13 +119,31 @@ function ifadeCiz(T,o,ifade,agiz,kapali){const c=o.kadin?'k':'e',g=G[c][kapali?'
 function varsay(o){o={...o};if(o.hijab)o.kadin=true;if(o.kadin==null)o.kadin=!!(o.skirt||o.kirpik);const q=[...String(o.skin)+o.hair+o.top].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7),sec=(L,k)=>L[o.sabit?0:Math.floor(hs(q&65535,k)*L.length)];
  if(!o.yuz)o.yuz=o.yasli?'yasli':sec(o.kadin?['kadin','yuvarlak','kuzun']:['oval','kose','uzun','yuvarlak'],3);if(!o.burun)o.burun=sec(o.kadin?['ince','kalkik','uzunca']:['duz','kemerli','genis','duz'],9);return o}
 const IN=3;// baş katmanlarının aşağı kayması
+// kulaklık: bant saçın, şapkanın ya da örtünün tepesine oturur, kapaklar kulağı örter. Ayrı katmandır, en üste biner
+function kulaklik(F,Y,S){const K=new Tuval(),L=[];
+ for(let x=26;x<39;x++){let y=0;while(y<30&&!F.m[y*N+x]&&!Y.m[y*N+x])y++;L.push(y)}
+ const t=Math.max(.2,L.sort((a,b)=>a-b)[6]+IN-2.6);
+ const d=K.msk(cift([[32,t],[35.6,t+.2],[39.8,t+1.3],[45.6,t+5.6],[48.8,t+12.6],[49.6,26],[49.4,30],[32,30]])),i=K.msk(cift([[32,t+4.1],[35.2,t+4.3],[38.6,t+5.2],[43,t+8.6],[45.4,t+14],[46.2,26],[46.2,31],[32,31]]));
+ K.yuzey(d.map((v,q)=>v&&!i[q]?1:0),'kul',.1);
+ for(const s of[0,1]){const Q=K.gor(([x,y])=>s?[64-x,y]:[x,y],1);
+  Q.yuzey([[18.4,23.6],[21.4,23.6],[22.8,26.4],[22.8,31],[21.4,33.8],[18.4,33.8]],'yastik',0);
+  Q.yuzey([[13.6,26],[15,23.2],[17.6,22.2],[19.6,23.4],[20,28.6],[19.6,33.8],[17.6,35],[15,34],[13.6,31.2]],'kul',s?.13:.02);
+  Q.cizgi([[16.6,25.6],[16.2,28],[16.6,31.4]],'kul',s?1:3)}
+ K.isikla(['kul','yastik'],(x,y)=>.5-(x-32)/17*.22-(y-24)/20*.2,.1);
+ // bandın saça düşen gölgesi
+ for(let x=14;x<50;x++){let y=0;while(y<24&&!K.m[y*N+x])y++;while(y<24&&K.m[y*N+x])y++;const q=(y-IN)*N+x;if(y<24&&F.m[q]&&F.t[q]>1)F.t[q]--}
+ // bandın dışında kalan küçük saç kırıntıları silinir; topuz ve uzun saç gibi büyük parçalar kalır
+ const g=new Uint8Array(N*N),sac=q=>q>=IN*N&&q<N*N&&!K.m[q]&&!d[q]&&(F.m[q-IN*N]||S.m[q-IN*N]);
+ for(let q=0;q<N*N;q++)if(!g[q]&&sac(q)){const Q=[q];g[q]=1;for(let k=0;k<Q.length;k++)for(const e of[1,-1,N,-N])if(!g[Q[k]+e]&&sac(Q[k]+e)){g[Q[k]+e]=1;Q.push(Q[k]+e)}
+  if(Q.length<36)for(const e of Q)F.m[e-IN*N]=S.m[e-IN*N]=null}
+ return K}
 const bindir=(T,L,dy)=>{for(let y=N-1;y>=0;y--)for(let x=0;x<N;x++){const j=(y-dy)*N+x;if(y-dy<0||!L.m[j])continue;const i=y*N+x;T.m[i]=L.m[j];T.t[i]=L.t[j]}};
 function hazirla(o){o=varsay(o);const S=new Tuval(),B=new Tuval(),Y=new Tuval(),F=new Tuval();sacArka(S,o);govde(B,o);B.isikla(['ust','kol','iki','kravat','onluk','yelek','serit','canta','atki'],kumasIsik(o),.13);
  B.isikla(['boyun'],(x,y)=>{const d=y-45.5,a=Math.abs(x-31.5);return d<2.6-a*.12?.1:x>32+(y-46)*.3||d<4?.3:.55},0);
- yuzTaban(Y,o);sacOn(F,o);F.isikla(['ortu','sapka','kasket','kul'],(x,y)=>{const nx=(x-32)/17,ny=(y-(y>44?60:22))/20;return .5-nx*.24-ny*.2+(y>44?gz(x,y,33,47,9,2.4,-.2):0)},.12);
+ yuzTaban(Y,o);sacOn(F,o);F.isikla(['ortu','sapka','kasket'],(x,y)=>{const nx=(x-32)/17,ny=(y-(y>44?60:22))/20;return .5-nx*.24-ny*.2+(y>44?gz(x,y,33,47,9,2.4,-.2):0)},.12);
  // öndeki saçın yüze düşen gölgesi
  const gl=[];for(let y=1;y<N;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if((Y.m[i]=='ten'||Y.m[i]=='allik')&&Y.t[i]>1&&!F.m[i]){if(F.m[i-N])gl.push([i,Y.t[i]==2?1:2]);else if(y>1&&F.m[i-2*N]&&y<18||F.m[i-1]&&x>31||F.m[i+1]&&x>31)gl.push([i,Math.min(2,Y.t[i])])}}for(const[i,t]of gl){Y.t[i]=t;if(Y.m[i]=='allik')Y.m[i]='ten'}
- const A=new Tuval();bindir(A,S,IN);bindir(A,B,0);return{o,A,Y,F,R:palet(o)}}
-function kur(H,ifade,agiz,kapali){const{o,A,Y,F,R}=H,T=new Tuval(),Z=new Tuval();T.m=A.m.slice();T.t=A.t.slice();Z.m=Y.m.slice();Z.t=Y.t.slice();ifadeCiz(Z,o,ifade||'normal',agiz||0,kapali);bindir(T,Z,IN);bindir(T,F,IN);const C=T.cikti(R);if(Z.camlar)for(const j of Z.camlar){if(F.m[j])continue;const i=(j+IN*N)*4,q=[226,220,250];for(let k=0;k<3;k++)C[i+k]=Math.round(C[i+k]*.8+q[k]*.2)}return C}
+ const A=new Tuval(),K=o.phones?kulaklik(F,Y,S):null;bindir(A,S,IN);bindir(A,B,0);return{o,A,Y,F,K,R:palet(o)}}
+function kur(H,ifade,agiz,kapali){const{o,A,Y,F,K,R}=H,T=new Tuval(),Z=new Tuval();T.m=A.m.slice();T.t=A.t.slice();Z.m=Y.m.slice();Z.t=Y.t.slice();ifadeCiz(Z,o,ifade||'normal',agiz||0,kapali);bindir(T,Z,IN);bindir(T,F,IN);if(K)bindir(T,K,0);const C=T.cikti(R);if(Z.camlar)for(const j of Z.camlar){if(F.m[j]||K&&K.m[j+IN*N])continue;const i=(j+IN*N)*4,q=[226,220,250];for(let k=0;k<3;k++)C[i+k]=Math.round(C[i+k]*.8+q[k]*.2)}return C}
 const portre=(o,i,a,k)=>kur(hazirla(o),i,a,k);
 module.exports={portre,hazirla,kur};

@@ -25,6 +25,8 @@ Değiştirmek için bu klasördeki dosyayı düzenle, sonra depo kökünde `pyth
 
 Kural: `hijab` varsa kollar ve bacaklar hep kapalıdır; kod bunu kendisi uygular.
 
+Kulaklık (`phones`) portrede ayrı katmandır (`ciz.js` içinde `kulaklik`): bant saçın, şapkanın ya da örtünün tepesine kendiliğinden oturur. Yeni saç eklerken ayrıca bir şey yapmak gerekmez.
+
 ## Oyunda kullanım
 
 - Çizim: `student127(seçenekler)` · isimli kişi: `student127(kisi53('burak'))`

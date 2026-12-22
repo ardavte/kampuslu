@@ -1,13 +1,22 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.80",
+ "v": "1.81",
  "tarih": "2026-12-22",
  "notlar": [
-  "Kampüsteki herkes baştan çizildi: sen, arkadaşların, hocalar ve bisikletliler.",
-  "Konuşan herkesin artık bir portresi var; ifadesi değişiyor, konuşurken ağzı oynuyor.",
-  "Karakterini oluştururken yüzünü görüyorsun. Göz rengi ve kıyafet türü de seçiliyor."
+  "Kulaklık modu geldi: Telefon › Kulaklık. Takınca oyunun müziği susuyor, kampüsün sesleri boğuk geliyor ve karakterinin kafasında kulaklık görünüyor.",
+  "Kulaklıklı portreler yeniden çizildi; başörtülü ve şapkalı karakterlerde de düzgün duruyor.",
+  "Konuşma sesi ayarı artık ekrana dokununca sıfırlanmıyor."
  ],
  "gecmis": [
+  {
+   "v": "1.80",
+   "tarih": "2026-12-22",
+   "notlar": [
+    "Kampüsteki herkes baştan çizildi: sen, arkadaşların, hocalar ve bisikletliler.",
+    "Konuşan herkesin artık bir portresi var; ifadesi değişiyor, konuşurken ağzı oynuyor.",
+    "Karakterini oluştururken yüzünü görüyorsun. Göz rengi ve kıyafet türü de seçiliyor."
+   ]
+  },
   {
    "v": "1.79",
    "tarih": "2026-12-21",
