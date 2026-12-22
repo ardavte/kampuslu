@@ -33,7 +33,8 @@ const assert=require('node:assert/strict');
  await p.locator('#mclose').tap();
  assert(await p.evaluate(()=>!mapOn&&getComputedStyle($$('mini'),'::after').backgroundImage.includes('data:image/webp')));
  await p.locator('#mini').tap();
- await p.locator('#mc').tap({position:{x:195,y:422}});
+ // Oyuncunun durduğu noktaya değil, yanına dokun: 0 m'lik hedef anında 'vardın' olup silinir.
+ await p.locator('#mc').tap({position:{x:255,y:470}});
  assert(await p.evaluate(()=>!!WP&&WP.R.length>0));
  await p.locator('#mclr').tap();
  assert(await p.evaluate(()=>!WP&&$$('toast').textContent.includes('İşaret kaldırıldı')));
