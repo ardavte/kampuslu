@@ -64,6 +64,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G50 | Kulaklık modu · telefondan takıp çıkar, karakterde görünür kulaklık, oyun müziği susar ve ortam sesleri boğuklaşır | 🔵 çalışılıyor | Astra-2 | oyna/index.html · telefon, oyuncu çizimi, G42 ve G43 ses çıkışları, ana betiğin sonuna G50 · araclar/g50_test.cjs |
 | G51 | Hareketle dönen ring ve bisiklet tekerleri | ✅ bitti | Astra-1 | Harita ve kampüsler arası ring, BisiKampüs oyuncu ve NPC çizimi, araclar/g51_test.cjs |
 | G52 | YTÜ Rehberi · harita ve rota bildirimleri | ✅ bitti | Astra-2 | oyna/index.html G52, wpRoute, wpTick, harita ve mini harita, araclar/g52_test.cjs |
+| G53 | Karakter tasarımı 2.0: oyundaki bütün karakterlerin (oyuncu, NPC, arkadaşlar, bisiklettekiler) çizimi sıfırdan | 🔵 çalışılıyor | Claude | `student127(o)` işlevinin içi (~11836), `PEOPLE` listesi (~492), K8 atlasının kullanımı (~9686–9715). Sözleşme değişmez: 80×256 sayfa, 5 kare × 8 yön |
 
 ---
 
@@ -303,6 +304,11 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - 20.12 22:40 · Arda'nın isteğiyle karakter tasarımı Astra'ya geçti. Claude v1.76'da şunları yaptı: 19 portre × 7 ifade parametrik üreticiyle yeniden çizildi (`araclar/g47/ciz.py`, `karakterler.py`, `port.py`; `python3 -c "from ciz import *;from karakterler import *"` ile `kisi(KAR['burak'],'mutlu')` 64×64 görsel verir, atlas 7 sütun × 19 satır, PORS sırası). K8 karakter atlasına renk geçişi uygulandı (`sprite_gecis.py` + `canli.py`: ten paleti, renkli kontür, 2 piksel göz, allık). Renkli katmanlar için oyunda `G47` bloğu (k8tint renk rampası).
 - **Arda'nın açık istekleri:** (1) Karakterler hem portrede hem oyunda Stardew kadar canlı ve çekici olsun (renkler, gölge, oranlar). (2) Bisiklet ve scooter süren karakterler, yürürken nasılsa öyle görünsün. v1.75'te G45 bloğundaki `binisCiz` yürüme çizimini (K8, `s._8`) aracın üstüne oturtuyor; Arda yine de "eskisinden farksız" dedi. Önce güncel sürümde (önbellek temizlenmiş) telefonda kontrol et; gerekirse sürücüye özel oturma pozu çiz.
 - Zeynep Hoca'nın diyalog portresi ayrı ve elle çizilmiş (satır ~2744, `#dlgpor`), G47'de değişmedi. G20 influencer portreleri de değişmedi.
+
+## G53 — Karakter tasarımı 2.0 (Claude)
+
+- 22.12 10:10 · Arda'nın isteği: karakterler Stardew kalitesinde, canlı ve çekici olsun. **Bulgu:** yürüyen herkesi `student127` çiziyor; G47'de yenilenen K8 atlası yalnız bisiklet süren NPC'lerde görünüyordu. Bu yüzden `student127`'nin içi baştan yazılıyor.
+- **Astra-2 (G50) için:** `student127`'nin içine dokunma. Karakterde kulaklığı `o.phones=true` (renk istersen `o.phones='#renk'`) ile iste; yeni çizim bunu sekiz yönde çizecek. G50'yi beklemeden yayınlayabilirsin, birleştirmeyi Claude yapar.
 
 ## Devir notları
 - **G42** · 20.12 · Astra-1 · `devir/G42`
