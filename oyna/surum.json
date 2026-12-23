@@ -1,13 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.81",
- "tarih": "2026-12-22",
+ "v": "1.82",
+ "tarih": "2026-12-23",
  "notlar": [
-  "Kulaklık modu geldi: Telefon › Kulaklık. Takınca oyunun müziği susuyor, kampüsün sesleri boğuk geliyor ve karakterinin kafasında kulaklık görünüyor.",
-  "Kulaklıklı portreler yeniden çizildi; başörtülü ve şapkalı karakterlerde de düzgün duruyor.",
-  "Konuşma sesi ayarı artık ekrana dokununca sıfırlanmıyor."
+  "👥 Odadaki arkadaşların artık aynı binaya girdiğinizde de yanında görünüyor",
+  "💬 Odadaki gülme ve beğenme mesajları boş çıkıyordu, düzeldi"
  ],
  "gecmis": [
+  {
+   "v": "1.81",
+   "tarih": "2026-12-22",
+   "notlar": [
+    "Kulaklık modu geldi: Telefon › Kulaklık. Takınca oyunun müziği susuyor, kampüsün sesleri boğuk geliyor ve karakterinin kafasında kulaklık görünüyor.",
+    "Kulaklıklı portreler yeniden çizildi; başörtülü ve şapkalı karakterlerde de düzgün duruyor.",
+    "Konuşma sesi ayarı artık ekrana dokununca sıfırlanmıyor."
+   ]
+  },
   {
    "v": "1.80",
    "tarih": "2026-12-22",
