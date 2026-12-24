@@ -19,7 +19,11 @@
 "k": "gaziantep",
 "ad": "Gaziantep",
 "cap": "Gaziantep'in neredeyse yarısı ekili alan: %46,8. 🟧\nOğuzeli'nde bu oran %80, Şehitkamil'de %26.\nAntepli bir arkadaşına gönder, bakalım tahmin edebilecek mi?\nNot: 2021 uydu sınıflaması. Bazı bahçeler ağaçlık ya da otlak sayılmış olabilir.\nVeri: ESA WorldCover 2021 (uydu, 10 m) · Sınırlar: © OpenStreetMap katkıcıları\n#gaziantep #antep #harita #coğrafya",
-"dosya": "gaziantep.mp4"
+"dosya": "gaziantep.mp4",
+"gun": "2026-12-25",
+"gdosya": "gaziantep_25ara.mp4",
+"neden": "Antep'in kurtuluşu",
+"gcap": "Bugün 25 Aralık, Antep'in kurtuluşu 🇹🇷\nGaziantep'in neredeyse yarısı ekili alan: %46,8. 🟧\nOğuzeli'nde bu oran %80, Şehitkamil'de %26.\nAntepli bir arkadaşına gönder, bakalım tahmin edebilecek mi?\nNot: 2021 uydu sınıflaması. Bazı bahçeler ağaçlık ya da otlak sayılmış olabilir.\nVeri: ESA WorldCover 2021 (uydu, 10 m) · Sınırlar: © OpenStreetMap katkıcıları\n#gaziantep #antep #harita #coğrafya"
 },
 {
 "k": "istanbul",
@@ -31,7 +35,11 @@
 "k": "ankara",
 "ad": "Ankara",
 "cap": "Ankara gerçekten bozkır mı? Kıran kırana: otlak ve bozkır %39,3, ekili alan %39,0.\nÇamlıdere'nin %43'ü ağaçlık, Şereflikoçhisar'ın binde 1'i.\nAnkaralılar, siz hangisini görüyorsunuz: bozkır mı, tarla mı?\nVeri: ESA WorldCover 2021 (uydu, 10 m) · Sınırlar: © OpenStreetMap katkıcıları\n#ankara #harita #coğrafya #bozkır",
-"dosya": "ankara.mp4"
+"dosya": "ankara.mp4",
+"gun": "2026-12-27",
+"gdosya": "ankara_27ara.mp4",
+"neden": "Atatürk'ün Ankara'ya gelişi",
+"gcap": "27 Aralık 1919: Atatürk Ankara'ya geldi 🇹🇷\nAnkara gerçekten bozkır mı? Kıran kırana: otlak ve bozkır %39,3, ekili alan %39,0.\nÇamlıdere'nin %43'ü ağaçlık, Şereflikoçhisar'ın binde 1'i.\nAnkaralılar, siz hangisini görüyorsunuz: bozkır mı, tarla mı?\nVeri: ESA WorldCover 2021 (uydu, 10 m) · Sınırlar: © OpenStreetMap katkıcıları\n#ankara #harita #coğrafya #bozkır"
 },
 {
 "k": "izmir",
@@ -150,7 +158,7 @@
 },
 "basket": {
 "hesap": "statsofbasketball",
-"sabit": 7,
+"sabit": 3,
 "liste": [
 {
 "k": "yari",
@@ -159,34 +167,16 @@
 "dosya": null
 },
 {
-"k": "alperen_sengun",
-"ad": "Alperen Şengün",
-"cap": "Alperen Şengün'ün ilk 1.785 basketi tek haritada. Kaçı üçlük? 🏀\nTahminini yaz, sonra videoyu izle 👇\nNot: 2021-22 ile 2024-25 arası normal sezonlar, play-off'lar hariç. Topun yolu temsilî. Veri: NBA.com\n#nba #basketbol #alperensengun",
-"dosya": "alperen_sengun.mp4"
-},
-{
 "k": "hedo_turkoglu",
 "ad": "Hidayet Türkoğlu",
 "cap": "Hidayet Türkoğlu'nun son 3.258 basketi tek haritada. Kaçı üçlük? 🏀\nTahminini yaz, sonra videoyu izle 👇\nNot: 2003-04 ile 2014-15 arası normal sezonlar, play-off'lar hariç. Topun yolu temsilî. Veri: NBA.com\n#nba #basketbol #hidayetturkoglu",
 "dosya": "hedo_turkoglu.mp4"
 },
 {
-"k": "stephen_curry",
-"ad": "Stephen Curry",
-"cap": "Stephen Curry'nin ilk 8.646 basketi tek haritada. Kaçı üçlük? 🏀\nTahminini yaz, sonra videoyu izle 👇\nNot: 2009-10 ile 2024-25 arası normal sezonlar, play-off'lar hariç. Topun yolu temsilî. Veri: NBA.com\n#nba #basketbol #stephencurry",
-"dosya": "stephen_curry.mp4"
-},
-{
 "k": "omer_asik",
 "ad": "Ömer Aşık",
 "cap": "Ömer Aşık'ın 947 basketi tek haritada. Kaçı pota dibinden? 🏀\nTahminini yaz, sonra videoyu izle 👇\nNot: 2010-11 ile 2017-18 arası normal sezonlar, play-off'lar hariç. Topun yolu temsilî. Veri: NBA.com\n#nba #basketbol #omerasik",
 "dosya": "omer_asik.mp4"
-},
-{
-"k": "lebron_james",
-"ad": "LeBron James",
-"cap": "LeBron James'in ilk 15.488 basketi tek haritada. Kaçı pota dibinden? 🏀\nTahminini yaz, sonra videoyu izle 👇\nNot: 2003-04 ile 2024-25 arası normal sezonlar, play-off'lar hariç. Topun yolu temsilî. Veri: NBA.com\n#nba #basketbol #lebronjames",
-"dosya": "lebron_james.mp4"
 },
 {
 "k": "cedi_osman",
@@ -211,6 +201,36 @@
 "ad": "Kobe Bryant",
 "cap": "Kobe Bryant'ın son 7.916 basketi tek haritada. Kaçı orta mesafeden? 🏀\nTahminini yaz, sonra videoyu izle 👇\nNot: 2003-04 ile 2015-16 arası normal sezonlar, play-off'lar hariç. Topun yolu temsilî. Veri: NBA.com\n#nba #basketbol #kobebryant",
 "dosya": "kobe_bryant.mp4"
+},
+{
+"k": "lebron_james",
+"ad": "LeBron James",
+"cap": "LeBron James'in ilk 15.488 basketi tek haritada. Kaçı pota dibinden? 🏀\nTahminini yaz, sonra videoyu izle 👇\nNot: 2003-04 ile 2024-25 arası normal sezonlar, play-off'lar hariç. Topun yolu temsilî. Veri: NBA.com\n#nba #basketbol #lebronjames",
+"dosya": "lebron_james.mp4",
+"gun": "2026-12-25",
+"gdosya": "lebron_james_25ara.mp4",
+"neden": "Lakers-76ers maçı",
+"gcap": "Bu gece 01.00'de Lakers – 76ers: LeBron'un eski takımı, yeni takımına karşı 🏀\nLeBron James'in ilk 15.488 basketi tek haritada. Kaçı pota dibinden? 🏀\nTahminini yaz, sonra videoyu izle 👇\nNot: 2003-04 ile 2024-25 arası normal sezonlar, play-off'lar hariç. Topun yolu temsilî. Veri: NBA.com\n#nba #basketbol #lebronjames"
+},
+{
+"k": "alperen_sengun",
+"ad": "Alperen Şengün",
+"cap": "Alperen Şengün'ün ilk 1.785 basketi tek haritada. Kaçı üçlük? 🏀\nTahminini yaz, sonra videoyu izle 👇\nNot: 2021-22 ile 2024-25 arası normal sezonlar, play-off'lar hariç. Topun yolu temsilî. Veri: NBA.com\n#nba #basketbol #alperensengun",
+"dosya": "alperen_sengun.mp4",
+"gun": "2026-12-27",
+"gdosya": "alperen_sengun_27ara.mp4",
+"neden": "Rockets-Thunder maçı",
+"gcap": "Bu gece 23.30'da Rockets – Thunder. Alperen 19 Ocak'a kadar All-Star oylamasında 🏀\nAlperen Şengün'ün ilk 1.785 basketi tek haritada. Kaçı üçlük? 🏀\nTahminini yaz, sonra videoyu izle 👇\nNot: 2021-22 ile 2024-25 arası normal sezonlar, play-off'lar hariç. Topun yolu temsilî. Veri: NBA.com\n#nba #basketbol #alperensengun"
+},
+{
+"k": "stephen_curry",
+"ad": "Stephen Curry",
+"cap": "Stephen Curry'nin ilk 8.646 basketi tek haritada. Kaçı üçlük? 🏀\nTahminini yaz, sonra videoyu izle 👇\nNot: 2009-10 ile 2024-25 arası normal sezonlar, play-off'lar hariç. Topun yolu temsilî. Veri: NBA.com\n#nba #basketbol #stephencurry",
+"dosya": "stephen_curry.mp4",
+"gun": "2026-12-30",
+"gdosya": "stephen_curry_30ara.mp4",
+"neden": "Warriors-Rockets maçı",
+"gcap": "Sabaha karşı 06.00'da Warriors – Rockets: Curry'nin takımı Alperen'inkine karşı 🏀\nStephen Curry'nin ilk 8.646 basketi tek haritada. Kaçı üçlük? 🏀\nTahminini yaz, sonra videoyu izle 👇\nNot: 2009-10 ile 2024-25 arası normal sezonlar, play-off'lar hariç. Topun yolu temsilî. Veri: NBA.com\n#nba #basketbol #stephencurry"
 }
 ],
 "istek": [
