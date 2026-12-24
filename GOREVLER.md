@@ -66,6 +66,8 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G52 | YTÜ Rehberi · harita ve rota bildirimleri | ✅ bitti | Astra-2 | oyna/index.html G52, wpRoute, wpTick, harita ve mini harita, araclar/g52_test.cjs |
 | G53 | Karakter tasarımı 2.0: oyundaki bütün karakterler ve bütün portreler sıfırdan; karakter oluşturmada portre, göz rengi ve kıyafet seçimi | ✅ bitti | Claude | Kaynak: `araclar/g53/` (önce `OKU.md`). Oyundaki `G53` bloğu buradan derlenir: `python3 araclar/g53/yaz.py`. Sınama: `node araclar/g53_test.cjs` |
 | G54 | v1.82 baştan sona test | 🔵 çalışılıyor | Claude | sadece hata düzeltmeleri; yeni özellik yok. G7 Astra-1'de kalır |
+| G55 | Özge abla için influencer tanıtım videosu | ⚪ bekliyor | – | oyun dosyasına dokunmaz (Arda, 24.12) |
+| G56 | Yeni B Kapısı oyuna eklenecek + bunun tanıtım videosu | ⚪ bekliyor | – | harita, B Kapısı çevresi; video oyun dosyasına dokunmaz (Arda, 24.12) |
 
 ---
 
