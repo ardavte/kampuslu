@@ -1,12 +1,22 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.82",
- "tarih": "2026-12-23",
+ "v": "1.83",
+ "tarih": "2026-12-24",
  "notlar": [
-  "👥 Odadaki arkadaşların artık aynı binaya girdiğinizde de yanında görünüyor",
-  "💬 Odadaki gülme ve beğenme mesajları boş çıkıyordu, düzeldi"
+  "Ringde İn düğmesi telefonda otobüs görünümünün altında kalıyordu, artık rahatça basabilirsin.",
+  "Durakta beklerken ringin takılıp kalması ve bazı duraklarda hiç binilememesi düzeldi.",
+  "Odalar daha sağlam: kodu göndermek için oyundan çıkınca oda kapanmıyor, bağlantısı kopan arkadaşın kampüste takılı kalmıyor.",
+  "Yolda karşına çıkan biri artık yolunu kapatmıyor; hikâyedeki yazım hataları ve gün sonu özeti düzeltildi."
  ],
  "gecmis": [
+  {
+   "v": "1.82",
+   "tarih": "2026-12-23",
+   "notlar": [
+    "👥 Odadaki arkadaşların artık aynı binaya girdiğinizde de yanında görünüyor",
+    "💬 Odadaki gülme ve beğenme mesajları boş çıkıyordu, düzeldi"
+   ]
+  },
   {
    "v": "1.81",
    "tarih": "2026-12-22",

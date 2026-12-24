@@ -65,7 +65,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G51 | Hareketle dönen ring ve bisiklet tekerleri | ✅ bitti | Astra-1 | Harita ve kampüsler arası ring, BisiKampüs oyuncu ve NPC çizimi, araclar/g51_test.cjs |
 | G52 | YTÜ Rehberi · harita ve rota bildirimleri | ✅ bitti | Astra-2 | oyna/index.html G52, wpRoute, wpTick, harita ve mini harita, araclar/g52_test.cjs |
 | G53 | Karakter tasarımı 2.0: oyundaki bütün karakterler ve bütün portreler sıfırdan; karakter oluşturmada portre, göz rengi ve kıyafet seçimi | ✅ bitti | Claude | Kaynak: `araclar/g53/` (önce `OKU.md`). Oyundaki `G53` bloğu buradan derlenir: `python3 araclar/g53/yaz.py`. Sınama: `node araclar/g53_test.cjs` |
-| G54 | v1.82 baştan sona test | 🔵 çalışılıyor | Claude | sadece hata düzeltmeleri; yeni özellik yok. G7 Astra-1'de kalır |
+| G54 | v1.82 baştan sona test | ✅ bitti | Claude | sadece hata düzeltmeleri; yeni özellik yok. G7 Astra-1'de kalır |
 | G55 | Özge abla için influencer tanıtım videosu | ✅ bitti | Claude | 24.12: "ilk haftalar" temalı reels 41,5 sn + iki hikâye; oyun dosyasına dokunulmadı |
 | G56 | Yeni B Kapısı oyuna eklenecek + bunun tanıtım videosu | ⚪ bekliyor | – | harita, B Kapısı çevresi; video oyun dosyasına dokunmaz (Arda, 24.12) |
 
@@ -319,6 +319,13 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - Konuşmalar: yoldan geçenler boğuk, diyalog açıkken net. Odadaki arkadaşa konum mesajındaki `kl` alanıyla gider; eski sürümdekiler etkilenmez.
 - Yanında düzeltildi: Konuşmalar ses ayarı ekrana ilk dokunuşta tam sese dönüyordu.
 - Sınama: `node araclar/g50_test.cjs [chromium|webkit]`
+
+## G54 — v1.82 baştan sona test (Claude)
+
+- 24.12 · Telefon ekranında yeni oyuncu gibi oynandı: prolog (6 farklı bölüm/memleket/ekran), ilk 3 gün (İYS'yle muaf ve hazırlıklı), ders, ring, yemekhane, Yıldız ve park, oda, kayıt kodu, v1.30–v1.81 arası 9 sürümün kaydı.
+- Düzeltmeler kodda `G54` ile işaretli: `inYeri54` (ringde İn düğmesi), `durakKenar54` ve `D54` (durakta kilitlenen ring, yüz yüze gelen yaya), `mkRoute` (yoldan uzak durak işareti), `g14Hata` ve `G14_NABIZ` (oda bağlantısı).
+- Oda: karşı taraftan 90 sn ses gelmezse ayrılmış sayılır. Oda açıkken tanışma servisi koparsa oda kapanmaz, yeniden bağlanır.
+- Yapılamadı: gerçek iPhone, gerçek mobil ağda oda. G7'de denenmeli.
 
 ## Devir notları
 - **G42** · 20.12 · Astra-1 · `devir/G42`
