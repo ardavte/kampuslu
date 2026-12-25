@@ -18126,6 +18126,12 @@ Görüşürüz! Bir şey unutmadım değil mi? Unutmadım.`;
   if(y.kapan&&now-y.kapan>240)return bitir();
   requestAnimationFrame(dongu)
  }
+ // Gece sohbetinde ışık ikisini de aydınlatır.
+ const gece=nightOverlay;
+ nightOverlay=function(l,s){
+  if(Y?.yan){const k=TS*s;l=[...l,{x:(P.x+Y.a.x)/2*k-Math.round(cam.x*k-VW/2),y:(P.y+Y.a.y)/2*k-Math.round(cam.y*k-VH/2)-14*s,r:4.6,a:.95}]}
+  return gece(l,s)
+ };
  function resimYeri(){
   const im=res.querySelector('img');if(!im)return;
   const ust=(pan.offsetTop||innerHeight*.5)-14,w=Math.min(innerWidth-24,ust*288/98,864);
