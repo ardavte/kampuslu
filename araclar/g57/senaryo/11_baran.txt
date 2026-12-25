@@ -1,0 +1,70 @@
+@11 Baran
+# Koli
+* Baran kocaman bir kolinin arkasından başını uzatıyor.
+[!~eski] m| Kolay gelsin komşu! Ben Baran. Şunun bir ucundan tutar mısın, belim gidiyor.
+[~eski] m| {ad}! Şunun bir ucundan tutar mısın, belim gidiyor.
+Annem yollamış. Tarhana, ceviz, üç kilo peynir. Ben tek kişiyim, anne!
+- Yemeye ben yardım ederim >yardim+ :: m| İşte aradığım arkadaş! Kaşığın yanında mı?
+- Aras’la paylaşırsınız >aras+ :: Aras’la oda arkadaşıyız. O peyniri kod yazarken yiyor, fark etmiyor bile.
+- Kutuyu niye saklıyorsun? >kutu+ :: * Kolinin üstünde eğik bir el yazısı var. || Annemin yazısı. Atamıyorum. Dolabın altı karton dolu.
+Köyde herkes herkesi tanır. Burada sabah selam verdim, çocuk arkasına baktı.
+- Bana her sabah ver >selamver+ :: m| Anlaştık! Her sabah selam. Sen de alacaksın ama.
+- Zamanla alışırsın >alis :: Ben alıştım da onlar alışacak mı, bakalım.
+# Çay alarmı
+u| Aras sabah alarmı duymuyor. Ben duyuyorum. Bütün koridor duyuyor. Bir tek Aras duymuyor.
+- Kokuyla uyandır, çay demle >cay+ :: s| Kokuyla! Bizim köyde böyle uyanılır zaten. Ben bunu neden düşünmedim?
+- Perdeyi aç >perde :: m| Açtım. Gözü kapalı kalkıp geri kapattı. Hâlâ uyuyordu.
+- Kardeşi arasın >mete+ :: m| Mete arıyor zaten. Aras telefonu yastığın altına koyuyor.
+Köyde bir dere var. Çocukken içine bakınca taşları sayardım. O yüzden çevre mühendisliği okuyorum.
+- Hâlâ öyle temiz mi? >temiz+ :: u| Bilmiyorum. Kardeşim “Rengi değişti” diyor. Numune yollayacaklar.
+- Taşları sen mi sayıyordun? >tas+ :: m| Kırk ikiye kadar. Sonra balık geçerdi, karıştırırdım.
+# Derenin rengi
+* Elinde etiketi eğri yapıştırılmış bir şişe var.
+Köyden su geldi. Kardeşim şişeye “DERE” yazmış, karışmasın diye.
+[cay] Bu arada çay alarmı çalışıyor. Aras üç gündür derse zamanında gidiyor.
+d| Birlikte ölçelim mi? Sen sonuçları yaz, ben bakamıyorum.
+- Hazırım, oku >hazir+ :: * Baran okuyor. Sen yazıyorsun. Üçüncü satırda sesi kısılıyor.
+- Önce bir nefes al >nefes+ :: * Baran derin bir nefes alıyor, sonra okuyor. Üçüncü satırda sesi kısılıyor.
+u| Kirli. Çok değil ama kirli. Yukarıda bir tesis açılmıştı.
+- Düzeltilebilir mi? >duzelt+ :: d| Olur aslında. Bitkili bir filtre var, geçen dönem gördük. Ucuz da.
+- Köyün haberi var mı? >haber+ :: u| Yok. Kardeşim o dereden su içiyor. Hemen söylemem lazım.
+# Köye telefon
+Babama anlattım. Hat çekmiyor, damdan konuşuyor. “Sen okudun, sen bilirsin.” dedi.
+- Bu büyük bir güven >guven+ :: u| Büyük. Uyuyamadım. Ya yanlış hesapladıysam?
+- Ne yapacağını biliyor musun? >biliyor+ :: Biliyorum da kitapta biliyorum. Kitapta dere yok.
+Yasemin hesapları kontrol etti. Mert de “Filtrenin temelini ben çizerim.” dedi.
+[~yakin] Dört kişi olduk seninle. Köyde olsa buna imece derlerdi.
+- Belediyeye dilekçe yazalım >dilekce+ :: d| Hem filtre hem dilekçe. Tesis de sorumluluğunu alsın. Doğru.
+- İlk filtreyi küçük yapalım >kucuk+ :: d| Önce kampüste deneriz. Çalışırsa büyüğünü köye kurarız. Akıllı iş.
+Annem yeni bir koli yollamış. İçinde senin için ayrı bir paket var. Adını sormuş, sevdiğin şeyi sormuş.
+- Çok utandım, teşekkür et >utan+ :: m| Utanma! Köyde misafir eli boş gönderilmez. Sen de artık misafir sayılmazsın.
+- Ceviz varsa alırım >ceviz+ :: m| Var! İki kilo. Taşıyamazsan ben bırakırım.
+# Koliye cevap
+* Baran’ın elinde yeni bir şişe var. Su pırıl pırıl.
+[kucuk] m| Küçük filtre çalıştı! Geçen hafta büyüğünü köye kurduk. Bu, filtreden çıkan su!
+[dilekce] m| Dilekçe kabul edildi, tesis arıtma kuruyor! Biz de filtreyi koyduk. Bu, filtreden çıkan su!
+Kardeşim aradı. “Taşlar görünüyor, saydım.” dedi. Kaç çıkmış, tahmin et.
+- Kırk iki >kirkiki+ :: s| Nereden bildin? Tam kırk iki! Sonra balık geçmiş.
+- Yüz >yuz :: Atma! Kırk ikiden sonra balık geçmiş, karışmış. Bana benziyor.
+Bu sefer koliyi biz dolduruyoruz. Köye ne göndersek?
+- Kampüsten bir kartpostal >kartpostal+ :: m| Arkasına hepimiz imza atalım. Annem duvara asar, garanti.
+- Kendi çizdiğimiz bir harita >harita+ :: m| Yurdun penceresini işaretleriz. Annem her gece oraya bakar.
+* Kolinin üstüne eğik bir yazıyla adres yazıyor. Annesinin yazısına benziyor.
+Artık kartonları saklamıyorum. Doldurup geri yolluyorum. Bir ucundan yine sen tut.
+## günlük
+# Peynir
+Peynir bitti. Aras “Ben yemedim” diyor. Klavyesinde kırıntı var.
+- Delil yeterli >a+ :: m| Mahkemeyi akşam kuruyoruz. Şahit olur musun?
+- Yeni koli yoldadır >b :: Annem sabah aramıştı zaten. Kadın hissediyor.
+# Karınca yolu
+Fakültenin arkasında bir karınca yolu var. Üstüne basmayayım diye dolanıyorum.
+- Ben de dolanırım artık >a+ :: m| İkimiz dolanınca bir patika oluşur. Karıncalar sevinir.
+- Nereye gidiyorlar? >b :: Kantinin çöpüne. Akıllı hayvan.
+# Selam
+Bugün on dokuz kişiye selam verdim. On ikisi aldı!
+- Rekor mu? >a+ :: m| Rekor! Geçen ay dörttü. İstanbul yumuşuyor.
+- Kalan yedi? >b :: Kulaklık takmışlar. Onları saymıyorum.
+# Semaver
+Yurda semaver sokabilir miyim, diye sordum. Görevli uzun uzun baktı.
+- Cevap ne oldu? >a+ :: m| “Olmaz.” dedi. Sonra “Ama çaya beklerim.” dedi.
+- Termos daha kolay >b :: Kolay da semaverin sesi başka.

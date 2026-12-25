@@ -1,0 +1,71 @@
+@9 Kerem
+# Mavi kitap
+[!~eski] Merhaba. Kerem. Türk Dili ve Edebiyatı. Bir kitap arıyorum, belki sen görmüşsündür.
+[~eski] Merhaba {ad}. Yine bir kitabın peşindeyim.
+Kapağı mavi. İçinde bir mektup var. Annemin sahaf dükkânından çıktı, ben de okula getirdim.
+d| Mektup imzasız. “Okul biterse bir gün” diye başlıyor ve orada bitiyor.
+- Devamını biz yazalım >devam+ :: m| Bunu ben de düşündüm ama tek başıma cesaret edemedim.
+- Sahibini bulalım >sahip+ :: d| Otuz yıllık bir mektubun sahibi. Zor. Ama güzel zor.
+- Belki bitsin istememiş >bitmesin+ :: s| Belki de. Yarım bırakmak da bir cümle.
+Bir de sana sorayım. Şiir okur musun?
+- Yüksek sesle okurum >yuksek+ :: m| O zaman bir gün beraber okuyalım. Sesi olan şiir başka oluyor.
+- Pek anlamam >anlamam+ :: Güzel. Anladığını söyleyenlerden daha dürüst.
+- Kenarına çizerim >cizer+ :: Çizdiğin yere ben de bir dize eklerim.
+# Dağılan mürekkep
+u| Kitabı buldum. Ama üstüne çay dökülmüş. Mektubun mürekkebi dağılmış.
+* Kâğıtta mavi bir leke var. Tek bir kelime okunuyor.
+- Işığa tutalım >isik+ :: s| Dur… Arkada bir şey var. Bir tarih. 14 Haziran. Ve bir harf, N.
+- Okunan kelime ne? >kelime+ :: “Çınar.” Bizim avludaki çınar olabilir mi? Arkasında da bir harf var, N.
+- Yeniden yazalım >yeniden :: d| Kurşun kalemle yazarız o zaman. Ama önce arkasına bak. Bir harf var, N.
+Annem mektuplardan pul çıkarır, içini okumazmış. “Bize yazılmadı.” der.
+- Annen haklı olabilir >annehak+ :: d| Belki de okumak değil, sahibine götürmek gerekiyor.
+- Ama kitap sana geldi >sana+ :: Kitaplar sahibini bulur, derler. Belki bu da öyle.
+# N harfi
+[sahip] Sahibini bulalım demiştin ya. Bir iz buldum!
+[devam] Devamını yazmadan önce sahibini aradım. İçim rahat etmedi.
+[bitmesin] Yarım kalmasını istemiş olabilir demiştin. Yine de merak ettim.
+Annemin defterinde kitabı satan kişinin adı yazıyor. Emekli bir öğretmen. İstanbul’da yaşıyor.
+u| Numarası da var. Aramaya cesaret edemiyorum. Ya unuttuysa? Ya canı yanarsa?
+- Ara, kısa konuş >ara+ :: “Bir kitabınızı buldum.” Bu kadar. Gerisi ona kalmış. Tamam.
+- Ona mektup yaz >mektup+ :: m| Mektuba mektupla cevap. Tabii ya. En doğrusu bu.
+- Belki hiç aramamalısın >arama :: d| Bunu da düşündüm. Ama kitap bende durdukça sesini duyuyorum.
+# Cevap
+[ara] Aradım. Uzun uzun sustu. Sonra “Kapağı hâlâ mavi mi?” dedi.
+[mektup] Mektubuma cevap geldi. Tek satır. “Kapağı hâlâ mavi mi?”
+[arama] Dayanamadım, sonunda kısa bir not yolladım. Cevap geldi. “Kapağı hâlâ mavi mi?”
+Mektubu en yakın arkadaşına yazmış. Mezuniyet günü verecekmiş, verememiş. Arkadaşı yurt dışına gitmiş.
+- Şimdi neredeymiş? >nerede+ :: s| Üsküdar’da! Aynı şehirde, otuz yıldır.
+- Çok hüzünlü >huzun+ :: u| Ben de öyle dedim. O “Yok, sadece geç kaldım.” dedi.
+Kitabı geri istemedi. “Gençlerde kalsın ama mektubu yollayın.” dedi.
+- Beraber postaya verelim >posta+ :: m| Zarfı ben yazdım, pulu sen yapıştır. Annemin en güzel pulu.
+- Elden götürelim >elden+ :: s| Üsküdar’a mı? Vapurla. Evet. Mektuplar vapuru sever.
+# İmza
+m| İkisi buluştu. Bana bir fotoğraf yolladılar. Çınarın altında duruyorlar. Bizim çınarın!
+[elden] Vapurda elindeki zarfı nasıl tuttuğunu hiç unutmayacağım.
+[posta] Yapıştırdığın pulu kesip saklamışlar.
+Ben de bir şey yaptım. Dergiye ilk şiirimi yolluyorum. “Okul biterse bir gün” diye başlıyor.
+d| İmza yerine ne yazayım?
+- Kendi adını yaz >adin+ :: d| Otuz yıl sonra biri bulursa kimin yazdığını bilsin. Doğru.
+- Bir mahlas bul >mahlas+ :: m| “Mavi Kitap.” Annem dergide görünce hemen tanır.
+[yuksek] Dergi çıkınca ilk sen okursun. Yüksek sesle, söz vermiştin.
+[cizer] Kenarına çizim için yer bıraktım. Senin için.
+[anlamam] Anlamazsan da olur. Sadece oku yeter.
+* Kitabın arasından yeni bir zarf çıkarıyor. Üstünde senin adın yazıyor.
+Bunu mezun olduğumuz gün aç. Ben otuz yıl beklemem.
+## günlük
+# Kelime
+Bugünün kelimesi “hercümerç”. Karmakarışık demek.
+- Çantam gibi yani >a+ :: m| Aynen. Çantan hercümerç.
+- Bunu nerede kullanacağım? >b :: Yemekhane kuyruğunda. Saat on ikide.
+# Boş sayfa
+Üç gündür bir dize yazamadım. Kelimeler sıraya girmiyor.
+- Bana bir şey anlat, yazma >a+ :: d| Dün bir amca simidini martıyla paylaştı. Yarı yarıya. || m| Yazdım bile sayılır.
+- Biraz bekle >b :: Beklemek de yazmaya dâhil, evet.
+# Sahaftan haber
+Annem dükkânda bir ders notu bulmuş. 1987’den, Davutpaşa’dan.
+- Not iyi mi bari? >a+ :: m| Kenarında “Bu dersi asla geçemem” yazıyor. Kitabı satan kişi şimdi profesör.
+- Görmek isterim >b :: Getiririm. Dikkatli tut, sayfalar yaprak gibi.
+# Virgül
+Yasemin şiirimdeki virgülleri saymış. Fazla buldu.
+- Kaç tane? >a :: On yedi. Şiir on dört satır.
+- Dokunma, senin nefesin o >b+ :: d| Virgül nefestir. Bunu Yasemin’e söyleyeceğim.

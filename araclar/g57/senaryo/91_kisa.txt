@@ -1,0 +1,36 @@
+@kisa Aynı gün ikinci kez yanına gidince ya da ayrılırken söylenen kısa sözler
+# tekrar
+Yine karşılaştık! Kampüs büyük diyorlardı.
+Ben daha buradayım. Sen işini hallet, yine uğrarsın.
+Tam da bugünkü konuşmamızı düşünüyordum.
+Bir tur attın, yine buradasın. Sevindim.
+Yarın sana anlatacak bir şeyim olacak. Şimdilik sürpriz.
+[~aksam] Ben birazdan dönüyorum. Sen de geç kalma.
+[~yagmur] Saçak altı bulana kadar buradayım.
+[~kar] Ayaklarım dondu ama manzara güzel.
+[~sinav] Beş dakika mola verdim. Dördüncü beş dakikam bu.
+Telefonum yüzde üç. O yüzden yüz yüze konuşmak daha iyi.
+Bir şey diyecektim, sen gelince unuttum. Bak yine oldu.
+Az önce arkandan seslendim, duymadın. Neyse, geldin.
+[~ac] Sen hâlâ bir şey yemedin, değil mi?
+[~yorgun] Otur biraz. Kampüs bir yere kaçmıyor.
+[~sabah] Daha sabah. Bugün uzun bir gün olacak.
+[~sevgili] İkinci kez geldin. Üçüncüyü de bekliyorum.
+[~sevgili] Ben de tam yanına geliyordum.
+[~yakin] Sen gelince konuşmasak da oluyor.
+Şu bankı ben kaptım. Bir kişilik yer daha var.
+# veda
+Görüşürüz {ad}!
+Hadi, ben de derse kaçayım.
+Kendine iyi bak.
+Yarın yine konuşuruz.
+Yolda dikkat et. Bisikletliler çok hızlı.
+Konuştuğumuz iyi oldu.
+Bizimkileri görürsen selamımı söyle.
+[~aksam] İyi akşamlar. Varınca haber ver.
+[~yagmur] Çok ıslanma.
+[~kar] Sakın kayma.
+[~sinav] Kolay gelsin. Bol netler.
+[~sevgili] Şimdiden özledim. Hadi git.
+Bir dahaki sefere sen anlat, ben dinleyeyim.
+Görüşürüz! Bir şey unutmadım değil mi? Unutmadım.

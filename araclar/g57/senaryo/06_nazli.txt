@@ -1,0 +1,70 @@
+@6 Nazlı
+# Dört tabure
+[!~eski] Merhaba! Galiba seni Hokka’da görmüştüm. Ben Nazlı, kasada çalışıyorum.
+[~eski] Merhaba {ad}! Şansın var, bugün molam uzun.
+* Önlüğünün cebinden katlanmış bir kâğıt düşüyor.
+s| Ay, onu görme! Yani gör, olur. Kafe planım o. Annemle açacağız.
+Dört tabureli küçücük bir yer. Tabelaya bile para ayırmadım henüz. Adını ne koyayım?
+- Dört Tabure >dort+ :: m| Ne kadar düz, ne kadar güzel. Müşteri oturacak yeri baştan biliyor.
+- Paydos >paydos+ :: m| Günün en sevdiğim saati! Annem bayılacak buna.
+- Annenin adını koy >anneadi+ :: d| Gülizar. Gülizar Kahve… Dur, gözüm doldu.
+Şimdilik menüde tek şey kesin. Annemin kurabiyesi.
+- İlk sipariş benden >ilk+ :: m| Yazdım! Kâğıdın köşesine. Bak, adın burada.
+- Bir tane deneyebilir miyim? >dene+ :: * Nazlı çantasından peçeteye sarılı bir kurabiye çıkarıyor. || m| Yarısı ezilmiş ama tadı yerinde.
+# Sıkışık ay
+Bugün arkadaşlar Beşiktaş’a gidiyor. Ben gitmiyorum. Yorgunum dedim.
+- Yorgun musun gerçekten? >gercek+ :: u| Değilim. Bu ay kira, malzeme derken cebimde yüz lira kaldı.
+- Ben de gitmiyorum, burada oturalım >burada+ :: s| Neden diye sormadın. Sağ ol. Param bitti, ondan gitmedim.
+- Benden olsun, gidelim >benden :: Teşekkür ederim ama istemem. Borçlu hissedince keyfi kaçıyor.
+Termosum dolu ama. İki kapak var, bir de manzara.
+- Bir kapak bana >kapak+ :: m| Barista işi, evde demlendi. Dikkat, sıcak.
+- Yarın da ben getiririm >yarin+ :: m| Anlaştık. Sırayla. Masrafı sormak yok.
+# Çifte vardiya
+* Nazlı bir elinde ders notu, bir elinde tepsi tutuyor.
+u| Final cuma sabahı dokuzda. Patron perşembe gecesi kapanışı bana yazmış.
+- Vardiyayı değiştirmesini iste >degistir+ :: d| Korkum “O zaman gelme” demesi. Ama sormadan bilemem.
+- Notları kasada ezberlerim >ezber :: Fişlerin arkasına yazdım bile. Bir müşteriye türev verdim.
+- Seni ben çalıştırırım >calistir+ :: m| Çarşamba akşam mı? Kahve benden. Sen soruyu sor, ben köpürtürken cevaplarım.
+Annem “Okul önce” diyor. Ama dükkân için para biriktiren de benim.
+- İkisini de yapıyorsun zaten >ikisi+ :: Yapıyorum da ikisini de yarım yapıyor gibiyim.
+- Annen haklı >annen :: u| Biliyorum. Haklı olması daha da sinir bozucu.
+# Eski şarkının parası
+[degistir] Sordum! Patron “Neden daha önce söylemedin?” dedi. Boşuna bir hafta uyumamışım.
+[ezber] Final geçti. Hoca “Kâğıdın kahve kokuyor.” dedi.
+[calistir] Final geçti! Senin sorduğun sorulardan ikisi çıktı!
+d| Can uğradı. Eskiden birlikte yaptığımız bir şarkı vardı. Bir reklama satılmış.
+Yarısını bana vermek istiyor. O para tam bir espresso makinesi eder.
+- Al, senin de emeğin var >al+ :: Sözlerin yarısı benimdi gerçekten. Doğru. Emek bu.
+- İçin rahat etmiyorsa alma >alma :: d| Rahat etmiyor. Ama makineyi düşününce biraz rahat ediyor.
+- İlk konseri senin kafende versin >kafekonser+ :: s| Parayı alırım, o da açılışta çalar. Ödeşiriz. Sen dâhi misin?
+İnsanlar ayrılınca düşman olmak zorunda değilmiş. Bunu öğrenmem bir yıl sürdü.
+# Paydos çayı
+* Nazlı’nın elinde bir anahtar var. Üstünde küçük bir fincan sallanıyor.
+m| Tuttuk! On iki metrekare. Tabureleri dün gece zımparaladım.
+[dort] Tabelada “Dört Tabure” yazıyor. Kendi elimle boyadım, R harfi biraz yamuk.
+[paydos] Tabelada “Paydos” yazıyor. Akşam ışığı vurunca çok güzel duruyor.
+[anneadi] Tabelada “Gülizar” yazıyor. Annem görünce yarım saat konuşamadı.
+Pencerenin yanında bir köşe boş kaldı. Oraya ne yapsam?
+- Takas kitaplığı >kitaplik+ :: m| Kerem üç koli kitap getirir. Getirdi bile sayılır.
+- Askıda kahve >askida+ :: Sıkışık ayı olan biri gelir, kimseye bir şey anlatmadan içer. Evet. Bu olacak.
+[ilk] m| Kâğıdın köşesindeki ilk siparişi hatırlıyor musun? Buyur, afiyet olsun.
+[dene] m| Bu sefer kurabiye ezilmemiş. Özel olarak senin için ayırdım.
+* Çayın buharı yükseliyor.
+Dördüncü tabure hep senin. Üstüne kimse oturmuyor, annem kovuyor.
+## günlük
+# Köpük
+Bugün köpüğe kalp yaptım. Müşteri “Bu elma mı?” dedi.
+- Elma kahvesi satarsın >a+ :: m| Gülme! İki kişi daha istedi.
+- Bir dahakine olur >b :: Olacak. Elim alışıyor.
+# Bozuk para
+Kasada hep bozuk para eksik. Bütün kampüs iki yüz lirayla geziyor.
+- Bende bozuk var >a+ :: s| Elli tane mi? Sen bir kahramansın.
+- Kart kullansınlar >b :: Kart da çekmiyor bazen. O zaman güven sistemine geçiyoruz.
+# Annemin tarifi
+Annem kurabiye tarifini mesaj attı. “Göz kararı” yazıyor, dört yerde.
+- Kaç göz? >a+ :: m| Aynen böyle sordum! “Gelince gösteririm.” dedi.
+- Deneyerek bulursun >b :: Üçüncü tepsideyim. İkisi taş gibi oldu.
+# Ayaklar
+Yedi saat ayaktaydım. Ayaklarımla konuşmuyoruz.
+- Otur, ben ayakta dururum >a+ :: m| İlk defa biri bana yer veriyor. Oturuyorum valla.
+- Rahat ayakkabı şart >b :: Ay başında alacağım. Hayali bile rahat.

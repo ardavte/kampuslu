@@ -1,0 +1,71 @@
+@10 Mert
+# İkinci kask
+* Bir motorun üstünde iki kask duruyor. Biri tozlu.
+[!~eski] Selam. Mert. Yolu mu arıyorsun, yoksa motora mı bakıyorsun?
+[~eski] Selam {ad}. Motora mı bakıyorsun?
+- Motora bakıyordum >motor+ :: Yaşlıdır ama huysuz değil. Sabahları iki kere öksürür, sonra çalışır.
+- İkinci kask kimin? >kask+ :: * Mert kaskın tozunu eliyle siliyor. || Kardeşimin. Artık başka şehirde.
+- Yolu arıyordum >yol :: Ben de. O yüzden iyi anlaşırız.
+Ben pek konuşkan değilimdir. Sessizlik seni rahatsız ediyorsa baştan söyleyeyim.
+- Etmez >etmez+ :: İyi. O zaman biraz böyle duralım.
+- İki kişilik konuşurum >iki+ :: m| Ha. Olur. Sen konuş, ben başımı sallarım.
+# Mezun olunca
+Bugün derste herkes mezuniyet planını anlattı. Sıra bana gelince tuvalete gittim.
+- Ne yapacağımı ben de bilmiyorum >bilmiyorum+ :: d| Gerçekten mi? Oh. Rahatladım valla.
+- Planın yok mu hiç? >planyok :: Bugüne yetecek kadar var. Yarın için yok.
+- Kaçman yerinde olmuş >kac+ :: m| Üç kişi daha geldi arkamdan. Kuyruk oldu.
+İnşaat okuyorum. Bina yapacağım yani. Ama ben bir yerde kalamıyorum. Komik.
+- Köprü yaparsın >kopru+ :: s| Köprü… İki yerin arasında. Bunu niye hiç düşünmedim?
+- Neden kalamıyorsun? >nedenkal+ :: Durunca aklıma geliyor da ondan. Ne olduğunu sorma şimdi.
+# Kardeşim
+[kask] İlk gün kaskı sormuştun ya. Anlatayım.
+[!kask] Şu tozlu kaskı hiç sormadın. Fark ettim. Anlatayım.
+Kardeşim Emre. Her pazar beraber giderdik. Babamla kavga edince Ankara’ya taşındı.
+u| Araya girmediğim için bana da kızdı. Yedi aydır konuşmuyoruz.
+- Sen onu aradın mı? >aradin+ :: u| Numarayı açıp kapattım. Çok kere.
+- Zor bir yerde kalmışsın >zor+ :: Sağ ol. Herkes haklı olanı soruyor. Kimse ortada kalanı sormuyor.
+- Ona ne demek isterdin? >demek+ :: d| “Kaskın hâlâ burada.” Bu kadar.
+Telefon sürekli elimde. Bir türlü yazamıyorum.
+- Tek cümle yaz, yeter >mesaj+ :: * Mert telefonu çıkarıyor, yazıyor, bakıyor. Göndermiyor. || Yarın. Yarın yollarım.
+- Kaskın fotoğrafını yolla >foto+ :: s| Hiçbir şey yazmadan mı? Sadece kask. O anlar. Evet, anlar.
+# Çantadaki zarf
+[mesaj] Mesajı yolladım. Görüldü oldu. Cevap yok. Üç gün oldu.
+[foto] Kaskın fotoğrafını yolladım. Görüldü oldu. Cevap yok. Üç gün oldu.
+- En azından gördü >gordu+ :: Evet. Silmedi, engellemedi. Bu da bir şey.
+- Biraz zaman ver >zaman+ :: Yedi ay sustuk. Üç gün daha beklerim.
+* Çantasından köşeleri kıvrılmış bir zarf çıkarıyor.
+Bu da staj başvurum. Bir köprü şantiyesi. İki haftadır çantamda geziyor.
+[kopru] Köprü fikrini sen vermiştin. Bakarken bu ilanı buldum.
+- Şimdi postaya verelim >simdi+ :: m| Kask tak. Postane beşte kapanıyor.
+- Bir daha oku, sonra ver >oku+ :: d| Tarihi yanlış yazmışım! İyi ki okuduk. Şimdi gidelim.
+- Neden bekletiyorsun? >nedenbek+ :: u| Kabul ederlerse gitmem lazım. Gidersem bu sefer ben bırakmış olurum.
+# Dönüş yolu
+* Motorun üstünde yine iki kask var. İkisi de tertemiz.
+s| Emre cevap yazdı. Tek kelime. “Pazar?”
+m| Pazar geldi. Babam da kapıya çıktı. Kimse özür dilemedi ama çay demlendi.
+- O çay özür sayılır >cay+ :: Bizim evde öyle. Babam üç bardak içti.
+- Çok sevindim >sevin+ :: Ben de. Sevinince ne yapılır, unutmuşum.
+Stajdan da kabul geldi. İki aylık. Köprünün ayağında çalışacağım.
+[nedenbek] Gitmek, bırakmak demek değilmiş. Dönüş biletini de aldım.
+d| Haritaya hep gidiş yolunu çizerdim. İlk defa dönüşünü de çizdim.
+- Dönünce ilk nereye? >ilk+ :: Buraya. Bu banka. Sen de gel.
+- Bana da bir kartpostal at >kart+ :: Atarım. Kısa yazarım ama atarım.
+* Mert ikinci kaskı sana uzatıyor.
+Emre kendi kaskını getirdi. Bu artık senin. Rengi sana yakıştı.
+## günlük
+# Kısa yol
+Kampüse yeni bir yol buldum. On dakika daha uzun.
+- Niye uzun yolu seçtin? >a+ :: Deniz görünüyor. İki saniye. Yeter.
+- Kısa yol denmez ona >b :: m| Doğru. Güzel yol diyelim.
+# Yağ lekesi
+Motorla uğraştım, elim yağ oldu. Hocayla öyle tokalaştım.
+- Tepkisi ne oldu? >a+ :: m| “Demek çalışan tek öğrenci sensin.” dedi.
+- Islak mendil var bende >b+ :: Kurtarıcısın. Ver bir tane. İki tane.
+# Emre’nin şarkısı
+Emre bir şarkı yollamış. Hiçbir şey yazmamış.
+- Dinledin mi? >a+ :: Dört kere. Eskiden yolda söylediğimiz şarkı.
+- Sen de bir tane yolla >b+ :: Yolladım. O da dört kere dinlemiş.
+# Durmak
+Bugün bir saat bankta oturdum. Hiçbir şey yapmadım.
+- Nasıldı? >a+ :: Garip. Yarın yine deneyeceğim.
+- Sıkılmadın mı? >b :: Yirminci dakikada sıkıldım. Sonra geçti.

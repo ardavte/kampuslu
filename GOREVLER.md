@@ -68,7 +68,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G54 | v1.82 baştan sona test | ✅ bitti | Claude | sadece hata düzeltmeleri; yeni özellik yok. G7 Astra-1'de kalır |
 | G55 | Özge abla için influencer tanıtım videosu | ✅ bitti | Claude | 24.12: "ilk haftalar" temalı reels 41,5 sn + iki hikâye; oyun dosyasına dokunulmadı |
 | G56 | Yeni B Kapısı oyuna eklenecek + bunun tanıtım videosu | ⚪ bekliyor | – | harita, B Kapısı çevresi; video oyun dosyasına dokunmaz (Arda, 24.12) |
-| G57 | Arkadaşlarla yüz yüze sohbet: kampüste sahne, 12 kişinin gelişen hikâyesi, hatırlanan seçimler | 🔵 çalışılıyor | Claude | oyna/index.html: peers126, talkPeer, peersPage126, G36 ilişki eylemleri; ana betiğin sonuna G57 bloğu; araclar/g57_test.cjs (Arda, 25.12) |
+| G57 | Arkadaşlarla yüz yüze sohbet: kampüste sahne, 12 kişinin gelişen hikâyesi, hatırlanan seçimler | ✅ bitti | Claude | oyna/index.html: peers126, talkPeer, peersPage126, G36 ilişki eylemleri; G57 bloğu `araclar/g57/` klasöründen derlenir (önce `OKU.md`); araclar/g57_test.cjs (Arda, 25.12) |
 
 ---
 

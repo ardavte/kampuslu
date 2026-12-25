@@ -1,0 +1,82 @@
+@3 Can
+# Korkuluktaki ritim
+* Can durağın korkuluğuna parmaklarıyla vuruyor.
+[!~eski] m| Tam üstüne geldin! Ben Can. Şu korkuluk çok iyi ses veriyor, dinle.
+[~eski] m| {ad}! Tam üstüne geldin. Şu korkuluk çok iyi ses veriyor, dinle.
+İlk konserimi veriyorum. Açılışı seçemedim. Kalabalık nasıl susar sence?
+- Tek gitarla, sessizce başla >akustik+ :: d| Herkes susup eğilir, duymaya çalışır. İyi fikir.
+- Davulla gir, ayağa kalksınlar >davul+ :: m| Gümbür gümbür! Kemerler titresin.
+[~gorev] Bugün ringe binmişsin. Kapı kapanırken çıkan sesi fark ettin mi? O ses şarkımda var.
+Ailem bana “doğuştan sahne insanı” diyor. Hep gülüp geçiyorum.
+- Doğru değil mi? >dogru+ :: d| Bir gün anlatırım. Bugün keyfimiz kaçmasın.
+- Belli oluyor zaten >belli :: m| Gördün mü, rol yapmayı da biliyorum!
+# Eksik satır
+Şarkının sözleri bitti. Yani neredeyse. Bir satır eksik.
+“Kampüste ışıklar söner tek tek…” Sonrası yok. Sen olsan nasıl devam ederdin?
+- “…son ringi beklerken biz.” >ringli+ :: s| Dur, dur. Bunu yazıyorum. Tam orada bas gitar girsin!
+- “…bir pencere açık kalır.” >pencere+ :: d| Kimin penceresi olduğu belli değil. Dinleyen kendi penceresini koyar. Çok iyi.
+- “…ben hâlâ ödev yaparım.” >odevli+ :: m| Ha ha! Güldüm ama doğruyu söyledin. Bunu nakarata alıyorum.
+Şarkıda adın geçsin mi? Teşekkür kısmında, küçücük.
+- Geçsin >adi+ :: m| Tamam. Büyük harfle yazıyorum.
+- Gerek yok, ben dinlerim >dinle+ :: Dinleyen insan bulmak daha zor zaten.
+# Titreyen eller
+* Can ellerini cebine sokuyor. Bugün hiç şaka yapmadı.
+u| Sana bir şey söyleyeceğim. Kimseye anlatma.
+Sahneye çıkmadan önce ellerim titriyor. Mızrabı bile tutamıyorum bazen.
+- Hiç belli etmiyorsun >etme+ :: Yıllardır saklıyorum. Şaka yapınca kimse ellerime bakmıyor.
+- Çıkmadan önce yanında olurum >yanin+ :: * Can başını sallıyor. || Buna ihtiyacım varmış. Bilmiyordum.
+- Nefesini say, dörde kadar >nefes+ :: d| Bir, iki, üç, dört. Ritim gibi yani. Bunu yapabilirim.
+Provada iyiyim, evde iyiyim. Yüz kişi bakınca kendi adımı unutuyorum.
+- Yanlış çalarsan ne olur? >yanlis+ :: d| Hiçbir şey. Bir kere çaldım, kimse fark etmedi. Bir tek ben üç gün uyumadım.
+- Herkes biraz korkar >herkes :: Biliyorum da herkes sahnede “Merhaba Davutpaşa!” diye bağırmıyor.
+# Davulcu gitti
+k| Davulcu bıraktı! Konsere sekiz gün var, davulcu bıraktı!
+- Ritim aletini ben çalarım >sencal+ :: s| Sen mi? Tamam, gel. Bir tef, iki el, bolca cesaret. Bu iş olur.
+- Kayıttan ritim verelim >kayit :: d| Ring kapısı, korkuluk, turnike. Kampüsün kendisi davulcu olur. Vay be.
+- İlan asalım >ilan+ :: m| “Davulcu aranıyor. Saatinde gelmesi yeterli.” Yemekhaneye asıyorum.
+[davul] Açılışı da davulla yapacaktık. Kaderin şakası işte.
+[akustik] İyi ki açılışı tek gitarla yapıyoruz. En azından ilk üç dakikamız hazır.
+u| Eskiden böyle bir şey olsa konseri iptal ederdim. Sonra da “Ses sistemi bozuldu” derdim.
+- Bu sefer niye etmiyorsun? >niye+ :: Çünkü sen biliyorsun. Sana yalan söyleyemem.
+- Bunu daha önce yaptın mı? >yaptin+ :: u| İki kere. Bunu ilk sana söylüyorum.
+# Nazlı’nın şarkısı
+[sencal] Provada iyiydin. İkinci nakaratta biraz hızlandın ama güzel hızlandın.
+[kayit] Turnike sesi inanılmaz oldu. Seyirci kartını arayacak.
+[ilan] İlan tuttu! Baran’ın sınıfından biri geldi. Çok iyi çalıyor, çok da dakik.
+d| Bir sorun daha var. Listedeki en iyi şarkıyı eskiden Nazlı’ya yazmıştım.
+Biz ayrılalı çok oldu, aramız da iyi. Ama konsere gelecek.
+- Önce ona sor >sor+ :: d| Doğrusu bu. Hokka’ya uğrayıp soracağım. Bir kahve de içerim.
+- O şarkıyı listeden çıkar >cikar :: u| En güzel şarkı gidiyor. Ama belki de böylesi daha temiz.
+- Sözlerini değiştir >degistir+ :: s| Aynı melodi, yeni hikâye. Bu gece uyku yok o zaman.
+m| Yarın değil, öbür gün son prova. Sonra Ortabahçe. Tamam, nefes alıyorum.
+# Bir, iki, üç, dört
+* Uzaktan ses kontrolü duyuluyor. Can’ın elleri cebinde değil.
+[sor] Nazlı’ya sordum. “Çal tabii, güzel şarkı.” dedi. Kahvenin parasını da almadı.
+[cikar] O şarkıyı çıkardım. Yerine senin satırını koyduğum şarkıyı koyuyorum.
+[degistir] Yeni sözler oldu. Nazlı dinledi, “Bu daha iyi.” dedi.
+[ringli] “Son ringi beklerken biz” kısmını provada herkes söyledi. Senin satırın o!
+[pencere] “Bir pencere açık kalır” deyince provada herkes sustu. Senin satırın o.
+[odevli] “Ben hâlâ ödev yaparım” kısmında provada herkes bağırdı. Senin satırın o!
+Bak, ellerim yine titriyor. Ama bu sefer sakladığım yok.
+[nefes] Dörde kadar sayıyorum. Gerçekten işe yarıyor.
+- Ön sıradayım >onsira+ :: m| Seni görünce gözümü oraya dikeceğim. Kıpırdama!
+- Perde arkasında bekleyeceğim >perde+ :: Başımı çevirince orada ol. Bu bana yeter.
+m| Merhaba Davutpaşa diyeceğim. Bu sefer gerçekten merhaba diyeceğim.
+* Bir, iki, üç, dört!
+## günlük
+# Tel koptu
+Gitarın mi teli koptu. Şarkıyı onsuz çaldım, kimse anlamadı.
+- Belki daha iyi olmuştur >a+ :: m| Ben de öyle düşündüm! Beş telli Can.
+- Yedek tel taşı >b :: Yedek telim de var, nerede olduğunu bilmiyorum.
+# Komşu
+u| Yurttaki komşu “Kardeşim saat iki” diye duvara vurdu.
+- Haklı adam >a :: Haklı da ritmi çok iyi vurdu. Kaydettim.
+- Özür diledin mi? >b+ :: m| Kapısına çikolata bıraktım. Bugün selam verdi.
+# Mırıldanma
+Kafama bir melodi takıldı. Benim mi, yoksa bir reklam müziği mi, bilmiyorum.
+- Bana mırıldan >a+ :: * Can mırıldanıyor. || m| Yüzünden anladım. Reklam müziğiymiş.
+- Yine de yaz >b :: d| Doğru. Önce yazarım, sonra utanırım.
+# Alkış
+Dün sınıfta sunum yaptım. Alışkanlıktan selam verdim.
+- Alkışladılar mı? >a+ :: m| Hoca dâhil! Yüzüm kıpkırmızı oldu.
+- Sonra ne yaptın? >b :: “Teşekkürler, bis yok.” dedim ve oturdum.

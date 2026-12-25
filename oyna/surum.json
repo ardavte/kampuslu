@@ -1,14 +1,24 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.83",
- "tarih": "2026-12-24",
+ "v": "1.84",
+ "tarih": "2026-12-25",
  "notlar": [
-  "Ringde İn düğmesi telefonda otobüs görünümünün altında kalıyordu, artık rahatça basabilirsin.",
-  "Durakta beklerken ringin takılıp kalması ve bazı duraklarda hiç binilememesi düzeldi.",
-  "Odalar daha sağlam: kodu göndermek için oyundan çıkınca oda kapanmıyor, bağlantısı kopan arkadaşın kampüste takılı kalmıyor.",
-  "Yolda karşına çıkan biri artık yolunu kapatmıyor; hikâyedeki yazım hataları ve gün sonu özeti düzeltildi."
+  "Arkadaşlarınla artık mesaj ekranında değil, kampüste yüz yüze konuşuyorsun: karşı karşıya duruyorsunuz, yüzü ve sesi söylediğine göre değişiyor.",
+  "12 arkadaşın her birinin bölüm bölüm ilerleyen kendi hikâyesi var. Seçimlerini hatırlıyorlar, sonraki bölümler ona göre değişiyor.",
+  "Hikâye bitince günlük sohbetler başlıyor. Havaya, saate, derslerine ve yakınlığınıza göre değişiyor, kolay kolay tekrar etmiyor.",
+  "Buluşmalar, itiraflar ve barışmalar da artık yüz yüze oluyor."
  ],
  "gecmis": [
+  {
+   "v": "1.83",
+   "tarih": "2026-12-24",
+   "notlar": [
+    "Ringde İn düğmesi telefonda otobüs görünümünün altında kalıyordu, artık rahatça basabilirsin.",
+    "Durakta beklerken ringin takılıp kalması ve bazı duraklarda hiç binilememesi düzeldi.",
+    "Odalar daha sağlam: kodu göndermek için oyundan çıkınca oda kapanmıyor, bağlantısı kopan arkadaşın kampüste takılı kalmıyor.",
+    "Yolda karşına çıkan biri artık yolunu kapatmıyor; hikâyedeki yazım hataları ve gün sonu özeti düzeltildi."
+   ]
+  },
   {
    "v": "1.82",
    "tarih": "2026-12-23",

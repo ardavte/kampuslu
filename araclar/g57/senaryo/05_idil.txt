@@ -1,0 +1,71 @@
+@5 İdil
+# Boş kulaklık
+* İdil kulaklığının tekini çıkarıyor.
+[!~eski] Merhaba. Ben İdil. Genelde konuşmam ama elinde kahve olmayan tek kişi sensin.
+[~eski] Merhaba {ad}. Bir kulaklık boşta.
+Çizerken fon müziği arıyorum. Ne dinlersin?
+- Gürültülü bir şeyler >gurultu+ :: Dışarıdan sakin duruyorsun. Güzel, sürprizleri severim.
+- Şehrin sesini >sehir+ :: d| Turnike, martı, uzaktan ezan. Hepsinin bir ritmi var, evet.
+- Sessizliği >sessiz+ :: s| Sonunda biri! O zaman kulaklığı takalım, hiçbir şey çalmasın.
+Ece beni fotoğraf kulübüne sürükledi. Ama ben fotoğraf çekmiyorum. Üstüne çiziyorum.
+- Görebilir miyim? >gor :: Daha değil. Defteri gösterdiğim kişi sayısı şu an sıfır.
+- Hazır olunca gösterirsin >hazir+ :: m| Israr etmedin. Bunu not aldım.
+# Gececi kız
+[hazir] Israr etmediğin için sana ilk sayfayı göstereceğim.
+[gor] Tamam. Bir sayfa. Sadece bir sayfa.
+* Defterde bomboş bir kampüste yürüyen bir kız var.
+Adı yok. Herkes uyuyunca uyanıyor. Bu gece onu nereye götüreyim?
+- Boş bir amfiye >amfi+ :: m| Tahtaya yıldız haritası çizer. Sabah hoca siler, kimse bilmez.
+- Son ringe >ringci+ :: s| İçeride yolcu yok. Şoför bir kedi. Tamam, bunu çiziyorum.
+- Çatıya >cati+ :: d| Yurdun çatısından bütün pencereler görünüyor. Bir tanesi açık.
+d| Neden gece, diye sorsana.
+- Neden gece? >neden+ :: Çünkü gündüz herkes ne yaptığını soruyor. Gece kimse sormuyor.
+- Gündüz de anlatabilirsin >gunduz+ :: d| Belki. Şu an anlatıyorum mesela. Saat de gündüz.
+# Ders notu
+u| Annem defterimi bulmuş. “Ne güzel ders notları.” demiş. İki yüz sayfa çizim, bir satır not yok.
+- Bakmadan mı söylemiş? >bakma+ :: u| Bakmış. Bilmek istemediği için öyle demiş bence.
+- Belki sormaya çekinmiştir >cekin+ :: d| Hiç öyle düşünmemiştim. O da benim gibi susuyor olabilir.
+Evde tasarım okuduğumu biliyorlar. Çizgi roman yaptığımı bilmiyorlar.
+- Bir sayfasını yolla >yolla+ :: s| Hangisini? Kedili ring olabilir. Annem kedileri sever.
+- Bitince kitabı ver >bitince :: Hazır bir kitap olunca itiraz edemezler. Uzun plan ama olur.
+- Söylemek zorunda değilsin >zorunda+ :: Bunu duymak iyi geldi. Gerçekten.
+# Baskı parası
+Ece’yle fanzin çıkarıyoruz. Onun fotoğrafları, benim çizgilerim.
+u| Renkli baskı parasını hesapladık. Üç ay simit yememiz lazım.
+- Siyah beyaz basın >siyah+ :: d| Gece hikâyesi zaten. Siyah beyaz ona daha çok yakışır.
+- Az sayıda, renkli basın >renkli+ :: Yirmi tane. Her birine elle numara veririz. Koleksiyon olur!
+- Ön sipariş toplayın >onsiparis+ :: s| İnsanlar görmeden para verir mi? Sen verir misin? Verirsin. Tamam, deniyoruz.
+[yolla] Bu arada annem cevap yazdı. “Şoför neden kedi?” diye sormuş.
+[yolla] m| İki yıldır ilk defa çizimimle ilgili soru sordu.
+[bitince] Annem dün ne çizdiğimi sordu. “Bitince göreceksin.” dedim. Bu bile bir şey.
+[zorunda] Anneme henüz söylemedim. Ama artık defteri saklamıyorum, masanın üstünde duruyor.
+# Son kare
+* İdil fanzinin kapağını iki eliyle tutuyor.
+[siyah] m| Bastık. Siyah beyaz. Ece bile “İyi ki” dedi.
+[renkli] m| Bastık. Yirmi tane, renkli. Birinci numara senin.
+[onsiparis] m| Altmış üç kişi görmeden sipariş verdi! Altmış üç!
+[amfi] Kapakta tahtaya yıldız çizen kız var.
+[ringci] Kapakta kedi şoför var. Herkes ona bakıyor.
+[cati] Kapakta çatıda oturan kız var. Bir pencere de açık.
+Son sayfadaki kareyi boş bıraktım. İçine ne koyacağımı bilemedim.
+- Boş kalsın, okur doldursun >bos+ :: m| Herkes kendi sonunu çizer. Tamam. Bu kadar basitmiş.
+- Kız uyusun artık >uyusun+ :: d| Sabah olsun, perde kapansın. Haklısın, o da yoruldu.
+- İkinci cildi haber ver >ikinci+ :: s| İkinci cilt mi? Yani devam edeyim mi? Edeyim. Edeceğim.
+Bu arada kızın artık bir arkadaşı var. Hiç konuşmuyor, sadece yanında yürüyor. Kime benzediğini tahmin et.
+## günlük
+# Kalem ucu
+Kalemimin ucu bitti. Bugün her şeyi kalın çizgiyle çizdim, herkes kızgın görünüyor.
+- Beni de çiz >a+ :: * Üç saniyede çiziyor. || m| Kızgın oldun. Kusura bakma.
+- Bende kalem var >b+ :: s| İnce uçlu! Şu an en sevdiğim insan sensin.
+# Üç saat
+Dün gece üç saat uyudum. Son sayfa kendini çizdirdi.
+- Bugün erken yat >a :: Sayfa izin verirse yatarım.
+- Değdi mi? >b+ :: m| Değdi. Göstereyim mi?
+# Hocanın notu
+Hoca tasarımıma “fazla karanlık” dedi.
+- Gece hikâyesi bu >a+ :: Ben de öyle dedim! Sonra bir lamba ekledim.
+- Bir renk ekle >b :: d| Sarı. Tek bir sarı nokta. Fena değil.
+# Balon
+Boş bir konuşma balonu çizdim. İçine ne yazayım?
+- “Geç kaldım.” >a+ :: m| Bütün kampüs kendini bulur.
+- “Yok bir şey.” >b+ :: d| Var bir şey yani. İyi yakaladın.
