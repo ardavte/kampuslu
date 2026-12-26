@@ -1,0 +1,6 @@
+const BCH={stop:[[/Yemekhane/,['Yemekhane durağı, sıra uzamadan inelim.','Kütüphane de bu durakta, kitabı iade edeceğim.','Kahveyi 1773 Kafe\'den alıp derse geçeceğim.']],
+ [/İnşaat/,['İnşaatçılar statik çalıştı mı?','Ödev teslimi bugün, yetişmem lazım.','Çarşı\'ya da bu duraktan yürünür.']],[/Spor/,['Spor salonu bugün açık mı?','Maç akşam mı başlıyor?','Uçak-Uzay da bu durakta, inen var mı?']],
+ [/Bilgisayar/,['Bilgisayarcılar ödevi gece mi teslim etti?','Kodum derleniyor, ben derlenemiyorum.','Olimpik havuza da buradan yürünüyor.']],[/Kimya/,['Gölet yurtlarına buradan iniliyor.','Laboratuvar önlüğümü unuttum yine.','Yamaçtan aşağısı Gölet, ne güzel manzara.']],
+ [/1773 Kapısı/,['1773 Kapısı\'nda inip eve yürüyeceğim.','1773 Kapısı\'ndan çıkanlar hazırlansın.']],[/MEM-TEK/,['Gemiciler bu durakta iner.','Stadyumda koşan var, helal olsun.']],
+ [/Nükleer/,['Enerji Enstitüsü burası, inen var mı?','Teknokent\'te stajım var, bu durakta iniyorum.']],[/Verda|ARI-3|Vadi|Elginkan/,['Yurda gidiyorum, sonunda.','Vadi tarafı akşam çok sessiz oluyor.']],
+ [/Şok/,['Yurda dönmeden markete uğrayacağım.','Buradan mekanSAL iki dakika.']],[/Arı Kapı/,['Metroya yetişenler hazırlansın.','M2\'yi bekleyen kalabalığı görüyor musun?']]],

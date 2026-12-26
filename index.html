@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Kampüslü Games: gerçek üniversite kampüslerini piksel sanat oyunlarına çeviren bağımsız öğrenci projesi. İlk oyun Kampüslü: Davutpaşa 1 Ocak 2027'de tarayıcıda ücretsiz çıkıyor.">
-<meta property="og:title" content="Kampüslü Games"><meta property="og:description" content="Kampüsünü oyna. Kampüslü: Davutpaşa 1 Ocak 2027'de çıkıyor."><meta property="og:image" content="https://kampuslu.com.tr/img/kisla.jpg"><meta property="og:url" content="https://kampuslu.com.tr/"><link rel="canonical" href="https://kampuslu.com.tr/">
+<meta name="description" content="Kampüslü Games: gerçek üniversite kampüslerini piksel sanat oyunlarına çeviren bağımsız öğrenci projesi. Kampüslü: Davutpaşa ve Kampüslü: Ayazağa 1 Ocak 2027'de tarayıcıda ücretsiz çıkıyor.">
+<meta property="og:title" content="Kampüslü Games"><meta property="og:description" content="Kampüsünü oyna. Davutpaşa ve Ayazağa 1 Ocak 2027'de çıkıyor."><meta property="og:image" content="https://kampuslu.com.tr/img/kisla.jpg"><meta property="og:url" content="https://kampuslu.com.tr/"><link rel="canonical" href="https://kampuslu.com.tr/">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#d8403a">
 <title>Kampüslü Games</title>
@@ -89,7 +89,8 @@ body.lock{overflow:hidden}
 @media(max-width:860px){[id]{scroll-margin-top:140px}.hero .wrap,.uni .wrap{grid-template-columns:minmax(0,1fr)}.feat,.steps{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .store{background:var(--bg)}
-.shelf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:28px}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.shelf .soon{grid-column:1/-1}.badge.yeni{background:#2456a6}
 .app{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
 .app>img{width:96px;height:96px;image-rendering:pixelated;border:3px solid var(--ink);display:block}
 .app h3{font-size:26px;margin-bottom:4px}
@@ -132,12 +133,12 @@ footer .soc{margin-top:6px}
 <body>
 
 <header><div class="wrap"><a class="logo" href="#top"><img src="img/ikon.png" alt="" width="34" height="34">Kampüslü Games</a>
-<nav><a href="#magaza">Mağaza</a><a href="#oyna">Sahneler</a><a href="#davutpasa">Davutpaşa</a><a href="#ekle">Kampüsünü ekle</a><a href="#sss">SSS</a><a href="#universiteler">Üniversiteler için</a></nav></div></header>
+<nav><a href="#magaza">Mağaza</a><a href="#oyna">Sahneler</a><a href="#davutpasa">Davutpaşa</a><a href="#ayazaga">Ayazağa</a><a href="#ekle">Kampüsünü ekle</a><a href="#sss">SSS</a><a href="#universiteler">Üniversiteler için</a></nav></div></header>
 
 <section class="band hero" id="top"><div class="wrap">
  <div>
   <h1>Kampüsünü oyna.</h1>
-  <p>Kampüslü Games, gerçek üniversite kampüslerini piksel sanat oyunlarına çeviriyor. Gerçek binalar, gerçek yollar, gerçek ring güzergâhı. İlk oyunumuz Kampüslü: Davutpaşa, tarayıcında hemen açılıyor.</p>
+  <p>Kampüslü Games, gerçek üniversite kampüslerini piksel sanat oyunlarına çeviriyor. Gerçek binalar, gerçek yollar, gerçek ring güzergâhı. Kampüslü: Davutpaşa ve yeni oyunumuz Kampüslü: Ayazağa, tarayıcında hemen açılıyor.</p>
   <div class="count" id="count" aria-live="polite"><div><small id="cdt">Resmî çıkış</small>1 Ocak · 00:00</div><div class="cd" id="cd"></div></div>
   <div class="btns"><a class="btn y" href="#oyna">Oyundan sahneler</a><a class="btn w" href="https://instagram.com/kampuslugames" target="_blank" rel="noopener">Takip et</a></div>
  </div>
@@ -160,8 +161,17 @@ footer .soc{margin-top:6px}
     <h3>Kampüslü: Davutpaşa <span class="badge" id="vbadge">GÜNCEL</span></h3>
     <div class="meta"><span>Sürüm <b id="sv">…</b></span><span>Güncellendi <b id="sd">…</b></span><span>Android · iPhone · bilgisayar</span></div>
     <p>YTÜ Davutpaşa Kampüsü'nde hazırlık öğrencisi ol: derslere yetiş, ringe bin, yemekhanede menüden seç, yurduna dön.</p>
-    <div class="btns"><a class="btn y" href="#oyna">Sahneleri izle</a><button class="btn w" type="button" id="instb">Çıkınca telefona yükle</button></div>
+    <div class="btns"><a class="btn y" href="#oyna" data-oyna="oyna/">Sahneleri izle</a><button class="btn w" type="button" id="instb" data-yukle="oyna/">Çıkınca telefona yükle</button></div>
     <details id="notes"><summary>Neler yeni?</summary><div id="nl"><p>Yükleniyor…</p></div></details>
+   </div>
+  </article>
+  <article class="app">
+   <img src="img/ayazaga-ikon.png" alt="" width="96" height="96">
+   <div>
+    <h3>Kampüslü: Ayazağa <span class="badge yeni">YENİ</span></h3>
+    <div class="meta"><span>Sürüm <b id="av">…</b></span><span>Çıkış <b>1 Ocak 2027</b></span><span>Android · iPhone · bilgisayar</span></div>
+    <p>İTÜ Ayazağa Kampüsü'nde hazırlık öğrencisi ol: metrodan in, ringe bin, MED'de derse yetiş, Gölet'in kıyısında yürü.</p>
+    <div class="btns"><a class="btn y" href="#ayazaga" data-oyna="ayazaga/">Kampüse bak</a><button class="btn w" type="button" data-yukle="ayazaga/">Çıkınca telefona yükle</button></div>
    </div>
   </article>
   <div class="soon"><h3>Sıradaki kampüs</h3><p>Yeni kampüsler bu rafa eklenecek. Kendi kampüsünün oyunda olmasını istiyorsan bize yardım et.</p><a href="#ekle">Kampüsünü ekle →</a></div>
@@ -180,12 +190,12 @@ footer .soc{margin-top:6px}
   <li>Aşağıdaki düğmeyle oyunu <b>Chrome</b>'da yeni sekmede aç.</li>
   <li>Sağ üstteki <b>⋮</b> menüsüne dokun.</li>
   <li><b>Ana ekrana ekle</b> (ya da <b>Uygulamayı yükle</b>) seçeneğine dokun, sonra <b>Ekle</b>.</li></ol>
-  <a class="btn y" href="oyna/" target="_blank" rel="noopener">Oyunu yeni sekmede aç</a></div>
+  <a class="btn y" href="oyna/" target="_blank" rel="noopener" data-ac>Oyunu yeni sekmede aç</a></div>
  <div class="tp" role="tabpanel" id="p-ios" aria-labelledby="t-ios" hidden><ol>
   <li>Aşağıdaki düğmeyle oyunu <b>Safari</b>'de aç. Başka bir uygulamanın içinden açtıysan önce "Safari'de aç" de.</li>
   <li>Alttaki <b>Paylaş</b> düğmesine (yukarı ok olan kare) dokun.</li>
   <li>Listeyi kaydır, <b>Ana Ekrana Ekle</b>'ye dokun, sonra <b>Ekle</b>.</li></ol>
-  <a class="btn y" href="oyna/" target="_blank" rel="noopener">Oyunu yeni sekmede aç</a></div>
+  <a class="btn y" href="oyna/" target="_blank" rel="noopener" data-ac>Oyunu yeni sekmede aç</a></div>
  <p class="tp fine" style="padding-top:0">Ana ekrandaki simge her zaman en son sürümü açar. Oynamak için internet bağlantısı gerekir; kaydın telefonunda saklanır.</p>
 </dialog>
 
@@ -199,11 +209,23 @@ footer .soc{margin-top:6px}
  <h2>Kampüslü: Davutpaşa</h2>
  <p class="lead">YTÜ Davutpaşa Kampüsü, OpenStreetMap haritasından birebir kuruldu. Ring durağında uyanıyorsun; fakültelere gir, yemekhanede otur, ringe atla, gece lambaların altında yürü.</p>
  <div class="gal" id="gal"></div>
- <div class="galnav"><button id="prev" aria-label="Önceki görüntü">‹</button><button id="next" aria-label="Sonraki görüntü">›</button></div>
+ <div class="galnav"><button data-gal="gal" data-d="-1" aria-label="Önceki görüntü">‹</button><button data-gal="gal" data-d="1" aria-label="Sonraki görüntü">›</button></div>
  <div class="feat">
   <div><h3>Her binaya gir</h3><p>Çatı açılır, içerisi görünür: derslikler, kütüphane rafları, yemekhane masaları, hatta Tarihi Hamam'ın göbek taşı.</p></div>
   <div><h3>Ringe ve 41AT'ye bin</h3><p>Ring A Kapısı'ndan YDYO'ya, Yemekhane'den İİBF'ye döner. Sarı 41AT kampüsün içinden geçer. Durakta bekle, bin, istediğin yerde in.</p></div>
   <div><h3>Kampüs yaşıyor</h3><p>12 dakikada bir gün geçer. Akşam turuncuya döner, gece lambalar yanar; mevsim değişince çınarlar sararır, kışın kar yağar.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="ayazaga"><div class="wrap">
+ <h2>Kampüslü: Ayazağa</h2>
+ <p class="lead">Yeni oyunumuz İTÜ'de geçiyor. Ayazağa Kampüsü de OpenStreetMap haritasından kuruldu. M2'den İTÜ–Ayazağa'da iniyor, Arı Kapı'dan giriyorsun; <b>1 Ocak 2027, 00:00</b>'da Davutpaşa ile birlikte açılıyor.</p>
+ <div class="gal" id="gal2"></div>
+ <div class="galnav"><button data-gal="gal2" data-d="-1" aria-label="Önceki görüntü">‹</button><button data-gal="gal2" data-d="1" aria-label="Sonraki görüntü">›</button></div>
+ <div class="feat">
+  <div><h3>142 bina, hepsi açık</h3><p>MED, SDKM, Mustafa İnan Kütüphanesi, fakülteler, Yemekhane ve Gölet yurtları. Çatı açılır, içeri girersin.</p></div>
+  <div><h3>Üç ring hattı</h3><p>Ring kampüsü dolaşır, Vadi Ringi vadiye iner, Gölet Ringi yurtlara gider. Durakta bekle, bin, istediğin yerde in.</p></div>
+  <div><h3>Ayazağa'ya özel</h3><p>33 bölüm, DBS sınavı, Gölet'in kıyısı, MED Çimleri'nde Stant Haftası ve Leyla'nın Eksik Kare hikâyesi.</p></div>
  </div>
 </div></section>
 
@@ -230,44 +252,47 @@ footer .soc{margin-top:6px}
 
 <section class="band sss" id="sss"><div class="wrap">
  <h2>Sık sorulanlar</h2>
- <details><summary>Ücretsiz mi?</summary><p>Evet. Kampüslü: Davutpaşa tamamen ücretsiz; reklam ya da uygulama içi satın alma yok.</p></details>
- <details><summary>Nasıl yüklerim? APK var mı?</summary><p>APK gerekmez. Telefonunda kampuslu.com.tr/oyna adresini aç; Android'de ⋮ menüsünden "Uygulamayı yükle" ya da "Ana ekrana ekle", iPhone'da Safari'de Paylaş → "Ana Ekrana Ekle". Simgesi diğer uygulamaların yanında durur.</p></details>
+ <details><summary>Ücretsiz mi?</summary><p>Evet. Davutpaşa da Ayazağa da tamamen ücretsiz; reklam ya da uygulama içi satın alma yok.</p></details>
+ <details><summary>Nasıl yüklerim? APK var mı?</summary><p>APK gerekmez. Telefonunda Davutpaşa için kampuslu.com.tr/oyna, Ayazağa için kampuslu.com.tr/ayazaga adresini aç; Android'de ⋮ menüsünden "Uygulamayı yükle" ya da "Ana ekrana ekle", iPhone'da Safari'de Paylaş → "Ana Ekrana Ekle". Simgesi diğer uygulamaların yanında durur.</p></details>
  <details><summary>iPhone'da çalışır mı?</summary><p>Evet, Safari'de açman yeterli. Instagram ya da WhatsApp içinden açtıysan önce "Safari'de aç" de.</p></details>
  <details><summary>İnternet gerekir mi?</summary><p>İlk açılışta evet. Ana ekrana ekledikten sonra oyun internetsiz de açılır; internet geldiğinde güncellemeleri kendisi indirir.</p></details>
- <details><summary>Kaydım nerede duruyor? Kaybolur mu?</summary><p>Kaydın kendi telefonunda, tarayıcının hafızasında durur. Hesap açman gerekmez. Tarayıcı verilerini silersen kayıt da silinir.</p></details>
+ <details><summary>Kaydım nerede duruyor? Kaybolur mu?</summary><p>Kaydın kendi telefonunda, tarayıcının hafızasında durur. İki oyunun kaydı ayrıdır. Hesap açman gerekmez. Tarayıcı verilerini silersen kayıt da silinir.</p></details>
  <details><summary>Güncelleme geldiğinde ne yapmalıyım?</summary><p>Hiçbir şey. Oyun yeni sürümü fark edince ekranın üstünde "Yeni sürüm hazır" der; "Güncelle"ye dokun, kaydın korunur.</p></details>
- <details><summary>YTÜ'nün resmî oyunu mu?</summary><p>Hayır. Kampüslü Games bağımsız bir öğrenci projesidir; Yıldız Teknik Üniversitesi ile resmî bir bağı yoktur. Harita verisi OpenStreetMap'ten gelir.</p></details>
+ <details><summary>YTÜ'nün ya da İTÜ'nün resmî oyunu mu?</summary><p>Hayır. Kampüslü Games bağımsız bir öğrenci projesidir; Yıldız Teknik Üniversitesi ya da İstanbul Teknik Üniversitesi ile resmî bir bağı yoktur. Harita verisi OpenStreetMap'ten gelir.</p></details>
  <details><summary>Hata buldum ya da bir önerim var.</summary><p>Çok iyi! Oyunda Ayarlar → "Hata bildir / öneri" düğmesine dokun ya da Instagram'dan <a href="https://instagram.com/kampuslugames" target="_blank" rel="noopener">@kampuslugames</a> hesabına yaz.</p></details>
 </div></section>
 
 <footer class="band"><div class="wrap">
  <span>© 2026 Kampüslü Games</span>
  <span>Harita verisi © OpenStreetMap katkıda bulunanlar (ODbL)</span>
- <span>Bağımsız bir öğrenci projesidir; Yıldız Teknik Üniversitesi ile resmî bağı yoktur.</span>
+ <span>Bağımsız bir öğrenci projesidir; Yıldız Teknik Üniversitesi ve İstanbul Teknik Üniversitesi ile resmî bağı yoktur.</span>
  <div class="soc"><a href="https://instagram.com/kampuslugames" target="_blank" rel="noopener">Instagram @kampuslugames</a><a href="https://www.tiktok.com/@kampuslugames" target="_blank" rel="noopener">TikTok @kampuslugames</a><a href="https://instagram.com/kampuslugames" target="_blank" rel="noopener">Hata bildir</a></div>
 </div></footer>
 
 <script>{
 const G=[['derslik.jpg','Fen-Edebiyat Fakültesi derslikleri'],['ring.jpg','Ring durağı ve ring otobüsü'],['gece.jpg','Gece, yanan sokak lambaları'],['kis.jpg','Kışın Kışla avlusu'],['yemekhane.jpg','Sonbaharda Yemekhane']];
-const gal=document.getElementById('gal');
-gal.innerHTML=G.map(g=>`<figure><img src="img/${g[0]}" alt="${g[1]}" loading="lazy" width="1000" height="680"><figcaption>${g[1]}</figcaption></figure>`).join('');
+const G2=[['ayazaga-golet.webp','Yazın Gölet kıyısı'],['ayazaga-kapi.webp','Arı Kapı ve ring durağı'],['ayazaga-kutuphane.webp','Mustafa İnan Kütüphanesi'],['ayazaga-ring.webp','Yemekhane durağında ring'],['ayazaga-derslik.webp','Merkezi Derslikler'],['ayazaga-yurt.webp','Gölet yurtlarında giriş katı']];
+[['gal',G],['gal2',G2]].forEach(([id,L])=>{const gal=document.getElementById(id);
+gal.innerHTML=L.map(g=>`<figure><img src="img/${g[0]}" alt="${g[1]}" loading="lazy" width="1000" height="680"><figcaption>${g[1]}</figcaption></figure>`).join('');
 const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+18),behavior:'smooth'})};
-document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+document.querySelectorAll(`[data-gal=${id}]`).forEach(b=>b.onclick=()=>step(+b.dataset.d));
 gal.tabIndex=0;
-gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)})});
 const inst=document.getElementById('inst'),tA=document.getElementById('t-and'),tI=document.getElementById('t-ios'),pA=document.getElementById('p-and'),pI=document.getElementById('p-ios');
 function tab(ios){tA.setAttribute('aria-selected',!ios);tI.setAttribute('aria-selected',ios);pA.hidden=ios;pI.hidden=!ios}
 tA.onclick=()=>tab(false);tI.onclick=()=>tab(true);
-document.getElementById('instb').onclick=()=>{tab(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));if(inst.showModal)inst.showModal();else inst.setAttribute('open','')};
+document.querySelectorAll('[data-yukle]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-ac]').forEach(a=>a.href=b.dataset.yukle);tab(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));if(inst.showModal)inst.showModal();else inst.setAttribute('open','')});
 document.getElementById('instx').onclick=()=>inst.close();inst.addEventListener('click',e=>{if(e.target===inst)inst.close()});
 const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const td=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
 fetch('surum.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(S=>{document.getElementById('sv').textContent='v'+S.v;document.getElementById('sd').textContent=td(S.tarih);
  const L=n=>'<ul>'+(n||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';let h=L(S.notlar);(S.gecmis||[]).forEach(g=>{h+='<h4>v'+esc(g.v)+' · '+td(g.tarih)+'</h4>'+L(g.notlar)});document.getElementById('nl').innerHTML=h})
  .catch(()=>{document.getElementById('sv').textContent='—';document.getElementById('sd').textContent='—';document.getElementById('vbadge').hidden=true;document.getElementById('nl').innerHTML='<p>Sürüm notları şu an yüklenemedi.</p>'});
+fetch('ayazaga/surum.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(S=>{document.getElementById('av').textContent='v'+S.v}).catch(()=>{document.getElementById('av').textContent='—'});
 // geri sayım: 1 Ocak 2027 00:00 (İstanbul) = 31 Aralık 21:00 UTC
 const LAUNCH=Date.UTC(2026,11,31,21,0,0),cdEl=document.getElementById('cd'),cdt=document.getElementById('cdt');
-function cdTick(){const d=LAUNCH-Date.now();if(d<=0){cdt.textContent='Çıktı!';cdEl.innerHTML='<a href="oyna/" style="min-width:auto;padding:4px 10px;color:inherit">Hemen oyna</a>';return}
+function cdTick(){const d=LAUNCH-Date.now();if(d<=0){cdt.textContent='Çıktı!';cdEl.innerHTML='<a href="#magaza" style="min-width:auto;padding:4px 10px;color:inherit">Oyununu seç</a>';
+ document.querySelectorAll('[data-oyna]').forEach(a=>{a.href=a.dataset.oyna;a.textContent='Hemen oyna'});document.querySelectorAll('[data-yukle]').forEach(b=>b.textContent='Telefona yükle');return}
  const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,S=Math.floor(d/1e3)%60;
  cdEl.innerHTML=[[D,'gün'],[H,'saat'],[M,'dk'],[S,'sn']].map(q=>'<span>'+String(q[0]).padStart(2,'0')+'<em>'+q[1]+'</em></span>').join('');setTimeout(cdTick,1000)}cdTick();
 document.querySelectorAll('[data-inst]').forEach(b=>b.onclick=()=>document.getElementById('instb').click());

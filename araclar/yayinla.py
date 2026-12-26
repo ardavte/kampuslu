@@ -21,6 +21,7 @@ import json, re, subprocess, sys, os, shutil, tempfile, datetime
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + os.sep
 IDX, SJ, SW, KOK, PANO = 'oyna/index.html', 'oyna/surum.json', 'oyna/sw.js', 'surum.json', 'GOREVLER.md'
+AYZ = 'ayazaga'  # araclar/ayazaga/derle.py üretir
 TR = datetime.timezone(datetime.timedelta(hours=3))
 
 
@@ -64,7 +65,7 @@ def gomulu_aralik(h):
 
 def surum_alanlarini_sifirla():
     """Sürüm alanlarını HEAD'deki hâline döndürür; elle yapılmış sürüm değişiklikleri çakışma yaratmasın."""
-    for p in (SJ, SW, KOK):
+    for p in (SJ, SW, KOK, AYZ):
         git('checkout', 'HEAD', '--', p, ok=True)
     h = oku(IDX)
     i, j = gomulu_aralik(h)
@@ -117,11 +118,20 @@ def denetle():
             sys.exit('Birleştirme işaretleri (<<<<<<< / >>>>>>>) kalmış: %s — yayınlanmadı.' % p)
     for p in (SJ, KOK):
         json.loads(oku(p))
-    node = shutil.which('node')
-    if not node:
+    if not shutil.which('node'):
         print('(node bulunamadı: JavaScript sözdizimi denetimi atlandı — oyunu açıp deneyin)')
         return
-    h = oku(IDX)
+    n, hata = js_denetle(oku(IDX))
+    if hata:
+        sys.exit('JavaScript SÖZDİZİMİ HATASI — yayınlanmadı:\n' + hata)
+    print('Denetim: %d betik, sözdizimi tamam.' % n)
+
+
+def js_denetle(h):
+    """Sayfadaki betikleri node ile sınar; (betik sayısı, hata metni) döndürür."""
+    node = shutil.which('node')
+    if not node:
+        return 0, ''
     n = 0
     for m in re.finditer(r'<script\b([^>]*)>(.*?)</script>', h, re.S | re.I):
         at, kod = m.group(1), m.group(2)
@@ -135,8 +145,23 @@ def denetle():
         os.unlink(ad)
         n += 1
         if r.returncode:
-            sys.exit('JavaScript SÖZDİZİMİ HATASI — yayınlanmadı:\n' + r.stderr[-1500:])
-    print('Denetim: %d betik, sözdizimi tamam.' % n)
+            return n, r.stderr[-1500:]
+    return n, ''
+
+
+def ayazaga():
+    """Kampüslü: Ayazağa'yı güncel Davutpaşa'dan yeniden derler. Tutmazsa eski hâli yerinde kalır, yayın sürer."""
+    p = R + 'araclar/ayazaga/derle.py'
+    if not os.path.exists(p):
+        return
+    r = subprocess.run([sys.executable, '-B', p], capture_output=True, text=True, encoding='utf-8')
+    hata = (r.stdout + r.stderr)[-1500:] if r.returncode else js_denetle(oku(AYZ + '/index.html'))[1]
+    if hata:
+        git('checkout', 'HEAD', '--', AYZ, ok=True)
+        print('UYARI: Kampüslü: Ayazağa bu yayında güncellenmedi, eski hâli yerinde. Davutpaşa etkilenmedi.\n'
+              '       Düzeltmek için araclar/ayazaga/OKU.md. Sebep: ' + hata.strip())
+    else:
+        print(r.stdout.strip())
 
 
 def surum_yaz(S):
@@ -182,6 +207,8 @@ def gonder(mesaj, hazirla, yollar=None, denetim=True):
         surum_alanlarini_sifirla()
         guncelle()
         hazirla()
+        if not yollar:
+            ayazaga()
         if denetim:
             denetle()
         if yollar:

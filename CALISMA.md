@@ -41,6 +41,12 @@ işaretli yerlerde iki tarafın değişikliğini de koruyacak şekilde birleşti
 `git reset -q && git stash drop` yapın ve komutu tekrar çalıştırın. İşaret kalmışsa ya da JavaScript
 sözdizimi bozuksa araç yayınlamaz.
 
+## Kampüslü: Ayazağa (ikinci oyun)
+`ayazaga/` klasörü **elle düzenlenmez**; `araclar/ayazaga/derle.py`, `oyna/index.html`'den derler. `yayinla.py` her yayında
+bunu kendisi çalıştırır, yani Davutpaşa'ya giren motor düzeltmesi Ayazağa'ya da gider. Sizin ayrıca bir şey yapmanız gerekmez.
+Yayında "UYARI: Kampüslü: Ayazağa bu yayında güncellenmedi" yazarsa Davutpaşa sorunsuz yayınlanmıştır; Ayazağa'nın eski hâli
+kalmıştır. Panoya not düşün ya da [araclar/ayazaga/OKU.md](araclar/ayazaga/OKU.md) ile düzeltin.
+
 ## Yarım işi devretmek (bayrak yarışı)
 
 G42 ses sistemi için [ortak çalışma notu ve test durumu](GOREVLER.md#g42--kampüs-sesleri) ile [ara kayıt](https://github.com/ardavte/kampuslu/tree/devir/G42) mevcut.
@@ -58,7 +64,7 @@ ilk kez yan yana çalışıyor olabilir.
 
 ## Kurallar
 - Kayıt (save) biçimi değişirse eski kayıtları bozmayacak varsayılanlar / geçiş kodu ekleyin.
-- Oyunda "Yıldız Teknik Üniversitesi ile resmî bağı yoktur" notu kalır.
+- Oyunda "Yıldız Teknik Üniversitesi ile resmî bağı yoktur" notu kalır. Ayazağa'da aynı not İstanbul Teknik Üniversitesi için yazar.
 - Yeni resimler WebP olarak gömülür. PNG eklendiyse: `python3 araclar/resimleri_kucult.py`
 - Oyun içi zaman oyuncunun kendi hızında ilerler; ilerleme gerçek takvime yayılmaz.
 - **30 Aralık akşamından sonra kod dondurma:** 31 Aralık'ta yalnızca kritik hata düzeltmesi.

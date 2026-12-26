@@ -1,0 +1,17 @@
+const CATS=[['Pamuk','#f2f2ee','#ddd',null,'sit',/^Mustafa İnan/],['Tarçın','#e0913a','#b86a22','s','loaf',/^Yemekhane$/],['Kömür','#262626','#111',null,'sit',/^Süleyman Demirel/],['Duman','#8a8f96','#6c7178','s','loaf',/^Yabancı Diller/],
+ ['Boncuk','#f2f2ee','#ddd','tri','sit',/^Merkezi Derslikler/],['Paşa','#9a7a52','#5e4a32','s','sit','poi:MED Çimleri'],['Fıstık','#e0a050','#c07a2a','s','loaf',/^mekanSAL$/],['Zeytin','#262626','#111',null,'loaf',/^Elektrik-Elektronik/],
+ ['Limon','#f4e9cf','#e0b060','s','sit',/^Maden Fakültesi/],['Prenses','#f2f2ee','#ddd','tri','loaf',/^1773 Kafe$/],['Mırnav','#9a7a52','#5e4a32','s','sit','stop:Arı Kapı'],['Simit','#e0913a','#b86a22','s','sit','poi:Gölet Yurtları Bahçesi']];
+const TALK=[{id:'hasan',nm:'Güvenlik Hasan Abi',at:'stop:Arı Kapı',look:kisi53('hasan_abi'),
+  L:['Kartını unutma evlat, kapıda sorarlar.','Metro çıkışı sabah dokuza çeyrek kala dolup taşar, erken gel.','Kediler mi? Kömür SDKM\'nin önünde yatar, Mırnav da burada benimle nöbet tutar.','Yağmur yağınca herkes metro ağzına sığınıyor, gör bak.']},
+ {id:'ramazan',nm:'Simitçi Ramazan Amca',at:'poi:MED Çimleri',off:[4,14],look:kisi53('ramazan_amca'),
+  L:['Sıcak simit var! Çayla gider.','Hazırlıktasın değil mi? Bir yıl çabuk geçer, sen İngilizceye yüklen.','Hava açtı mı bu çimlerde oturacak yer kalmaz.']},
+ {id:'ayten',nm:'Kantinci Ayten Abla',at:/^Yemekhane$/,off:[3,1],look:kisi53('ayten_abla'),
+  L:['Bugün mercimek var, sıcacık.','Öğle 12:00\'de sıra kapıya kadar uzar, erken gel.','Tarçın her gün kapının önünde bekler, ona da bir şey ayırırız.']},
+ {id:'sofor',nm:'Ring Şoförü Kemal Abi',at:'stop:Arı Kapı',off:[-4,3],look:kisi53('kemal_abi'),
+  L:['Ring bedava ama kapıyı tutma, sefer kaçıyor!','Vadi Ringi yeşil olan, Verda Üründül tarafına gider. Gölet Ringi de açık mavi, arada bir gelir.','Bu hattı gözüm kapalı sürerim: 1773 Kapısı, Kimya Köşe, Bilgisayar, MEM-TEK, Spor Salonu, Yemekhane, İnşaat, Şok, metro.']},
+ {id:'zeynep',nm:'Okutman Zeynep Hoca',at:/^Yabancı Diller/,off:[-3,2],look:kisi53('zeynep_hoca'),
+  L:['Good morning! Did you do your homework?','Her gün 10 kelime, hazırlık biter. Telefonundaki İngilizce uygulamasını kullan.','Derse geç kalma, yoklamayı ilk 10 dakikada alıyorum.','Practice makes perfect!']},
+ {id:'kutup',nm:'Kütüphaneci Selin Hanım',at:/^Mustafa İnan/,off:[-3,1],look:kisi53('selin_hanim'),
+  L:['Şşş! Burası kütüphane.','Final haftasında yer kapmak için erken gel.','Pamuk\'u sevmeyi unutma, kütüphanenin maskotu o.']},
+ {id:'burak',nm:'Burak (4. sınıf)',at:/^Merkezi Derslikler/,off:[5,3],look:kisi53('burak'),
+  L:['Hazırlık mı? Ben de oradan geçtim, rahat ol.','Gölet\'in kıyısında oturmadan mezun olunmaz derler.','Ring durağında ekrana bak, kaç dakikada geldiğini gösteriyor.','MED\'de dersin varsa on dakika erken çık, koridor kalabalık oluyor.']}];
