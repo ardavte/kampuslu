@@ -1,13 +1,22 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.85",
+ "v": "1.86",
  "tarih": "2026-12-26",
  "notlar": [
-  "Arkadaş sohbetleri baştan yazıldı. Artık iki öğrencinin ayaküstü konuşması gibi; ekranda görünmeyen eşya ve hareketlerden söz edilmiyor.",
-  "Portrelerdeki ağız hareketi yenilendi. Dudaklar söylenen harflere göre şekil alıyor, çene ve baş da hafifçe oynuyor.",
-  "Yeni ağız hareketi annenle ve hocalarla konuşurken de geçerli."
+  "On iki arkadaşın hikâye bölümleri ve kendi günlük sohbetleri artık gerçek seslerle konuşuluyor. Sesler yapay zekâ ile üretildi.",
+  "Portredeki ağız, konuşan sesi takip ediyor.",
+  "Sohbet ederken yoldan geçenler artık önünüze dikilmiyor."
  ],
  "gecmis": [
+  {
+   "v": "1.85",
+   "tarih": "2026-12-26",
+   "notlar": [
+    "Arkadaş sohbetleri baştan yazıldı. Artık iki öğrencinin ayaküstü konuşması gibi; ekranda görünmeyen eşya ve hareketlerden söz edilmiyor.",
+    "Portrelerdeki ağız hareketi yenilendi. Dudaklar söylenen harflere göre şekil alıyor, çene ve baş da hafifçe oynuyor.",
+    "Yeni ağız hareketi annenle ve hocalarla konuşurken de geçerli."
+   ]
+  },
   {
    "v": "1.84",
    "tarih": "2026-12-25",

@@ -51,12 +51,28 @@ for k in ('`','\\','${'):
 if '{ad}' in metin:hata.append('sözlerde oyuncunun adı geçmez, sesler önceden kaydedilir: {ad}')
 if "'" in metin:hata.append("düz kesme işareti var, ’ kullanın")
 if hata:print('\n'.join(hata));sys.exit(1)
-blok=motor.replace('/*SENARYO*/',metin)
+sesler=sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(B,'..','..','oyna','ses','*.mp3')))
+blok=motor.replace('/*SENARYO*/',metin).replace('/*SESLER*/',' '.join(sesler))
 p=os.path.join(B,'..','..','oyna','index.html');s=open(p,encoding='utf8').read()
 bas='// ===== G57 BAŞLANGIÇ';son='// ===== G57 sonu =====\n'
 if bas in s:a=s.index(bas);b=s.index(son,a)+len(son)
 else:a=b=s.index('// ===== G50 sonu =====\n')+len('// ===== G50 sonu =====\n')
 yeni=s[:a]+blok+s[b:]
 print(', '.join(f'{v} {k}' for k,v in say.items()))
+# Kaydı olan ve olmayan sözler: metin değişince iz de değişir, o söz yeniden seslendirilmelidir.
+def iz57(x):
+    h=2166136261;b=x.encode('utf-16-le')
+    for i in range(0,len(b),2):h=((h^(b[i]|b[i+1]<<8))*16777619)&0xffffffff
+    return f'{h:08x}'
+bek={}
+for i,f in enumerate(sorted(glob.glob(B+'/senaryo/[01][0-9]_*.txt'))):
+    for l in open(f,encoding='utf8'):
+        l=l.strip()
+        if not l or l[0] in '#@':continue
+        for p2 in (l.split(' :: ',1)[1].split(' || ') if l.startswith('- ') else [l]):
+            t=re.sub(r'^[muskd]\|\s*','',re.sub(r'^\[[^\]]+\]\s*','',p2.strip()));bek[iz57(f'{i}|{t}')]=(os.path.basename(f),t)
+yok=[v for k,v in bek.items() if k not in sesler];fazla=[k for k in sesler if k not in bek]
+print(f'ses kaydı: {len(bek)-len(yok)}/{len(bek)}'+(f', kullanılmayan {len(fazla)}' if fazla else ''))
+for v in yok[:10]:print('  kaydı yok:',*v)
 if yeni==s:print('değişiklik yok')
 else:open(p,'w',encoding='utf8').write(yeni);print('yazıldı:',len(yeni)-len(s),'karakter fark')

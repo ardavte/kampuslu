@@ -31,3 +31,27 @@ m| Mutlu söz            (u üzgün, s şaşkın, k kızgın, d düşünceli)
 - Yayından sonra bir izi silmeyin ya da adını değiştirmeyin; eski kayıtlarda o ad durur. Bölüm eklenecekse sona ekleyin.
 
 Sınama: depo kökünde `node araclar/g57_test.cjs chromium` (`RESIM=klasör` ekran görüntüsü bırakır).
+
+## Gerçek sesler
+
+- Kayıtlar `oyna/ses/<iz>.mp3` içinde (mono, 48 kbps). İz, `kişi numarası|söz` metninin FNV-1a özetidir; motor.js `sesIzi` ve yaz.py `iz57` aynı hesabı yapar.
+- **Bir sözün metni değişirse kaydı düşer.** `yaz.py` kaydı olmayan sözleri listeler; o söz yeniden seslendirilmeden yayınlanmasın.
+- Kaydı olmayan sözler (ortak günlük sohbetler, kısa sözler) mırıldanır. Gerçek sesle başlayan sohbetin kaydı olmayan kapanış sözü sessiz geçer.
+- Kayıtlar `../oyna/ses/` yolundan iner. Böylece oyundan derlenen Ayazağa da aynı dosyaları kullanır; orada metni değişen sözlerin kaydı olmaz.
+- Ağız, kaydın 20 ms'lik ses yüksekliğini izler (`agiz53().tik(dt, seviye)`).
+- Sesler ElevenLabs kütüphanesinden, yapay zekâ ile üretildi (`eleven_v4`, stability .45, similarity .8). Duygu etiketi sözün başına eklenir: m [cheerfully], s [surprised], u [sad], k [frustrated], d [thoughtful].
+
+| Kişi | Ses kimliği |
+|---|---|
+| Ece | xpL1ZDXV5e2JlFDz6T6P |
+| Aras | QU4zpu6YASSbTLAIbQ0x |
+| Duru | xFsOR54lR471QiCvQ5re |
+| Can | qUGjOGoUuQBTUqwY8n0e |
+| Nehir | 5RqXmIU9ikjifeWoXHMG |
+| İdil | s6NwEvQL6ubnC5i0wAGj |
+| Nazlı | uPxbcLLbS61WAxoePBhG |
+| Yasemin | ABViQqybYl9g037AxITK |
+| Eren | nhdKQlPtAiGaPMemdVVb |
+| Kerem | 16oUZgJmfjLsqIpTPCoN |
+| Mert | D1U9fDt671vz7Bpo0FQM |
+| Baran | qiYSibuYxMVcoiWBNsky |

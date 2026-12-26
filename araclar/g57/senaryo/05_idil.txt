@@ -2,7 +2,7 @@
 # Kulaklık
 [!~eski] Merhaba. Ben İdil, İletişim ve Tasarımı’ndanım.
 [~eski] Merhaba. Müzik dinliyordum, seni duymadım.
-- Ne dinliyorsun? >nedin+ :: Film müziği. Çizerken sözlü şarkı olmuyor, kafam karışıyor.
+- Ne dinliyorsun? >nedin+ :: Film müziği dinliyorum. Çizerken sözlü şarkı olmuyor, kafam karışıyor.
 - Rahatsız etmedim, değil mi? >rahat :: Yok, iyi oldu. Üç saattir kimseyle konuşmadım.
 Sen genelde ne dinlersin?
 - Gürültülü şeyler >gurultu+ :: s| Sen mi? Hiç tahmin etmezdim.

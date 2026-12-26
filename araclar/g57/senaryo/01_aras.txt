@@ -13,8 +13,8 @@ Kod kısmı kolay. Zor olan, bunu insanlara anlatmak. Ben kalabalıkta pek konu�
 - Ben de öyleyim >bende+ :: Oh, iyi. Bir tek ben öyleyim sanıyordum.
 Tamam, bu gece başlıyorum. Olursa sana da atarım.
 # Eksi iki dakika
-[ekran] İlk sürüm oldu gibi. Bir sorun var, “Ring eksi iki dakika sonra gelecek” diyor.
-[alarm] İlk sürüm oldu gibi. Bir sorun var, durağı geçtikten iki dakika sonra çalıyor.
+[ekran] İlk sürüm neredeyse oldu. Bir sorun var, “Ring eksi iki dakika sonra gelecek” diyor.
+[alarm] İlk sürüm neredeyse oldu. Bir sorun var, durağı geçtikten iki dakika sonra çalıyor.
 - Yani çoktan gitmiş >git+ :: m| Evet. Ringi kaçırdığını sana haber veriyor. Çok faydalı.
 - Olmamış desene >zaman :: m| Ama tasarımı güzel. Onu kimse inkâr edemez.
 Hatayı bulmam için ringde denemem lazım. Benimle gelir misin?

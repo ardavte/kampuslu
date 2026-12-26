@@ -197,6 +197,24 @@ const G57=(()=>{
   const dx=x-q.x,dy=y-q.y,d=Math.hypot(dx,dy);if(d<.04)return false;
   const k=Math.min(1,dt*5/d);q.x+=dx*k;q.y+=dy*k;q.d8=yon8(dx,dy);q.d=D84[q.d8];q.f=Math.floor(TIME*9)%4;return true
  };
+ // Yoldan geçenler sohbet edenlerin önüne dikilmez. Yaklaşan yaya geri döner, orada duran yürüyüp uzaklaşır.
+ // Bisikletli ile park yerine yürüyen (n.g45) yolunu bırakmaz, kayma (n.k57) ile ikilinin çevresinden dolanır.
+ function yolVer(n,dt){
+  const q=Y.yan;if(!q||n.oda)return;
+  const ux=(q.px+q.x)/2-n.x,uy=q.py-n.y;
+  if(Math.abs(ux)<4.5&&Math.abs(uy)<6)n.sayT=0;else if(!n.k57)return;
+  if(n.g45){
+   const k=n.k57||[0,0],w=d=>{const t=Math.max(0,Math.min(1,(4.6-d)/2.2));return t*t*(3-2*t)},h=[0,0];
+   if(Math.hypot(ux,uy)<4)n.g45.blk=3;
+   if(Math.abs(n.dy)>=Math.abs(n.dx)){const s=n.g45.yon57??=ux>0?-1:1;if(-ux*s<2.7)h[0]=s*(2.7+ux*s)*w(Math.abs(uy+.6))}
+   else if(uy>-2.7&&uy<1.6)h[1]=(uy-1.6)*w(Math.abs(ux));
+   n.k57=k.map((a,j)=>Math.abs(h[j]-a)<.01?h[j]:a+(h[j]-a)*Math.min(1,dt*8));
+   n.x+=n.k57[0];n.y+=n.k57[1];return
+  }
+  if(Math.abs(ux)>2.1||uy<-2.7||uy>1.4)return;
+  const dx=n.tx-n.x,dy=n.ty-n.y;if(!(n.idle>0||n.wait>0)&&Math.hypot(dx,dy)>.05&&dx*ux+dy*uy<=0)return;
+  const u=Math.hypot(ux,uy)||1;n.idle=n.wait=0;n.curbPath=null;n.tx=n.x;n.ty=n.y;n.dx=-ux/u;n.dy=-uy/u;nextCell(n)
+ }
  const bak8=(q,o)=>{const dx=o.x-q.x,dy=o.y-q.y;q.f=0;q.d8=Math.abs(dy)<.3?(dx>0?2:6):yon8(dx,dy);q.d=D84[q.d8]};
  function yerles(dt){
   const {a,yan:q}=Y;if(!q)return;
@@ -214,7 +232,7 @@ const G57=(()=>{
   const y=Y;if(!y)return;
   const dt=Math.min(.05,Math.max(0,(now-y.once)/1000));y.once=now;y.t+=dt;TIME+=dt;
   if(!res.innerHTML){
-   for(const n of NPC)updNPC(n,dt);VEH.forEach(b=>updBus(b,dt));
+   for(const n of NPC){if(n.k57){n.x-=n.k57[0];n.y-=n.k57[1]}updNPC(n,dt);yolVer(n,dt)}VEH.forEach(b=>updBus(b,dt));
    yerles(dt);kamera(dt);draw();weatherDraw(dt);overlayDraw(dt);
    const s=TS*Z,bas=q=>[q.x*s-Math.round(cam.x*s-VW/2),q.y*s-Math.round(cam.y*s-VH/2)-31*Z];
    if(y.isaret&&!y.kapan){y.isaret.t+=dt;if(y.isaret.t>1.5)y.isaret=null;else{const [X,Yy]=bas(y.a);isaretCiz(y.isaret.ad,X,Yy-Z,Z,y.isaret.t)}}
@@ -223,8 +241,8 @@ const G57=(()=>{
   yaziTik(dt);
   y.kirp-=dt;if(y.kirp<-.13)y.kirp=1.8+Math.random()*2.6;
   // ağız: ses varsa ses bitene, yoksa yazı bitene kadar konuşur
-  if(y.konus&&!y.ses&&!y.yaz){y.konus=0;y.m.sus()}
-  porYaz53(por,y.bak,y.ifade,y.m.tik(dt),y.kirp<0&&y.ifade!=='saskin');
+  if(y.konus&&!y.ses&&!y.yaz&&!y.bekle){y.konus=0;y.m.sus()}
+  porYaz53(por,y.bak,y.ifade,y.m.tik(dt,y.bekle?0:y.ses?.seviye?.()),y.kirp<0&&y.ifade!=='saskin');
   if(y.kapan&&now-y.kapan>240)return bitir();
   requestAnimationFrame(dongu)
  }
@@ -239,6 +257,29 @@ const G57=(()=>{
   const ust=(pan.offsetTop||innerHeight*.5)-14,w=Math.min(innerWidth-24,ust*288/98,864);
   im.style.width=Math.round(w)+'px';im.style.display='inline-block';res.style.paddingTop=Math.max(6,(ust-w*98/288)/2)+'px'
  }
+ // --- gerçek sesler: oyna/ses/<iz>.mp3. İz, kişi numarası ile sözden hesaplanır. Kaydı olmayan söz mırıldanarak söylenir.
+ const SESLER=new Set('/*SESLER*/'.split(' ')),kayitlar=new Map();
+ const sesIzi=(i,t)=>{let h=2166136261;for(const c of i+'|'+t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(16).padStart(8,'0')};
+ // Kaydı indirir ve 20 ms'lik ses yüksekliği dizisini çıkarır; ağız buna göre açılır.
+ function sesYukle(i,t){
+  const iz=sesIzi(i,t);if(!SESLER.has(iz))return null;
+  let k=kayitlar.get(iz);if(k)return k;
+  if(kayitlar.size>60)kayitlar.delete(kayitlar.keys().next().value);
+  kayitlar.set(iz,k={});YTUSES.baslat();
+  fetch('../oyna/ses/'+iz+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((o,x)=>YTUSES.ctx.decodeAudioData(b,o,x))).then(b=>{
+   const d=b.getChannelData(0),n=Math.round(b.sampleRate*.02),z=new Float32Array(Math.ceil(d.length/n));let en=.01;
+   for(let j=0;j<z.length;j++){let a=0;for(let q=j*n;q<Math.min(d.length,(j+1)*n);q+=3)a+=d[q]*d[q];z[j]=Math.sqrt(a*3/n);en=Math.max(en,z[j])}
+   k.z=z.map(v=>v/en);k.dolu=k.z.filter(v=>v>.08).length*.02;k.b=b
+  }).catch(()=>{k.yok=1;kayitlar.delete(iz)});
+  return k
+ }
+ // Bölüm açılınca sırayla söylenecek sözlerin kayıtları önden iner.
+ function sesHazirla(i,l){if(voiceOn())for(const s of l){if(s.sec)s.sec.forEach(o=>o.r&&sesHazirla(i,o.r));else if(!s.n&&tutar(s.c,i,Y.s))sesYukle(i,doldur(s.t))}}
+ function sesCal(k){
+  const c=YTUSES.ctx,q=c.createBufferSource(),g=c.createGain(),t0=c.currentTime+.04;q.buffer=k.b;g.gain.value=.95;q.connect(g);g.connect(YTUSES.ana);q.start(t0);
+  const y=Y,bas=performance.now()+40,sure=k.b.duration,zm=setTimeout(()=>{if(Y===y)y.ses=null},sure*1000+60);
+  return{sure,seviye:()=>{const t=(performance.now()-bas)/1000;return t<0?0:k.z[Math.floor(t/.02)]||0},iptal(){clearTimeout(zm);g.gain.setTargetAtTime(0,c.currentTime,.02);try{q.stop(c.currentTime+.12)}catch(e){}}}
+ }
  // --- yazı ve ses
  function goster(s){
   sesKes();const y=Y;
@@ -246,11 +287,21 @@ const G57=(()=>{
   y.ifade=s.n?y.ifade:s.e||'normal';
   yazi.className=s.n?'anl':'';yazi.textContent='';secim.innerHTML='';y.secler=null;
   if(!s.n&&s.e)y.isaret={ad:s.e,t:0};
-  if(!s.n&&voiceOn())try{y.ses=YTUSES.konus('yy'+y.i,y.yaz.t.slice(0,170),{duygu:{mutlu:'mutlu',saskin:'saskin',kizgin:'kizgin',uzgun:'uzgun'}[s.e]||'normal',ses:.85,onBitti:()=>{if(Y===y)y.ses=null}})}catch(e){}
+  if(s.n||!voiceOn())return;
+  const k=sesYukle(y.i,y.yaz.t);if(k){y.kayitli=1;y.bekle={k,t:0,s:y.yaz.t};return sesDene()}
+  if(y.kayitli)return; // gerçek sesle başlayan sohbette kaydı olmayan kapanış sözü mırıldanmaz, sessiz geçer
+  try{y.ses=YTUSES.konus('yy'+y.i,y.yaz.t.slice(0,170),{duygu:{mutlu:'mutlu',saskin:'saskin',kizgin:'kizgin',uzgun:'uzgun'}[s.e]||'normal',ses:.85,onBitti:()=>{if(Y===y)y.ses=null}})}catch(e){}
+ }
+ // Kayıt henüz inmediyse yazı 1,2 saniyeye kadar onu bekler; yine gelmezse söz sessiz geçer.
+ function sesDene(){
+  const y=Y,b=y.bekle;if(!b)return;
+  if(b.k.b){y.bekle=null;y.ses=sesCal(b.k);y.konus=1;y.m.basla(b.s,b.s.length/(b.k.dolu||1));if(y.yaz)y.yaz.hiz=Math.max(20,b.s.length/b.k.b.duration*1.12)} // yazı dokunuşla tamamlanmış olabilir
+  else if(b.k.yok||b.t>1.2)y.bekle=null
  }
  function yaziTik(dt){
+  if(Y.bekle){Y.bekle.t+=dt;sesDene();if(Y.bekle)return}
   const w=Y.yaz;if(!w)return;
-  w.n=Math.min(w.t.length,w.n+dt*46);
+  w.n=Math.min(w.t.length,w.n+dt*(w.hiz||46));
   const t=w.t.slice(0,Math.floor(w.n));if(yazi.textContent!==t)yazi.textContent=t;
   if(w.n>=w.t.length)yazildi()
  }
@@ -259,7 +310,7 @@ const G57=(()=>{
   while(Y.k.length&&!tutar(Y.k[0].c,Y.i,Y.s))Y.k.shift();
   if(Y.k[0]?.sec)secenekler(Y.k.shift().sec);else yazi.classList.add('bitti')
  }
- function sesKes(){if(Y.ses){try{Y.ses.iptal()}catch(e){}Y.ses=null}}
+ function sesKes(){Y.bekle=null;if(Y.ses){try{Y.ses.iptal()}catch(e){}Y.ses=null}}
  function secenekler(l){
   Y.secler=l;secim.innerHTML='';yazi.classList.remove('bitti');
   l.forEach((o,n)=>{const b=document.createElement('button');b.type='button';b.textContent=doldur(o.t);if(o.sinif)b.className=o.sinif;b.onclick=e=>{e.stopPropagation();sec(n)};secim.append(b)})
@@ -293,7 +344,7 @@ const G57=(()=>{
  function bitir(){
   if(!Y)return;sesKes();
   if(res.innerHTML===''){zoomTo57(Y.z0)}
-  Y.a.sohbet=0;Y.a.d8=null;Y.a.at=1;Y.a.path=[];Y.a.dest=-1;Y=null;
+  for(const n of NPC)n.k57=null;Y.a.sohbet=0;Y.a.d8=null;Y.a.at=1;Y.a.path=[];Y.a.dest=-1;Y=null;
   kutu.classList.remove('on','ac','rsm');res.innerHTML='';document.body.classList.remove('yy57');refreshQuick();hudUpd();saveGame()
  }
  kutu.addEventListener('click',e=>{if(e.target.closest('.kap'))kapat();else dokun()});
@@ -328,7 +379,7 @@ const G57=(()=>{
     say(i,h.b===hik[i].length?'Hikâyeniz tamamlandı':'');menu(i)
    }
   }else{const g=gunluk(i);ac(i);Y.k=g.k.slice();Y.son=()=>{say(i,'');menu(i)}}
-  ilerle()
+  sesHazirla(i,Y.k);ilerle()
  }
  function say(i,ek){
   const puan=10+2*Math.min(3,Y.arti);talkPeer(i,Y.fav||'Sohbet',puan);
@@ -383,6 +434,6 @@ const G57=(()=>{
   const s=h.b>=n?'<small>Hikâye tamamlandı. Her gün yeni bir sohbet var.</small>':'<small>'+(h.b+1)+'. bölüm '+(f.talk===LF.day?'yarın devam ediyor.':'seni bekliyor.')+'</small>';
   return tile126('Hikâyeniz · '+h.b+'/'+n,l+s+(yakin?btn126('Yüz yüze konuş','konus:'+i,'go'):'<p>Konuşmak için yanına git.</p>'))
  }
- return {tus,konus,bulus,randevu,kart,yakala,dokun,sec,kapat,acik:()=>!!Y,durum:()=>Y&&!Y.kapan&&{i:Y.i,yaz:!!Y.yaz,metin:Y.yaz?Y.yaz.t:yazi.textContent,sec:Y.secler?.map(o=>o.t)||null,ifade:Y.ifade,iz:{...Y.s}},hik,gun,ortak,kisa,DURUM}
+ return {tus,konus,bulus,randevu,kart,yakala,dokun,sec,kapat,acik:()=>!!Y,durum:()=>Y&&!Y.kapan&&{i:Y.i,yaz:!!Y.yaz,ses:!!(Y.ses||Y.bekle),metin:Y.yaz?Y.yaz.t:yazi.textContent,sec:Y.secler?.map(o=>o.t)||null,ifade:Y.ifade,iz:{...Y.s}},hik,gun,ortak,kisa,DURUM}
 })();
 // ===== G57 sonu =====

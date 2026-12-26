@@ -58,10 +58,11 @@ function agiz53(){
  return{
   basla(t,v){L=String(t||'').toLocaleLowerCase('tr');p=0;n=-1;hiz=v||13;hece=0},
   sus(){L=null;h=yok},
-  tik(dt){
-   if(L){p+=dt*hiz*(/[.!?…,]/.test(L[n]||'')?.45:1);while(n<Math.min(L.length-1,Math.floor(p)))harf(++n);if(p>L.length){L=null;h=yok}}
+  // s: gerçek kayıtta o anki ses yüksekliği (0-1). Verilirse ağız yalnızca ses varken ilerler ve sesin gücü kadar açılır.
+  tik(dt,s){
+   if(L){p+=dt*hiz*(s==null?/[.!?…,]/.test(L[n]||'')?.45:1:s>.08?1:0);while(n<Math.min(L.length-1,Math.floor(p)))harf(++n);if(p>L.length){L=null;h=yok}}
    bas-=dt;kas-=dt;adim+=dt;
-   while(adim>=.045){adim-=.045;o+=Math.max(-2,Math.min(2,h[0]-o));w+=Math.sign(h[1]-w);z=o<2&&h[2]&&n>=0?h[2]:0;if(z===1)o=0}
+   while(adim>=.045){adim-=.045;o+=Math.max(-2,Math.min(2,(s==null?h[0]:s<.08?0:Math.max(s>.3?1:0,Math.min(h[0],s<.22?1:s<.45?2:3)))-o));w+=Math.sign(h[1]-w);z=o<2&&h[2]&&n>=0?h[2]:0;if(z===1)o=0}
    return L||o||w||z||bas>0||kas>0?100+o+(w+1<<2)+(z<<4)+(bas>0?64:0)+(kas>0?128:0):0
   }
  }
