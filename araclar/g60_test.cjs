@@ -18,11 +18,12 @@ const yol=process.argv[2]||'/oyna/',dakika=+process.argv[3]||60,deneme=+process.
    const r=await p.evaluate(([dakika,tohum])=>{
     window.requestAnimationFrame=()=>0;draw=()=>{};let sd=tohum*7919+17;Math.random=()=>{sd=sd*16807%2147483647;return sd/2147483647};
     const dt=.05,N=dakika*60/dt,D1=VEH.map(()=>0),en={sn:0};let saat=540,t=0,adim=0;
-    // oyuncu 45 saniyede bir başka bir durağa ya da bina kapısına geçer
+    // oyuncu 45 saniyede bir başka bir durağa ya da bina kapısına geçer; şeride konmaz, çünkü araç yolda duran oyuncuyu bilerek bekler
+    const seritte=(x,y)=>[RING,...IETT,GNG].some(r=>{for(let u=0;u<r.LEN;u++){const q=r.pos(u);if(Math.hypot(q[0]-x,q[1]-y)<3)return true}return false});
     const duraklar=[RING,...IETT,GNG].flatMap(r=>r.ST).filter(s=>s.x>0&&s.x<GW),sec=n=>Math.floor(Math.random()*n);
     const git=()=>{for(let k=0;k<20;k++){const s=duraklar[sec(duraklar.length)],q=bDoor(sec(D.bld.length)),
      f=Math.random()<.5?freeNear(s.x+Math.random()*4-2,s.y+Math.random()*3,0):q&&freeNear(q.x,q.y+1.5,0);
-     if(f){P.x=cam.x=f.x;P.y=cam.y=f.y;P.inside=-1;return}}};
+     if(f&&!seritte(f.x,f.y)){P.x=cam.x=f.x;P.y=cam.y=f.y;P.inside=-1;return}}};
     git();
     for(let i=0;i<N;i++){
      saat=saat>1080?540:saat+dt*.15;CLOCK=saat;LF.energy=80;STQ.length=0;mapOn=false;RIDE=null;
