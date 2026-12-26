@@ -105,8 +105,8 @@ def icerik(K, ek):
     K.hepsi('kampuslu.com.tr/oyna/', 'kampuslu.com.tr/ayazaga/')
     d("g17Gonder('/oyna','Açılış',false)", "g17Gonder('/ayazaga','Açılış',false)")
     # --- başlık, kilit, hakkında
-    d('<div id="tsign">DAVUTPAŞA</div>', '<div id="tsign">AYAZAĞA</div>')
-    d('#tsign:before,#tsign:after{content', "#tsign{font-family:KSoz,KDig,'Pixelify Sans',monospace}#tsign:before,#tsign:after{content")
+    d('<div id="tsign">DAVUTPAŞA</div>', '<div id="tsign">AYA<span>Z</span>AĞA</div>')
+    d('#tsign:before,#tsign:after{content', "#tsign{font-family:'Pixelify Sans',monospace;font-weight:700}#tsign span{font-family:KSoz,'Pixelify Sans',monospace;font-size:.84em}#tsign:before,#tsign:after{content")
     d('Seviye belirleme · kolaydan zora', 'Düzey belirleme · kolaydan zora')
     d('Ayazağa ↔ Yıldız · Beşiktaş', 'Ayazağa · Maslak')
     d('Ayazağa kapıları yeni yılla birlikte açılıyor.', 'Arı Kapı yeni yılla birlikte açılıyor.')
