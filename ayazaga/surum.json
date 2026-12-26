@@ -1,14 +1,24 @@
 {
  "oyun": "Kampüslü: Ayazağa",
- "v": "1.1",
+ "v": "1.2",
  "tarih": "2026-12-26",
  "notlar": [
-  "Kampüsün tamamı haritada: Vadi yurtlarından KYK Mühendishane'ye 189 bina, hepsine girebilirsin.",
-  "Altı kampüs kapısı baştan yapıldı. Günü hangisinden istersen bitir.",
-  "Üç ring hattı, kampüsteki duraklarıyla iki yönde çalışıyor. Ringler artık yolda kilitlenmiyor.",
-  "27 kafe, lokanta ve market açık. Stant Haftası'nda İTÜ'nün listesindeki 91 kulüp var."
+  "Ayazağa'nın kendi arkadaşları geldi: Yağmur, Kaan, Melis, Ozan, Derin, Öykü, Beril, Asya, Sarp, Tuna, Poyraz ve Emir. Her birinin yüzü, bölümü ve hikâyesi yeni.",
+  "Yeni arkadaşlarının hikâyeleri baştan sona sesli.",
+  "Güvenlikten kütüphaneye görevliler ve kampüs kedileri de değişti. Eksik Kare'de bu kez Hülya'yı arıyorsun.",
+  "Bisiklet ve scooter sürerken artık ayak sesi değil teker sesi duyuluyor."
  ],
  "gecmis": [
+  {
+   "v": "1.1",
+   "tarih": "2026-12-26",
+   "notlar": [
+    "Kampüsün tamamı haritada: Vadi yurtlarından KYK Mühendishane'ye 189 bina, hepsine girebilirsin.",
+    "Altı kampüs kapısı baştan yapıldı. Günü hangisinden istersen bitir.",
+    "Üç ring hattı, kampüsteki duraklarıyla iki yönde çalışıyor. Ringler artık yolda kilitlenmiyor.",
+    "27 kafe, lokanta ve market açık. Stant Haftası'nda İTÜ'nün listesindeki 91 kulüp var."
+   ]
+  },
   {
    "v": "1.0",
    "tarih": "2026-12-26",

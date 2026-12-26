@@ -119,7 +119,7 @@ def icerik(K, ek):
     d('Ayazağa ↔ Yıldız · Beşiktaş', 'Ayazağa · Maslak')
     d('Ayazağa kapıları yeni yılla birlikte açılıyor.', 'Arı Kapı yeni yılla birlikte açılıyor.')
     d("TESTKOD='DAVUTPASA41'", "TESTKOD='AYAZAGA1773'")
-    d("lsSet({cfg:GAMECFG,", "lsSet({hv:2,cfg:GAMECFG,")
+    d("lsSet({cfg:GAMECFG,", "lsSet({hv:3,cfg:GAMECFG,")
     # --- ringler: üç hat da okulun kendi servisi, ücretsiz
     d("if(b.kind=='iett'){if(LF.money<15)", "if(b.kind=='iett0'){if(LF.money<15)")
     d("if(dd<bd){bd=dd;best=b}});return best}\n// durakta bekleyen", "if(dd>=bd&&atStop(b)&&Math.hypot(b.r.ST[b.last].x-P.x,b.r.ST[b.last].y-P.y)<8.5)dd=Math.min(bd-.01,4.1);if(dd<bd){bd=dd;best=b}});return best}\n// durakta bekleyen")
@@ -229,21 +229,7 @@ def icerik(K, ek):
     d("ist?{sc:'otogar',etiket:'Sabah 06:40',hx:120,valiz:1,who:'',t:'Sabah erkenden evden çıktın. Metroyla Esenler\\'e geldin. Çantan sırtında, kalbin küt küt.'}", "ist?{sc:'oda',valiz:1,who:'',t:'Sabah erkenden evden çıktın, metroya bindin. Çantan sırtında, kalbin küt küt.'}")
     d(" {sc:'otogar',etiket:'Esenler, 06:10'", " ist?null:{sc:'otogar',etiket:'Esenler, 06:10'")
     d(" {sc:'otogar',hx:110,valiz:1,kim:[['gorevli',150,2]]", " ist?null:{sc:'otogar',hx:110,valiz:1,kim:[['gorevli',150,2]]")
-    # --- arkadaşların bölümleri: Ayazağa'da okutulan programlar (sohbet metni: araclar/g57/senaryo)
-    K.yumusak(('Gönüllülük · Biyomühendislik', 'Gönüllülük · Moleküler Biyoloji'),
-              ('Voleybol · Rehberlik ve Psikolojik Danışmanlık', 'Voleybol · Uçak Mühendisliği'),
-              ('Çizgi roman · İletişim ve Tasarımı', 'Çizgi roman · Harita Mühendisliği'),
-              ('Kahve · İşletme', 'Kahve · Gıda Mühendisliği'),
-              ('Şiir · Türk Dili ve Edebiyatı', 'Şiir · Jeoloji Mühendisliği'),
-              ('Rehberlik okuyorum, bir de', 'Uçak mühendisliği okuyorum, bir de'),
-              ('Ben İdil, İletişim ve Tasarımı’ndanım.', 'Ben İdil, harita mühendisliği okuyorum.'),
-              ('Tasarım okuduğumu biliyorlar.', 'Mühendislik okuduğumu biliyorlar.'),
-              ('Hoca tasarımıma “fazla karanlık” dedi.', 'Hoca çizdiğim haritaya “fazla karanlık” dedi.'),
-              ('Türk Dili ve Edebiyatı okuyorum.', 'Jeoloji mühendisliği okuyorum.'),
-              ('- SDKM’nin kemerleri >', '- SDKM’nin önü >'),
-              ('Dün kemerleri çektim.', 'Dün SDKM’yi çektim.'),
-              ('Kapağa kemerleri koydum.', 'Kapağa SDKM’yi koydum.'),
-              ('to get to Esenler?', 'to get to Taksim?'))
+    K.yumusak(('to get to Esenler?', 'to get to Taksim?'))
     # Eksik Kare sahneleri: kemerli kışla yerine SDKM cephesi
     b("  r(0,48,360,63,'#d68a65');", "  for(let j=0;j<120;j++)r(j*91%360", ek('sahne.js'))
     b("  r(0,36,108,16,'#ac845d');r(0,18,108,18,'#d9ab72');", "  for(const [x,y,w,h] of [[0,5,22,18]", """  r(0,36,108,16,'#ac845d');r(0,18,108,18,'#cbb08c');r(0,17,108,1,'#5f4c48');r(0,18,108,1,'#ffe1a1');

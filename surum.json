@@ -1,13 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.87",
+ "v": "1.88",
  "tarih": "2026-12-26",
  "notlar": [
-  "Ringler artık yolda birbirini kilitlemiyor. Uzun süre oynayınca bütün hat durup kalabiliyordu.",
-  "Otobüsler kavşakta ve virajda birbirine yol veriyor, iç içe geçmeleri de çok azaldı.",
-  "Virajda kaldırımda beklerken 41AT artık önünde takılıp kalmıyor."
+  "Bisiklet ve scooter sürerken artık ayak sesi çıkmıyor; tekerin, zincirin ve motorun sesi duyuluyor.",
+  "Kardeş oyunumuz Kampüslü: Ayazağa'ya 12 yeni arkadaş geldi. Hikâyelerini kendi sesleriyle anlatıyorlar."
  ],
  "gecmis": [
+  {
+   "v": "1.87",
+   "tarih": "2026-12-26",
+   "notlar": [
+    "Ringler artık yolda birbirini kilitlemiyor. Uzun süre oynayınca bütün hat durup kalabiliyordu.",
+    "Otobüsler kavşakta ve virajda birbirine yol veriyor, iç içe geçmeleri de çok azaldı.",
+    "Virajda kaldırımda beklerken 41AT artık önünde takılıp kalmıyor."
+   ]
+  },
   {
    "v": "1.86",
    "tarih": "2026-12-26",

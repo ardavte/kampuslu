@@ -1,0 +1,29 @@
+@2 Melis
+# Bir kovan bile yok
+Merhaba, ben Melis. Arı Kapı var, Arı Teknokent var. Koca kampüste bir kovan yok.
+- Hiç böyle düşünmemiştim >dusunme+ :: m| Kimse düşünmemiş. Ben her sabah kapıda düşünüyorum.
+- Arılar sokmaz mı? >sokma :: Bulaşmazsan sokmaz. Final haftasında ben daha tehlikeliyim.
+Kovan koymak için dilekçe verdim. İki haftadır cevap bekliyorum.
+- Peşini bırakma >birakma+ :: Bırakmam. Babaannem “Sende arı inadı var” derdi.
+- Kovanı nereye koyacaksın? >yer+ :: Vadideki korunun kenarına. Rüzgâr almıyor, ıhlamur da var.
+# Uygun görülmedi
+u| Cevap geldi. “Uygun görülmemiştir” yazıyor. Altında üç imza var.
+- Sebebini yazmışlar mı? >sebep :: Yazmamışlar. Üç kişi imzalamış, biri bile merak etmemiş.
+- Tekrar başvur >tekrar+ :: m| Başvurdum bile. Konuya “Ballı dilekçe” yazdım.
+Bahçıvan İdris Amca bunu duymuş. Meğer otuz yıl arıcılık yapmış.
+- Sana da öğretsin >ogret+ :: Öğretiyor. İlk ders sabretmekmiş. İkinci ders de sabretmekmiş.
+- Dilekçeyi o da imzalasın >imza+ :: m| İmzaladı! Mesleğine de “emekli arı” yazdı.
+# Meşenin içi
+s| İnanmayacaksın. Arılar kendileri gelmiş! Korudaki eski meşeye yerleşmişler.
+- Dilekçeyi beklememişler >beklememis+ :: m| Onlarda imza yok, kanat var.
+- Tehlikeli değil mi? >tehlike :: Yol kenarında oldukları için herkes tedirgin.
+k| Yarın sabaha kadar taşımazsak ilaçlayacaklar.
+- Bu gece taşıyalım >gece+ :: İdris Amca da öyle dedi. Arı gece uyurmuş. Ben uyumam herhâlde.
+- Git, yüz yüze anlat >anlat+ :: d| Gideceğim. O üç imzanın sahibini bulana kadar kapıda beklerim.
+# Uygun görülmüştür
+[gece] m| O gece iki saatte taşıdık. Bir tek İdris Amca’yı soktular. “Selam verdiler” dedi.
+[anlat] m| Üç saat bekledim. Biri çıktı, “Ben de köyde arı bakardım” dedi. İzni o verdi.
+Kovan şimdi vadide, etrafı çitli. Meşedeki petekten de bal çıktı, tek bir kavanoz.
+- Tadına baktın mı? >tat+ :: m| Bir kaşık. İdris Amca iki kaşık yedi ama kabul etmiyor.
+- Kime vereceksin? >kime+ :: Dilekçemi reddedenlere. Küs kalmayı sevmem.
+m| Kavanozu idareye yolluyorum. Etiketine “Uygun görülmüştür” yazdım.

@@ -1,0 +1,30 @@
+@11 Emir
+# Şefim dokuz yaşında
+Selam, ben Emir. Uçak mühendisliği okuyorum ama asıl işim uçurtma.
+- Kendin mi yapıyorsun? >kendin+ :: Evet. Kardeşim çiziyor, ben yapıyorum. Dokuz yaşında, çok sert bir şef.
+- Uçurtma kolay iş >kolay :: k| Kolay mı? Kardeşim çiziyor, beğenmezse baştan yaptırıyor. Daha dokuz yaşında!
+Yeni işimiz altı metrelik bir ejderha. Kardeşim memlekette, uçuşu videodan izleyecek.
+- Nerede uçuracaksın? >nerede+ :: Stadın arkasındaki yamaçta. Rüzgâr en güzel oradan esiyor.
+- Altı metre çok değil mi? >cokmu :: Ben de öyle dedim. “Ejderha kısa olmaz” dedi.
+# Rüzgâr yok
+u| Ejderha hazır ama iki haftadır yaprak bile kıpırdamıyor.
+- Meteorolojiden birine sor >yagmur+ :: Yağmur’a sordum. “Perşembe kesin eser” dedi. Esmedi, üç gündür benden kaçıyor.
+- Koşarak uçur >kos+ :: Denedim. Altı metre ejderhayı çimlerde sürükledim. Gören çok oldu.
+Kardeşim her akşam “Uçtu mu?” diye soruyor. “Yarın” demekten yoruldum.
+- Olduğu gibi anlat >anlat+ :: Anlattım. “Rüzgâr da biraz dinlensin” dedi.
+- Eski bir video yolla >eski :: d| Hemen anlar. Gözünden hiçbir şey kaçmıyor.
+# Çatıdaki ejderha
+s| Uçtu! Beş dakika uçtu, sonra rektörlüğün çatısına kondu.
+- Nasıl indireceksin? >nasil :: Kaan’ın robotu indirdi. Sola döne döne gitti ama aldı.
+- Kızan oldu mu? >kizan+ :: Güvenlik aradı. “Çatıda bir ejderha var, sizin mi?” dedi.
+u| Kanadı yırtılmış. Kardeşime daha söyleyemedim.
+- Birlikte tamir edin >tamir+ :: m| Güzel olur. Görüntülü ararım, o tarif eder, ben dikerim.
+- Yenisini yap >yenisi :: d| Yenisini yaparsam bu hiç uçmamış gibi olur.
+# Yaması belli
+m| Kardeşim geldi! Dün otobüsten indi, ilk sözü “Rüzgâr nerede?” oldu.
+- Rüzgâr var mıydı? >varmi+ :: Sabah yoktu. O indi, esmeye başladı.
+- Kampüsü gezdirdin mi? >gezdir+ :: Gezdirdim. Rüzgâr tünelini görünce ilk defa sustu.
+İpi o tuttu. Ejderha bütün yamacı dolaştı. Kanadındaki yama aşağıdan belli oluyordu.
+- Ne dedi? >nedi+ :: “En güzel yeri yaması” dedi. Şefimden ilk övgümü aldım.
+- Sen ne hissettin? >hisset+ :: Kocaman ejderhanın ucunda küçücük bir el vardı. Hep ona baktım.
+m| Giderken yeni çizimini bıraktı. Bu sefer balina. On iki metre.

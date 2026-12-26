@@ -1,0 +1,30 @@
+@5 Öykü
+# Deneme seyircisi
+m| Merhaba, ben Öykü! Sana bir espri deneyeceğim. Gülmezsen silerim, alınmam.
+Jeofizik okuyorum. Yerin yedi kat altını biliyorum, evin anahtarını bulamıyorum.
+- Güldüm >gul+ :: m| Gerçekten mi? Tekrar söyleyeyim mi? Yok, bozmayayım.
+- Olmamış bu >olmamis+ :: d| Tamam, sildim. Dürüst seyirci zor bulunur, bir yere gitme.
+Cuma akşamı açık mikrofon gecesi var. Beş dakikam var, elimde iki dakikalık espri.
+- Kalanında ne yapacaksın? >kalan :: Su içerim. Üç dakika su içilir bence.
+- Beni anlat >benianlat+ :: s| Olur mu gerçekten? Bak, sonra pişman olma.
+# Bir şişe su
+u| Cuma gecesi bitti. Sahneye çıktım ve her şeyi unuttum.
+- Ne yaptın peki? >neyaptin :: Su içtim. Bütün şişeyi. İki yüz kişi beni su içerken izledi.
+- Olur öyle, üzülme >uzulme+ :: Sağ ol. Ben de dakikalarca su içtim, başka ne yapayım?
+s| İşin garibi, güldüler. Şişe bitince alkış bile geldi.
+- Bunu numaran yap >numara+ :: d| Numara mı? Dur bir dakika. Bu hiç fena değil.
+- Bir daha çıkacak mısın? >tekrar+ :: Çıkacağım. Rezil olmanın en kötüsü geçti, sırada iyisi var.
+# Babam geliyor
+Yeni afişte adımın altında “Su içen kız” yazıyor. Böyle ünlü olmak istememiştim.
+- Akılda kalıyor ama >akilda+ :: m| Kalıyor. Dün kantinde biri bana bardak uzattı.
+- Değiştirsinler >degissin :: Boş ver. Afişi bir tek ben okuyorum zaten.
+d| Bu hafta babam da gelecek. Beni hâlâ kulüpte dekor taşıyor sanıyor.
+- Önceden söyle bence >soyle+ :: Söyleyeceğim. Sahnede. Beş dakikanın birini ona ayırdım.
+- Arka sıraya oturt >arka :: m| Babam her yerde ön sıraya oturur. Düğünlerde bile.
+# Beş dakika
+m| Bu sefer tek kelime unutmadım! Suyu da sadece alkış için içtim.
+[gul] Anahtar esprisiyle başladım. İlk gülen sendin, uğurlu geldi.
+[olmamis] Sildiğim anahtar esprisini babama anlattım. O da “Sil bunu” dedi.
+- Baban ne yaptı? >baban+ :: İlk espride yüzü kıpırdamadı. Sonra annem dürttü, bir daha susturamadık.
+- Dekor işi ne oldu? >dekor+ :: “Dekoru da güzel taşımışsın” dedi. Sonra uzun uzun sarıldı.
+m| Haftaya yeni gösterim var. Konusu sensin. Şaka yapıyorum. Belki.

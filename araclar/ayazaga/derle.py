@@ -5,7 +5,7 @@
   python3 araclar/ayazaga/derle.py --dene   → dosya yazmadan yamaları dener
 
 Ayazağa ayrı bir kopya değildir: oyna/index.html (Davutpaşa) motorundan derlenir. Harita harita.json'dan,
-yer/bölüm/metin farkları yamalar.py ve metin.py'den, yalnız Ayazağa'ya özgü kod ekler/*.js'ten gelir.
+yer/bölüm/metin farkları yamalar.py ve metin.py'den, kişiler arkadaslar.py'den, yalnız Ayazağa'ya özgü kod ekler/*.js'ten gelir.
 ayazaga/index.html elle DÜZENLENMEZ. yayinla.py her yayında bu betiği kendisi çalıştırır; bir yama tutmazsa
 Ayazağa'nın eski sürümü yerinde kalır ve uyarı yazılır, Davutpaşa yayını etkilenmez.
 """
@@ -14,7 +14,7 @@ import json, os, re, sys
 B = os.path.dirname(os.path.abspath(__file__))
 R = os.path.dirname(os.path.dirname(B))
 sys.path.insert(0, B)
-import metin, yamalar  # noqa: E402
+import arkadaslar, metin, yamalar  # noqa: E402
 
 
 class Yama(Exception):
@@ -127,6 +127,7 @@ def derle():
     yamalar.yapi(K, harita, ek)          # harita ve Davutpaşa'ya özgü kod
     K.s = metin.cevir(K.s)               # yer adları ve ekleri
     yamalar.icerik(K, ek)                # İTÜ içeriği (metinden sonra)
+    arkadaslar.uygula(K, ek)             # Ayazağa'nın kendi insanları
     yamalar.surum(K, S)
     return K.bitir(), S, K.uyari
 
@@ -134,7 +135,7 @@ def derle():
 def main():
     try:
         h, S, U = derle()
-    except Yama as e:
+    except (Yama, ValueError) as e:
         sys.exit('AYAZAĞA YAMASI TUTMADI: %s' % e)
     for u in U:
         print('  uyarı: değişen satır artık yok →', u[:90])

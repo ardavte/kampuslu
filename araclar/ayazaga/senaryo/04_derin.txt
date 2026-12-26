@@ -1,0 +1,31 @@
+@4 Derin
+# Aramızda kalsın
+Ben Derin, gemi mühendisliği okuyorum. Bir şey söylersem aramızda kalır mı?
+- Kalır, söz >soz+ :: d| Beni deniz tutuyor.
+- Duruma göre değişir >durum :: d| Neyse, riski alıyorum. Beni deniz tutuyor.
+Üstelik yelken takımındayım. Takımda kimse bilmiyor.
+- Nasıl saklıyorsun? >sakla+ :: Zencefilli şekerle. Herkes beni tatlıya düşkün sanıyor.
+- Bölümünü değiştirsen? >bolum :: k| Olmaz! Ben gemi çizmek istiyorum, gemide yaşamak değil.
+Hafta sonu ilk antrenman var. Dua et de dalga çıkmasın.
+# Ufuk çizgisi
+u| Antrenmanda şeker bitti. Teknede yüzüm yemyeşil olmuş.
+- Anladılar mı? >anladilar :: Kaptan “Formaya uymuş” dedi, gülüp geçti.
+- Şimdi iyi misin? >iyimisin+ :: m| İyiyim, karadayım. Kara çok güzel bir icat.
+Yaşlı bir denizci bana bir şey öğretti. “Ayağına bakma, ufka bak” dedi.
+- İşe yarıyor mu? >yariyor+ :: d| Yarıyor galiba. Dün ringde denedim, hep uzağa baktım.
+- Fizikte de işe yarar >fizik+ :: m| Doğru, orada da midem bulanıyor.
+# Yedi kişiden dördü
+s| Sıkı dur. Bizim kaptanı da deniz tutuyormuş!
+- Nereden biliyorsun? >nereden :: Cebinden benim şekerlerin aynısı düştü. İkimiz de donup kaldık.
+- Takımca batarsınız >batar+ :: m| Batmadık ama çok yavaş gittik.
+Meğer yedi kişiden dördünü tutuyormuş. Herkes tek başına saklıyormuş.
+- Oturup konuşun bence >konusun+ :: Konuştuk. Yarım saat güldük, sonra şekerleri birleştirdik.
+- Şekeri toptan alın >toptan+ :: m| Aldık bile. Üç kilo, indirimli.
+Yarın ilk yarış var. Bu sefer şekersiz çıkacağım.
+# Mutlu sonuncu
+m| Yarışta sonuncu olduk! Bu kadar mutlu bir sonuncu görmemişlerdir.
+- Miden nasıldı? >miden+ :: Sapasağlam. İki saat sadece ufka baktım.
+- Neden sonuncu oldunuz? >neden :: Yarışın ortasında yunus gördük. Kimse dümene bakmadı.
+Bitirme projemi de buldum. Deniz tutmayan bir tekne çizeceğim.
+- Adı ne olacak? >adi+ :: m| Zencefil. Takım oy birliğiyle karar verdi.
+- İlk yolcu ben olayım >yolcu+ :: m| Yerin hazır. Ufuk tarafı.

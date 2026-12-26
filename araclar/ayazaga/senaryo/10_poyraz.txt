@@ -1,0 +1,30 @@
+@10 Poyraz
+# İki yıllık kilit
+Selam, ben Poyraz. Bozuk neyin varsa getir. Bisikletse daha iyi.
+- Para alıyor musun? >para :: Çay alıyorum. Zor işlerde iki çay.
+- Her şeyi tamir eder misin? >herseyi+ :: Kalp hariç. Onu bir kere denedim, parça bulunmuyor.
+Metronun önünde kilitli bir bisiklet var. İki yıldır kimse almamış, lastiği erimiş.
+- Sahibi unutmuştur >unutmus :: İnsan şemsiyesini unutur. Bisikletini unutmaz.
+- Kilidi kesip al >kes+ :: d| Olmaz, belki sahibi çıkar gelir. Önce not bırakacağım.
+# Sahibini arıyorum
+Bisiklete not astım. “Sahibini arıyorum. Kızmayacağım.”
+- Arayan oldu mu? >arayan+ :: Altı kişi aradı. Beşi bisikleti istedi, biri yanlış numaraymış.
+- Neden kızasın ki? >kizmak :: Zincirini hiç yağlamamış! Ona biraz kızdım.
+Sonra selenin altında bir etiket buldum. “Gölet Yurtları, oda iki yüz on dört.”
+- Git, kapıyı çal >kapi+ :: Çaldım. Orada şimdi iki yeni öğrenci kalıyor, bisikleti hiç görmemişler.
+- Yurda sor >yurda+ :: Sordum. İsim veremezlermiş ama “Mektup yaz, biz iletiriz” dediler.
+d| Sahibine bir mektup yazdım. Cevap gelir mi bilmiyorum.
+# Norveç’ten mektup
+m| Mektuba cevap geldi! Bisikletin sahibi Norveç’teymiş.
+- Neden bırakmış? >neden+ :: Mezun olduğu gün anahtarı kaybetmiş. Uçağa yetişmek için bırakıp koşmuş.
+- Geri istiyor mu? >geri :: Hayır. “Artık biri binsin” yazmış.
+Tek bir ricası var. Zilinin sesini bir daha duymak istiyormuş.
+- Ses kaydı yolla >kayit+ :: Yollayacağım. Önce zili çalıştırmam lazım, pas tutmuş.
+- Kilidi ne yapacaksın? >kilit :: Bugün kesiyoruz. Güvenlik bile izlemeye gelecek.
+# Norveç nerede?
+m| Bisiklet yürüyor! Rengi de kırmızıymış. Pasın altından çıktı.
+- Zili yolladın mı? >zil+ :: Yolladım. Norveç’ten bir ses geldi. Kendi yeni bisikletinin zilini çalmış.
+- Kim binecek şimdi? >kimbiner :: Herkes. Derse geç kalan alıyor, akşam yerine bırakıyor.
+Adını Norveç koyduk. “Norveç nerede?” diye soran olursa şaşırma.
+- Ben de binmek isterim >binmek+ :: m| Bin tabii. Tek kuralı var, her sabah zilini çalacaksın.
+- Sırada ne var? >sirada+ :: Kütüphanenin önünde yeşil bir tane duruyor. Notunu astım bile.

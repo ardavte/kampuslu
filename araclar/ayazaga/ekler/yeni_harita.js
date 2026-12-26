@@ -29,16 +29,20 @@ function adlar59(g,T2){
  _dur59.forEach(s=>{const q=T2(s.x,s.y);K.push([q[0]-5*DPR,q[1]-5*DPR,q[0]+5*DPR,q[1]+5*DPR])});
  _dur59.forEach(s=>{const q=T2(s.x,s.y);yaz('🚌 '+s.nm,q[0],q[1]-9*DPR,'#f2c94c','#1d2c5a')});
  _yer59.forEach(({L,o})=>{if(o==3&&MV.s<1.2)return;const q=T2(L.x,L.y);yaz(o==0?'🚪 '+L.short:L.short,q[0],q[1],o==0?'#ffffff':'#1c2430',o==0?'#1d2c5a':'rgba(255,255,255,.9)')})}
-// 1.0 kayıtları: harita büyüdü, bina numaraları değişti
-const GOC_BINA=/*GOC*/[8,9,7,-1,10,11,12,-1,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,183,80,188,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,106,107,109,110,111,112,113,114,115,116,117,118,119,120,122,123,124,125,126,128,129,130,132,133,134,135,136,137,138,139,140,141,142,143,144,145,-1,150,151,152],HARITA_NO=2;
+// Eski kayıtlar. 1.0: harita büyüdü, bina numaraları değişti. 1.2: arkadaşlar değişti.
+const GOC_BINA=/*GOC*/[8,9,7,-1,10,11,12,-1,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,183,80,188,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,106,107,109,110,111,112,113,114,115,116,117,118,119,120,122,123,124,125,126,128,129,130,132,133,134,135,136,137,138,139,140,141,142,143,144,145,-1,150,151,152],HARITA_NO=3;
 function gocKayit(sv){if(!sv||sv.hv===HARITA_NO)return sv;
- const yeni=b=>b>=0&&GOC_BINA[b]>=0?GOC_BINA[b]:-1,L=sv.life||{};
+ const L=sv.life||{};if(sv.hv!==2)gocHarita(sv,L);
+ // Eski kişilerle kurulan yakınlık, mesaj ve hikâye yeni kişilere geçmez; herkesle baştan tanışılır.
+ delete L.friends;delete L.kalpler36;delete L.soh57;L.welcomed=false;
+ sv.hv=HARITA_NO;return sv}
+function gocHarita(sv,L){
+ const yeni=b=>b>=0&&GOC_BINA[b]>=0?GOC_BINA[b]:-1;
  if(sv.inside>=0){const b=yeni(sv.inside),q=b>=0?bDoor(b):null;sv.inside=-1;sv.pos=q?[q.x,q.y]:null}
  else if(sv.pos)sv.pos=[sv.pos[0]+5,sv.pos[1]+136];
  if(sv.pos){const q=freeNear(sv.pos[0],sv.pos[1],0);sv.pos=q?[q.x,q.y]:null}
  if(!sv.pos){const q=kapiIc('ari');sv.pos=[q.x,q.y]}
  if(L.lodge&&L.lodge.type=='campus'){const b=yeni(L.lodge.b);if(b>=0){L.lodge.b=b;L.lodge.nm=D.bld[b].nm}else L.lodge={type:'home'}}
  (L.sched||[]).forEach(s=>{if(s.b>=0){const b=yeni(s.b);s.b=b>=0?b:YDB}});
- L.bst=null;(Array.isArray(L.friends)?L.friends:[]).forEach(f=>{if(f)delete f.pos});
- sv.hv=HARITA_NO;return sv}
+ L.bst=null}
 const _swH2=startWorld;startWorld=function(cfg,save){return _swH2(cfg,save?gocKayit(save):save)};

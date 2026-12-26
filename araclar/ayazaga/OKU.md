@@ -12,6 +12,8 @@ Ayazağa ayrı bir kopya değil, `oyna/index.html` motorundan derlenen ikinci oy
 | `harita.json` | Kampüs haritası: binalar, yollar, duraklar, ring hatları (OpenStreetMap, ODbL). 1 birim ≈ 1 metre |
 | `metin.py` | Davutpaşa yer adlarını Ayazağa karşılıklarına, Türkçe ekleriyle birlikte çevirir |
 | `yamalar.py` | Motorda değişen yerler: bölümler, mekânlar, prolog, kayıt anahtarı, kampüse geliş |
+| `arkadaslar.py` | Ayazağa'nın kendi insanları: 12 arkadaş, görevliler, kediler, Eksik Kare'nin kahramanı. Senaryoyu da denetler |
+| `senaryo/*.txt` | Arkadaşların yüz yüze sohbetleri. Yazım kuralları `araclar/g57/OKU.md` ile aynıdır |
 | `ekler/*.js` | Yalnız Ayazağa'da olan kod ve veri (yamalar.py yerine koyar) |
 | `gorsel/`, `manzara/`, `simge/` | Yazısız ring otobüsleri, giriş sahneleri, uygulama simgeleri |
 | `surum.json` | Ayazağa'nın kendi sürümü ve "Neler yeni" notu |
@@ -34,7 +36,7 @@ Ayazağa ayrı bir kopya değil, `oyna/index.html` motorundan derlenen ikinci oy
 | `ring`, `iett.in`, `gng` | Üç kapalı hat ve durakları. Hat iki yönü de içerir, duraklar yolun iki yakasında ayrı ayrıdır |
 | `poi` | Haritada adı görünen noktalar |
 
-Bina sırası değişmek zorundaysa `ekler/yeni_harita.js` içindeki `GOC_BINA` (eski numara → yeni numara) ve `HARITA_NO` güncellenir; `gocKayit` eski kaydı taşır.
+Bina sırası değişmek zorundaysa `ekler/yeni_harita.js` içindeki `GOC_BINA` (eski numara → yeni numara) ve `HARITA_NO` güncellenir; `gocKayit` eski kaydı taşır (1.2'de arkadaşlar değiştiği için eski yakınlıkları sıfırlar).
 
 ## Yalnız Ayazağa'da olanlar
 
@@ -47,6 +49,33 @@ Bina sırası değişmek zorundaysa `ekler/yeni_harita.js` içindeki `GOC_BINA` 
 
 **Ring hattına ya da araç koduna dokunursanız** en az bir saatlik benzetimle sınayın: `node araclar/g60_test.cjs` (Ayazağa için `node araclar/g60_test.cjs /ayazaga/`). Hiçbir araç 20 saniyeden uzun beklememeli. Trafik kuralları (`aracOnde`, `yolUstu`, yaya kuralı) `oyna/index.html` içindeki G60 satırlarında, iki oyunda ortaktır.
 
+## Kişiler
+
+Ayazağa ayrı bir evrendir: **Davutpaşa'daki hiçbir arkadaş, görevli ya da kedi burada görünmez.** Ortak motora yeni bir kişi adı yazarsanız `arkadaslar.py` içinde Ayazağa'daki karşılığını da verin; `node araclar/g61_test.cjs` eski bir ad kalırsa söyler.
+
+- Arkadaşların adı, yüzü, bölümü, ilişki metinleri ve buluşma resmi `ekler/arkadaslar.js` içindedir. **Sıra değişmez**, kayıtlar kişiyi numarasıyla tutar.
+- Görevlilerin ve kedilerin yeni adları ile yüzleri `arkadaslar.py` içindeki `GOREVLI`, `KEDI`, `KUNYE` tablolarındadır.
+- Her arkadaşın 4 bölümlük hikâyesi ile kendi açılış, ikinci geliş ve veda sözleri vardır (`92_kisa.txt`). Hikâye bitince iki oyunun ortak günlük sohbetleri açılır; onlar kayıtsızdır, mırıldanır.
+
+### Ses kayıtları
+
+363 sözün kaydı `ayazaga/ses/<iz>.mp3` içindedir (mono, 32 kHz, 48 kbps). İz, `kişi numarası|söz` metninin özetidir: **bir sözün metni değişirse kaydı düşer**, `derle.py` kaydı olmayan sözü uyarı olarak yazar. ElevenLabs kütüphanesinden, yapay zekâ ile üretildi (`eleven_v4`, stability .45, similarity .8; duygu etiketi sözün başında).
+
+| Kişi | Ses kimliği |
+| --- | --- |
+| Yağmur | yLicw52DLpAN2Snhr13z |
+| Kaan | mSz3aIanm1okwXRHeNGA |
+| Melis | aEJD8mYP0nuof1XHShVY |
+| Ozan | 1CHZaHFxO6Rbh3tFQWXE |
+| Derin | 4XsbOSxQHw4NUVaEeo2o |
+| Öykü | Rnbz9MZgX4nkmTzXgezp |
+| Beril | oPC5I9GKjMReiaM29gjY |
+| Asya | PVbzZmwmdI99VcmuRK7G |
+| Sarp | BYEWHFyDLw2N4T4XAVh8 |
+| Tuna | iT6b0cLRmfeArLHAi7jr |
+| Poyraz | tBgCZHLKv367f83jbEKr |
+| Emir | yFos0tkwiJICbdNor14Z |
+
 ## Kaynaklar
 
 Harita ve adlar: OpenStreetMap (ODbL). Ring hatları ve duraklar: sks.itu.edu.tr. Yeme içme yerleri: tanitim.itu.edu.tr ve OpenStreetMap. Kulüpler: ogrencifaaliyetleri.itu.edu.tr. Bina kodları: sis.itu.edu.tr.
@@ -58,4 +87,3 @@ Bilinen sınırlar:
 - Menüler, fiyatlar, açılış saatleri ve kulüp açıklamaları oyun için yazıldı.
 - 20 binanın adı haritada bulunamadı, oyunda "Kampüs binası" görünür.
 - Hat adları (Mühendishane Ringi, Lojman Ringi) ve KYK önündeki dönüş cebi oyuna aittir.
-- `araclar/g57/senaryo`'daki sözlerden 13'ü İTÜ'ye uyarlandığı için ses kaydı yoktur; o sözler sessiz geçer.

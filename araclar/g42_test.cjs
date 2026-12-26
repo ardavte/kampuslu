@@ -123,6 +123,16 @@ async function run(browser) {
  for(const k of ['ArrowRight','ArrowDown','ArrowLeft','ArrowUp']){await p.keyboard.down(k);await p.waitForTimeout(450);await p.keyboard.up(k);await p.evaluate(()=>dismiss())}
  const step=await p.evaluate(()=>G42.info());
  console.log('Adım',step.surface,steps,step.lastStep);assert.ok(step.lastStep>steps);
+ // Bisiklet ve scooterda adım sesi çıkmaz, teker sesi hızla gelir ve durunca susar.
+ for(const arac of ['bisiklet','scooter']){
+  await p.evaluate(a=>{LF.bike=true;LF.arac=a},arac);
+  await p.keyboard.down('ArrowRight');await p.waitForTimeout(400);await p.keyboard.up('ArrowRight');await p.keyboard.down('ArrowLeft');await p.waitForTimeout(450);
+  const t=await p.evaluate(()=>G42.info());await p.keyboard.up('ArrowLeft');await p.waitForTimeout(700);
+  const d=await p.evaluate(()=>G42.info());
+  console.log('Sürüş',arac,t.surface,t.teker,'durunca',d.teker);
+  assert.ok(t.teker&&t.teker.scooter===(arac==='scooter')&&t.lastStep===step.lastStep&&!d.teker)
+ }
+ await p.evaluate(()=>{LF.bike=false;LF.arac=null});
  await p.waitForTimeout(180);
  assert.equal(await p.evaluate(()=>{P.x+=76;G42.tick();return G42.info().lastStep}),step.lastStep);
  await p.evaluate(()=>{set42('step',0);set42('traf',0)});
