@@ -2,7 +2,7 @@
 # İkinci kask
 * Bir motorun üstünde iki kask duruyor. Biri tozlu.
 [!~eski] Selam. Mert. Yolu mu arıyorsun, yoksa motora mı bakıyorsun?
-[~eski] Selam {ad}. Motora mı bakıyorsun?
+[~eski] Selam. Motora mı bakıyorsun?
 - Motora bakıyordum >motor+ :: Yaşlıdır ama huysuz değil. Sabahları iki kere öksürür, sonra çalışır.
 - İkinci kask kimin? >kask+ :: * Mert kaskın tozunu eliyle siliyor. || Kardeşimin. Artık başka şehirde.
 - Yolu arıyordum >yol :: Ben de. O yüzden iyi anlaşırız.

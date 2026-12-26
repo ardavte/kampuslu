@@ -20,7 +20,7 @@ Az önce arkandan seslendim, duymadın. Neyse, geldin.
 [~yakin] Sen gelince konuşmasak da oluyor.
 Şu bankı ben kaptım. Bir kişilik yer daha var.
 # veda
-Görüşürüz {ad}!
+Görüşürüz!
 Hadi, ben de derse kaçayım.
 Kendine iyi bak.
 Yarın yine konuşuruz.

@@ -1,7 +1,7 @@
 @8 Eren
 # Kova
 [!~eski] Oo selam! Ben Eren. Topu atar mısın? Ayağının dibinde, evet.
-[~eski] Oo {ad}! Topu atar mısın? Ayağının dibinde.
+[~eski] Oo, hoş geldin! Topu atar mısın? Ayağının dibinde.
 m| Güzel pas. İlk potam neydi, biliyor musun? Babamın altı delik kovası.
 - Delik olması işe yaramış >delik+ :: m| Aynen! Top kendiliğinden düşüyordu. Mühendislik harikası.
 - Baban kızmadı mı? >baba+ :: Deliği o açtı zaten. “Top nasıl çıkacak?” diye düşünmüş.

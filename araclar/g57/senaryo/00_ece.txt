@@ -1,7 +1,7 @@
 @0 Ece
 # Boş kapak
-[!~eski] m| {ad}, değil mi? Ben Ece, sana mesaj atan. Sonunda yüz yüze geldik!
-[~eski] m| {ad}! Ben de tam seni arıyordum.
+[!~eski] m| Selam! Ben Ece, sana mesaj atan. Sonunda yüz yüze geldik!
+[~eski] m| Hah, geldin! Ben de tam seni arıyordum.
 * Boynunda eski, siyah bir fotoğraf makinesi asılı.
 Kampüsün bir yılını çekip albüm yapacağım. Sayfalar yavaş yavaş doluyor ama kapak hâlâ boş.
 d| Sence kapağa ne koyayım?
@@ -36,7 +36,7 @@ Kapak zaten gevşekti. Babama söylemedim, makinesini bozdum sanacak.
 d| Sen olsan ne yapardın?
 - Bugün arar, anlatırdım >ara+ :: Korktuğum şey tam olarak bu. Ama akşam arayacağım.
 - Önce tamir ettirirdim >tamir :: Bir tamirci bulmuştum aslında. Yarın ona götüreyim.
-Beni dinlediğin için teşekkür ederim {ad}. Gerçekten iyi geldi.
+Beni dinlediğin için teşekkür ederim. Gerçekten iyi geldi.
 # Bantlı kapak
 [ara] m| Babamı aradım! Ne dedi, tahmin et.
 [ara] s| “O kapağı ben kırdım, bantla tutturmuştum.” dedi. Yirmi yıldır kimseye söylememiş.

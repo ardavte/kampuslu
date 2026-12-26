@@ -26,7 +26,7 @@ const tur=process.argv[2]||'chromium',RESIM=process.env.RESIM;
   const a=await p.evaluate(async()=>{const o={};for(let k=0;k<12&&!/Ece/.test(ACT?.t||'');k++){yanina(0);await new Promise(r=>setTimeout(r,450))}o.dugme=ACT?.t;o.dm=friend126(0).dm.length;ACT.f();o.acik=G57.acik();o.kitap=book126.style.display;const s=CLOCK;
    await new Promise(r=>setTimeout(r,2600));const q=actors126[0];o.saat=CLOCK===s;o.yon=[P.d8,q.d8].sort().join();o.ara=Math.hypot(P.x-q.x,P.y-q.y);o.hud=getComputedStyle($$('hud')).visibility;
    o.metin=G57.durum().metin;return o});
-  assert.match(a.dugme,/Ece ile konuş/);assert(a.acik&&a.saat);assert.notEqual(a.kitap,'flex');assert.equal(a.yon,'2,6');assert(a.ara>1&&a.ara<2.6,'ara '+a.ara);assert.equal(a.hud,'hidden');assert.match(a.metin,/Deniz/);
+  assert.match(a.dugme,/Ece ile konuş/);assert(a.acik&&a.saat);assert.notEqual(a.kitap,'flex');assert.equal(a.yon,'2,6');assert(a.ara>1&&a.ara<2.6,'ara '+a.ara);assert.equal(a.hud,'hidden');assert.match(a.metin,/^Selam! Ben Ece/);
   if(RESIM)await p.screenshot({path:RESIM+'/g57_1.png'});
   const b=await p.evaluate(async()=>{const l=await oynat(s=>s.includes('Görüşürüz')?s.indexOf('Görüşürüz'):0),f=friend126(0);return{l,dm:f.dm.length,puan:f.points,b:f.hik57,talk:f.talk===LF.day,ch:f.chapter,zoom:zm,sohbet:actors126[0].sohbet,hud:getComputedStyle($$('hud')).visibility}});
   assert.equal(b.dm,a.dm,'yüz yüze söz mesaj kutusuna düştü');assert(b.talk&&b.ch===1&&b.puan>=10);assert.deepEqual([b.b.b,b.b.s.kemer,b.b.f[0]],[1,1,'Kışla’nın kemerlerini']);assert.equal(b.zoom,1);assert.equal(b.sohbet,0);assert.equal(b.hud,'visible');
@@ -45,7 +45,7 @@ const tur=process.argv[2]||'chromium',RESIM=process.env.RESIM;
      yanina(i);const k0=friend126(i).hik57?.b||0;G57.konus(i);if(!G57.acik()){o.kotu.push(['açılmadı',i,b]);continue}
      const l=await oynat((s,d)=>s.includes('Görüşürüz')?s.indexOf('Görüşürüz'):(yol+s[0].length*(yol===2?1:0))%s.length);
      o.bolum++;o.soz+=l.length;if(friend126(i).hik57.b!==k0+1)o.kotu.push(['ilerlemedi',i,b]);
-     for(const t of l.flat())if(/undefined|\{|\}|\[|\||>/.test(t)||!t)o.kotu.push([i,b,t]);if(l.length<6)o.kotu.push(['kısa',i,b,l.length])}
+     for(const t of l.flat())if(/Deniz|undefined|\{|\}|\[|\||>/.test(t)||!t)o.kotu.push([i,b,t]);if(l.length<6)o.kotu.push(['kısa',i,b,l.length])}
     for(let i=0;i<12;i++)if(!friend126(i).memory||!friend126(i).caption)o.kotu.push(['anı',i])}
    o.kedi=LF.kalpler36.people[2].cat;return o});
   assert.deepEqual(h.kotu,[]);assert.equal(h.bolum,192);assert.match(h.kedi,/Pusula|Zeytin/);console.log('Bölümler:',h.bolum,'oynanış ·',h.soz,'söz');
@@ -83,7 +83,7 @@ const tur=process.argv[2]||'chromium',RESIM=process.env.RESIM;
   // 7. eski kayıt: ilerlemesi olan oyuncu tanışma sözünü duymaz; Ajanda kartı açılır
   const e=await p.evaluate(async()=>{const f=friend126(4);delete f.hik57;f.chapter=3;f.talk=0;LF.day++;LF.today=newToday();LF.kalpler36.people.forEach(r=>r.away=0);yanina(4);G57.konus(4);G57.dokun();G57.dokun();const m=G57.durum().metin;await oynat(s=>s.includes('Görüşürüz')?s.indexOf('Görüşürüz'):0);yanina(4);openBook(1,4);const h=book126.textContent;closeBook();
    openBook(1);const l=book126.querySelectorAll('[data-do^="konus:"]').length;closeBook();return{m,h,l}});
-  assert.match(e.m,/^Selam Deniz/);assert.match(e.h,/Hikâyeniz · 1\/5/);assert(!/undefined/.test(e.h));assert(e.l>=1);console.log('Eski kayıt ve Ajanda');
+  assert.match(e.m,/^Selam! Tam zamanında/);assert.match(e.h,/Hikâyeniz · 1\/5/);assert(!/undefined/.test(e.h));assert(e.l>=1);console.log('Eski kayıt ve Ajanda');
 
   // 8. klavye, küçük ekran ve taşma
   for(const [w,hh] of[[667,375],[568,320],[1280,720],[390,844]]){

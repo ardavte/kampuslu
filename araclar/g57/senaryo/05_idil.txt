@@ -2,7 +2,7 @@
 # Boş kulaklık
 * İdil kulaklığının tekini çıkarıyor.
 [!~eski] Merhaba. Ben İdil. Genelde konuşmam ama elinde kahve olmayan tek kişi sensin.
-[~eski] Merhaba {ad}. Bir kulaklık boşta.
+[~eski] Merhaba. Bir kulaklık boşta.
 Çizerken fon müziği arıyorum. Ne dinlersin?
 - Gürültülü bir şeyler >gurultu+ :: Dışarıdan sakin duruyorsun. Güzel, sürprizleri severim.
 - Şehrin sesini >sehir+ :: d| Turnike, martı, uzaktan ezan. Hepsinin bir ritmi var, evet.

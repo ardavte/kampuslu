@@ -1,7 +1,7 @@
 @2 Duru
 # Çantadaki misafir
 [!~eski] Şey, pardon! Ses çıkarma lütfen. Ben Duru. Çantamda biri uyuyor.
-[~eski] Şşş! Yavaş konuş {ad}. Çantamda biri uyuyor.
+[~eski] Şşş! Yavaş konuş. Çantamda biri uyuyor.
 * Çantanın fermuarından tekir bir kuyruk sarkıyor.
 Adı Mırnav. Laboratuvara gitmem lazım ama uyandırmaya kıyamıyorum.
 - Biraz daha uyusun >uyusun+ :: m| Ödev bekler. Zaten ödev defterimin üstünde yatıyor.

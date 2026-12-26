@@ -2,7 +2,7 @@
 # Korkuluktaki ritim
 * Can durağın korkuluğuna parmaklarıyla vuruyor.
 [!~eski] m| Tam üstüne geldin! Ben Can. Şu korkuluk çok iyi ses veriyor, dinle.
-[~eski] m| {ad}! Tam üstüne geldin. Şu korkuluk çok iyi ses veriyor, dinle.
+[~eski] m| Tam üstüne geldin! Şu korkuluk çok iyi ses veriyor, dinle.
 İlk konserimi veriyorum. Açılışı seçemedim. Kalabalık nasıl susar sence?
 - Tek gitarla, sessizce başla >akustik+ :: d| Herkes susup eğilir, duymaya çalışır. İyi fikir.
 - Davulla gir, ayağa kalksınlar >davul+ :: m| Gümbür gümbür! Kemerler titresin.

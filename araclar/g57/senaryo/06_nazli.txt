@@ -1,7 +1,7 @@
 @6 Nazlı
 # Dört tabure
 [!~eski] Merhaba! Galiba seni Hokka’da görmüştüm. Ben Nazlı, kasada çalışıyorum.
-[~eski] Merhaba {ad}! Şansın var, bugün molam uzun.
+[~eski] Merhaba! Şansın var, bugün molam uzun.
 * Önlüğünün cebinden katlanmış bir kâğıt düşüyor.
 s| Ay, onu görme! Yani gör, olur. Kafe planım o. Annemle açacağız.
 Dört tabureli küçücük bir yer. Tabelaya bile para ayırmadım henüz. Adını ne koyayım?

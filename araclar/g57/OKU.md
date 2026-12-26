@@ -19,7 +19,7 @@ m| Mutlu söz            (u üzgün, s şaşkın, k kızgın, d düşünceli)
 ```
 
 - `>iz` kalıcıdır, sonraki bölümlerde `[iz]` ile hatırlanır. `+` olan seçenek arkadaşın hoşuna gider (kalp, +2 yakınlık).
-- Art arda 2 ya da 3 seçenek yazılır, seçenek en fazla 44, söz en fazla 150 karakterdir. `{ad}` oyuncunun adı, `{memleket}` şehridir (ek almadan kullanın).
+- Art arda 2 ya da 3 seçenek yazılır, seçenek en fazla 44, söz en fazla 150 karakterdir. Oyuncunun adı hiçbir sözde geçmez, çünkü sözler önceden seslendirilir. `{memleket}` oyuncunun şehridir, yalnız ortak sohbetlerde ve ek almadan kullanılır.
 - Kesme işareti ’ olur. Devrik cümle kurmayın. Bir karakterin yönelimi hiçbir sözde sezdirilmez.
 - Yayından sonra bir izi silmeyin ya da adını değiştirmeyin; eski kayıtlarda o ad durur. Bölüm eklenecekse sona ekleyin.
 

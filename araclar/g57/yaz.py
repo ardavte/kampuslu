@@ -48,6 +48,7 @@ for f in sorted(glob.glob(B+'/senaryo/*.txt')):
 metin='\n'.join(metin)
 for k in ('`','\\','${'):
     if k in metin:hata.append('senaryoda yasak işaret: '+k)
+if '{ad}' in metin:hata.append('sözlerde oyuncunun adı geçmez, sesler önceden kaydedilir: {ad}')
 if "'" in metin:hata.append("düz kesme işareti var, ’ kullanın")
 if hata:print('\n'.join(hata));sys.exit(1)
 blok=motor.replace('/*SENARYO*/',metin)

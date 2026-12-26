@@ -1,7 +1,7 @@
 @7 Yasemin
 # Üç soru
 [!~eski] Merhaba, ben Yasemin. Matematik Mühendisliği. Rahatsız etmiyorum, değil mi?
-[~eski] Merhaba {ad}. İki dakikan var mı?
+[~eski] Merhaba. İki dakikan var mı?
 * Defterinin kenarları minik notlarla dolu.
 Bir ispatta takıldım. Üç gündür aynı satıra bakıyorum. Bazen birine anlatınca çözülüyor.
 - Anlat, anlamasam da dinlerim >dinle+ :: m| Bu en doğru yöntem. Anlamayan biri en doğru soruyu sorar.
@@ -52,7 +52,7 @@ Araştırma bursu başvurusu yaptım. Formda “Neden bu konu?” diye soruyor. 
 - “Merak ettiğim için.” >meraktan+ :: d| Bu kadar mı? Bu kadar. Evet. En doğru cevap bu.
 - Üçüncü satırdaki hatayı anlat >ucuncu+ :: m| Hatayla başlayan bir başvuru. Kerem de böyle yapardı.
 * Yasemin defterinin son sayfasını sana çeviriyor. Bir ispat, altında küçük bir not var.
-“Yardım eden: {ad}.” Makalelerde böyle yazıyorlar. İlk makalem değil ama ilk teşekkürüm.
+“Yardım eden” diye senin adını yazdım. Makalelerde böyle yapıyorlar. İlk makalem değil ama ilk teşekkürüm.
 ## günlük
 # Düğüm
 Ayakkabı bağını yanlış bağlıyorsun. Matematiksel olarak yani.

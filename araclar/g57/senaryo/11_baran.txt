@@ -2,7 +2,7 @@
 # Koli
 * Baran kocaman bir kolinin arkasından başını uzatıyor.
 [!~eski] m| Kolay gelsin komşu! Ben Baran. Şunun bir ucundan tutar mısın, belim gidiyor.
-[~eski] m| {ad}! Şunun bir ucundan tutar mısın, belim gidiyor.
+[~eski] m| Hah, tam zamanında! Şunun bir ucundan tutar mısın, belim gidiyor.
 Annem yollamış. Tarhana, ceviz, üç kilo peynir. Ben tek kişiyim, anne!
 - Yemeye ben yardım ederim >yardim+ :: m| İşte aradığım arkadaş! Kaşığın yanında mı?
 - Aras’la paylaşırsınız >aras+ :: Aras’la oda arkadaşıyız. O peyniri kod yazarken yiyor, fark etmiyor bile.

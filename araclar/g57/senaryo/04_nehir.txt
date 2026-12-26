@@ -2,7 +2,7 @@
 # İlk servis
 * Nehir topu parmağının ucunda çeviriyor.
 [!~eski] Selam! Ben Nehir. Şu an bir kişi eksiğim. Yani sen lazımsın.
-[~eski] Selam {ad}! Tam zamanında geldin. Bir kişi eksiğim.
+[~eski] Selam! Tam zamanında geldin. Bir kişi eksiğim.
 Bakalım nasıl oynuyorsun. İlk servisi nereye atarsın?
 - Sert, tam ortaya >sert+ :: m| Cesur. O zaman manşeti ben alırım, sen de kaç.
 - Köşeye, yavaşça >kose+ :: s| Plase ha? Sinsisin. Tam benlik rakip.
@@ -52,7 +52,7 @@ Kupa kulüp odasında duruyor. Ama asıl bunu saklayacağım.
 * Avucunda buruşmuş bir kâğıt var. Mola planının yazılı olduğu kâğıt.
 - Çerçeveletelim >cerceve+ :: m| Üstündeki limonata lekesiyle birlikte. Şart.
 - Seda’ya ver >seda+ :: Bunu düşünmemiştim. Yarın dolabına bırakacağım. Altına da “Kaptan” yazacağım.
-Bileğim iyileşince seninle bir rövanş yapacağız. Kaçamazsın {ad}.
+Bileğim iyileşince seninle bir rövanş yapacağız. Kaçamazsın.
 ## günlük
 # Isınma
 Hep “Isınmadan sahaya girme” derim ya. Dün ben girdim.

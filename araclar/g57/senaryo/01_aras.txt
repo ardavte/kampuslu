@@ -1,7 +1,7 @@
 @1 Aras
 # Son durak
 [!~eski] Selam, ben Aras. Aynı öğrenci grubundayız ama ben orada pek yazmıyorum.
-[~eski] Selam {ad}. Yine ringi kaçırdım.
+[~eski] Selam. Yine ringi kaçırdım.
 u| Sabah ringde uyuyakaldım. Gözümü açtığımda kampüsü iki kere turlamıştım.
 m| Ama aklıma bir uygulama fikri geldi. Hangisini yapsam?
 - Canlı durak ekranı >ekran+ :: m| Evet! Ringin kaç dakika sonra geleceğini gösterir. Boş koltuk sayısını da ekleriz.
@@ -68,7 +68,7 @@ m| Kırk birinci kullanıcı kim, biliyor musun? Annem. Hiç ringe binmemiş kad
 d| İkinci sürümde açılış ekranına bir cümle yazacağım. Ne yazayım?
 - “Acele etme, daha var.” >acele+ :: m| Bunu görünce içim rahatladı. Tamam, yazıyorum.
 - “Yanındakine selam ver.” >selam+ :: m| Ringde tanışan iki kişi olursa benim yüzümden olacak. Çok iyi.
-Sana borcum var {ad}. Bir gün ben de senin projeni test ederim. Sabah yedi buçukta bile.
+Sana borcum var. Bir gün ben de senin projeni test ederim. Sabah yedi buçukta bile.
 ## günlük
 # Bantlı laptop
 Laptopun ekranı yine düştü. Bandın markasını değiştirmem lazım.

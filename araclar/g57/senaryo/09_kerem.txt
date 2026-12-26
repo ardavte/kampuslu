@@ -1,7 +1,7 @@
 @9 Kerem
 # Mavi kitap
 [!~eski] Merhaba. Kerem. Türk Dili ve Edebiyatı. Bir kitap arıyorum, belki sen görmüşsündür.
-[~eski] Merhaba {ad}. Yine bir kitabın peşindeyim.
+[~eski] Merhaba. Yine bir kitabın peşindeyim.
 Kapağı mavi. İçinde bir mektup var. Annemin sahaf dükkânından çıktı, ben de okula getirdim.
 d| Mektup imzasız. “Okul biterse bir gün” diye başlıyor ve orada bitiyor.
 - Devamını biz yazalım >devam+ :: m| Bunu ben de düşündüm ama tek başıma cesaret edemedim.
