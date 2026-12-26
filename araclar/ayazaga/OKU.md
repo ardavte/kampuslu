@@ -46,6 +46,16 @@ Bina sırası değişmek zorundaysa `ekler/yeni_harita.js` içindeki `GOC_BINA` 
 | `ekler/kulupler.js` | 91 kulüp (İTÜ Öğrenci Faaliyetleri listesi) |
 | `ekler/bolumler.js`, `ekler/fakulte.js` | Programlar, fakülteler, dersler, derslik adlarının başındaki bina kodları |
 | `ekler/yeni_harita.js` | Mekân tabelaları, hat önerisi, büyük harita adları, eski kaydı taşıma |
+| `ekler/anit.js` | `ANIT` tablosu: anıtlar, heykeller, Hafıza Yolu, Güneş Saati, Gölet iskeleleri, Seyir Noktası, Hatıra Ormanı. Çizimleri ve bilgi yazıları |
+| `ekler/doga.js` | `DOGA` tablosu: 36 tür (ad, Latince ad, yer, mevsim, saat, sıklık, bilgi). Çizimleri, ortaya çıkışları, kaçmaları |
+| `ekler/kesif.js` | Telefondaki Keşif Defteri, anıt okuma, banka oturma, ördek yemi, fidan, dürbün |
+| `ekler/crn.js` | Telefondaki Ders Kaydı: CRN yarışı |
+| `ekler/roket.js` | Roket Atölyesi. Günün hedefi gerçek tarihten gelir, herkeste aynıdır |
+| `ekler/etkinlik.js` | Beş kampüs etkinliğinin takvimi (`TAK`: ay → haftanın sırası) ve iki kişilik konuşmalar (`ETK13.kon`) |
+
+**1.3'ün kayıt alanları** (`LF.doga, anit, fidan13, yem13, crn13, roket13, etk13, tan13, roketGun`) motorun `lifeStart` zinciri bittikten **sonra** eklenir; motor bilmediği alanları açılışta siler. Yeni alan eklerken `kesif.js` içindeki yere yazın.
+
+**Sınama:** `node araclar/g62_test.cjs` (depo kökünde). Bütün anıtlara yürünebildiğini, 36 türün hepsinin kendi mevsiminde çıktığını, CRN tahtalarının çözülebildiğini, etkinliklerin takvime dağıldığını ve eski kaydın açıldığını denetler.
 
 **Ring hattına ya da araç koduna dokunursanız** en az bir saatlik benzetimle sınayın: `node araclar/g60_test.cjs` (Ayazağa için `node araclar/g60_test.cjs /ayazaga/`). Hiçbir araç 20 saniyeden uzun beklememeli. Trafik kuralları (`aracOnde`, `yolUstu`, yaya kuralı) `oyna/index.html` içindeki G60 satırlarında, iki oyunda ortaktır.
 
@@ -78,12 +88,15 @@ Ayazağa ayrı bir evrendir: **Davutpaşa'daki hiçbir arkadaş, görevli ya da 
 
 ## Kaynaklar
 
-Harita ve adlar: OpenStreetMap (ODbL). Ring hatları ve duraklar: sks.itu.edu.tr. Yeme içme yerleri: tanitim.itu.edu.tr ve OpenStreetMap. Kulüpler: ogrencifaaliyetleri.itu.edu.tr. Bina kodları: sis.itu.edu.tr.
+Harita ve adlar: OpenStreetMap (ODbL). Ring hatları ve duraklar: sks.itu.edu.tr. Yeme içme yerleri: tanitim.itu.edu.tr ve OpenStreetMap. Kulüpler: ogrencifaaliyetleri.itu.edu.tr. Bina kodları ve ders kaydı kuralları: sis.itu.edu.tr (Ders Seçim Rehberi).
+Doğa: iNaturalist "İTÜ Ayazağa Kampüsü Biyoçeşitliliği" projesindeki kayıtlar ve sustainability.itu.edu.tr. Anıtlar: haber.itu.edu.tr (250. Yıl Meydanı ve Hafıza Yolu, 12.01.2024); kaidelerdeki kişiler için TDV İslâm Ansiklopedisi.
 Kapıların görünüşü için Wikimedia Commons fotoğraflarına bakıldı; fotoğraf ya da amblem kullanılmadı.
 
 Bilinen sınırlar:
 
 - Taban puan ve sıralar tek bir derleme siteden alındı. İki yıllık Siber Güvenlik Meslek Yüksekokulu programı yok (motor TYT puanıyla tercih bilmiyor).
 - Menüler, fiyatlar, açılış saatleri ve kulüp açıklamaları oyun için yazıldı.
+- Anıt ve heykeller gerçeğinin kopyası değildir; yerleri ve konuları doğrudur, çizimleri oyun için yapılmış yorumlardır. Eser sahibinden izin alınmadan birebir çizmeyin.
+- CRN numaraları ve ders saatleri uydurmadır. İki kişilik konuşmalar oyun için yazıldı, kimseden alıntı değildir.
 - 20 binanın adı haritada bulunamadı, oyunda "Kampüs binası" görünür.
 - Hat adları (Mühendishane Ringi, Lojman Ringi) ve KYK önündeki dönüş cebi oyuna aittir.

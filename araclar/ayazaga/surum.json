@@ -1,14 +1,24 @@
 {
  "oyun": "Kampüslü: Ayazağa",
- "v": "1.2",
+ "v": "1.3",
  "tarih": "2026-12-26",
  "notlar": [
-  "Ayazağa'nın kendi arkadaşları geldi: Yağmur, Kaan, Melis, Ozan, Derin, Öykü, Beril, Asya, Sarp, Tuna, Poyraz ve Emir. Her birinin yüzü, bölümü ve hikâyesi yeni.",
-  "Yeni arkadaşlarının hikâyeleri baştan sona sesli.",
-  "Güvenlikten kütüphaneye görevliler ve kampüs kedileri de değişti. Eksik Kare'de bu kez Hülya'yı arıyorsun.",
-  "Bisiklet ve scooter sürerken artık ayak sesi değil teker sesi duyuluyor."
+  "Kampüsün simgeleri yerinde: 250. Yıl Anıtı, Hafıza Yolu, çalışan Güneş Saati, heykeller ve Atatürk Anıtı. Önlerinde dur, hikâyelerini oku.",
+  "Gölet canlandı: iskelelerde otur, ördeklere yem at, Hatıra Ormanı'na fidan dik. Keşif Defteri'nde kampüste gerçekten görülmüş 36 tür seni bekliyor.",
+  "Ders Kaydı açıldı: saat 10.00'da CRN yarışına gir. Öğrenci Takımları Köyü'nde roketini tasarla ve fırlat.",
+  "Beş yeni etkinlik: Kariyer Zirvesi, Güneş gözlemi, stadyumda maç, proje takımları sergisi ve BioBlitz. Öğrenciler de artık kendi aralarında konuşuyor."
  ],
  "gecmis": [
+  {
+   "v": "1.2",
+   "tarih": "2026-12-26",
+   "notlar": [
+    "Ayazağa'nın kendi arkadaşları geldi: Yağmur, Kaan, Melis, Ozan, Derin, Öykü, Beril, Asya, Sarp, Tuna, Poyraz ve Emir. Her birinin yüzü, bölümü ve hikâyesi yeni.",
+    "Yeni arkadaşlarının hikâyeleri baştan sona sesli.",
+    "Güvenlikten kütüphaneye görevliler ve kampüs kedileri de değişti. Eksik Kare'de bu kez Hülya'yı arıyorsun.",
+    "Bisiklet ve scooter sürerken artık ayak sesi değil teker sesi duyuluyor."
+   ]
+  },
   {
    "v": "1.1",
    "tarih": "2026-12-26",

@@ -20,7 +20,8 @@ def yapi(K, harita, ek):
     b('// Doğu kapıları kuzey-güney yönünde iki hücre genişliğinde.', '// ---------- iç mekân: odalar', '')
     # --- kampüs kapıları
     b(" D.stops.forEach(function(s){if(!/Ana Giriş Kapısı|^Fakülte B Kapısı$/.test(s[2]))return", "\n", " kapiKur();")
-    d("campusActors(L,tx0,tx1,ty0,ty1);NPC.forEach", "campusActors(L,tx0,tx1,ty0,ty1);kapiCiz(L,tx0,tx1,ty0,ty1);NPC.forEach")
+    d("campusActors(L,tx0,tx1,ty0,ty1);NPC.forEach", "campusActors(L,tx0,tx1,ty0,ty1);kapiCiz(L,tx0,tx1,ty0,ty1);anitCiz(tx0,tx1,ty0,ty1);dogaCiz(L,tx0,tx1,ty0,ty1);ETK13.ciz(L,tx0,tx1,ty0,ty1);NPC.forEach")
+    d("L.push({x:P.x,y:P.y+.05,k:'hero'})", "L.push({x:OTUR?OTUR.x:P.x,y:OTUR?OTUR.y+.05:P.y+.05,k:'hero'})")
     b("function gateList(){", "var GATES=null;", """function gateList(){var G=[];D.kapi.forEach(function(k){if(k.t=='yaya'){[-3,0,3].forEach(function(u){G.push({x:k.c[0]+u,y:k.c[1]+1,nm:k.nm})});return}var a=k.a*Math.PI/180,L=k.s.map(function(q){return q[0]});for(var u=Math.min.apply(0,L)-7.5;u<=Math.max.apply(0,L)+7.6;u+=3)G.push({x:k.c[0]-Math.sin(a)*u,y:k.c[1]+Math.cos(a)*u,nm:k.nm})});return G}
 """)
     d('w:p.w,h:p.h,zy:p.zemin_y}}}})}', 'w:p.w,h:p.h,zy:p.zemin_y}}}for(var vk in PK)if(vk.indexOf("ring_gungoren_acik_mavi")==0){var vp=PK[vk];PK[vk.replace("ring_gungoren_acik_mavi","ring_vadi_yesil")]={img:yesilRing(vp.img,vp.x,vp.y,vp.w,vp.h),x:0,y:0,w:vp.w,h:vp.h,zy:vp.zy}}})}\n' + ek('kapi.js') + ek('ring_renk.js'))
@@ -295,6 +296,12 @@ def icerik(K, ek):
     b("const BCH={stop:[", " sabah:['Sabah dersine", ek('ring_sohbet.js'))
     K.r(r"LINES\.push\('Sarıyer Börekçisi[^\n]*\n", "", 1)
     K.s = K.s.replace('// ===== Yıldız Kampüsü Ayazağa', ek('sozler.js') + ek('yeni_harita.js') + '\n// ===== Yıldız Kampüsü Ayazağa', 1)
+    # --- 1.3: araçlar birikince arkasında bekleyen olan araç, oyuncudan uzaktaki durağı pas geçer ya da çabuk kalkar; birleşmede kuyruk uzamaz
+    d("function updBus(b,dt){", "function birikti(b,p){return !(RIDE&&RIDE.b===b)&&Math.hypot(p[0]-P.x,p[1]-P.y)>45&&VEH.some(function(o){return o.on&&o.on60===b})}\nfunction updBus(b,dt){")
+    d("if(b.wait>0){b.wait-=dt;b.v=0;return}", "if(b.wait>0){b.wait-=birikti(b,p)?dt*4:dt;b.v=0;return}")
+    d("if(nd<.6){b.wait=7;", "if(nd<.6&&birikti(b,p)){b.last=ns.k;return}\n if(nd<.6){b.wait=7;")
+    # --- 1.3: anıtlar, Gölet, Keşif Defteri (ana betiğin en sonu)
+    K.sonra('// ===== G57 sonu =====\n', ek('anit.js') + ek('doga.js') + ek('kesif.js') + ek('crn.js') + ek('roket.js') + ek('etkinlik.js'))
 
 
 def surum(K, S):
