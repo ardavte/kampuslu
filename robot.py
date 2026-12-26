@@ -19,7 +19,7 @@ def istek(txt,adlar):
     return (list(bul)[0] if len(bul)==1 else None, len(bul)==1 and not kalan)
 def calis(tur,kuru=False,MAX=10,tarih=None):
     global _T0;_T0=time.time()
-    L=json.load(urllib.request.urlopen(TABAN+"liste.json?x=%d"%time.time(),timeout=30))[tur];H=L["hesap"];iste,haz=AY[tur]
+    L=json.load(urllib.request.urlopen(TABAN+"liste.json?x=%d"%time.time(),timeout=30))[tur];MAX=L.get("max",MAX);H=L["hesap"];iste,haz=AY[tur]
     def q(s,a):
         r,e=run_composio_tool(s,a,account=H)
         if e or not (r or {}).get("data") and s!="INSTAGRAM_GET_IG_MEDIA_COMMENTS": raise RuntimeError(s+": "+str(e or r)[:300])

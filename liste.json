@@ -2,6 +2,7 @@
 "harita": {
 "hesap": "harita.ai",
 "sabit": 6,
+"max": 11,
 "liste": [
 {
 "k": "turkiye",
@@ -70,6 +71,12 @@
 "ad": "Antalya",
 "cap": "Antalya 100 kare olsaydı kaçı ağaç olurdu? %49,4.\n81 il arasında 25. sırada. En yüksek ilçe Kemer: %76.\nSıradaki il hangisi olsun? 👇\nNot: 2021 uydu sınıflaması. Bahçeler ağaçlık, nadastaki tarlalar otlak sayılmış olabilir.\nVeri: ESA WorldCover 2021 (uydu, 10 m) · Sınırlar: © OpenStreetMap katkıcıları\n#antalya #harita #coğrafya #türkiye",
 "dosya": "antalya.mp4"
+},
+{
+"k": "sivas",
+"ad": "Sivas",
+"cap": "Sivas 100 kare olsaydı kaçı bozkır olurdu? %59,2.\nEn yüksek ilçe Divriği: %81. Tarla payı %26,8.\nSıradaki il hangisi olsun? 👇\nNot: 2021 uydu sınıflaması. Otlak ve bozkır birlikte sayıldı, nadastaki tarlalar da otlak sayılmış olabilir.\nVeri: ESA WorldCover 2021 (uydu, 10 m) · Sınırlar: © OpenStreetMap katkıcıları\n#sivas #harita #coğrafya #türkiye",
+"dosya": "sivas.mp4"
 }
 ],
 "istek": [
