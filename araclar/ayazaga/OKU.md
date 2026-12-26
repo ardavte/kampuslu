@@ -43,10 +43,9 @@ Bina sırası değişmek zorundaysa `ekler/yeni_harita.js` içindeki `GOC_BINA` 
 | `ekler/dukkan.js` | `MEKAN` tablosu: kafe, lokanta ve marketlerin adı, tabelası, saatleri, menüsü ve içi |
 | `ekler/kulupler.js` | 91 kulüp (İTÜ Öğrenci Faaliyetleri listesi) |
 | `ekler/bolumler.js`, `ekler/fakulte.js` | Programlar, fakülteler, dersler, derslik adlarının başındaki bina kodları |
-| `ekler/trafik.js` | Üç hattın ortak yolda kilitlenmemesi. Aracın önünü düz çizgide değil kendi yolu üzerinde arar |
 | `ekler/yeni_harita.js` | Mekân tabelaları, hat önerisi, büyük harita adları, eski kaydı taşıma |
 
-**Ring hattına ya da araç koduna dokunursanız** en az bir saatlik benzetimle sınayın: `requestAnimationFrame` durdurulup `updNPC` ve `updBus` döngüde çağrılır, hiçbir araç 20 saniyeden uzun beklememeli.
+**Ring hattına ya da araç koduna dokunursanız** en az bir saatlik benzetimle sınayın: `node araclar/g60_test.cjs` (Ayazağa için `node araclar/g60_test.cjs /ayazaga/`). Hiçbir araç 20 saniyeden uzun beklememeli. Trafik kuralları (`aracOnde`, `yolUstu`, yaya kuralı) `oyna/index.html` içindeki G60 satırlarında, iki oyunda ortaktır.
 
 ## Kaynaklar
 

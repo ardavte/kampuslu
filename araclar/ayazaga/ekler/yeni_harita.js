@@ -42,13 +42,3 @@ function gocKayit(sv){if(!sv||sv.hv===HARITA_NO)return sv;
  L.bst=null;(Array.isArray(L.friends)?L.friends:[]).forEach(f=>{if(f)delete f.pos});
  sv.hv=HARITA_NO;return sv}
 const _swH2=startWorld;startWorld=function(cfg,save){return _swH2(cfg,save?gocKayit(save):save)};
-// Kaldırımın kenarında kıpırdayamayan yaya aracı (ve arkasındaki bütün hattı) sonsuza dek bekletmesin
-const _ub59=updBus;updBus=function(b,dt){_ub59(b,dt);if(!b.on)return;
- if(b.v>.05||b.wait>0||b.on59){b.yt59=0;return}
- if((b.yt59=(b.yt59||0)+dt)<4)return;b.yt59=0;
- const Q=[];for(let k=0;k<=BHL(b)+15;k+=1.5)Q.push(b.r.pos(b.s+k));
- const p=Q[0],hx=Math.sin(p[2]),hy=-Math.cos(p[2]);
- NPC.forEach(n=>{const dx=n.x-p[0],dy=n.y-p[1],f=dx*hx+dy*hy,yolda=Q.some(q=>Math.hypot(q[0]-n.x,q[1]-n.y)<2.9);
-  if(!yolda&&!(f>0&&f<16&&Math.abs(dy*hx-dx*hy)<2.5))return;n.gec59=TIME+5;if(!yolda)return;
-  if(!n.oda&&!n.g45&&!n.g20&&n.peer==null&&Math.hypot(n.x-cam.x,n.y-cam.y)>34)npcTasi(n,true);
-  else if(!n.oda){n.curbPath=null;n.curbTimer=0;n.idle=n.wait=0;yieldToVehicle(n,b)}})};

@@ -929,10 +929,11 @@ function VDIR(a){var hs=Math.sin(a),hc=Math.cos(a);return Math.abs(hs)>.6?(hs>0?
 function busBox(b){var p=b.r.pos(b.s);return{x:p[0],y:p[1],a:p[2]}}
 function inBus(x,y,r){for(var k=0;k<VEH.length;k++){var b=VEH[k];if(!b.on)continue;var B=busBox(b),side=Math.abs(Math.sin(B.a))>.55,hw=side?BHL(b):BHW(b);if(Math.abs(x-B.x)<hw+r&&y>B.y-(side?1.7:2.6)-r&&y<B.y+.8+r)return true}return false}
 function nextStopOf(b){var r=b.r,best=null,nd=1e9;r.ST.forEach(function(st,k){if(k==b.last)return;var d=r.closed?((st.s-b.s)%r.LEN+r.LEN)%r.LEN:st.s-b.s;if(d>-.3&&d<nd){nd=d;best=k}});return{k:best,d:nd}}
-// ===== Trafik: üç hat aynı yolları paylaşır. Araç öndekini düz çizgide değil kendi yolu üzerinde arar;
-// karşıdan gelen durdurmaz, yan yana birleşende numarası küçük olan geçer, birbirini bekleyen halka çözülür =====
+// G60: araçlar öndekini düz çizgide arıyordu. Yan yana birleşen, keskin virajda karşılaşan iki araç birbirini "önde" görüp
+// sonsuza dek bekliyor, arkalarındaki bütün hat duruyordu. Araç artık öndekini kendi yolu üzerinde arar, karşıdan gelen durdurmaz,
+// birleşmede numarası küçük olan geçer, birbirini bekleyen halka çözülür.
 function aracOnde(b,p){
- if(b.gec59>TIME){b.on59=null;return 99}
+ if(b.gec60>TIME){b.on60=null;return 99}
  const r=b.r,L=BHL(b),ben=VEH.indexOf(b),Y=[];let f=99,on=null;
  const yolum=k=>Y[k]||(Y[k]=r.pos(b.s+k*1.5));
  const govde=o=>{const H=BHL(o);return[o.r.pos(o.s-H),o.r.pos(o.s),o.r.pos(o.s+H)]};
@@ -944,8 +945,8 @@ function aracOnde(b,p){
    const G=govde(o);let k=1,v=0;for(;k<=14&&!v;k++){const t=yolum(k);for(const g of G)if(Math.hypot(g[0]-t[0],g[1]-t[1])<2){v=1;break}}
    if(!v)continue;if(ben<j&&gorur(o,G0||(G0=govde(b))))continue;m=(k-1)*1.5-L+1}
   if(m<f){f=m;on=o}}
- b.on59=on&&f<L+1.8?on:null;
- if(b.on59&&b.v<.05){let o=b.on59,n=0,ilk=true;while(o&&n++<16){if(o===b){if(ilk){b.gec59=TIME+1.6;b.on59=null;return 99}break}if(VEH.indexOf(o)<ben)ilk=false;if(o.wait>0)break;o=o.on59}}
+ b.on60=on&&f<L+1.8?on:null;
+ if(b.on60&&b.v<.05){let o=b.on60,n=0,ilk=true;while(o&&n++<16){if(o===b){if(ilk){b.gec60=TIME+1.6;b.on60=null;return 99}break}if(VEH.indexOf(o)<ben)ilk=false;if(o.wait>0||!o.on)break;o=o.on60}}
  return f}
 // virajda durakta bekleyen, dümdüz bakınca aracın önünde görünür ama yolunda değildir
 function yolUstu(b,x,y,f){for(let k=Math.max(0,f-5);k<=f+4;k++){const q=b.r.pos(b.s+k);if(Math.hypot(q[0]-x,q[1]-y)<2.2)return true}return false}
@@ -955,7 +956,7 @@ function updBus(b,dt){if(!b.on){if((b.t-=dt)<=0){b.on=true;b.s=0;b.v=0;b.last=-1
  if(!r.closed&&b.s>=r.LEN-.6){if(RIDE&&RIDE.b===b)return;b.on=false;b.t=b.kind=='gng'?150+Math.random()*120:40+Math.random()*40;return}
  var ns=nextStopOf(b),nd=ns.k==null?1e9:ns.d,tv=b.kind=='iett'?12.5:b.kind=='car'?(/elektrikli/.test(b.spr)?6:10.5):12;if(nd<(b.hb?4:26))tv=Math.max(b.hb?0:2,nd*(b.hb?1.5:.62));if(nd<.6){b.wait=7;b.last=ns.k;b.jolt=b.hb?Math.max(6,b.v):b.v;b.hb=b.kind!='car'&&Math.random()<.5;b.v=0;nearStopWait(b);return}
  var hx=Math.sin(p[2]),hy=-Math.cos(p[2]);function ahead(x,y){var dx=x-p[0],dy=y-p[1],f=dx*hx+dy*hy,s2=Math.abs(-dx*hy+dy*hx);return f>0&&f<16&&s2<2.4?f:99}
- var f=99;NPC.forEach(function(n){if(!(n.gec59>TIME)&&Math.abs(n.x-p[0])<10&&Math.abs(n.y-p[1])<10){var gap=ahead(n.x,n.y);if(gap<99&&!yolUstu(b,n.x,n.y,gap))return;if(gap<BHL(b)+5)yieldToVehicle(n,b);f=Math.min(f,gap)}});
+ var f=99;NPC.forEach(function(n){if(!(n.gec60>TIME)&&Math.abs(n.x-p[0])<10&&Math.abs(n.y-p[1])<10){var gap=ahead(n.x,n.y);if(gap<99&&!yolUstu(b,n.x,n.y,gap))return;if(gap<BHL(b)+5)yieldToVehicle(n,b);f=Math.min(f,gap)}});
  f=Math.min(f,aracOnde(b,p));
  if(f<99)tv=Math.min(tv,Math.max(0,(f-BHL(b)-1.5)*1.2));
  b.v+=(tv-b.v)*Math.min(1,dt*(tv<b.v?(b.hb&&nd<4?7:3.2):1.8));if(b.v<.05&&tv<.05)b.v=0;b.s=r.closed?(b.s+b.v*dt)%r.LEN:b.s+b.v*dt}
@@ -2843,11 +2844,21 @@ let WCX=null,WCY=null;const _wd18=weatherDraw;weatherDraw=function(dt){const w=L
   if(Math.abs(dx)<.2&&Math.abs(dy)<.2){const k=w=='kar'?.65:.4;RAIN.forEach(r=>{r[0]-=dx*k;r[1]-=dy*k;if(r[1]<0)r[1]+=1;if(r[1]>1)r[1]-=1;if(r[0]<0)r[0]+=1.1;if(r[0]>1.1)r[0]-=1.1})}}WCX=cam.x;WCY=cam.y;_wd18(dt)};
 // ===== araçlar yayaları ezmesin =====
 const _ub18=updBus;updBus=function(b,dt){if(!b.on||b.wait>0)return _ub18(b,dt);const r=b.r,L=BHL(b),p0=r.pos(b.s);const peds=[];if(P.inside<0&&!RIDE&&!D54.yok)peds.push([P.x,P.y]);
- NPC.forEach(n=>{if(!(n.gec59>TIME)&&Math.abs(n.x-p0[0])<26&&Math.abs(n.y-p0[1])<26)peds.push([n.x,n.y,n])});let lim=99;
+ NPC.forEach(n=>{if(!(n.gec60>TIME)&&Math.abs(n.x-p0[0])<26&&Math.abs(n.y-p0[1])<26)peds.push([n.x,n.y,n])});let lim=99;
  if(peds.length){for(let k=Math.max(0,L-1);k<=L+15;k+=1){const ss=r.closed?(b.s+k)%r.LEN:b.s+k;if(!r.closed&&ss>r.LEN)break;const q=r.pos(ss);for(const p of peds)if(Math.hypot(p[0]-q[0],p[1]-q[1])<1.7){if(p[2]&&k<L+5)yieldToVehicle(p[2],b);lim=k;break}if(lim<99)break}}
  const once51=b.s;_ub18(b,dt);if(lim<99){const vmax=Math.max(0,(lim-L-1.3)*1.1);if(b.v>vmax){const ex=(b.v-vmax)*dt;b.v=vmax;b.s=r.closed?((b.s-ex)%r.LEN+r.LEN)%r.LEN:Math.max(0,b.s-ex)}}
  if(b.on&&b.kind!='car'){let ds=b.s-once51;if(r.closed&&ds<-r.LEN/2)ds+=r.LEN;if(ds>1e-9)Teker51.ilerle(b,ds,7*VS)}
 };
+// G60: kaldırımın kenarında kıpırdayamayan yaya aracı (ve arkasındaki bütün hattı) sonsuza dek bekletmesin
+const _ub60=updBus;updBus=function(b,dt){_ub60(b,dt);if(!b.on)return;
+ if(b.v>.05||b.wait>0||b.on60){b.yt60=0;return}
+ if((b.yt60=(b.yt60||0)+dt)<4)return;b.yt60=0;
+ const Q=[];for(let k=0;k<=BHL(b)+15;k+=1.5)Q.push(b.r.pos(b.s+k));
+ const p=Q[0],hx=Math.sin(p[2]),hy=-Math.cos(p[2]);
+ NPC.forEach(n=>{const dx=n.x-p[0],dy=n.y-p[1],f=dx*hx+dy*hy,yolda=Q.some(q=>Math.hypot(q[0]-n.x,q[1]-n.y)<2.9);
+  if(!yolda&&!(f>0&&f<16&&Math.abs(dy*hx-dx*hy)<2.5))return;n.gec60=TIME+5;if(!yolda)return;
+  if(!n.oda&&!n.g45&&!n.g20&&n.peer==null&&Math.hypot(n.x-cam.x,n.y-cam.y)>34)npcTasi(n,true);
+  else if(!n.oda){n.curbPath=null;n.curbTimer=0;n.idle=n.wait=0;yieldToVehicle(n,b)}})};
 const _un18=updNPC;updNPC=function(n,dt){if(!(n.idle>0)&&!(n.wait>0)){const dx=n.tx-n.x,dy=n.ty-n.y,l=Math.hypot(dx,dy);if(l>.05){const nx=n.x+dx/l*.9,ny=n.y+dy/l*.9;
   if(inBus(nx,ny,.25)){n.wait=.5;n.f=0;return}const here=T[Math.floor(n.x)+Math.floor(n.y)*GW],nxt=T[Math.floor(nx)+Math.floor(ny)*GW];
   if(nxt==10&&here!=10){for(const b of VEH){if(!b.on)continue;const p=b.r.pos(b.s),d=Math.hypot(p[0]-nx,p[1]-ny);if(d<BHL(b)+14&&b.v>1){const hx=Math.sin(p[2]),hy=-Math.cos(p[2]);if((nx-p[0])*hx+(ny-p[1])*hy>-BHL(b)){n.wait=.8;n.f=0;return}}}}}}
@@ -15167,16 +15178,6 @@ function gocKayit(sv){if(!sv||sv.hv===HARITA_NO)return sv;
  L.bst=null;(Array.isArray(L.friends)?L.friends:[]).forEach(f=>{if(f)delete f.pos});
  sv.hv=HARITA_NO;return sv}
 const _swH2=startWorld;startWorld=function(cfg,save){return _swH2(cfg,save?gocKayit(save):save)};
-// Kaldırımın kenarında kıpırdayamayan yaya aracı (ve arkasındaki bütün hattı) sonsuza dek bekletmesin
-const _ub59=updBus;updBus=function(b,dt){_ub59(b,dt);if(!b.on)return;
- if(b.v>.05||b.wait>0||b.on59){b.yt59=0;return}
- if((b.yt59=(b.yt59||0)+dt)<4)return;b.yt59=0;
- const Q=[];for(let k=0;k<=BHL(b)+15;k+=1.5)Q.push(b.r.pos(b.s+k));
- const p=Q[0],hx=Math.sin(p[2]),hy=-Math.cos(p[2]);
- NPC.forEach(n=>{const dx=n.x-p[0],dy=n.y-p[1],f=dx*hx+dy*hy,yolda=Q.some(q=>Math.hypot(q[0]-n.x,q[1]-n.y)<2.9);
-  if(!yolda&&!(f>0&&f<16&&Math.abs(dy*hx-dx*hy)<2.5))return;n.gec59=TIME+5;if(!yolda)return;
-  if(!n.oda&&!n.g45&&!n.g20&&n.peer==null&&Math.hypot(n.x-cam.x,n.y-cam.y)>34)npcTasi(n,true);
-  else if(!n.oda){n.curbPath=null;n.curbTimer=0;n.idle=n.wait=0;yieldToVehicle(n,b)}})};
 
 // ===== Yıldız Kampüsü Ayazağa'da yok: aynı arayüzle boş karşılığı =====
 const G33=(()=>{

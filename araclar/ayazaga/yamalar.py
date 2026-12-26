@@ -43,13 +43,6 @@ def yapi(K, harita, ek):
     b('// ===== kampüs girişi: 41AT düz yol =====', '\n})();\n', '', True)
     d("return b.kind=='iett'?'otobus_41at'", "return b.kind=='iett'?'ring_vadi_yesil'")
     d("BUS16[k]=Object.assign({img:im},BUS16M[k])}", "BUS16[k]=Object.assign({img:im},BUS16M[k]);if(k=='ring_gungoren_acik_mavi')BUS16.ring_vadi_yesil=Object.assign({},BUS16M[k],{img:yesilRing(im,0,0,im.naturalWidth,im.naturalHeight)})}")
-    # --- trafik: ortak yollarda kilitlenmesin
-    d("VEH.forEach(function(o){if(o!==b&&o.on){var q=o.r.pos(o.s);f=Math.min(f,ahead(q[0],q[1])-BHL(o)-BHL(b)+1)}});", "f=Math.min(f,aracOnde(b,p));")
-    d("NPC.forEach(function(n){if(Math.abs(n.x-p[0])<10&&", "NPC.forEach(function(n){if(!(n.gec59>TIME)&&Math.abs(n.x-p[0])<10&&")
-    d("var f=(P.inside<0&&!RIDE&&!D54.yok)?ahead(P.x,P.y):99;NPC", "var f=99;NPC")
-    d("var gap=ahead(n.x,n.y);if(gap<BHL(b)+5)", "var gap=ahead(n.x,n.y);if(gap<99&&!yolUstu(b,n.x,n.y,gap))return;if(gap<BHL(b)+5)")
-    d("NPC.forEach(n=>{if(Math.abs(n.x-p0[0])<26&&", "NPC.forEach(n=>{if(!(n.gec59>TIME)&&Math.abs(n.x-p0[0])<26&&")
-    d('function updBus(b,dt){if(!b.on){', ek('trafik.js') + 'function updBus(b,dt){if(!b.on){')
     # --- yurt: harita noktası yerine ad
     b("// FSM Erkek Öğrenci Yurdu: OSM'de adı yok", 'var DORMS=(function()', '')
     # --- mekânlar
