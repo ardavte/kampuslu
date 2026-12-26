@@ -51,6 +51,7 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 .gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:32px;scrollbar-width:thin}
 .gal figure{flex:0 0 min(78%,520px);margin:0;scroll-snap-align:start}
 .gal img{display:block;width:100%;aspect-ratio:1000/680;object-fit:cover;border:4px solid #1c1b22;image-rendering:pixelated}
+#gal2 img{height:auto}
 .gal figcaption{font-weight:500;margin-top:8px}
 .galnav{display:flex;gap:10px;margin-top:14px}
 .galnav button{width:48px;height:48px;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:700 20px Rubik;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
@@ -223,9 +224,9 @@ footer .soc{margin-top:6px}
  <div class="gal" id="gal2"></div>
  <div class="galnav"><button data-gal="gal2" data-d="-1" aria-label="Önceki görüntü">‹</button><button data-gal="gal2" data-d="1" aria-label="Sonraki görüntü">›</button></div>
  <div class="feat">
-  <div><h3>142 bina, hepsi açık</h3><p>MED, SDKM, Mustafa İnan Kütüphanesi, fakülteler, Yemekhane ve Gölet yurtları. Çatı açılır, içeri girersin.</p></div>
-  <div><h3>Üç ring hattı</h3><p>Ring kampüsü dolaşır, Vadi Ringi vadiye iner, Gölet Ringi yurtlara gider. Durakta bekle, bin, istediğin yerde in.</p></div>
-  <div><h3>Ayazağa'ya özel</h3><p>33 bölüm, DBS sınavı, Gölet'in kıyısı, MED Çimleri'nde Stant Haftası ve Leyla'nın Eksik Kare hikâyesi.</p></div>
+  <div><h3>189 bina, altı kapı</h3><p>MED, SDKM, Mustafa İnan Kütüphanesi, sekiz fakülte, Gölet ve Vadi yurtları, 27 kafe, lokanta ve market. Çatı açılır, içeri girersin.</p></div>
+  <div><h3>Üç ring hattı</h3><p>Ring, Vadi yurtlarıyla Gölet yurtları arasında çalışır. Mühendishane Ringi KYK'den metroya, Lojman Ringi Konukevi'ne gider. Durakta bekle, bin, istediğin yerde in.</p></div>
+  <div><h3>Ayazağa'ya özel</h3><p>33 bölüm, DBS sınavı, Gölet'in kıyısı, MED Çimleri'nde 91 kulüplük Stant Haftası ve Leyla'nın Eksik Kare hikâyesi.</p></div>
  </div>
 </div></section>
 
@@ -271,7 +272,7 @@ footer .soc{margin-top:6px}
 
 <script>{
 const G=[['derslik.jpg','Fen-Edebiyat Fakültesi derslikleri'],['ring.jpg','Ring durağı ve ring otobüsü'],['gece.jpg','Gece, yanan sokak lambaları'],['kis.jpg','Kışın Kışla avlusu'],['yemekhane.jpg','Sonbaharda Yemekhane']];
-const G2=[['ayazaga-golet.webp','Yazın Gölet kıyısı'],['ayazaga-kapi.webp','Arı Kapı ve ring durağı'],['ayazaga-kutuphane.webp','Mustafa İnan Kütüphanesi'],['ayazaga-ring.webp','Yemekhane durağında ring'],['ayazaga-derslik.webp','Merkezi Derslikler'],['ayazaga-yurt.webp','Gölet yurtlarında giriş katı']];
+const G2=[['ayazaga-harita.webp','Kampüsün tamamı: üç ring hattı, altı kapı'],['ayazaga-kapi.webp','Arı Kapı'],['ayazaga-golet.webp','Yazın Gölet kıyısı'],['ayazaga-ring.webp','MED-A Köşe durağında ringler'],['ayazaga-kapi-1773.webp','1773 Kapısı'],['ayazaga-derslik.webp','MED Çimleri ve kafeler'],['ayazaga-kutuphane.webp','Mustafa İnan Kütüphanesi'],['ayazaga-yurt.webp','Gölet yurtlarında giriş katı']];
 [['gal',G],['gal2',G2]].forEach(([id,L])=>{const gal=document.getElementById(id);
 gal.innerHTML=L.map(g=>`<figure><img src="img/${g[0]}" alt="${g[1]}" loading="lazy" width="1000" height="680"><figcaption>${g[1]}</figcaption></figure>`).join('');
 const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+18),behavior:'smooth'})};

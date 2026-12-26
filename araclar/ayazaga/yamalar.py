@@ -13,14 +13,17 @@ def yapi(K, harita, ek):
     d, b = K.d, K.blok
     # --- harita verisi
     K.r(r'\nvar D=\{"W":1806.*?\};\n', '\nvar D=' + harita + ';\n', 1)
-    b("// G2: A101'in doğu kanadındaki", '// ===== G40 · Yıldız', "const ROUTE95B=D.bld.findIndex(b=>b.nm=='Gölet Pizza');\n")
+    b("// G2: A101'in doğu kanadındaki", '// ===== G40 · Yıldız', "const ROUTE95B=D.bld.findIndex(b=>b.nm=='Big Slice Pizza');\n")
     b('// ===== G40 · Yıldız ve koru', '// ===== G40 veri sonu =====',
       "var Y40={H0:D.H,B:{},first:D.bld.length,campus:null,park:null,at:()=>false,inPark:()=>false,inCampus:()=>false,tc:(x,y)=>[x,y],tp:(x,y)=>[x,y],seeds:[]};\n")
     b('// Doğu terasını güneydeki yürüyüş yoluna bağla.', "D.lines.forEach(function(l){if(l.t=='fence'", '')
     b('// Doğu kapıları kuzey-güney yönünde iki hücre genişliğinde.', '// ---------- iç mekân: odalar', '')
     # --- kampüs kapıları
-    d("if(!/Ana Giriş Kapısı|^Fakülte B Kapısı$/.test(s[2]))return", "if(!/^(Arı Kapı|1773 Kapısı)$/.test(s[2]))return")
-    d('w:p.w,h:p.h,zy:p.zemin_y}}}})}', 'w:p.w,h:p.h,zy:p.zemin_y}}}kapiLevha();for(var vk in PK)if(vk.indexOf("ring_gungoren_acik_mavi")==0){var vp=PK[vk];PK[vk.replace("ring_gungoren_acik_mavi","ring_vadi_yesil")]={img:yesilRing(vp.img,vp.x,vp.y,vp.w,vp.h),x:0,y:0,w:vp.w,h:vp.h,zy:vp.zy}}})}\n' + ek('kapi.js') + ek('ring_renk.js'))
+    b(" D.stops.forEach(function(s){if(!/Ana Giriş Kapısı|^Fakülte B Kapısı$/.test(s[2]))return", "\n", " kapiKur();")
+    d("campusActors(L,tx0,tx1,ty0,ty1);NPC.forEach", "campusActors(L,tx0,tx1,ty0,ty1);kapiCiz(L,tx0,tx1,ty0,ty1);NPC.forEach")
+    b("function gateList(){", "var GATES=null;", """function gateList(){var G=[];D.kapi.forEach(function(k){if(k.t=='yaya'){[-3,0,3].forEach(function(u){G.push({x:k.c[0]+u,y:k.c[1]+1,nm:k.nm})});return}var a=k.a*Math.PI/180,L=k.s.map(function(q){return q[0]});for(var u=Math.min.apply(0,L)-7.5;u<=Math.max.apply(0,L)+7.6;u+=3)G.push({x:k.c[0]-Math.sin(a)*u,y:k.c[1]+Math.cos(a)*u,nm:k.nm})});return G}
+""")
+    d('w:p.w,h:p.h,zy:p.zemin_y}}}})}', 'w:p.w,h:p.h,zy:p.zemin_y}}}for(var vk in PK)if(vk.indexOf("ring_gungoren_acik_mavi")==0){var vp=PK[vk];PK[vk.replace("ring_gungoren_acik_mavi","ring_vadi_yesil")]={img:yesilRing(vp.img,vp.x,vp.y,vp.w,vp.h),x:0,y:0,w:vp.w,h:vp.h,zy:vp.zy}}})}\n' + ek('kapi.js') + ek('ring_renk.js'))
     d("'kilit_parke_'+(hash(X>>5,Y>>5,57)<.5?'gri':'kirmizi')", "'kilit_parke_gri'")
     # --- YDYO: gerçek kat planı yok, genel iç mekân
     d("var YDB=D.bld.findIndex(function(b){return b.custom=='ydyo'});", "var YDB=D.bld.findIndex(function(b){return /^Yabancı Diller Yüksekokulu$/.test(b.nm||'')});")
@@ -31,14 +34,26 @@ def yapi(K, harita, ek):
     d("P.inside==YDB&&/Konferans/.test(lastPlace||'')", 'P.inside==YDB')
     d("!G33.here()&&P.inside===YDB&&/Konferans/.test(lastPlace||'')", 'P.inside===YDB', 2)
     # --- ikinci hat: dış yol uzantısı yok
-    b('// G2 · Dış hat ve yol aynı doğruyu izler.', 'var IETT=[', "const giris41={hat:[],p:D.iett.in.p,stops:D.iett.in.stops};\n")
+    b('// G2 · Dış hat ve yol aynı doğruyu izler.', 'var IETT=[', "")
+    d("var IETT=[mkRoute(giris41.p,giris41.stops,false),mkRoute(D.iett.out.p,D.iett.out.stops,false)];", "var IETT=(function(r){return[r,r]})(mkRoute(D.iett.in.p,D.iett.in.stops,true));")
+    d("GNG=mkRoute(D.gng.p,D.gng.stops,false)", "GNG=mkRoute(D.gng.p,D.gng.stops,true)")
+    d("var VEH=[0,.125,.25,.375,.5,.625,.75,.875].map(function(f){return{r:RING", "var VEH=Array.from({length:16},function(_,k){return k/16}).map(function(f){return{r:RING")
+    d("concat(IETT.map(function(r,k){return{r:r,kind:'iett',s:0,v:0,wait:0,last:-1,on:k==0,t:k?35:0}}))", "concat([.02,.22,.42,.62,.82].map(function(f){return{r:IETT[0],kind:'iett',s:IETT[0].LEN*f,v:0,wait:0,last:-1,on:true}}))")
+    d("concat([{r:GNG,kind:'gng',s:0,v:0,wait:0,last:-1,on:false,t:70}])", "concat([.05,.3,.55,.8].map(function(f){return{r:GNG,kind:'gng',s:GNG.LEN*f,v:0,wait:0,last:-1,on:true}}))")
     b('// ===== kampüs girişi: 41AT düz yol =====', '\n})();\n', '', True)
     d("return b.kind=='iett'?'otobus_41at'", "return b.kind=='iett'?'ring_vadi_yesil'")
     d("BUS16[k]=Object.assign({img:im},BUS16M[k])}", "BUS16[k]=Object.assign({img:im},BUS16M[k]);if(k=='ring_gungoren_acik_mavi')BUS16.ring_vadi_yesil=Object.assign({},BUS16M[k],{img:yesilRing(im,0,0,im.naturalWidth,im.naturalHeight)})}")
+    # --- trafik: ortak yollarda kilitlenmesin
+    d("VEH.forEach(function(o){if(o!==b&&o.on){var q=o.r.pos(o.s);f=Math.min(f,ahead(q[0],q[1])-BHL(o)-BHL(b)+1)}});", "f=Math.min(f,aracOnde(b,p));")
+    d("NPC.forEach(function(n){if(Math.abs(n.x-p[0])<10&&", "NPC.forEach(function(n){if(!(n.gec59>TIME)&&Math.abs(n.x-p[0])<10&&")
+    d("var f=(P.inside<0&&!RIDE&&!D54.yok)?ahead(P.x,P.y):99;NPC", "var f=99;NPC")
+    d("var gap=ahead(n.x,n.y);if(gap<BHL(b)+5)", "var gap=ahead(n.x,n.y);if(gap<99&&!yolUstu(b,n.x,n.y,gap))return;if(gap<BHL(b)+5)")
+    d("NPC.forEach(n=>{if(Math.abs(n.x-p0[0])<26&&", "NPC.forEach(n=>{if(!(n.gec59>TIME)&&Math.abs(n.x-p0[0])<26&&")
+    d('function updBus(b,dt){if(!b.on){', ek('trafik.js') + 'function updBus(b,dt){if(!b.on){')
     # --- yurt: harita noktası yerine ad
     b("// FSM Erkek Öğrenci Yurdu: OSM'de adı yok", 'var DORMS=(function()', '')
     # --- mekânlar
-    d("A101B=bAt(560,600),BEVB=bName(/BÜYÜK EV/),YPCB=bAt(872,440)", "A101B=bName(/^A101$/),BEVB=bName(/^Çarşı$/),YPCB=bName(/^Koru Büfe$/)")
+    d("A101B=bAt(560,600),BEVB=bName(/BÜYÜK EV/),YPCB=bAt(872,440)", "A101B=bName(/^A101$/),BEVB=-1,YPCB=-1")
     d("KAYB=bName(/KAYINTI/)", "KAYB=bName(/^mekanSAL$/)")
     d("if(BEVB>=0&&BS[BEVB]){BS[BEVB].roof='cati_kiremit_kirmizi';BS[BEVB].kit='tugla'}", '')
     d("GULB=bName(/Gülbahar Hatun/),FSMB=bName(/Fatih Sultan Mehmet/)", 'GULB=-1,FSMB=-1')
@@ -54,14 +69,14 @@ def yapi(K, harita, ek):
     d("let pos=b===A101B?[d.x+1,d.y-.3]:b===STB||b===ROUTE95B?[d.x+2.5,d.y-.35]:null;", 'let pos=null;')
     # --- spor sahaları ve stat
     K.r(r"\[\[440,571,'hali'.*?\]\]\.forEach\(q=>\{const A=findA\(q\[0\],q\[1\]\)",
-        "[[509.7,485.5,'hali',(x,y)=>y>549],[700.8,611.8,'tenis2',(x,y)=>x>728],[714.3,676.9,'basket',(x,y)=>x>743],[579.9,831.1,'tenis2',(x,y)=>y>870]].forEach(q=>{const A=findA(q[0],q[1])", 1)
+        "[[514.7,621.5,'hali',(x,y)=>y>685],[705.8,747.8,'tenis2',(x,y)=>x>733],[719.3,812.9,'basket',(x,y)=>x>748],[584.9,967.1,'tenis2',(x,y)=>y>1006]].forEach(q=>{const A=findA(q[0],q[1])", 1)
     K.r(r"const SB=D\.bld\.findIndex\(\(b,i\)=>BA\[i\].*?\);\n", "const SB=bName(/^Merkez Spor Salonu$/);\n", 1)
     d("D.bld[SB].nm='YTÜ Kapalı Spor Salonu';", '')
     K.r(r"objAdd\(\{x:a\.x0\+3,y:a\.y1\+\.6,k:'deco',n:'x_t_spor'\}\);LBL\.push\(\{x:a\.sx/a\.n,y:a\.sy/a\.n,n:'YTÜ Kapalı Spor Salonu',short:'Spor Salonu',bi:SB,big:false\}\)",
         "objAdd({x:a.x0+3,y:a.y1+.6,k:'deco',n:'x_t_spor'})", 1)
     d('INN=findA(456,727)', "INN=D.area.find(a=>a.st)")
     b('let eR=null;for(let x=Math.round(c[0])', 'const segD=(x,y,t)=>',
-      "// Ayazağa: tribün binaları iki uzun kenarda; piste kuzeyden (meydan) ve güneyden (yol) inilir\n  const sR=nearRoad(Math.round(c[0]+16),y1+16,24);const tg=[[768,800],sR].filter(Boolean);\n  ")
+      "// Ayazağa: tribün binaları iki uzun kenarda; piste kuzeyden (meydan) ve güneyden (yol) inilir\n  const sR=nearRoad(Math.round(c[0]+16),y1+16,24);const tg=[[773,936],sR].filter(Boolean);\n  ")
     d('east=q[0]>c[0]+25;', 'east=false;')
     d("n:'YTÜ Olimpiyat Stadı',short:'Olimpiyat Stadı'", "n:'İTÜ Stadyumu',short:'Stadyum'")
     # --- yalnız Davutpaşa'daki yapılar
@@ -100,7 +115,7 @@ def icerik(K, ek):
     # --- kayıtlar ve odalar iki oyunda karışmasın (aynı alan adı)
     K.s = re.sub(r"kampuslu_(?!test\b|sayac\b)", 'kampusluaz_', K.s)
     K.hepsi("'kampuslu-v'", "'kampusluaz-v'")
-    d("G14_ON='kampuslu-dvtp-'", "G14_ON='kampuslu-ayzg-'")
+    d("G14_ON='kampuslu-dvtp-'", "G14_ON='kampuslu-ayzg2-'")
     K.hepsi("'KMP1", "'KMPA1")
     K.hepsi('kampuslu.com.tr/oyna/', 'kampuslu.com.tr/ayazaga/')
     d("g17Gonder('/oyna','Açılış',false)", "g17Gonder('/ayazaga','Açılış',false)")
@@ -111,31 +126,31 @@ def icerik(K, ek):
     d('Ayazağa ↔ Yıldız · Beşiktaş', 'Ayazağa · Maslak')
     d('Ayazağa kapıları yeni yılla birlikte açılıyor.', 'Arı Kapı yeni yılla birlikte açılıyor.')
     d("TESTKOD='DAVUTPASA41'", "TESTKOD='AYAZAGA1773'")
-    # --- ringler: Vadi Ringi ve Gölet Ringi okulun kendi servisi, ücretsiz
+    d("lsSet({cfg:GAMECFG,", "lsSet({hv:2,cfg:GAMECFG,")
+    # --- ringler: üç hat da okulun kendi servisi, ücretsiz
     d("if(b.kind=='iett'){if(LF.money<15)", "if(b.kind=='iett0'){if(LF.money<15)")
     d("if(dd<bd){bd=dd;best=b}});return best}\n// durakta bekleyen", "if(dd>=bd&&atStop(b)&&Math.hypot(b.r.ST[b.last].x-P.x,b.r.ST[b.last].y-P.y)<8.5)dd=Math.min(bd-.01,4.1);if(dd<bd){bd=dd;best=b}});return best}\n// durakta bekleyen")
     d("(b.kind=='iett'?\"'ye bin\"", "(b.kind=='iett'?\"'ne bin\"")
-    d("'Güngören')});importantCW()", "'Gölet Ringi')});importantCW()")
-    d("k=='Gölet Ringi'?'Güngören':'Ring'", "k=='Gölet Ringi'?'Gölet Ringi':'Ring'")
-    d("(ln==='Vadi Ringi'?'\\'ye':'\\'e')", "(ln==='Vadi Ringi'?'\\'ne':'\\'e')")
-    d('mavi: Ring · sarı: Vadi Ringi · açık mavi: Gölet Ringi', 'mavi: Ring · yeşil: Vadi Ringi · açık mavi: Gölet Ringi')
+    d("'Güngören')});importantCW();roadExtras();", "'Lojman Ringi')});importantCW();roadExtras();kapiGolge();")
+    d("k=='Lojman Ringi'?'Güngören':'Ring'", "k=='Lojman Ringi'?'Lojman Ringi':'Ring'")
+    d('mavi: Ring · sarı: Mühendishane Ringi · açık mavi: Lojman Ringi', 'mavi: Ring · yeşil: Mühendishane Ringi · açık mavi: Lojman Ringi')
     # --- giriş sahnesi yok: rota ilk günde metro çıkışından başlar
     b("createFriends(){\n const first=IETT[0].ST.find(", ";", "createFriends(){\n const first=metroCikis()")
     # --- yer görselleri
     d("if(!/MED Çimleri/.test(p[2]))return;for(var r=0;r<20;r++)", "return;for(var r=0;r<20;r++)")
     d("if(/Kışlası$/.test(b.nm))DOORS[i]", "if(/^Rektörlük$/.test(b.nm))DOORS[i]")
     d("/Kışlası$/.test(nm)||S.kit=='taskisla'", "S.kit=='taskisla'")
-    b("const ml=bDoor(bIdx(/Merkez Laboratuvar/))", "[bDoor(bIdx(/^Yemekhane$/))", """const cq=near(bDoor(bIdx(/^İTÜ Genç Ofis$/)),10,8);if(cq)addV(cq,'cont',{},vspr('v_cont',CONT),1,[[-3,0],[-2,0],[-1,0],[0,0],[1,0],[2,0],[3,0]]);
- const aq=near(bDoor(bIdx(/^Öğrenci Takımları Atölyeleri$/)),-9,8);if(aq)addV(aq,'atolye',{},vspr('v_atolye',ATOLYE),1,[[-3,0],[-2,0],[-1,0],[0,0],[1,0],[2,0],[3,0]]);
+    b("const ml=bDoor(bIdx(/Merkez Laboratuvar/))", "[bDoor(bIdx(/^Yemekhane$/))", """const cq=near(bDoor(bIdx(/^FRP Kulübü/)),0,2);if(cq)addV(cq,'cont',{},null,1,[]);
+ const aq=near(bDoor(bIdx(/^Halk Oyunları/)),-12,-2);if(aq)addV(aq,'atolye',{},vspr('v_atolye',ATOLYE),1,[[-3,0],[-2,0],[-1,0],[0,0],[1,0],[2,0],[3,0]]);
  """)
     b("(function(){const D2=[['Arı Kapı'", " D2.forEach((d,i)=>{const p=d[1]();", ek('bisiklet.js'))
     # --- karakterler, kediler, tur, gizli yerler, günlük görevler
     b("const CATS=[['Pamuk'", "const CLUBS=[['Robotik'", ek('kisiler.js'))
     b("const VISITS=[[", "function rollQuests(){", ek('gorev.js'))
-    d("t:'Ringe ya da Vadi Ringi\\'ne bin',n:1,r:30", "t:'Ringe bin',n:1,r:30")
+    d("t:'Ringe ya da Mühendishane Ringi\\'ne bin',n:1,r:30", "t:'Ringe bin',n:1,r:30")
     d("t:'SDKM\\'nin önünde fotoğraf çek',rx:'SDKM'", "t:'MED Çimleri\\'nde fotoğraf çek',rx:'MED Çimleri'")
-    b("const BOLB=[null,", "function rollSched(){", "const BOLB=[null,/Fen-Edebiyat Fak/,/Bilgisayar ve Bilişim/,/Elektrik-Elektronik/,/Uçak ve Uzay/,/^İnşaat Fakültesi/,/Bilgisayar ve Bilişim/,/Kimya-Metalurji Fak/,/Merkezi Derslikler/,/Maden Fak/,/Fen-Edebiyat Fak/,/Fen-Edebiyat Fak/,/Merkezi Derslikler/];\n")
-    d("'Ringe ya da Vadi Ringi\\'ne bin'],['durak'", "'Ringe bin'],['durak'")
+    b("const BOLB=[null,", "function rollSched(){", "const BOLB=[null,/Fen-Edebiyat Fak/,/Bilgisayar ve Bilişim/,/Elektrik-Elektronik/,/Uçak ve Uzay/,/^İnşaat Fakültesi/,/Bilgisayar ve Bilişim/,/Kimya-Metalurji Fak/,/Merkezi Derslik A/,/Maden Fak/,/Fen-Edebiyat Fak/,/Fen-Edebiyat Fak/,/Merkezi Derslik A/];\n")
+    d("'Ringe ya da Mühendishane Ringi\\'ne bin'],['durak'", "'Ringe bin'],['durak'")
     d("['hamam','Tarih meraklısı','Tarihi Hamam\\'ın içine gir']", "['hamam','Gölet bekçisi','Gölet\\'in kıyısına in']")
     d("if(P.inside>=0&&/Tarihi Hamam/.test(D.bld[P.inside].nm))unlock('hamam');", "if(P.inside<0&&lastPlace=='Gölet')unlock('hamam');")
     b("const SECRETS=[[", "// ---------- fotoğraf modu ----------", ek('tur.js'))
@@ -166,9 +181,9 @@ def icerik(K, ek):
     K.hepsi("prlTxt(g,'Yıldız Teknik'", "prlTxt(g,'İstanbul Teknik'")
     d("pt(g,'Yıldız Teknik'", "pt(g,'İstanbul Teknik'")
     d("/Yıldız Teknik/.test(s)", "/İstanbul Teknik/.test(s)")
-    d("Kampüse Vadi Ringi gidiyormuş. Durağa yürüyorsun. Yeni bir hayat başlıyor...", "Kampüse metro gidiyormuş. İstasyona yürüyorsun. Yeni bir hayat başlıyor...")
-    d("Vadi Ringi mı? Şu taraftan çık, durak hemen karşıda. Ayazağa\\'ya gider.", "Ayazağa mı? M1 ile Yenikapı\\'ya in, oradan M2\\'ye geç. İTÜ–Ayazağa istasyonunda ineceksin, kapı tam karşında.")
-    d("Vadi Ringi\\'ne bindin. Ayazağa Kampüsü durağı yaklaşıyor... Yeni bir hayat başlıyor.", "Metrodasın. “Sıradaki istasyon: İTÜ–Ayazağa.” Yeni bir hayat başlıyor.")
+    d("Kampüse Mühendishane Ringi gidiyormuş. Durağa yürüyorsun. Yeni bir hayat başlıyor...", "Kampüse metro gidiyormuş. İstasyona yürüyorsun. Yeni bir hayat başlıyor...")
+    d("Mühendishane Ringi mı? Şu taraftan çık, durak hemen karşıda. Ayazağa\\'ya gider.", "Ayazağa mı? M1 ile Yenikapı\\'ya in, oradan M2\\'ye geç. İTÜ–Ayazağa istasyonunda ineceksin, kapı tam karşında.")
+    d("Mühendishane Ringi\\'ne bindin. Ayazağa Kampüsü durağı yaklaşıyor... Yeni bir hayat başlıyor.", "Metrodasın. “Sıradaki istasyon: İTÜ–Ayazağa.” Yeni bir hayat başlıyor.")
     d("/Fatih Sultan|Gülbahar/i.test(d.nm));const ist", "/^(Şevket Demirel|Ferhunde Birkan)/.test(d.nm));const ist")
     d("c=='e'?/Fatih Sultan/i.test(d.nm):/Gülbahar/i.test(d.nm)", "c=='e'?/^Şevket Demirel/.test(d.nm):/^Ferhunde Birkan/.test(d.nm)")
     d("' (KYK, kampüs içi)'", "' (kampüs içi)'")
@@ -186,15 +201,22 @@ def icerik(K, ek):
                  ("Turnikeye yaklaşınca otomatik okutulur · Giriş saati 23:00", "Kapıda okutulur · Giriş saati 23:00")):
         d(e, y)
     # --- mekân adları ve menüler
-    d("['x_t_21co','Börekçi KAHVE','#1d1d1d','#f2c94c'],['x_t_hokka','HOKKA'", "['x_t_21co','BOREKCI','#1d1d1d','#f2c94c'],['x_t_hokka','1773 KAFE'")
-    d("['x_t_buyukev','BUYUK EV'", "['x_t_buyukev','CARSI'")
-    d("['x_t_yildiz','YILDIZ PARK CAFE'", "['x_t_yildiz','KORU BUFE'")
-    d("if(/Yıldız Park/.test(nm))return'yildiz'", "if(/Koru Büfe/.test(nm))return'yildiz'")
-    d("['Espresso',45,8],['Americano',55,8],['Latte',65,10],['Flat white',70,10],['Cold brew',70,9],['Kurabiye',35,8],['San Sebastian',85,14]", "['Çay',10,4],['Kıymalı börek',65,22],['Peynirli börek',60,20],['Su böreği',75,24],['Poğaça',25,10],['Ayran',15,6],['Türk kahvesi',35,6]")
+    d(",STB=bName(/Store/)", ",STB=bName(/^1773 Satış Mekânı$/)")
     d("open:[8,20],it:[['Espresso',50,8],['Americano',60,8],['Latte',70,10],['Mocha',80,11],['Cookie',40,8],['Brownie',55,12]]", "open:[10,22],it:[['Margarita dilim',60,22],['Karışık dilim',75,26],['Sucuklu dilim',70,25],['Patates',45,16],['Ayran',15,6],['Limonata',40,6],['Latte',70,10]]")
+    # yemekhanenin girişinde kafe yok: börekçi bahçedeki kendi yerinde
+    d("lobi:'Giriş holü · Sarıyer Börekçisi'", "lobi:'Giriş holü'")
+    d("o.wput('x_t_21co',r.x0+2,r.y0,24);o.put(r,'x_espresso',r.x0+2,r.y0,{act:{k:'menu',m:'c21'}});o.put(r,'kasa',r.x0+4,r.y0);o.put(r,'buzdolabi_camli',r.x0+6,r.y0);", "o.put(r,'otomat_icecek',r.x0+2,r.y0,{act:{k:'menu',m:'otomat'}});")
+    d("[YEMB,1,'x_t_21co',HRS.c21],", '')
+    d("YDZ[i]=(d.x-BA[YEMB].x0)>(BA[YEMB].x1-BA[YEMB].x0)-19?'c21':'yem'", "YDZ[i]='yem'")
+    K.hepsi("z:'c21'", "z:'yem'")
+    # ajandadaki alışveriş listesi bütün gerçek mekânları gösterir
+    d("['1773 Satış Mekânı',STB,'store']];", "['1773 Satış Mekânı',STB,'store'],...MEKAN.map(q=>[q[1],q[7],q[0]])];")
+    d("if(/^go[0-3]$/.test(arg)){", "if(/^go\\d+$/.test(arg)&&spots[+arg.slice(2)]){")
     # --- kulüpler
     b("const KULUP=[\n", "const KLID={};", ek('kulupler.js'))
     d(",['Süleyman Demirel Kültür Merkezi hangi dönemde yapıldı?','Osmanlı','Bizans','Roma']", ",['İTÜ\\'nün kökeni sayılan Mühendishane-i Bahr-i Hümâyun hangi yıl kuruldu?','1773','1923','1453']")
+    K.hepsi('73 kulüp standı', '91 kulüp standı', 2)
+    d("'/73 damga</b>", "'/91 damga</b>")
     # --- hikâye ayrıntıları
     d("Kemerin altında boynunda eski bir makineyle bekliyor.", "SDKM’nin kapısında boynunda eski bir makineyle bekliyor.")
     d("İlk kez gelenler SDKM’yi mescitle karıştırıyor.", "İlk kez gelenler SDKM’yi Fen-Edebiyat’la karıştırıyor.")
@@ -207,8 +229,8 @@ def icerik(K, ek):
     K.hepsi('İTÜ Rehberi', 'Kampüs Rehberi')
     K.hepsi('Teknopark', 'Teknokent')
     d("${GAMECFG.bolum?'':'· A213'}", '')
-    d('the Vadi Ringi to Esenler', 'the bus to Taksim')
-    d('Then I took the Vadi Ringi.', 'Then I took the metro.')
+    d('the Mühendishane Ringi to Esenler', 'the bus to Taksim')
+    d('Then I took the Mühendishane Ringi.', 'Then I took the metro.')
     d("NM=['Tonozlu Koridor','Tarihi Salon','Sergi Salonu']", "NM=['Fuaye','Büyük Salon','Sergi Salonu']")
     # İstanbullular Esenler Otogarı'na uğramaz, doğrudan metroya biner
     d("ist?{sc:'otogar',etiket:'Sabah 06:40',hx:120,valiz:1,who:'',t:'Sabah erkenden evden çıktın. Metroyla Esenler\\'e geldin. Çantan sırtında, kalbin küt küt.'}", "ist?{sc:'oda',valiz:1,who:'',t:'Sabah erkenden evden çıktın, metroya bindin. Çantan sırtında, kalbin küt küt.'}")
@@ -229,7 +251,6 @@ def icerik(K, ek):
               ('Dün kemerleri çektim.', 'Dün SDKM’yi çektim.'),
               ('Kapağa kemerleri koydum.', 'Kapağa SDKM’yi koydum.'),
               ('to get to Esenler?', 'to get to Taksim?'))
-    K.hepsi("İTÜ Store\\'ye", "İTÜ Store\\'a")
     # Eksik Kare sahneleri: kemerli kışla yerine SDKM cephesi
     b("  r(0,48,360,63,'#d68a65');", "  for(let j=0;j<120;j++)r(j*91%360", ek('sahne.js'))
     b("  r(0,36,108,16,'#ac845d');r(0,18,108,18,'#d9ab72');", "  for(const [x,y,w,h] of [[0,5,22,18]", """  r(0,36,108,16,'#ac845d');r(0,18,108,18,'#cbb08c');r(0,17,108,1,'#5f4c48');r(0,18,108,1,'#ffe1a1');
@@ -239,17 +260,60 @@ def icerik(K, ek):
   r(46,13,16,2,'#ffe2a0');
 """)
     d('Dalın ucunu kemerin üstüne getir.', 'Dalın ucunu çatının üstüne getir.')
+    d("(I.pfx||(P.inside===YDB?'YDYO':nm))+' · '+I.names[q]", "(I.pfx||(P.inside===YDB?'YDYO':nm))+(I.names[q]===nm?'':' · '+I.names[q])")
+    # haritada adı olmayan binalar
+    d(" if([11,12,15,18,58,59,105].includes(b))return 'Bağlantı holü '+b;\n", '')
+    d(" return title+' '+(b+1)\n}", " return title=='Blok'?'Kampüs binası':title\n}")
+    # derslik adları İTÜ'nün bina kodlarıyla başlar (sis.itu.edu.tr, Bina Kodları)
+    d("const pf=mm?(mm[1]||mm[2]||mm[3]):", "const kd=BINAKOD.find(q=>q[0].test(nm)),pf=kd?kd[1]+' ':mm?(mm[1]||mm[2]||mm[3]):")
+    # aynı adlı durak yolun iki yakasında da var: başarım ada göre sayılır
+    d("if(Object.keys(LF.stopsSeen).length>=RING.ST.length)unlock('durak')", "if(RING.ST.every(s=>LF.stopsSeen[s.nm]))unlock('durak')")
+    d("try{RING.ST.forEach(s=>L.push([s.x,s.y,/Kapısı/.test(s.nm)?'kapi':'durak']))}catch(e){}", "try{RING.ST.forEach(s=>L.push([s.x,s.y,'durak']));D.kapi.forEach(k=>L.push([k.c[0],k.c[1],'kapi']))}catch(e){}")
+    # gerçek sesle konuşulan sohbette İTÜ'ye uyarlanan söz mırıldanmaz, sessiz geçer
+    d("sesHazirla(i,Y.k);ilerle()", "sesHazirla(i,Y.k);if(voiceOn()&&Y.k.some(s=>!s.sec&&!s.n&&SESLER.has(sesIzi(i,doldur(s.t)))))Y.kayitli=1;ilerle()")
+    # stant haftasının giriş takı ve bilgi masası: durak yolundan MED Çimleri'ne girilen yerde
+    d("const kx=747.5,ky=605;", "const kx=791,ky=698;")
+    d("'/73 damga)'", "'/91 damga)'")
+    d("Object.keys(S.v).length+'/73')", "Object.keys(S.v).length+'/91')")
+    K.yumusak(('Satranç standında bulmaca var, çözemedim.', 'FRP standında zar attım, yirmi geldi!'), ('Müzik kulübü standında canlı çalıyorlar.', 'Jazz ve Blues standında canlı çalıyorlar.'),
+              ('Çevre kulübü standında atık ayırma oyunu var.', 'Sıfır Atık standında atık ayırma oyunu var.'), ('İHA kulübü standında drone uçuruyorlarmış!', 'SAVTEK standında drone uçuruyorlarmış!'))
+    b("const CLUBS=[['Robotik'", "function mkStand(", """const CLUBS=[['Robotik','#3a6fb3','Robotlarımız bu yıl yarışmada! Atölyeye bekleriz.'],['Arama Kurtarma','#4f8a4f','Hafta sonu tatbikat var, düğüm atmayı biliyor musun?'],['FRP','#2b2b2b','Zarlar hazır, bir karakter daha lazım.'],
+ ['Jazz ve Blues','#c4577a','Prova akşam 6\\'da, gitarını getir.'],['Girişimcilik','#e2b84e','Fikrin mi var? Startup gecemize gel, bir oyun projesi bile olur!'],['Okçuluk','#7a4fa0','Yay bizden, hedef senden. Bir ok dene.']];
+""")
+    # park etmiş bisikletler: Ayazağa'daki fakülte, derslik ve yurt kapıları
+    d("const R=[/İnşaat|Blok - /,/Yemekhane/,/Kütüphane/,/Fatih Sultan|Gülbahar/,/Elektrik|Kimya|Makine|Fen-Edebiyat/,/Yabancı Diller/];let n=0;", "const R=[/Fakültesi$/,/^Merkezi Derslik/,/^Yemekhane$/,/Kütüphane/,/Yabancı Diller/,/^(Şevket Demirel|Ferhunde Birkan|Vadi Yurtları|KYK)/];let n=0;")
+    d("if(n>=22||!b.nm", "if(n>=60||!b.nm")
+    # hikâye ve yardım metinlerindeki son Davutpaşa ayrıntıları
+    K.yumusak(("Kırmızı konteynerlerde kulüp odaları var.", "Bu konteynerlerde kulüp odaları ve takım atölyeleri var."),
+              ("değilse A ya da 1773 Kapısı\\'ndan çık.", "değilse kampüs kapılarından birinden çık."),
+              ("'Ana kemeri ve giriş yönünü','Yalnızca çatı rengini','Kemerin fotoğrafını da ekledim.", "'Ana girişi ve yürüyüş yönünü','Yalnızca çatı rengini','Girişin fotoğrafını da ekledim."),
+              ("Sarıyer Börekçisi açıldı mı acaba, kahvesiz ders olmaz.", "Sarıyer Börekçisi açıldı mı acaba, böreksiz ders olmaz."),
+              ("Sarıyer Börekçisi\\'nde latte içeceğim, yemekhane sırası uzun.", "Sarıyer Börekçisi\\'nden börek alacağım, yemekhane sırası uzun."))
+    # büyük haritada hatlar ve duraklar
+    b(" LBL.forEach(function(L){if(!L.big&&MV.s<1.2)return;if(L.poi&&MV.s<1.2)return;", "\n", " hatlar59(g,T2);adlar59(g,T2);")
+    d(" RING.ST.forEach(function(st){var q=T2(st.x,st.y);g.lineWidth=3*DPR;g.strokeStyle='#1d2c5a';g.strokeText('🚌 '+st.nm,q[0],q[1]-9*DPR);g.fillStyle='#f2c94c';g.fillText('🚌 '+st.nm,q[0],q[1]-9*DPR)});\n", "")
+    b(" g.strokeStyle='rgba(230,180,20,.9)';g.lineWidth=3*DPR;g.setLineDash([3*DPR,4*DPR]);g.beginPath();IETT[0].R.forEach(", "\n", "", True)
+    d("g.fillStyle=b.kind=='iett'?'#f2c230':b.kind=='gng'?'#3d8fd6':'#ffffff';", "g.fillStyle=b.kind=='iett'?'#4fb866':b.kind=='gng'?'#7cc0f5':'#ffffff';")
+    d("k=='Mühendishane Ringi'?'#f2c230':", "k=='Mühendishane Ringi'?'#4fb866':")
+    d("g.fillStyle=b.kind=='iett'?'#f2c230':b.kind=='gng'?'#3d8fd6':'#fff';", "g.fillStyle=b.kind=='iett'?'#4fb866':b.kind=='gng'?'#7cc0f5':'#fff';")
+    d("Yeşil: BisiKampüs · Harita ©", "Yeşil nokta: BisiKampüs<br>Ring hatları: lacivert Vadi–Gölet · yeşil Mühendishane · açık mavi Lojman · Harita ©")
+    # Kampüs Tahmini: herkesin bilebileceği yerler
+    d("const ekle=(x,y,ad)=>{if(!ad||gor.has(ad)||", "const ekle=(x,y,ad)=>{if(!ad||/Konutları|^Bina \\d|Umumi Tuvalet|Türk Telekom|Okul|okulu|Lisesi|Güvenlik|Otopark|Tribünü/.test(ad)||gor.has(ad)||")
+    d("const SAB=[/SDKM/,/^MED Çimleri$/,/Yemekhane/,/Kütüphane/,/Stad/,/1773 Kafeterya/,/Hafıza Yolu/]", "const SAB=[/Süleyman Demirel/,/^MED Çimleri$/,/^Yemekhane$/,/Kütüphane/,/^250\\. Yıl Meydanı$/,/^1773 Kafeterya$/,/^Hafıza Yolu$/,/^Arı Kapı$/,/^Gölet$/]")
+    d("mekanSAL|Sosyal Tesis/i.test(name);", "mekanSAL|Sosyal Tesis/i.test(name)||P.inside>=0&&MEKAN.some(q=>q[7]===P.inside);")
     # Arı Kapı'nın yanındaki kapalı otoparkın adı durağın adını örtmesin
     d(" if(best)return best;var LST=", " var kap=best=='Kapalı Otopark'&&best;if(kap){best=null;bd=1e9}if(best)return best;var LST=")
     d(" if(best)return best;var t=T[x+y*GW];return t==4", " if(best||kap)return best||kap;var t=T[x+y*GW];return t==4")
     d("walk=stop&&freeNear(stop.x,stop.y-2,1);", "walk=stop&&metroCikis();")
-    # Gölet Ringi kısa hat: iki araç, kısa mola
-    d("concat([{r:GNG,kind:'gng',s:0,v:0,wait:0,last:-1,on:false,t:70}])", "concat([15,170].map(t=>({r:GNG,kind:'gng',s:0,v:0,wait:0,last:-1,on:false,t})))")
-    d("b.kind=='gng'?150+Math.random()*120:", "b.kind=='gng'?25+Math.random()*30:")
+    d("r.ST.forEach((s,i)=>{const d=Math.hypot(s.x-g.x,s.y-g.y);if(d<bd){bd=d;k=i}});if(k<0)return;const st=r.ST[k];", "r.ST.forEach((s,i)=>{let u=((s.s-b.s)%r.LEN+r.LEN)%r.LEN;if(u>r.LEN-3)u=0;const d=Math.hypot(s.x-g.x,s.y-g.y)*1.25+u*.35;if(d<bd){bd=d;k=i}});if(k<0)return;const st=r.ST[k];")
+    K.yumusak(("A ya da 1773 Kapısı\\'ndan çıkıp günü bitirebilirsin", "Bir kampüs kapısından çıkıp günü bitirebilirsin"))
+    d("Kampüs dışındaki yurda Arı Kapı ya da 1773 Kapısı\\'ndan çıkıp gidiyorsun.", "Kampüs dışındaki yurda kampüs kapılarından birinden çıkıp gidiyorsun.")
+    d("Akşam eve dönmek için Arı Kapı ya da 1773 Kapısı\\'ndan çıkman yeterli.", "Akşam eve dönmek için altı kampüs kapısından birinden çıkman yeterli.")
+    d("big:/MED Çimleri|Hafıza Yolu/.test(p[2])", "big:/MED Çimleri|Hafıza Yolu|Kapı/.test(p[2])")
     # --- sohbetler
     b("const BCH={stop:[", " sabah:['Sabah dersine", ek('ring_sohbet.js'))
-    b("LINES.push('Börekçi\\'da" if "LINES.push('Börekçi\\'da" in K.s else "LINES.push('Börekçi\\'de", "// başlık tekrarını önle", '')
-    K.s = K.s.replace('// ===== Yıldız Kampüsü Ayazağa', ek('sozler.js') + '\n// ===== Yıldız Kampüsü Ayazağa', 1)
+    K.r(r"LINES\.push\('Sarıyer Börekçisi[^\n]*\n", "", 1)
+    K.s = K.s.replace('// ===== Yıldız Kampüsü Ayazağa', ek('sozler.js') + ek('yeni_harita.js') + '\n// ===== Yıldız Kampüsü Ayazağa', 1)
 
 
 def surum(K, S):

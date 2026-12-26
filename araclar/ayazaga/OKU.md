@@ -23,5 +23,40 @@ Ayazağa ayrı bir kopya değil, `oyna/index.html` motorundan derlenen ikinci oy
 
 **Kontrol:** `kampuslu.com.tr/ayazaga/?test=AYAZAGA1773` (1 Ocak 2027'ye kadar kilit bu kodla açılır).
 
-Bilinen sınırlar: taban puan ve sıralar tek bir derleme siteden alındı; kulüp adları konuya göre genel yazıldı, resmî liste değil.
-Kampüsün güneydoğu kenarı düz kesiktir.
+## Harita verisi
+
+`harita.json` OpenStreetMap karolarından çıkarıldı (1 birim = 1 metre, `W`×`H` = 2005×1389). Elle düzeltilebilir; tek satırdır, bir betikle açıp yazın.
+
+| Alan | İçerik |
+| --- | --- |
+| `bld` | Binalar: `p` köşeler, `nm` ad, `k` tür, `am` işlev, `lv` kat. **Sıra bina numarasıdır.** Araya bina eklemek numaraları kaydırır, kayıtlı oyunları bozar; yeni binayı sona ekleyin |
+| `kapi` | Kampüs kapıları: `c` yer, `t` yaya/arac, `a` yolun açısı, `s` şeritler (ortadan uzaklık, yön), `ic` kapının iç tarafı, `tab` tabela yeri. Çizimi `ekler/kapi.js` |
+| `ring`, `iett.in`, `gng` | Üç kapalı hat ve durakları. Hat iki yönü de içerir, duraklar yolun iki yakasında ayrı ayrıdır |
+| `poi` | Haritada adı görünen noktalar |
+
+Bina sırası değişmek zorundaysa `ekler/yeni_harita.js` içindeki `GOC_BINA` (eski numara → yeni numara) ve `HARITA_NO` güncellenir; `gocKayit` eski kaydı taşır.
+
+## Yalnız Ayazağa'da olanlar
+
+| Dosya | Ne yapar |
+| --- | --- |
+| `ekler/dukkan.js` | `MEKAN` tablosu: kafe, lokanta ve marketlerin adı, tabelası, saatleri, menüsü ve içi |
+| `ekler/kulupler.js` | 91 kulüp (İTÜ Öğrenci Faaliyetleri listesi) |
+| `ekler/bolumler.js`, `ekler/fakulte.js` | Programlar, fakülteler, dersler, derslik adlarının başındaki bina kodları |
+| `ekler/trafik.js` | Üç hattın ortak yolda kilitlenmemesi. Aracın önünü düz çizgide değil kendi yolu üzerinde arar |
+| `ekler/yeni_harita.js` | Mekân tabelaları, hat önerisi, büyük harita adları, eski kaydı taşıma |
+
+**Ring hattına ya da araç koduna dokunursanız** en az bir saatlik benzetimle sınayın: `requestAnimationFrame` durdurulup `updNPC` ve `updBus` döngüde çağrılır, hiçbir araç 20 saniyeden uzun beklememeli.
+
+## Kaynaklar
+
+Harita ve adlar: OpenStreetMap (ODbL). Ring hatları ve duraklar: sks.itu.edu.tr. Yeme içme yerleri: tanitim.itu.edu.tr ve OpenStreetMap. Kulüpler: ogrencifaaliyetleri.itu.edu.tr. Bina kodları: sis.itu.edu.tr.
+Kapıların görünüşü için Wikimedia Commons fotoğraflarına bakıldı; fotoğraf ya da amblem kullanılmadı.
+
+Bilinen sınırlar:
+
+- Taban puan ve sıralar tek bir derleme siteden alındı. İki yıllık Siber Güvenlik Meslek Yüksekokulu programı yok (motor TYT puanıyla tercih bilmiyor).
+- Menüler, fiyatlar, açılış saatleri ve kulüp açıklamaları oyun için yazıldı.
+- 20 binanın adı haritada bulunamadı, oyunda "Kampüs binası" görünür.
+- Hat adları (Mühendishane Ringi, Lojman Ringi) ve KYK önündeki dönüş cebi oyuna aittir.
+- `araclar/g57/senaryo`'daki sözlerden 13'ü İTÜ'ye uyarlandığı için ses kaydı yoktur; o sözler sessiz geçer.

@@ -1,5 +1,5 @@
 // Kampüslü: Ayazağa
-const CACHE='kampusluaz-v1.0';
+const CACHE='kampusluaz-v1.1';
 const files=['./','index.html','surum.json','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','icon-192-maskable.png','icon-512-maskable.png'];
 const urls=new Set(files.map(file=>new URL(file,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{

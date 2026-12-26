@@ -1,9 +1,20 @@
 {
  "oyun": "Kampüslü: Ayazağa",
- "v": "1.0",
+ "v": "1.1",
  "tarih": "2026-12-26",
  "notlar": [
-  "Kampüslü artık Ayazağa'da! İTÜ Ayazağa Kampüsü gerçek haritasından yapıldı."
+  "Kampüsün tamamı haritada: Vadi yurtlarından KYK Mühendishane'ye 189 bina, hepsine girebilirsin.",
+  "Altı kampüs kapısı baştan yapıldı. Günü hangisinden istersen bitir.",
+  "Üç ring hattı, kampüsteki duraklarıyla iki yönde çalışıyor. Ringler artık yolda kilitlenmiyor.",
+  "27 kafe, lokanta ve market açık. Stant Haftası'nda İTÜ'nün listesindeki 91 kulüp var."
  ],
- "gecmis": []
+ "gecmis": [
+  {
+   "v": "1.0",
+   "tarih": "2026-12-26",
+   "notlar": [
+    "Kampüslü artık Ayazağa'da! İTÜ Ayazağa Kampüsü gerçek haritasından yapıldı."
+   ]
+  }
+ ]
 }
