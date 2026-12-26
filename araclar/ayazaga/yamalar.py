@@ -301,6 +301,8 @@ def icerik(K, ek):
     d("const ekle=(x,y,ad)=>{if(!ad||gor.has(ad)||", "const ekle=(x,y,ad)=>{if(!ad||/Konutları|^Bina \\d|Umumi Tuvalet|Türk Telekom|Okul|okulu|Lisesi|Güvenlik|Otopark|Tribünü/.test(ad)||gor.has(ad)||")
     d("const SAB=[/SDKM/,/^MED Çimleri$/,/Yemekhane/,/Kütüphane/,/Stad/,/1773 Kafeterya/,/Hafıza Yolu/]", "const SAB=[/Süleyman Demirel/,/^MED Çimleri$/,/^Yemekhane$/,/Kütüphane/,/^250\\. Yıl Meydanı$/,/^1773 Kafeterya$/,/^Hafıza Yolu$/,/^Arı Kapı$/,/^Gölet$/]")
     d("mekanSAL|Sosyal Tesis/i.test(name);", "mekanSAL|Sosyal Tesis/i.test(name)||P.inside>=0&&MEKAN.some(q=>q[7]===P.inside);")
+    K.yumusak(("İpucu: YDYO\\'nun içi gerçek kat planından yapıldı.", "İpucu: Her durağın iki yakası var. Gideceğin yöne göre doğru kaldırımda bekle."))
+    K.yumusak(("ringe ve Mühendishane Ringi'ne bin", "üç ring hattına bin"))
     # Arı Kapı'nın yanındaki kapalı otoparkın adı durağın adını örtmesin
     d(" if(best)return best;var LST=", " var kap=best=='Kapalı Otopark'&&best;if(kap){best=null;bd=1e9}if(best)return best;var LST=")
     d(" if(best)return best;var t=T[x+y*GW];return t==4", " if(best||kap)return best||kap;var t=T[x+y*GW];return t==4")

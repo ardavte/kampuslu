@@ -71,6 +71,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G57 | Arkadaşlarla yüz yüze sohbet: kampüste sahne, 12 kişinin gelişen hikâyesi, hatırlanan seçimler | ✅ bitti | Claude | oyna/index.html: peers126, talkPeer, peersPage126, G36 ilişki eylemleri; G57 bloğu `araclar/g57/` klasöründen derlenir (önce `OKU.md`); araclar/g57_test.cjs (Arda, 25.12) |
 | G58 | **Kampüslü: Ayazağa** — İTÜ Ayazağa Kampüsü, sitede ayrı oyun | ✅ bitti | Claude | yeni klasörler `ayazaga/` ve `araclar/ayazaga/`; ana sayfa Mağaza bölümü. `oyna/index.html` dosyasına dokunmaz: Ayazağa ondan derlenir (Arda, 26.12) |
 | G59 | **Ayazağa'yı gerçeğine göre düzelt**: haritanın eksik güneydoğusu, kampüs kapıları, yollar ve ring hatları, kafeler, fakülteler, bölümler, kulüpler (web araştırmasıyla) | ✅ bitti | Claude | yalnız `araclar/ayazaga/` ve `ayazaga/`; `oyna/index.html` dosyasına dokunmaz (Arda, 26.12) |
+| G60 | **Davutpaşa'da ringler yolda kilitleniyor**: yaklaşık 10–25 dakika kesintisiz oyundan sonra bütün ring hattı durup bir daha kalkmıyor (bir saatlik 6 benzetimin 5'inde) | ⚪ bekliyor | – | oyna/index.html `updBus` ve sarmalayıcısı. Çözüm Ayazağa'da çalışıyor, bir kopyada Davutpaşa'yla da denendi (6'da 0): `araclar/ayazaga/ekler/trafik.js`, `ekler/yeni_harita.js` sonundaki yaya kuralı, `yamalar.py` “trafik” satırları (Claude, 26.12) |
 
 ---
 
