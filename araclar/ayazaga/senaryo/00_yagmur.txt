@@ -1,0 +1,32 @@
+@0 Yağmur
+# Şakaların hepsi
+m| Selam! Ben Yağmur, meteoroloji okuyorum. Evet, şakaların hepsini duydum.
+- Ben yapmayacaktım ki >yapma+ :: m| İlk sensin. Bunu deftere yazacağım.
+- Bugün Yağmur var mı? >saka :: d| On dördüncü. Sayıyorum, evet.
+Her sabah gökyüzünün fotoğrafını çekip altına tahminimi yazıyorum.
+- Tutuyor mu bari? >tutma :: Yarısı tutuyor. Diğer yarısında ıslanıyorum.
+- Uygulama zaten söylüyor >uygulama :: k| Uygulamayı da biz yapıyoruz!
+Asıl rakibim dedem. Dizi sızlayınca yağmur yağıyor. Skor yedi iki, o önde.
+m| Yarın için güneş dedim. Şemsiyeni yine de al.
+# Yedi üç
+m| Skor yedi üç oldu! Dedem “Kar geliyor” dedi, güneş açtı.
+- Tebrikler! >tebrik+ :: m| Aradım, telefonu yüzüme kapattı. Sonra özledi, geri aradı.
+- Dizine ne olmuş? >diz+ :: m| Meğer bir gün önce halı saha oynamış.
+Yalnız bir derdim var. Bizim istasyon iki haftadır aynı dereceyi gösteriyor.
+- Alet bozulmuştur >bozuk :: Ben de öyle dedim. Hoca “Önce kendini kontrol et” dedi.
+- Belki hava hiç değişmedi >hava+ :: d| Bunu rapora yazarsam dersten kalırım.
+Yarın çatıya çıkıp bakacağım. Rüzgâr beni alıp götürmezse.
+# Otuz dokuz derece
+s| Sensöre kumru yuva yapmış! İki yavru var, bir de çok sinirli bir anne.
+- Yuvayı taşıdın mı? >tasima :: Dokunmadım. Yavrular uçana kadar istasyon izinli.
+- Kaç derece gösteriyordu? >derece+ :: m| Otuz dokuz. Kuşun ateşini ölçüyormuşuz.
+u| Ama dönem ödevim o verilere bağlıydı. İki haftası boş kaldı.
+- Deden not tutmuyor mu? >defter+ :: s| Tutuyor! Otuz yıldır her gün yazıyor. Hemen arayacağım.
+- Hocaya olduğu gibi anlat >hoca+ :: d| Haklısın. Kuşun fotoğrafını da koyarım. Ona kim kızabilir?
+# Dokuz dokuz
+[defter] m| Dedemin defterini kullandım. Hoca “Bu kadar temiz veri görmedim” dedi.
+[hoca] m| Hoca güldü, ek süre verdi. Kuşu da kaynakçaya yazdım.
+Yavrular uçtu, istasyon yine çalışıyor. Skor dokuz dokuz. Dedem bu hafta buraya geliyor.
+- Final maçı yani >final+ :: m| Aynen! İkimiz de yarını tahmin edeceğiz. Kaybeden çay ısmarlayacak.
+- Sen yarına ne dedin? >yarin+ :: d| Yağmur dedim. O da yağmur demiş. İlk defa aynı fikirdeyiz.
+m| Yarın ıslanırsan bil ki ailecek haklıyız.

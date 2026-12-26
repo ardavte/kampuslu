@@ -1,0 +1,30 @@
+@6 Beril
+# Hüsnü aç kaldı
+m| Selam, ben Beril! Acelem var, kusura bakma. Hüsnü aç kaldı.
+- Hüsnü kim? >kim+ :: Ekmek mayam. Kavanozda yaşıyor, günde iki öğün yiyor.
+- Kardeşin mi? >kardes :: m| Yok, ekmek mayam. Kardeşim onun kadar laf dinlemiyor.
+Gıda mühendisliği okuyorum. Akşamları 1773 Kafeterya’da çalışıyorum, ekmekleri ben yapıyorum.
+- Zor olmuyor mu? >zor :: Oluyor. Ama fırından çıkan ekmeğin kokusunu bilsen sormazdın.
+- Bana da ayır >ayir+ :: m| Paydosa yakın gel. Köşesi senin.
+# Kayıp ilanı
+u| Hüsnü kayboldu. Yurttaki dolapta yok. Biri çöpe atmış olabilir.
+- Her yere baktın mı? >baktin+ :: Baktım. Dolapta iki yoğurt, bir limon, sıfır Hüsnü.
+- Yenisini yaparsın >yenisi :: k| Nasıl yenisi? O üç yaşındaydı!
+Kapılara ilan astım. “Kokusu ekşi, huyu iyi. Görenler Beril’e haber versin.”
+- Ben de sorarım >sorar+ :: Sağ ol. Şişman bir kavanoz, kapağında gülen yüz var.
+- Huyu gerçekten iyi mi? >huyu+ :: m| Geçen yaz bir kere patladı ama genelde iyidir.
+# İki sıcak ekmek
+s| Hüsnü’den haber var! Kapımın altından bir not atmışlar.
+- Ne yazıyor? >neyazar+ :: “Hüsnü yaşıyor. Karşılığında iki sıcak ekmek.”
+- Fidye mi istiyorlar? >fidye+ :: m| Evet! İki sıcak ekmek. Dört isteseler onu da verirdim.
+Meğer yurttaki Mukaddes Abla dolabı temizlerken onu kurtarmış. Un bile vermiş.
+u| Ben sınav haftasında iki öğününü unutmuştum. Kendime çok kızdım.
+- Herkes unutur >unutur+ :: Sağ ol. Telefona alarm kurdum, her çaldığında ekranda Hüsnü yazıyor.
+- Nöbet listesi yapın >nobet+ :: s| Çok iyi fikir! Yurtta on iki gönüllü çıkar.
+# Hüsnü ve ortakları
+m| Hüsnü’yü on iki kavanoza böldüm! Artık yurdun her katında Hüsnü var.
+- Karışmıyorlar mı? >karisma :: Karışıyor. Üçüncü kattakinin adını Hüsniye koymuşlar.
+- Anneleri sen oldun >anne+ :: d| Anneanneleri oldum. Biraz erken oldu.
+Cuma akşamı herkes ekmeğini getirecek, birlikte yiyeceğiz. Otuz kişi yazıldı bile.
+- Dükkân aç bence >dukkan+ :: m| Adı hazır, “Hüsnü ve Ortakları”. Bir tek param yok.
+- Cumaya ben de gelirim >cuma+ :: m| Gel! Ama peynir getir. Herkes ekmek getiriyor, peyniri düşünen yok.

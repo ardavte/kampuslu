@@ -1,0 +1,29 @@
+@9 Tuna
+# Sıra bende
+Merhaba, ben Tuna. Kütüphanenin alt katında bir satranç tahtası var, gördün mü?
+- Görmedim >gormedim :: Pencerenin yanında duruyor. Bir gün canım sıkıldı, bir piyon sürdüm.
+- Süs sanmıştım >sus+ :: Ben de öyle sanıyordum. Bir gün şaka olsun diye bir piyon sürdüm.
+s| Ertesi sabah baktım, karşı taraf cevap vermiş.
+- Kim oynuyor? >kim+ :: Bilmiyorum. Yirmi iki hamle oldu, hiç karşılaşmadık.
+- Biri temizlerken kaydırmıştır >temiz :: Öyle olsa filimi almazdı.
+# Sıra sende
+Tahtanın altına not bıraktım. “Kimsiniz?” yazdım.
+- Cevap geldi mi? >cevap+ :: Geldi. “Sıra sende” yazıyor. Başka bir şey yok.
+- Başında bekleseydin >bekle+ :: Bekledim. Kapanışa kadar kimse gelmedi. Sabah hamle yapılmıştı.
+d| Demek ki kapandıktan sonra oynuyor. O saatte kütüphanede kim olur?
+- Hayalet >hayalet+ :: m| Hayaletse açılışlara çok iyi çalışmış.
+- Orada çalışan biri >calisan+ :: d| Olabilir. Hiç böyle düşünmemiştim.
+# Şah
+u| Üç gün önce bana şah çekti. O zamandan beri kaçacak yer arıyorum.
+- Yardım edeyim mi? >yardim+ :: Sağ ol. Bunu tek başıma bitirmem lazım. Ama sorduğuna sevindim.
+- Kaybet gitsin >kaybet :: Kaybetmek sorun değil. Oyun biterse sabahları nereye gideceğim?
+d| Bu dönem pek kimseyle konuşmadım. Günün en güzel kısmı o hamleydi.
+- Artık ben de varım >benvarim+ :: m| Doğru. Üstelik sen aynı gün cevap veriyorsun.
+- Ona bunu yaz >yazsana+ :: Yazayım. “Oyun bitse de gelir misiniz?” diye sorarım.
+# Güzel kaybettin
+m| Onunla tanıştım! Geceleri kütüphaneyi temizleyen Nurettin Abi’ymiş.
+- Nasıl buluştunuz? >bulustunuz+ :: Dün kapanışta bekledim. “Geç bile kaldın” dedi, taşların başına oturdu.
+- Bu kadar iyi nasıl oynuyor? >nasil+ :: Otuz yıl önce şehir şampiyonuymuş. Kimseye söylememiş.
+Mat oldum. Elimi sıktı, “Güzel kaybettin” dedi. Hayatımın en iyi notu buydu.
+- Rövanş var mı? >rovans+ :: m| Var, taşları dizmiş bile. Bu sefer beyazlar bende.
+- Onu herkese anlat >herkese+ :: m| Anlattım bile. Perşembe günü ders verecek, on iki kişi yazıldı.

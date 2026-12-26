@@ -1,0 +1,29 @@
+@8 Sarp
+# Dokuz kilo
+Selam, ben Sarp. Jeoloji okuyorum. Çantam biraz ağır, içi taş dolu.
+- Mecaz mı bu? >mecaz+ :: Yok, gerçek taş. Dokuz kilo. Güzelini görünce bırakamıyorum.
+- Neden taşıyorsun? >neden :: Dağcılık kulübündeyim. Antrenman diyorum, kimse sorgulamıyor.
+d| Geçen gün vadide kapkara, çok ağır bir taş buldum. Mıknatıs bile yapışıyor.
+- Göktaşı olmasın? >goktasi+ :: İçimden geçiyor ama söylemiyorum. Söyleyince uğuru kaçar.
+- Sıradan bir taştır >siradan :: Olabilir. Ama sıradan taş insanı gece uyandırmaz.
+# Uzaylı
+Taşı hocaya götürdüm. Güldü, “Uzun zamandır göktaşı getiren olmamıştı” dedi.
+- Yani göktaşı mı? >yani+ :: Ben de öyle anladım. Sonra fark ettim, göktaşı demedi, göktaşı getiren dedi.
+- Test ettiniz mi? >test :: Laboratuvara yolladı. Sonuç bu hafta çıkacak.
+Bütün kulüp duydu. Adımı “Uzaylı” koydular.
+- Sevdin mi bu adı? >sevdin+ :: m| Sevdim. Dağda telsizden “Uzaylı, duyuyor musun?” diyorlar.
+- Kızmıyor musun? >kizma :: Yok. Babam çocukken bana “Çakıl” derdi, ona da alışmıştım.
+# Dünyalı
+u| Sonuç çıktı. Göktaşı değilmiş. Eski bir demir atölyesinin artığıymış.
+- Üzüldüm ya >uzuldum+ :: Ben de üzüldüm. Uzaydan değil, iki yüz metre öteden gelmiş.
+- Olsun, güzel taştı >olsun+ :: Güzel, evet. Rafta yerini değiştirmedim.
+d| Ama aklıma bir şey takıldı. Vadide atölye yok ki.
+- Eskiden varmış demek >eskiden+ :: s| Ben de öyle düşündüm! Arşive bakacağım.
+- Boş ver, peşini bırak >birak :: Bırakamıyorum. Dokuz kilo taştan belli değil mi?
+# Vitrin
+m| Buldum! Vadide yüz yıl önce küçük bir atölye varmış. Haritalarda unutulmuş.
+- Taş seni oraya götürdü >goturdu+ :: Evet. Göktaşı olsaydı bakıp geçecektik. Şimdi koca bir hikâye çıktı.
+- Hoca ne dedi? >hoca :: “Göktaşı getirseydin bu kadar sevinmezdim” dedi.
+Taş şimdi fakültenin vitrininde. Etiketinde “Uzaydan gelmedi” yazıyor.
+- Adını da yazdılar mı? >adin+ :: m| Yazdılar. “Bulan, Uzaylı Sarp.”
+- Çantan hafifledi mi? >hafif+ :: d| Yok. Dün bir tane daha buldum.

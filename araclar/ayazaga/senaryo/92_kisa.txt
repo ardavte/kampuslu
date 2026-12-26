@@ -1,0 +1,97 @@
+@kisa Kişiye özel kısa sözler. Sayı, kişinin numarasıdır: acilis sohbetten sonra, tekrar aynı gün ikinci gelişte, veda ayrılırken söylenir.
+# acilis0
+Sende havalar nasıl?
+# tekrar0
+İkinci kez geldin. Bunu tahmin etmemiştim.
+Rüzgâr seni yine buraya atmış.
+# veda0
+Hadi görüşürüz. Şemsiyeni unutma.
+m| Görüşürüz! Yarın hava bizden yana.
+# acilis1
+Eee, sende işler nasıl?
+# tekrar1
+Yine mi sen? Döngüye girdik galiba.
+Ben de tam sola dönüyordum.
+# veda1
+Hadi kaçtım, Tosbağa yalnız kaldı.
+Görüşürüz. Yedeğini almayı unutma.
+# acilis2
+Senin günün nasıl geçiyor?
+# tekrar2
+Bugün sen de arı gibi dolaşıyorsun.
+Yine karşılaştık. Kampüs küçükmüş.
+# veda2
+Görüşürüz. Çiçeklere basma.
+Hadi, kendine iyi bak.
+# acilis3
+Şimdi söz sende.
+# tekrar3
+Kısa bir aradan sonra yine beraberiz.
+Aynı dinleyici, ikinci yayın.
+# veda3
+Yayın burada bitiyor. Görüşürüz.
+Gece bizi aç, olur mu?
+# acilis4
+Sende durum ne?
+# tekrar4
+Rotan hep bana çıkıyor.
+Yine geldin. Sakin sulardayız.
+# veda4
+Hadi görüşürüz. Rüzgârın bol olsun.
+Görüşürüz. Ayağına değil, ufka bak.
+# acilis5
+Eee, sen anlat. Bana malzeme lazım.
+# tekrar5
+Aynı seyirci iki kere gelmez derlerdi.
+Bu espriyi sana anlattım mı?
+# veda5
+m| Görüşürüz! İyi seyircisin.
+Alkışlarsan gideceğim. Tamam, alkışsız da gidiyorum.
+# acilis6
+Aç mısın, tok musun, nasılsın?
+# tekrar6
+Yine geldin, karnın acıktı kesin.
+Hüsnü de seni sordu.
+# veda6
+Hadi ben kaçtım, hamur beklemez.
+m| Görüşürüz! Aç gezme.
+# acilis7
+Senden de bir rapor alayım.
+# tekrar7
+İkinci temas. Kaydettim.
+Planda bu yoktu ama iyi oldu.
+# veda7
+Üç, iki, bir. Görüşürüz.
+Görüşürüz. Yörüngeden çıkma.
+# acilis8
+Sen nasılsın, yormuyorlar ya?
+# tekrar8
+Acelem yok, yine konuşuruz.
+Gel, burası rüzgâr almıyor.
+# veda8
+Hadi eyvallah.
+Yolda güzel taş görürsen haber ver.
+# acilis9
+Sıra sende.
+# tekrar9
+Bu hamleyi beklemiyordum.
+Yine geldin. Sevindim.
+# veda9
+Görüşürüz. Yarın bir hamle daha yaparız.
+Kendine iyi bak.
+# acilis10
+Sende bir arıza var mı?
+# tekrar10
+Ne o, garantiden mi geldin?
+İkinci çay benden.
+# veda10
+Hadi, frenlerine dikkat et.
+Görüşürüz. Zilini çal, ben duyarım.
+# acilis11
+Eee, sende rüzgâr nereden esiyor?
+# tekrar11
+Kardeşim de böyle arka arkaya arıyor.
+m| Yine sen! İyi ki geldin.
+# veda11
+Görüşürüz. Akşam şefe rapor vereceğim.
+Hadi, yolun açık olsun.

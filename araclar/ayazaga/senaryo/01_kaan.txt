@@ -1,0 +1,33 @@
+@1 Kaan
+# Sola dönen robot
+m| Selam! Ben Kaan, robotik takımındanım. Bir robotumuz var, adı Tosbağa.
+- Ne yapıyor? >neyapar :: Şimdilik sadece sola dönüyor.
+- Hızlı mı bari? >hizli+ :: m| Adından belli değil mi? Bir de sadece sola dönüyor.
+Sağa gitmesi gerekince üç kere sola dönüyoruz. Hesap tutuyor sonuçta.
+- Mühendislik bu işte >muhendis+ :: m| Bunu takım tişörtüne yazdıracağım.
+- Neden düzeltmiyorsunuz? >duzelt :: d| Kodu yazan mezun oldu. Bir satırda “Buraya dokunma” yazıyor.
+Yarışma yaklaşıyor. Sağa dönmeyi öğrenirse ilk sana söylerim.
+# Buraya dokunma
+d| Kodda “Buraya dokunma” yazan bir satır vardı. Dokundum.
+- Eyvah, ne oldu? >eyvah :: u| Tosbağa artık hiç dönmüyor. Duvara kadar gidip bekliyor.
+- Cesurmuşsun >cesur+ :: Gece ikideydi. O saatte herkes cesur. Şimdi robot hiç dönmüyor.
+u| Takım bana kırgın. Kimse bir şey demiyor ama çayı bensiz demlemişler.
+- Özür dilesen? >ozur+ :: d| Haklısın. Önce onu yapayım, sonra kodu.
+- Eski hâline getir >yedek :: Yedeğini almamıştım. Evet, biliyorum. Herkes bu yüzü yapıyor.
+Kodu yazan abiye mesaj attım. Üç gündür “yazıyor” görünüyor.
+# Yazıyor
+m| Abi sonunda cevap verdi. “O satırı ben de anlamamıştım, çalışınca bıraktım” yazmış.
+[ozur] Takımdan özür diledim. “Hepimiz dokunmak istiyorduk” dediler.
+- Şimdi ne yapacaksınız? >simdi :: Kodu baştan yazıyoruz. Bu sefer herkes ne yazdığını anlıyor.
+- Sola dönmesi güzeldi >sola+ :: m| Onu da özledik. O yüzden baştan yazıyoruz.
+d| Bir tek uykumuz eksik. Dün Tosbağa’ya günaydın dedim, cevap bekledim.
+- Git uyu biraz >uyu+ :: m| Tamam. Şunu bir çalıştırayım, hemen uyuyacağım.
+- Cevap verdi mi? >cevap+ :: d| Işığı yandı söndü. Ben günaydın sayıyorum.
+# En neşeli hata
+m| Yarışma bitti! Birinci olamadık ama bütün salon ayağa kalktı.
+- Ne oldu, anlat >anlat+ :: Tosbağa finalde dönmeye başladı. Bir sola, bir sağa. Müzik de çalıyordu.
+- Kaçıncı oldunuz? >kacinci :: Altıncı. Ama mesele o değil, Tosbağa finalde dans etti.
+m| Jüri özel ödülünü aldık. Kupada “En neşeli hata” yazıyor.
+Kodun başına da bir satır ekledik. “Buraya dokun, ama önce yedeğini al.”
+- Adınızı da yazın >adlar+ :: m| Yazdık. Çayı da artık sırayla demliyoruz.
+- Sıradaki robot ne olacak? >sirada+ :: d| Uçan bir şey. Adı yine Tosbağa.
