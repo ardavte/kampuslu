@@ -73,6 +73,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G59 | **Ayazağa'yı gerçeğine göre düzelt**: haritanın eksik güneydoğusu, kampüs kapıları, yollar ve ring hatları, kafeler, fakülteler, bölümler, kulüpler (web araştırmasıyla) | ✅ bitti | Claude | yalnız `araclar/ayazaga/` ve `ayazaga/`; `oyna/index.html` dosyasına dokunmaz (Arda, 26.12) |
 | G60 | **Davutpaşa'da ringler yolda kilitleniyor**: yaklaşık 10–25 dakika kesintisiz oyundan sonra bütün ring hattı durup bir daha kalkmıyor (bir saatlik 6 benzetimin 5'inde) | ✅ bitti | Claude | oyna/index.html `updBus` ve sarmalayıcısı, `G60` işaretli satırlar: `aracOnde`, `yolUstu`, yaya kuralı. Ayazağa aynı kodu artık buradan alır (`ekler/trafik.js` kalktı). Sınama: `node araclar/g60_test.cjs` (Arda, 26.12) |
 | G61 | **Ayazağa'ya yeni arkadaşlar**: 12 yeni kişi (ad, yüz, bölüm, hikâye), yeni kampüs çalışanları, ElevenLabs sesleri. Ayrıca iki oyunda bisiklet ve scooter sürerken çıkan adım sesi | ✅ bitti | Claude | `araclar/ayazaga/`, `ayazaga/`; oyna/index.html yalnız G42 `steps` (Arda, 26.12) |
+| G62 | **Ayazağa'nın eksik ayrıntıları**: haritada adı olup oyunda boş duran anıt ve heykeller, Hafıza Yolu, Gölet'te yaşam ve kampüs doğası, ders kaydı (CRN), öğrenci takımları, kampüs etkinlikleri, kampüste iki kişilik konuşmalar | 🔵 çalışılıyor | Claude | yalnız `araclar/ayazaga/` ve `ayazaga/`; `oyna/index.html` dosyasına dokunmaz (Arda, 26.12) |
 
 ---
 
