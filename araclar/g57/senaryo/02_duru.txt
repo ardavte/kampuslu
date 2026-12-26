@@ -1,79 +1,82 @@
 @2 Duru
-# Çantadaki misafir
-[!~eski] Şey, pardon! Ses çıkarma lütfen. Ben Duru. Çantamda biri uyuyor.
-[~eski] Şşş! Yavaş konuş. Çantamda biri uyuyor.
-* Çantanın fermuarından tekir bir kuyruk sarkıyor.
-Adı Mırnav. Laboratuvara gitmem lazım ama uyandırmaya kıyamıyorum.
-- Biraz daha uyusun >uyusun+ :: m| Ödev bekler. Zaten ödev defterimin üstünde yatıyor.
-- Hasan Abi’ye soralım >hasan+ :: s| Güvenlikteki Hasan Abi’ye mi? Kulübesinde minder varmış, doğru!
-Kampüste kaç kedi var, biliyor musun? Ben yirmi üçte kaldım.
-- Say say bitmez >bitmez :: m| Bitmiyor zaten. Her gün bir yenisi selam veriyor.
-- Birlikte sayalım >say+ :: m| Gerçekten mi? Sen batı tarafını al, ben kışlanın arkasını.
-Gitmem lazım, mama saati geldi. Yarın yine bu taraftayım.
-# Çatı mı, minder mi
-[say] Senin tarafta kaç kedi çıktı? Ben altı tane daha buldum!
-Havalar soğuyor. Bir kedi evi yapmak istiyorum, tahtaları atölyeden buldum.
-- Çatısını ben yaparım >cati+ :: m| Eğimli olsun, yağmur birikmesin. Sana güveniyorum.
-- Minderini ben dikerim >minder+ :: m| Kumaşın üstüne minik patiler çizelim. Ben kalıbını çıkarırım.
-* Duru’nun telefonu üst üste üç kere titriyor.
-u| Bakım grubu yazıyor. Bugün de kimse gelemiyormuş. Ben giderim yine.
-- Hep sen mi gidiyorsun? >hepsen+ :: Şey… Çoğu zaman. Biri gitmezse aç kalıyorlar.
-- Hayır demeyi denedin mi? >hayir+ :: s| Hayır mı? Aklıma bile gelmedi.
+# Yirmi üç kedi
+[!~eski] Merhaba, ben Duru! Oryantasyonda aynı gruptaydık, hatırladın mı?
+[~eski] Merhaba! Beni hatırladın, değil mi?
+- Hatırladım tabii, nasılsın? >hatirla :: m| İyiyim, biraz koşturuyorum. Derslerin yanında bir de kampüsteki kedilere bakıyorum.
+- Kusura bakma, çıkaramadım >cikaramadim :: Olsun, çok kalabalıktı. Ben hep geç gelen kızdım. Kampüsteki kedilere bakıyorum da ondan.
+Bir tanesi var, Mırnav. Dün laboratuvarın kapısına kadar peşimden geldi.
+- İçeri girdi mi? >hasan+ :: m| Girmeye çalıştı. Güvenlikteki Hasan Abi aldı, kulübesinde uyutmuş.
+- Seni annesi sanıyor >uyusun+ :: m| Olabilir. Bana bakıp bağırıyor, başkasına bağırmıyor.
+Kampüste kaç kedi var, biliyor musun? Ben yirmi üçe kadar saydım.
+- O kadar var mı? >bitmez :: Var. Daha arka tarafı saymadım bile.
+- Bir gün beraber sayalım >say+ :: m| Olur valla! Sen Kışla tarafına bakarsın, ben yemekhane tarafına.
+Benim mama bırakıp derse koşmam lazım. Yine görüşürüz!
+# Kedi evi
+[say] Ben altı kedi daha buldum. Seninkilerle beraber otuzu geçtik!
+Havalar soğuyor ya, bir kedi evi yapsak diyorum. Atölyede artan tahtaları veriyorlarmış.
+- Çatısını ben yapayım >cati+ :: m| Harika olur! Eğimli yapalım, su birikmesin.
+- İçine minder ayarlarım >minder+ :: m| Süper. Eski bir kazak bile olur aslında.
+u| Grupta güya altı kişiyiz. Bu hafta kimse gelemiyormuş, yine ben gideceğim.
+- Hep sen mi gidiyorsun? >hepsen+ :: Genelde evet. Biri gitmeyince aç kalıyorlar, ben de dayanamıyorum.
+- “Ben de gelemiyorum” desene >hayir+ :: s| Hiç demedim. Ayıp olur gibi geliyor.
 # Kaçan laboratuvar
-* Duru’nun gözlerinin altı morarmış.
-u| Bugün laboratuvarı kaçırdım. Deney raporunu da unutmuşum. İlk defa oluyor.
-- Bugünkü nöbeti ben alayım >nobet+ :: s| Sen mi? Mamaların yeri… Tamam. Tamam, teşekkür ederim.
-- Bir nöbet listesi yapalım >liste+ :: d| Liste olursa herkes kendi gününü görür. Neden daha önce yapmadım ki?
-- Biraz fazla mı üstleniyorsun? >fazla :: u| Belki. Ama bırakınca suçlu hissediyorum.
-Evde de hep böyleydi. Kardeşlerime ben bakardım, kimse bana “Sen nasılsın?” demezdi.
-- Sen nasılsın? >nasil+ :: * Duru bir an susuyor. || Yorgunum. Bunu ilk defa yüksek sesle söyledim.
-- Bugün erken uyu >uyu :: Uyuyacağım. Söz. Alarmı bile kurmuyorum.
+u| Bugün laboratuvarı kaçırdım. Uyuyakalmışım.
+- Sen mi? Hayret >hayret :: Ben de inanamadım. Alarmı üç kere kapatmışım, hatırlamıyorum bile.
+- Telafisi var mı? >telafi+ :: Varmış neyse ki. Hocaya yazdım, haftaya gireceğim.
+Dün gece yine mama dağıttım. Yatağa girdiğimde saat ikiydi.
+- Bugün ben dağıtırım >nobet+ :: s| Gerçekten mi? Yerlerini akşam sana yazarım. Şu an çok sevindim.
+- Bir nöbet listesi yapalım >liste+ :: d| Doğru aslında. Herkes kendi gününü görürse kimse unutmaz.
+- Fazla yüklenmiyor musun? >fazla :: u| Belki. Ama bırakınca da içim rahat etmiyor.
+Evde de böyleydim. Üç kardeşiz, en büyüğü benim. Ödevlerine de yemeklerine de ben bakardım.
+- Peki sana kim bakıyor? >nasil+ :: Hım. Güzel soru. Annem arıyor da hep “İyiyim” deyip kapatıyorum.
+- Bu akşam erken yat bari >uyu :: m| Söz. Saat onda telefonu kapatıyorum.
 # Gece on bir
-u| Dün gece bir yavru buldum. Titriyordu, gözleri akıyordu.
-[nobet] Nöbeti sen aldığın için dinlenmiştim. Yoksa onu fark etmezdim.
-[liste] Listede sıra başkasındaydı ama dönüş yolunda gördüm onu.
-Veterinere götürdüm. İyileşecek ama ilaçları pahalı.
-- Aramızda para toplayalım >topla+ :: m| Bir kumbara koydum bile. İlk parayı kim attı, tahmin et. Hasan Abi!
-- Belediyenin veterinerini arayalım >belediye+ :: s| Ücretsiz bakıyorlarmış! Bunu bilmiyordum, hemen arıyorum.
-[~yakin] Aslında ilk sana yazmak istedim. Saat geçti, uyandırmak istemedim.
-- Öyle zamanda ara beni >araban+ :: Tamam. Bir dahaki sefere ararım. Umarım gerekmez.
-- Yalnız kalmana üzüldüm >yalniz+ :: Artık biri biliyor ya, bu bile yetiyor.
+u| Dün gece bir yavru buldum. Yemekhanenin arkasında, titriyordu.
+[nobet] Nöbeti sen alınca kütüphaneden erken çıkmıştım, sesini dönerken duydum.
+[liste] O gün sıra bende değildi, yurda dönerken sesini duydum.
+- Şimdi nerede? >nerede+ :: Veterinerde. Gözleri iltihap kapmış ama iyileşecekmiş.
+- İyi mi bari? >iyimi+ :: İyi olacak. Veteriner gözlerine damla verdi, birkaç gün orada kalacak.
+u| İlaçları biraz pahalı yalnız. Ay sonu, bende de kalmadı.
+- Aramızda toplayalım >topla+ :: m| Olur mu? Akşam gruba yazayım. İlk Hasan Abi verir, biliyorum onu.
+- Belediyenin veterineri var >belediye+ :: s| Doğru ya, hem de ücretsiz! Dün panikten hiç aklıma gelmedi.
+Dün gece sana yazacaktım aslında. Saat on birdi, vazgeçtim.
+- Yaz, sorun olmaz >araban+ :: Tamam. Bir daha olursa yazarım.
+- Tek başına zor olmuştur >yalniz+ :: Biraz korktum, doğru. Kedi mi titriyordu, ben mi, bilmiyorum.
 # Şikâyet
-k| Kedi evi için şikâyet gelmiş. Yarın kaldıracaklarmış!
-[cati] Senin yaptığın çatı daha geçen hafta boyandı.
-[minder] Senin diktiğin minder hâlâ sıcacık.
-- Yönetimle konuşalım >konus+ :: d| Fotoğraf götürelim, aşı kartlarını da. Kızmadan anlatırsak dinlerler.
-- Yerini değiştirelim >yer+ :: d| Belki de sorun evin kendisi değil, kapının önünde durması. Bunu soracağım.
-- İmza toplayalım >imzaci+ :: m| Yarım günde iki yüz imza toplarım. Kedileri herkes seviyor.
-Eskiden olsa hepsini tek başıma yapmaya çalışırdım. Şimdi üç kişiyi aradım bile.
-- Bak, yardım istemeyi öğrendin >ogren+ :: m| Sayende. Bu cümleyi annem duysa inanmaz.
-- Beni de say, dört olsun >dort+ :: m| Seni zaten saymıştım.
+k| Kedi evini şikâyet etmişler! Kaldıracaklarmış, bugün haber geldi.
+[cati] Senin yaptığın çatının boyası daha yeni kurumuştu.
+[minder] Dün senin minderin üstünde üç kedi yatıyordu.
+- Gidip konuşalım >konus+ :: d| Aşı kartlarını da götürürüz. Kızmadan anlatırsak belki dinlerler.
+- Yerini değiştirelim >yer+ :: d| Olabilir. Tam kapının önündeydi. Alerjisi olan varsa haklı aslında.
+- İmza toplayalım >imzaci+ :: m| Yemekhane çıkışında dursak bir saatte iki yüz imza çıkar!
+Eskiden olsa oturup ağlardım, sonra da tek başıma uğraşırdım. Bu sefer üç kişiyi aradım.
+- Geldiler mi? >ogren+ :: m| Geliyorlar! Sadece sormam lazımmış, inanabiliyor musun?
+- Beni de yaz >dort+ :: m| Seni zaten yazmıştım.
 # İlk misafir
-[konus] m| Yönetim fotoğraflara bakınca yumuşadı. Ev kalıyor!
-[yer] m| Evi çınarın altına aldık. Şikâyet eden hoca bile mama bırakmış!
-[imzaci] m| Üç yüz on iki imza! Dosyayı masaya koyunca itiraz eden kalmadı.
-O gece bulduğum yavru vardı ya. Bugün eve taşındı, evin ilk misafiri.
-m| Adını senin koymanı istiyorum.
-- Pusula >pusula+ :: m| Her yolu buluyor zaten. Tam ona göre!
-- Zeytin >zeytin+ :: m| Burnu da bir zeytin kadar siyah!
-* Yavru, Duru’nun ayakkabı bağıyla oynuyor.
-Nöbet listesinde artık on bir kişi var. Ben haftada iki gün boşum.
-- O günlerde ne yapacaksın? >nepe+ :: d| Uyuyacağım. Sonra belki seninle bir yere otururuz. Kedisiz bir yere.
-- Bu en güzel haber >guzel+ :: Benim için de. Önce ben iyi olursam onlara da iyi bakıyormuşum.
+[konus] m| Yönetimle konuştuk, ev kalıyor! Görevlinin de iki kedisi varmış meğer.
+[yer] m| Evi çınarın altına taşıdık, sorun çözüldü. Şikâyet eden hoca dün mama bırakmış!
+[imzaci] m| Üç yüz on iki imza topladık! Dosyayı görünce “Tamam, kalsın” dediler.
+O gece bulduğum yavru da iyileşti. Dün eve yerleşti, hiç çıkmıyor.
+Daha adı yok. Sen koysana.
+- Pusula >pusula+ :: m| Pusula… Yakıştı! Her yere burnunu sokuyor zaten.
+- Zeytin >zeytin+ :: m| Burnu simsiyah, tam Zeytin! Akşam gruba yazıyorum.
+Nöbet listesinde on bir kişi olduk. Haftada iki akşamım boş, ne yapacağımı şaşırdım.
+- Uyu >guzel+ :: m| Uyudum! Sekiz saat. Rüya bile gördüm.
+- Bir akşam çay içelim >nepe+ :: m| Çok isterim. Kedilerden bahsetmek yok ama. Yani deneyeceğim.
 ## günlük
-# Kahverengi pati
-Bugün hepsinden önce sana sorayım. Sen nasılsın?
-- İyiyim, sağ ol >a :: m| Sevindim. Bana sorduğundan beri herkese soruyorum bunu.
-- Biraz yorgunum >b+ :: O zaman beş dakika oturalım. Kimse bizi aramaz.
+# Önce sen
+Bu sefer önce ben sorayım. Sen nasılsın?
+- İyiyim, sağ ol >a :: m| Sevindim. Sen bana sorduğundan beri ben de herkese soruyorum.
+- Biraz yorgunum >b+ :: O zaman bu akşam erken yat. Bunu bana sen söylemiştin.
 # Aşı günü
-Yarın aşı günü. Üç kedi, iki kutu, bir ben.
-- Kutunun birini ben taşırım >a+ :: m| Saat onda A Kapısı’nda ol. Uzun kollu giy ama.
-- Kolay gelsin >b :: Tırmık sayımı akşam söylerim.
+Yarın aşı günü. Üç kediyi ringle veterinere götüreceğim.
+- Ben de geleyim >a+ :: m| Saat onda A Kapısı’nda buluşalım. Uzun kollu giy ama.
+- Kolay gelsin >b :: Sağ ol. Geçen sefer bütün ring bizi izlemişti.
 # Mırnav’ın sırrı
 s| Mırnav üç ayrı kişiden mama yiyormuş. Üçümüz de onu aç sanıyorduk.
 - Akıllı kedi >a+ :: m| Bizden iyi organize olmuş.
 - Diyete başlasın >b :: Söyledim, sırtını döndü.
 # Lab önlüğü
-Önlüğümün cebinden deney tüpü yerine ödül maması çıktı. Hoca gördü.
-- Ne dedi? >a :: m| “Kontrol grubu nerede?” dedi. Sonra kedinin adını sordu.
-- Kızdı mı? >b :: Hayır, onun da iki kedisi varmış.
+Dün önlüğümün cebinden hocanın önünde kedi maması döküldü.
+- Ne dedi? >a+ :: m| “Deneyin parçası mı bu?” dedi. Sonra kedinin adını sordu.
+- Kızdı mı? >b :: Yok, onun da iki kedisi varmış. On dakika fotoğraf gösterdi.

@@ -1,72 +1,71 @@
 @7 Yasemin
-# Üç soru
-[!~eski] Merhaba, ben Yasemin. Matematik Mühendisliği. Rahatsız etmiyorum, değil mi?
-[~eski] Merhaba. İki dakikan var mı?
-* Defterinin kenarları minik notlarla dolu.
-Bir ispatta takıldım. Üç gündür aynı satıra bakıyorum. Bazen birine anlatınca çözülüyor.
-- Anlat, anlamasam da dinlerim >dinle+ :: m| Bu en doğru yöntem. Anlamayan biri en doğru soruyu sorar.
-- Baştan başlasan? >bastan+ :: d| İlk satırdan mı? Hata orada olabilir, evet. Hiç bakmadım.
-- Bir mola ver >mola+ :: s| Mola vermek planımda yoktu. On dakika olur mu?
-[~gorev] Bugün üç soru çözdüğünü duydum. Hangisinde takıldın? Bana takıldığın yeri anlat, doğrusunu değil.
-Çok konuştum, özür dilerim. Genelde matematikten başka konu bulamam.
-- Şu an bulduk bile >bulduk+ :: * Yasemin defteri kapatıyor. || Doğru. Defter kapalıyken de konuşuyoruz.
-- Matematik de olur >olur+ :: m| O zaman seni bırakmam, haberin olsun.
+# Takıldığım soru
+[!~eski] Merhaba, ben Yasemin. Matematik Mühendisliği’ndenim.
+[~eski] Merhaba. Kusura bakma, dalmışım.
+- Merhaba, nasıl gidiyor? >gidiyor :: Fena değil. Yalnız bir soruya takıldım, üç gündür çözemiyorum.
+- Merhaba, dalgın gibisin >dalgin+ :: Evet ya. Bir soruya takıldım, üç gündür çözemiyorum.
+[~gorev] Sen de bugün soru çözmüşsün. Senin de böyle takıldığın oluyor mu?
+d| Aynı satıra bakıp duruyorum. Bir yerde hata var ama göremiyorum.
+- İstersen bana anlat >dinle+ :: Anlamasan da olur mu? Anlatırken bazen kendim buluyorum.
+- Baştan başlasana >bastan+ :: d| Baştan mı? Hep kaldığım yerden bakıyorum. Olabilir.
+- Biraz ara ver >mola+ :: Ara vermeyi pek beceremiyorum. Ama üç gün oldu, deneyeyim.
+Çok matematik konuştum, seni sıktım.
+- Yok, sıkılmadım >bulduk+ :: Gerçekten mi? Oda arkadaşım üçüncü cümlede kulaklığını takıyor.
+- Başka neler yaparsın? >olur :: Şey… Yürürüm. Yürürken de soru düşünürüm gerçi.
 # Babamın sorusu
-[bastan] m| Hata üçüncü satırdaymış! Baştan başlamamı sen söyledin.
-[mola] m| Moladan dönünce hatayı hemen gördüm. Üçüncü satırdaymış!
-[dinle] m| Sana anlatırken hatayı buldum. Üçüncü satırdaymış!
-Babamı aradım, anlattım. “Güzel. Sınıfta kaçıncısın?” dedi.
-- Canını sıkmış >sikmis+ :: u| Kötü niyetli değil. Başka soru bilmiyor sadece.
-- Kaçıncısın peki? >kacinci :: u| İkinci. Sen de sordun ama. Neyse, alışığım.
-- Ben “Nasıl buldun?” diye sorardım >nasil+ :: s| Gerçekten mi? O zaman anlatayım. Yirmi dakikan var mı?
-d| Bazen puan olmasa ne çalışırdım diye düşünüyorum.
-- Ne çalışırdın? >ne+ :: m| Düğüm teorisi. İplerin düğümünü matematikle çözüyorsun. Kimse sınavda sormuyor.
-- Yine bunu çalışırdın >yine :: Belki. Ama daha az korkarak çalışırdım.
+[bastan] m| “Baştan başla” demiştin ya, hata üçüncü satırdaymış! Üç gün yanlış yere bakmışım.
+[mola] m| Ara verip uyudum, sabah hemen buldum. Hata üçüncü satırdaymış!
+[dinle] m| O gün sana anlattım ya, odaya dönünce buldum. Hata üçüncü satırdaymış!
+Çok sevindim, babamı aradım. “Aferin. Sınıfta kaçıncısın?” dedi.
+- Canın sıkılmıştır >sikmis+ :: u| Biraz. Kötü bir şey demiyor aslında. Ama her seferinde aynı soru.
+- Kaçıncısın peki? >kacinci :: İkinciyim. Bak, sen de sordun. Şaka yapıyorum, alışkınım.
+- Hatayı nasıl buldun? >nasil+ :: s| Gerçekten soruyor musun? Anlatmaya başlarsam susmam ama.
+d| Bazen “Not diye bir şey olmasa ne çalışırdım?” diye düşünüyorum.
+- Ne çalışırdın? >ne+ :: m| Düğüm teorisi. İplerin nasıl düğümlendiğini matematikle anlatıyorsun. Çok hoş.
+- Yine matematik çalışırdın >yine :: Galiba. Ama daha rahat çalışırdım.
 # Kırk iki
-* Yasemin bankın ucunda oturuyor. Defteri yok.
-u| Kırk iki aldım. Yüz üzerinden. Hayatımda ilk defa bir dersten kaldım.
-- Yanına oturayım mı? >yanina+ :: * Bir süre ikiniz de konuşmuyorsunuz. || Sessizlik bu kez iyi geldi.
-- Bütünlemede geçersin >but :: Herkes bunu diyor. Doğru da. Ama şu an onu düşünemiyorum.
-- Ben de kaldım, dünya durmadı >durma+ :: s| Sen de mi? Ve şu an normal bir insansın. İlginç.
-Eve söyleyemedim. Babam soracak, biliyorum.
-- Söylerken yanında olurum >yaninda+ :: Yarın öğlen arayacağım. Telefonu ben tutarım, sen sadece dur.
-- Hazır olunca söylersin >hazir+ :: Hazır olmak… Biraz zaman istiyorum. Teşekkür ederim.
+u| Sınav açıklandı. Kırk iki aldım.
+- Yüz üzerinden mi? >yuz :: u| Evet. Hayatımda ilk defa bir dersten kaldım.
+- Geçmiş olsun, iyi misin? >yanina+ :: u| Bilmiyorum. Hayatımda ilk defa bir dersten kaldım.
+Sınavda elim ayağım boşaldı. Bildiğim soruyu bile yapamadım.
+- Bütünlemede geçersin >but :: Herkes öyle diyor. Geçerim herhâlde de şu an düşünemiyorum.
+- Ben de kalmıştım, geçiyor >durma+ :: Gerçekten mi? Sende hiç belli olmuyor. Demek ki geçiyor.
+u| Babama daha söylemedim. Akşam arar, “Sınav nasıldı?” der.
+- Söylerken yanında olurum >yaninda+ :: Olur mu? Yarın öğlen ararım o zaman. Bir şey demene gerek yok, yanımda ol yeter.
+- Hazır olunca söylersin >hazir+ :: O zaman bu akşam telefonu açmayayım. Bir gün geçsin.
 # Telefon
-[yaninda] * Yasemin telefonu kulağına götürüyor, sonra indiriyor. Sonra tekrar götürüyor.
-[hazir] Bugün hazırım galiba. Telefon elimde, sekiz dakikadır numaraya bakıyorum.
-- Ara, buradayım >ara+ :: * Çalıyor. Babası açıyor.
-- Önce ne diyeceğini bana söyle >prova+ :: “Baba, kırk iki aldım.” Bu kadarmış aslında. Tamam, arıyorum. || * Çalıyor. Babası açıyor.
-u| “Baba, bir dersten kaldım. Kırk iki aldım.”
-* Uzun bir sessizlik oluyor.
-s| “Sen iyi misin kızım?” dedi. İlk önce bunu sordu. Puanı sormadı.
-- İçin rahatladı mı? >rahat+ :: u| Ağlıyorum ama iyi. Bunlar iyi gözyaşı.
-- Bunu sen yaptın >senyaptin+ :: Ellerim buz gibi oldu ama yaptım. Evet.
-m| Sonra bir de fıkra anlattı. Berbattı. Çok güldüm.
-# Son satır
-m| Bütünlemeden geçtim. Kaç aldığımı söylemeyeceğim. Bilerek.
-- Zaten sormuyorum >sormam+ :: m| Biliyorum. O yüzden ilk sana anlattım.
-- Şimdi merak ettim >merak :: m| Et, et. Merak iyidir.
-[ne] Bir de haberim var. Düğüm teorisi için hocaya yazdım. Kimse sormuyor demiştim ya.
-[yine] Bir de haberim var. Korkmadan çalışacağım bir konu buldum. Düğüm teorisi.
-Araştırma bursu başvurusu yaptım. Formda “Neden bu konu?” diye soruyor. Ne yazayım?
-- “Merak ettiğim için.” >meraktan+ :: d| Bu kadar mı? Bu kadar. Evet. En doğru cevap bu.
-- Üçüncü satırdaki hatayı anlat >ucuncu+ :: m| Hatayla başlayan bir başvuru. Kerem de böyle yapardı.
-* Yasemin defterinin son sayfasını sana çeviriyor. Bir ispat, altında küçük bir not var.
-“Yardım eden” diye senin adını yazdım. Makalelerde böyle yapıyorlar. İlk makalem değil ama ilk teşekkürüm.
-## günlük
+[yaninda] Babamı aradım. Seni bekleyecektim ama dayanamadım, sabah erkenden aradım.
+[hazir] Babamı aradım. Üç gün kaçtım, dün akşam aradım.
+- Ne dedi? >ara+ :: Önce sustu. Sonra “Sen iyi misin kızım?” dedi. Notu sormadı bile.
+- Kızdı mı? >kizdi :: Yok. “Sen iyi misin kızım?” dedi. Notu sormadı bile.
+u| Ben kendimi savunmaya hazırlanmıştım. Öyle deyince ağlamaya başladım.
+- İyi ki aramışsın >rahat+ :: Evet. Üstümden yük kalktı resmen.
+- Ağlamak iyi gelmiştir >senyaptin+ :: Geldi. Galiba o da ağladı, sesi değişti.
+m| Sonra bir fıkra anlattı, çok kötüydü. Yarım saat güldük.
 # Düğüm
-Ayakkabı bağını yanlış bağlıyorsun. Matematiksel olarak yani.
-- Doğrusunu göster >a+ :: m| Bak, ikinci ilmeği ters yönde. Artık çözülmez.
-- Yıllardır böyle bağlıyorum >b :: Yıllardır da çözülüyordur.
+m| Bütünlemeden geçtim! Kaç aldığımı söylemeyeceğim ama.
+- Zaten sormuyorum >sormam+ :: m| Biliyorum. O yüzden ilk sana söyledim.
+- Şimdi merak ettim >merak :: m| Et, söylemem. Babam da bilmiyor.
+[ne] Düğüm teorisi demiştim ya, o konuda çalışan bir hocaya yazdım. “Gel konuşalım” dedi!
+[yine] Bir de ilk defa not için olmayan bir şeye başladım. Düğüm teorisi diye bir konu.
+Araştırma bursuna başvuruyorum. Formda “Neden bu konu?” diye soruyor. Ne yazsam?
+- “Merak ettiğim için” yaz >meraktan+ :: d| Bu kadar mı? Aslında doğrusu bu. Tamam, yazıyorum.
+- Üç gün aradığın hatayı anlat >ucuncu+ :: m| Başvuruya hatayla mı başlayayım? Kerem de böyle yapardı. Güzel olur.
+Başvurunun sonunda teşekkür kısmı var. Oraya seni de yazdım, haberin olsun.
+## günlük
+# Ayakkabı bağı
+Herkes ayakkabısını yanlış bağlıyormuş. Videosunu izledim, ben de yanlış bağlıyormuşum.
+- Doğrusu nasıl? >a+ :: m| İkinci ilmeği ters yönden geçiriyorsun. Üç gündür hiç çözülmedi.
+- Bununla mı uğraşıyorsun? >b :: m| Düğüm teorisi sonuçta. Ders sayılır.
 # Yanlış cevap
-Bugün derste yanlış cevap verdim. Yüksek sesle hem de.
-- Eee? >a+ :: m| Hiçbir şey olmadı! Hoca “Güzel hata” dedi.
+Bugün derste herkesin içinde yanlış cevap verdim.
+- Eee, ne oldu? >a+ :: m| Hiçbir şey olmadı! Hoca “Güzel hata” dedi.
 - Cesaret ister >b+ :: Eskiden olsa bir hafta düşünürdüm. Bugün simit yedim, geçti.
 # Olasılık
-Aynı gün üç kere karşılaşma olasılığımızı hesapladım.
-- Kaç çıktı? >a+ :: Düşük. Demek ki tesadüf değil, ikimiz de yemekhaneyi seviyoruz.
-- Bunu niye hesapladın? >b :: s| Bilmem, sırada beklerken canım sıkıldı.
-# Kerem’in ayracı
-Kerem ayraç verdi. Arkasında bir şiir var, dizelerini saydım. Asal sayı.
-- Ona söyledin mi? >a+ :: m| Söyledim. “Bir dize daha yazacaktım, vazgeçtim.” dedi.
-- Şiir de güzel miydi? >b :: d| Evet. Sayınca daha da güzel oldu.
+Seninle aynı gün üç kere karşılaşma olasılığımızı hesapladım.
+- Kaç çıktı? >a+ :: Çok düşük. Demek ki tesadüf değil, ikimiz de hep yemekhanedeyiz.
+- Bunu niye hesapladın? >b :: Bilmem, kuyrukta canım sıkıldı.
+# Kerem’in şiiri
+Kerem bana şiirini okuttu. Dizelerini saydım, on yedi tane. Asal sayı.
+- Bunu ona söyledin mi? >a+ :: m| Söyledim. “Bir dize daha yazacaktım, iyi ki yazmamışım” dedi.
+- Güzel miydi peki? >b :: d| Evet. İkinci okuyuşta daha da güzeldi.

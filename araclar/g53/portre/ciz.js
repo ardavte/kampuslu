@@ -1,4 +1,4 @@
-const {N,egri,maske,Tuval,hs,rampa,ten}=require('./motor'),{YUZ,cift,kis,G,A,KASLAR,BURUN,karP}=require('./yuz'),{SAC}=require('./sac');
+const {N,egri,maske,Tuval,hs,rampa,ten}=require('./motor'),{YUZ,cift,kis,G,A,konusAgzi,KASLAR,BURUN,karP}=require('./yuz'),{SAC}=require('./sac');
 // baş parçaları büyük çizilmişti: %86 küçülür, gövdeye yer açılır
 const KB=.86,HF=([x,y])=>[31.9+(x-33)*KB,.9+(y-2)*KB];
 const gz=(x,y,cx,cy,sx,sy,a)=>{const u=(x-cx)/sx,v=(y-cy)/sy,d=u*u+v*v;return d>6?0:a*Math.exp(-d)};
@@ -8,7 +8,7 @@ function palet(o){const h=rampa(o.hair||'#573325'),t=rampa(o.top||'#297387'),n=t
   serit:[[110,114,130],[150,156,172],[200,206,218],[232,236,242],[250,252,255],[255,255,255]],
   // 0 bebek, 1 iris, 2 iris ışığı, 3 ak, 4 akın mavi gölgesi, 5 parıltı
   goz:[B(g[0],[40,8,48],.4),B(g[1],g[2],.55),B(g[3],g[4],.35),[255,255,255],[172,186,244],[255,255,255]],kapak:[D,B(n[1],D,.3)],
-  agiz:[kd?B(n[0],[136,14,62],.78):B(n[1],[120,24,64],.55),kd?B(n[1],[226,70,96],.6):n[2],kd?B(n[2],[246,96,108],.66):n[2],[104,18,48],[232,92,104],[255,252,246]],
+  agiz:[kd?B(n[0],[136,14,62],.78):B(n[1],[120,24,64],.55),kd?B(n[1],[226,70,96],.6):n[2],kd?B(n[2],[246,96,108],.66):n[2],[104,18,48],[158,44,78],[255,252,246],[232,212,212]],
   kas:o.hijab?[[62,30,44],[128,70,72]]:o.yasli?[h[1],h[2]]:[B(h[0],D,.35),B(h[1],n[1],.3)],
   gozluk:[typeof o.glasses=='string'?rampa(o.glasses)[1]:[58,34,62],[92,82,104],[255,255,255]],cam:[[30,20,44],[58,48,92],[140,160,226]],metal:[[140,84,20],[242,190,60],[255,242,160]]};
  R.allik=n.map((c,i)=>i==3?B(c,n[2],.5):c);if(o.sakalR)R.sakal=rampa(o.sakalR);if(o.kasR)R.kas=[rampa(o.kasR)[1],rampa(o.kasR)[2]];return R}
@@ -95,7 +95,9 @@ function yuzTaban(T,o){
  if(o.yasli)for(const p of[[[23,26.4],[24.6,27.2],[27,27]],[[27.4,31.4],[26,33.4],[25.8,35.4]],[[27,12.6],[32,12],[37,12.6]]])for(const s of[0,1])T.gor(([x,y])=>s?[64-x,y]:[x,y],1).cizgi(p,'ten',2,{yalniz:'ten'})}
 const ters=r=>[...r].reverse().join('');
 const SAGA={k:['..llll..','.DDDDD..','DDDDDDD.','.bbIPIDD','.WWJPID.','.WWJJJ..','...pp...'],e:['..llll..','.DDDDDD.','.bbIPID.','.WWIPJ..','.WWJJJ..','...pp...','........']};
-function ifadeCiz(T,o,ifade,agiz,kapali){const c=o.kadin?'k':'e',g=G[c][kapali?'kapali':ifade=='normal'&&o.yasli&&c=='e'?'yasli':ifade]||G[c].normal,a=(A[c][ifade]||A[c].normal)[agiz||0],b=BURUN[o.burun],
+// konuşma kodu (100 ve üstü): açıklık, genişlik, özel dudak, baş eğme, kaş kaldırma. Kodu agiz53 üretir
+const kodAc=(a,en=3)=>a>=100?{o:Math.min(en,a-100&3),w:(a-100>>2&3)-1,z:a-100>>4&3,bas:a-100>>6&1,kas:a-100>>7&1}:null;
+function ifadeCiz(T,o,ifade,agiz,kapali){const c=o.kadin?'k':'e',Q=kodAc(agiz,ifade=='uzgun'?2:3),g=G[c][kapali?'kapali':ifade=='normal'&&o.yasli&&c=='e'?'yasli':ifade]||G[c].normal,a=Q?(Q.o||Q.w||Q.z?konusAgzi(c,ifade,Q.o,Q.w,Q.z):(A[c][ifade]||A[c].normal)[0]):(A[c][ifade]||A[c].normal)[agiz||0],b=BURUN[o.burun],
   P={D:['kapak',0],l:['kapak',1],W:['goz',3],b:['goz',4],I:['goz',1],J:['goz',2],P:['goz',0],H:['goz',5],p:['ten',2]};
  if(o.cil)for(const[x,y]of[[23,29],[25,28],[26,30],[28,29],[35,29],[37,30],[38,28],[40,29]]){const i=y*N+x;if(T.m[i]=='ten'||T.m[i]=='allik'){T.m[i]='ten';T.t[i]=2}}
  T.damga(b[2],b[0],b[1],{1:['ten',1],2:['ten',2],4:['ten',4]});
@@ -108,10 +110,12 @@ function ifadeCiz(T,o,ifade,agiz,kapali){const c=o.kadin?'k':'e',g=G[c][kapali?'
  // gözler
  const sag=ifade=='dusunceli'&&!kapali?SAGA[c]:g.map(ters),y0=o.kadin?20:21;T.damga(g,21,y0,P);T.damga(sag,35,y0,P);
  // kaşlar
- const ki=kapali?'normal':ifade,K1=(KASLAR[c][ki]||KASLAR[c].normal),ky=(o.kadin?17:16)-({mutlu:1,saskin:2,dusunceli:1}[ki]||0),KP={K:['kas',0],k:['kas',1]};
+ const ki=kapali?'normal':ifade,K1=(KASLAR[c][ki]||KASLAR[c].normal),ky=(o.kadin?17:16)-({mutlu:1,saskin:2,dusunceli:1}[ki]||0)-(Q&&Q.kas&&ki!='saskin'&&ki!='kizgin'?1:0),KP={K:['kas',0],k:['kas',1]};
  T.damga(K1,21,ky,KP);T.damga(K1.map(ters),35,ky+(ki=='dusunceli'?1:0),KP);if(o.kas=='gur'&&ki!='kizgin')for(const s of[0,1])T.damga(['.kKKk.'],s?37:21+1,ky-1,KP);
  // ağız
- T.damga(a,27,by?33:32,{M:['agiz',0],m:['agiz',1],L:['agiz',2],D:['agiz',3],t:['agiz',4],V:['agiz',5],2:o.beard?0:['ten',2]});
+ T.damga(a,27,by?33:32,{M:['agiz',0],m:['agiz',1],L:['agiz',2],D:['agiz',3],t:['agiz',4],V:['agiz',5],v:['agiz',6],2:o.beard?0:['ten',2]});
+ // ağız iyice açılınca çene bir piksel iner
+ if(Q&&Q.o>1)for(let y=N-1;y>(by?33:32)+Q.o+2;y--)for(let x=0;x<N;x++){const i=y*N+x;T.m[i]=T.m[i-N];T.t[i]=T.t[i-N];T.v[i]=T.v[i-N]}
  // gözlük: cam hafif açılır
  if(o.sun)for(const s of[0,1]){const Q=T.gor(([x,y])=>s?[64-x,y]:[x,y],1);Q.alan([[20,21],[29.6,21.4],[29.4,25.6],[27,28],[23,28],[20.4,25.4]],'cam',1);Q.cizgi([[29,22],[32,22]],'cam',0,{egrisel:false});for(const[x,y]of[[22,22],[23,22],[22,23]])T.px(s?x+14:x,y,'cam',2)}
  else if(o.glasses){T.camlar=T.camlar||[];const cer=(x0,y0,x1,y1)=>{for(let x=x0+1;x<x1;x++){T.px(x,y0,'gozluk',0);T.px(x,y1,'gozluk',0)}for(let y=y0+1;y<y1;y++){T.px(x0,y,'gozluk',0);T.px(x1,y,'gozluk',0);for(let x=x0+1;x<x1;x++)T.camlar.push(y*N+x)}};cer(20,21,29,27);cer(34,21,43,27);T.cizgi([[30,23],[34,23]],'gozluk',0,{egrisel:false})}}
@@ -143,7 +147,7 @@ function hazirla(o){o=varsay(o);const S=new Tuval(),B=new Tuval(),Y=new Tuval(),
  yuzTaban(Y,o);sacOn(F,o);F.isikla(['ortu','sapka','kasket'],(x,y)=>{const nx=(x-32)/17,ny=(y-(y>44?60:22))/20;return .5-nx*.24-ny*.2+(y>44?gz(x,y,33,47,9,2.4,-.2):0)},.12);
  // öndeki saçın yüze düşen gölgesi
  const gl=[];for(let y=1;y<N;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if((Y.m[i]=='ten'||Y.m[i]=='allik')&&Y.t[i]>1&&!F.m[i]){if(F.m[i-N])gl.push([i,Y.t[i]==2?1:2]);else if(y>1&&F.m[i-2*N]&&y<18||F.m[i-1]&&x>31||F.m[i+1]&&x>31)gl.push([i,Math.min(2,Y.t[i])])}}for(const[i,t]of gl){Y.t[i]=t;if(Y.m[i]=='allik')Y.m[i]='ten'}
- const A=new Tuval(),K=o.phones?kulaklik(F,Y,S):null;bindir(A,S,IN);bindir(A,B,0);return{o,A,Y,F,K,R:palet(o)}}
-function kur(H,ifade,agiz,kapali){const{o,A,Y,F,K,R}=H,T=new Tuval(),Z=new Tuval();T.m=A.m.slice();T.t=A.t.slice();Z.m=Y.m.slice();Z.t=Y.t.slice();ifadeCiz(Z,o,ifade||'normal',agiz||0,kapali);bindir(T,Z,IN);bindir(T,F,IN);if(K)bindir(T,K,0);const C=T.cikti(R);if(Z.camlar)for(const j of Z.camlar){if(F.m[j]||K&&K.m[j+IN*N])continue;const i=(j+IN*N)*4,q=[226,220,250];for(let k=0;k<3;k++)C[i+k]=Math.round(C[i+k]*.8+q[k]*.2)}return C}
+ const K=o.phones?kulaklik(F,Y,S):null,arka=dy=>{const A=new Tuval();bindir(A,S,IN+dy);bindir(A,B,0);return A};return{o,A:arka(0),A1:arka(1),Y,F,K,R:palet(o)}}
+function kur(H,ifade,agiz,kapali){const e=kodAc(agiz)?.bas||0,{o,Y,F,K,R}=H,A=e?H.A1:H.A,T=new Tuval(),Z=new Tuval();T.m=A.m.slice();T.t=A.t.slice();Z.m=Y.m.slice();Z.t=Y.t.slice();ifadeCiz(Z,o,ifade||'normal',agiz||0,kapali);bindir(T,Z,IN+e);bindir(T,F,IN+e);if(K)bindir(T,K,e);const C=T.cikti(R);if(Z.camlar)for(const j of Z.camlar){if(F.m[j]||K&&K.m[j+IN*N])continue;const i=(j+(IN+e)*N)*4,q=[226,220,250];for(let k=0;k<3;k++)C[i+k]=Math.round(C[i+k]*.8+q[k]*.2)}return C}
 const portre=(o,i,a,k)=>kur(hazirla(o),i,a,k);
 module.exports={portre,hazirla,kur};

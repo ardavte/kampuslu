@@ -37,10 +37,35 @@ ${ciz}
 return {hazirla,kur}}
 // görünüm -> portre tuvali. Son 12 kişinin kareleri bellekte kalır
 function portre53(bak,ifade,agiz,kapali){if(!bak)return null;const K=student127.K||(student127.K=kur53()),M=porF53.K||(porF53.K=porF53(K)),B=portre53.B||(portre53.B=new Map());let e=B.get(bak);
- if(!e){if(B.size>11)B.delete(B.keys().next().value);e={H:M.hazirla(K.tamamla(bak)),c:{}};B.set(bak,e)}
+ if(!e){if(B.size>11)B.delete(B.keys().next().value);e={H:M.hazirla(K.tamamla(bak)),c:{},n:0};B.set(bak,e)}
  const a=(ifade||'normal')+(agiz||0)+(kapali?'k':'');if(e.c[a])return e.c[a];
+ if(++e.n>160){e.c={};e.n=0}
  const c=e.c[a]=cv(64,64),g=c.getContext('2d'),im=g.createImageData(64,64);im.data.set(M.kur(e.H,ifade,agiz,kapali));g.putImageData(im,0,0);return c}
 function porYaz53(c,bak,ifade,agiz,kapali){const p=portre53(bak,ifade,agiz,kapali);if(!p||c.son53===p)return;c.son53=p;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,c.width,c.height);g.drawImage(p,0,0,c.width,c.height)}
+// ---- konuşan ağız: metnin harflerini ağız şekline çevirir. basla(metin) → her karede tik(dt) portreye verilecek kodu döndürür → sus()
+// Çene ve dudak her adımda sınırlı oynar, şekiller birbirine akar; vurgulu hecelerde baş hafifçe eğilir, soruda ve ünlemde kaş kalkar.
+function agiz53(){
+ const SES={a:[3,0],e:[2,1],ı:[1,0],i:[1,1],o:[2,-1],ö:[2,-1],u:[1,-1],ü:[1,-1],m:[0,0,1],b:[0,0,1],p:[0,0,1],f:[1,0,2],v:[1,0,2]},yok=[0,0,0];
+ let L=null,p=0,n=-1,h=yok,o=0,w=0,z=0,adim=0,hece=0,bas=0,kas=0,hiz=13;
+ function harf(i){
+  const c=L[i];
+  if(SES[c]){h=SES[c];if(c in{a:1,e:1,ı:1,i:1,o:1,ö:1,u:1,ü:1}&&(hece++%6===0||h[0]===3&&Math.random()<.18)&&bas<-.35)bas=.15}
+  else if(/[a-zçğşâîû]/.test(c))h=[Math.min(1,Math.max(1,o-1)),/[szcçşj]/.test(c)&&w>=0?1:w,0];
+  else if(c===' ')h=[0,w,0];
+  else{h=yok;hece=0}
+  if(c===' '||i===0){const s=L.slice(i).search(/[.!?…]/);if(s>=0&&s<16&&/[!?]/.test(L[i+s]))kas=.4}
+ }
+ return{
+  basla(t,v){L=String(t||'').toLocaleLowerCase('tr');p=0;n=-1;hiz=v||13;hece=0},
+  sus(){L=null;h=yok},
+  tik(dt){
+   if(L){p+=dt*hiz*(/[.!?…,]/.test(L[n]||'')?.45:1);while(n<Math.min(L.length-1,Math.floor(p)))harf(++n);if(p>L.length){L=null;h=yok}}
+   bas-=dt;kas-=dt;adim+=dt;
+   while(adim>=.045){adim-=.045;o+=Math.max(-2,Math.min(2,h[0]-o));w+=Math.sign(h[1]-w);z=o<2&&h[2]&&n>=0?h[2]:0;if(z===1)o=0}
+   return L||o||w||z||bas>0||kas>0?100+o+(w+1<<2)+(z<<4)+(bas>0?64:0)+(kas>0?128:0):0
+  }
+ }
+}
 function bak53(s){return s?s.o53||(s.art127&&s.art127.o53)||null:null}// çizim sayfası -> görünüm
 // ===== G53 sonu =====
 `;

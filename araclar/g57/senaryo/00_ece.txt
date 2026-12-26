@@ -1,98 +1,96 @@
 @0 Ece
 # Boş kapak
-[!~eski] m| Selam! Ben Ece, sana mesaj atan. Sonunda yüz yüze geldik!
-[~eski] m| Hah, geldin! Ben de tam seni arıyordum.
-* Boynunda eski, siyah bir fotoğraf makinesi asılı.
-Kampüsün bir yılını çekip albüm yapacağım. Sayfalar yavaş yavaş doluyor ama kapak hâlâ boş.
-d| Sence kapağa ne koyayım?
-- Kışla’nın kemerlerini >kemer+ :: m| Güzel. Öğleden sonra ışık kemerlerin arasından giriyor, çerçeve gibi duruyor.
-- Yağmurda koşan öğrencileri >yagmurlu+ :: s| Bunu hiç düşünmemiştim! Şemsiyeler de renk katar.
-- Kendi fotoğrafını >kendi :: s| Benim mi? Ben hep makinenin arkasındayım. || d| Aklımda tutacağım ama söz vermiyorum.
-Bu makine babamın. İçinde film var, çektiğin kareyi hemen göremiyorsun.
-- Beklemeye dayanabiliyor musun? >sabir :: m| Hayır! Ama yavaş yavaş öğreniyorum.
-- Ya kötü çıkarsa? >kotu+ :: d| Kötü çıkarsa da o günün fotoğrafı oluyor. Babam öyle der.
-m| Işık kaçmadan bir kare alayım. Yarın sana ne çektiğimi anlatırım.
+[!~eski] m| Selam! Ben Ece, gruptan sana yazan. Sonunda yüz yüze tanıştık. Nasılsın?
+[~eski] m| Selam! Görüşmeyeli nasılsın?
+- İyiyim, sen nasılsın? >iyi :: Ben de iyiyim. Dersler yeni başladı, şimdilik rahatım.
+- Buralarda biraz kayboldum >kayboldu :: m| Normal, ben de ilk hafta yanlış binada derse girdim. On dakika sonra fark ettim.
+Ben Fizik’teyim ama aklım hep fotoğrafta. Bu yıl kampüsü çekip albüm yapacağım.
+d| Yalnız kapağa karar veremedim. Sence ne olsun?
+- Kışla’nın kemerleri >kemer+ :: m| Ben de onu düşünüyordum. Öğleden sonra oraya çok güzel ışık vuruyor.
+- Yağmurda koşan öğrenciler >yagmurlu+ :: s| Aa, bak bu hiç aklıma gelmemişti. Yağmur yağınca deneyeceğim.
+- Senin bir fotoğrafın >kendi :: s| Benim mi? Ben fotoğraflarda hep gözü kapalı çıkıyorum ya. || Ama dur, bunu bir düşüneyim.
+Babamın eski makinesini kullanıyorum, filmli olanlardan. Ne çektiğini hemen göremiyorsun.
+- Zor olmuyor mu? >sabir :: Zor ama alışıyorsun. Telefonla yüz tane çekip hiçbirine bakmıyordum zaten.
+- Ya hepsi kötü çıkarsa? >kotu+ :: m| İlk filmin yarısı öyle çıktı. Babam gülmekten konuşamadı.
+m| Neyse, benim derse yetişmem lazım. Bir şeyler çekince sana haber veririm.
 # Otuz altı poz
-[kemer] m| Kemerleri çektim! Saat dörtte ışık tam dediğim gibiydi.
-[yagmurlu] Hava durumuna günde beş kere bakıyorum. Yağmur beklediğimi kimseye anlatamıyorum.
-[kendi] d| Kapağa kendimi koyma fikrini anneme söyledim. “Sonunda!” dedi.
-Bir filmde otuz altı poz var. Her birini düşünerek harcıyorum.
-d| Kalan pozları neye ayırayım?
-- İnsanlara ayır >insan+ :: m| Binalar yerinde duruyor, insanlar mezun olup gidiyor. Haklısın.
-- Kampüsün köşelerine ayır >kose+ :: Herkesin bildiği yerleri bırakıyorum o zaman. Kimsenin bakmadığı köşeleri çekeceğim.
-Her filmde son pozu kendime saklıyorum. Babamdan kalan bir alışkanlık.
-Kalanlardan biri de senin olsun istiyorum. Bir kareni alabilir miyim?
-- Tabii, nasıl durayım? >poz+ :: m| Hiç durma. Sen konuşmaya devam et, ben çekerim. || * Şak! Ece gülümseyip filmi sarıyor.
-- Bugün olmasın >pozsuz :: Olur, hiç sorun değil. Hazır olduğunda söylersin.
+[kemer] m| Dün kemerleri çektim. Bir amca sürekli kadraja girdi, üç kere beklemek zorunda kaldım.
+[yagmurlu] Yağmur bekliyorum ama bir türlü yağmıyor. Hava durumuna bu kadar bakmama annem bile şaşırdı.
+[kendi] Kapağa seni koyalım demiştin ya, anneme söyledim. “Nihayet aklı başında biri” dedi.
+- Albüm nasıl gidiyor? >gidiyor :: Yavaş. Bir filmde otuz altı poz var, basmaya kıyamıyorum.
+- Hâlâ filmle mi çekiyorsun? >film :: Evet ya. Bir filmde otuz altı poz var, üstüne bir de banyo parası.
+d| Kalan pozları insanlara mı ayırsam, binalara mı, bilemedim.
+- İnsanlara ayır >insan+ :: m| Bence de. Bina kaçmıyor sonuçta, insanlar mezun olup gidiyor.
+- Kimsenin bakmadığı köşelere >kose+ :: d| Yemekhanenin arkası gibi mi? Olur aslında. Zaten herkes Kışla’yı çekiyor.
+İnsan çekmenin tek zor yanı izin istemek. Çok utanıyorum. Bir gün seni de çekebilir miyim?
+- Tabii, istediğin zaman >poz+ :: m| Süper. Ama habersiz çekerim, poz verince herkes kasılıyor.
+- Ben fotoğraf sevmem >pozsuz :: Tamam, sorun değil. Fikrin değişirse söylersin.
 # Yanan film
-u| Bugün pek iyi değilim. Makinenin arka kapağı açıldı, film ışık aldı.
-* Elinde kapkara çıkmış bir film şeridi tutuyor.
-u| On dokuz kare gitti.
-[poz] u| Senin fotoğrafın da bu filmdeydi.
-- Çok üzüldüm, emek vermiştin >uzul+ :: Sağ ol. Herkes “yenisini çekersin” dedi. Üzüldüğünü söyleyen ilk kişi sensin.
-- Kurtulan kare var mı? >kurtul+ :: s| Dur, şeridin sonuna hiç bakmadım. || m| Var! Dokuz kare sağlam kalmış.
-- Yenisini çekersin >yeni :: d| Çekerim de aynısı olmuyor. Neyse, sen de haklısın.
-Kapak zaten gevşekti. Babama söylemedim, makinesini bozdum sanacak.
-d| Sen olsan ne yapardın?
-- Bugün arar, anlatırdım >ara+ :: Korktuğum şey tam olarak bu. Ama akşam arayacağım.
-- Önce tamir ettirirdim >tamir :: Bir tamirci bulmuştum aslında. Yarın ona götüreyim.
-Beni dinlediğin için teşekkür ederim. Gerçekten iyi geldi.
+u| Bugün biraz moralim bozuk, kusura bakma.
+- Ne oldu? >neoldu+ :: u| Filmi yaktım.
+- Sınav mı kötü geçti? >sinavmi :: u| Keşke sınav olsa. Filmi yaktım.
+u| Makinenin arka kapağı çantada açılmış. Işık girince on dokuz kare gitti.
+[poz] u| Geçen gün seni çekmiştim, o da içindeydi.
+- Çok üzüldüm ya >uzul+ :: Sağ ol. Herkes “Yenisini çekersin” deyip geçti, sen öyle yapmadın.
+- Hepsi mi gitti? >kurtul+ :: Stüdyodaki abi, sondaki dokuz kare kurtulabilir dedi. Yarın belli olacak.
+- Yenisini çekersin >yeni :: Çekerim de aynısı olmuyor işte. Neyse.
+Asıl derdim babam. Kapak zaten gevşekti ama makine onun. Ben bozdum sanacak.
+- Ara, olduğu gibi anlat >ara+ :: d| Haklısın. Kızarsa kızsın, akşam arayayım.
+- Önce tamir ettir, sonra söyle >tamir :: Karaköy’de bir tamirci varmış. Yarın ona gideyim bari.
+İyi ki sana rastladım. Yoksa bütün gün içimde kalacaktı.
 # Bantlı kapak
-[ara] m| Babamı aradım! Ne dedi, tahmin et.
-[ara] s| “O kapağı ben kırdım, bantla tutturmuştum.” dedi. Yirmi yıldır kimseye söylememiş.
-[tamir] s| Tamirci kapağı söktü. İçinden yirmi yıllık bir bant çıktı!
-[tamir] m| Babama sordum. Kapağı gençken kendisi kırmış, kimseye söyleyememiş.
-m| Yani ikimiz de aynı şeyi saklıyormuşuz.
-- Baban çok tatlı biriymiş >baba+ :: m| Öyledir. Kampüse gelirse seni mutlaka tanıştıracağım.
-- Huyun ona çekmiş >huy+ :: m| Annem de aynen bunu söyledi.
-Bir haberim daha var. Kulüp beni yıl sonu sergisine çağırdı.
-k| Ama sadece dijital fotoğraf istiyorlar. Film baskısı pahalıymış.
-- Film fotoğraflarında ısrar et >israr :: k| Evet ya! Bütün yıl bunun için uğraştım. Başkanla konuşacağım.
-- İkisini yan yana asmayı öner >yanyana+ :: s| Aynı yerin iki hâli yan yana. Bunu kabul ederler bence!
+m| Sana bir şey anlatacağım, inanmayacaksın.
+[ara] Babamı aradım, kapağı söyledim. Önce sustu. Sonra “Onu ben kırmıştım” dedi.
+[tamir] Tamirci kapağı açtı, içinden eski bir bant çıktı. Babama sordum, meğer kapağı o kırmış.
+m| Yirmi yıl önce düşürmüş, bantlamış, kimseye söylememiş. Makineyi bana verirken de söylemedi!
+- Niye saklamış ki? >baba+ :: m| Makine dedemin hediyesiymiş. Dedem duymasın diye. Dedem hâlâ bilmiyor.
+- Kime çektiğin belli oldu >huy+ :: m| Annem de aynısını söyledi. İkimizle bütün gün dalga geçti.
+Bir de şey var. Fotoğraf kulübü beni yıl sonu sergisine çağırdı ama dijital istiyorlar.
+u| Film baskısı pahalıymış. Bütün yıl boşuna mı uğraştım yani?
+- Filmde ısrar et bence >israr :: d| Edeyim mi? En kötü hayır derler. Tamam, yarın başkanla konuşuyorum.
+- Yarısı film, yarısı dijital olsun >yanyana+ :: s| Bunu kabul edebilirler aslında. Baskı parası da yarıya iner.
 # Albümün adı
-[israr] m| Başkanı ikna ettim, bir duvar tamamen filme ayrıldı. Sesim biraz yükselmiş olabilir.
-[yanyana] m| Fikrini anlattım, hemen kabul ettiler. Solda dijital, sağda film olacak.
-Şimdi tek bir eksik kaldı. Albümün hâlâ adı yok.
-- İlk Ring >ilkring+ :: m| İlk sayfada sabah yedi buçuk ringi var. Tam oturdu!
-- Kayıp Dakikalar >kayip+ :: d| Ders arasında kaybolan o on dakika gibi. Çok sevdim bunu.
-- Bir Yıl >biryil :: Sade ve düz. Babam da negatif kutularının üstüne böyle yazardı.
-d| Sana ciddi bir şey sorayım. Fizikçi mi olayım, fotoğrafçı mı? Herkes birini seç diyor.
-- İkisi birden olur >ikisi+ :: m| Işığı hem ölçen hem çeken biri. Kulağa çok güzel geliyor.
-- Hangisini bırakırsan özlersin? >ozle+ :: d| Bunu bana kimse sormamıştı. Bu akşam düşüneceğim.
-- Fizik daha garanti >garanti :: Annem de böyle diyor. İkinizi tanıştırmasam iyi olur.
-Albüm matbaaya gitti. Bir dahaki görüşmemizde elim boş gelmeyeceğim.
+[israr] m| Kulüp kabul etti! Bir duvar tamamen benim. Baskının yarısını ben ödeyeceğim ama olsun.
+[yanyana] m| Kulüp kabul etti! Yarı film, yarı dijital. Fikrin senden çıktığını da söyledim.
+Albüm de neredeyse bitti. Bir tek adı yok.
+- İlk Ring olsun >ilkring+ :: m| İlk sayfada sabah ringi var zaten. Tamam, bu oldu.
+- Kayıp Dakikalar olsun >kayip+ :: d| Ders arasında geçen zaman gibi… Güzelmiş. Sanırım bu.
+- Bir Yıl olsun >biryil :: Kısa ve düz. Babam da böyle isimleri sever.
+d| Sana bir şey soracağım ama ciddi. Herkes bana “Fizik mi, fotoğraf mı?” deyip duruyor.
+- İkisini de yapabilirsin >ikisi+ :: Ben de öyle diyorum, dördüncü sınıftakiler gülüyor. Bakalım, göreceğiz.
+- Sen hangisini istiyorsun? >ozle+ :: d| Kimse böyle sormuyor, biliyor musun? Fotoğraf galiba. Yüksek sesle söyleyince garip oldu.
+- Fizik daha garanti >garanti :: Şimdi annem gibi konuştun. Ama haklı olabilirsin.
+Cuma günü albümü baskıya veriyorum. Dua et de renkler kaymasın.
 # İlk baskı
-* Ece sırtının arkasında bir şey saklıyor.
-m| Gözlerini kapat. Tamam, şimdi açabilirsin!
-[ilkring] m| “İlk Ring.” Senin bulduğun isim kapakta yazıyor.
-[kayip] m| “Kayıp Dakikalar.” Senin bulduğun isim kapakta yazıyor.
-[biryil] m| “Bir Yıl.” Senin bulduğun isim kapakta yazıyor.
-[kemer] Kapak fotoğrafı da Kışla’nın kemerleri. İlk gün sen söylemiştin.
-[yagmurlu] Kapakta yağmurda koşan üç öğrenci var. Şemsiyelerden biri sapsarı.
-[kendi] Kapakta ben varım. Babam çekti. İlk kez makinenin önündeyim.
-[insan] İçinde kırk iki kişi var. Hepsine tek tek sordum, kimse hayır demedi.
-[kose] İçi köşelerle dolu. Yemekhanenin arkası, kütüphanenin son masası, durağın eğri tabelası.
-[poz] m| Son sayfada da sen varsın. Yanan filmden kurtulan karelerden biriymiş.
-[pozsuz] Son sayfa boş. Bir gün istersen orası senin yerin.
-d| Bu ilk baskı. Bununla ne yapalım?
-- Birlikte imzalayalım >imza+ :: m| Turuncu kalem benim, mavi senin. Tarihi de sen at.
-- Kütüphaneye bırakalım >kutuphane+ :: m| Belki yıllar sonra biri açar ve bizi bulur.
-Filmde son bir poz duruyor. Bu sefer onu kendime saklamıyorum. Gel, ikimiz girelim.
-* Şak!
+m| Albüm geldi! Dün akşam gidip aldım, heyecandan uyuyamadım.
+[ilkring] Kapakta kocaman “İlk Ring” yazıyor. Adını sen koydun, unutmadım.
+[kayip] Kapakta “Kayıp Dakikalar” yazıyor. Adını sen koydun, unutmadım.
+[biryil] Kapakta sadece “Bir Yıl” yazıyor. Senin dediğin gibi, sade durdu.
+[kemer] Kapağa kemerleri koydum. O amca da fotoğrafta kaldı, silmedim.
+[yagmurlu] Sonunda yağmur yağdı, kapağa onu koydum. Üç kişi koşuyor, biri çantasını başına tutmuş.
+[kendi] Kapakta da ben varım. Babam çekti. Gözüm açık çıkmış, inanabiliyor musun?
+[insan] İçinde kırk iki kişi var. Yarısını tanımıyordum, şimdi selamlaşıyoruz.
+[kose] İçi hep o köşelerle dolu. Bölümden biri “Burası neresi?” dedi, her gün önünden geçiyor.
+[poz] m| Son sayfada sen varsın. O kareler kurtulmuş, çok doğal çıkmışsın.
+[pozsuz] Son sayfayı boş bıraktım. Bir gün fikrin değişirse diye.
+Fazladan bir tane bastırdım. Sende mi dursun, kütüphaneye mi verelim?
+- Bende dursun ama imzala >imza+ :: m| İlk imzam olacak! Yarın getiririm. Yazıma gülmek yok ama.
+- Kütüphaneye verelim >kutuphane+ :: m| Güzel olur. Belki yıllar sonra biri açıp bakar.
+m| Baştan beri beni dinledin, sağ ol. Bu akşam babam geliyor, albümü ona göstereceğim. Çok heyecanlıyım.
 ## günlük
 # Kapalı hava
-Bugün hava kapalı. Herkes üzülüyor, ben seviniyorum.
-- Neden seviniyorsun? >a :: m| Gölge yok, herkesin yüzü yumuşak çıkıyor. En iyi portreler böyle günlerde olur.
-- Ben güneşi seviyorum >b :: O zaman seni bir gün batımında çekeriz.
+Hava kapalı olunca herkes üzülüyor, ben seviniyorum.
+- Neden? >a+ :: m| Güneş yokken insanların yüzü daha güzel çıkıyor. Gölge olmuyor.
+- Ben güneşi seviyorum >b :: Herkes öyle. O yüzden kapalı havada banklar hep boş, bana kalıyor.
 # Negatif kutusu
-Mezun birinin negatif kutusunu buldum. İçinde kampüsün otuz yıl önceki hâli var.
-- Ne değişmiş? >a :: s| Ağaçlar! Şimdi gölgesinde oturduğumuz çınarlar boyum kadarmış.
-- Sahibini arayalım mı? >b+ :: m| Üstünde bir isim var. Mezunlar derneğine yazacağım.
+Kulüpte eski bir negatif kutusu bulduk. Kampüsün otuz yıl önceki hâli var içinde.
+- Çok mu değişmiş? >a+ :: s| Ağaçlar! Şimdi gölgesinde oturduğumuz çınarlar benim boyum kadarmış.
+- Kiminmiş? >b :: Bir mezunun. Mezunlar derneğine yazdık, cevap bekliyoruz.
 # Bulanık kare
-u| Dün on kare çektim, sekizi bulanık.
-- Kalan ikisi nasıl? >a+ :: m| İkisi çok güzel! İyi ki onları sordun.
-- Elin mi titredi? >b :: Kahveyi fazla kaçırmışım. Bugün çay içiyorum.
+u| Dün on tane fotoğraf çektim, sekizi bulanık.
+- Kalan ikisi nasıl? >a+ :: m| Onlar çok güzel! Sen sorunca aklıma geldi, sekize takılmıştım.
+- Elin mi titredi? >b :: Üç kahveden sonra titriyor tabii.
 # Aynı bank
-Her hafta aynı bankın fotoğrafını çekiyorum. Üstünde hep başka biri oturuyor.
-- Bu hafta kim vardı? >a :: Satranç oynayan iki amca. Kampüse nereden girdiler, bilmiyorum.
-- Beni de çek >b+ :: m| Yarın öğlen o bankta ol. Haberin yokmuş gibi dur.
+Her hafta aynı bankın fotoğrafını çekiyorum. Hep başka biri oturuyor.
+- Bu hafta kim vardı? >a+ :: Satranç oynayan iki amca. Kampüse nasıl girmişler, hiç bilmiyorum.
+- Bir gün beni de çek >b+ :: m| Olur. Ama ne zaman çekeceğimi söylemem.

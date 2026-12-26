@@ -6,13 +6,20 @@ Arkadaşlarla konuşma kampüsün içinde geçen bir sahnedir. Hikâyeler `senar
 - `90_ortak.txt`: hikâye bitince herkesle açılabilen günlük sohbetler. Aynı sohbet, hepsi görülmeden ikinci kez gelmez.
 - `91_kisa.txt`: aynı gün ikinci kez yanına gidince ve ayrılırken söylenen sözler.
 
+## Gerçekçilik
+
+Ekranda ayakta duran iki öğrenci var, başka hiçbir şey yok. O yüzden:
+
+- Elde tutulan, uzatılan, gösterilen bir eşya yok. "Şunu tut", "topu at", "bak burada" gibi sözler yazılmaz.
+- O anda yapılan bir hareket yok. Olaylar ya önceden olmuştur ("dün aradım") ya sonra olacaktır ("akşam atarım").
+- Sohbet selamla başlar, konu kendiliğinden açılır. Kısa ve günlük cümle kurulur; özlü söz, şiirsel cümle yok.
+
 ## Yazım
 
 ```
 # Bölüm adı
 Normal söz.
 m| Mutlu söz            (u üzgün, s şaşkın, k kızgın, d düşünceli)
-* Anlatı satırı, kimse konuşmuyor.
 [iz] Sadece "iz" seçildiyse söylenir.   [!iz] seçilmediyse   [a+b] ikisi de seçildiyse
 [~yagmur] Sadece yağmurda söylenir.     (durumlar: motor.js içindeki DURUM)
 - Oyuncunun seçeneği >iz+ :: m| Arkadaşın cevabı || u| İkinci cevap satırı

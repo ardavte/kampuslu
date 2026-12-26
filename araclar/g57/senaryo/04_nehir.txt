@@ -1,72 +1,74 @@
 @4 Nehir
-# İlk servis
-* Nehir topu parmağının ucunda çeviriyor.
-[!~eski] Selam! Ben Nehir. Şu an bir kişi eksiğim. Yani sen lazımsın.
-[~eski] Selam! Tam zamanında geldin. Bir kişi eksiğim.
-Bakalım nasıl oynuyorsun. İlk servisi nereye atarsın?
-- Sert, tam ortaya >sert+ :: m| Cesur. O zaman manşeti ben alırım, sen de kaç.
-- Köşeye, yavaşça >kose+ :: s| Plase ha? Sinsisin. Tam benlik rakip.
-- Fileye takarım herhâlde >file+ :: m| Dürüst insan. Seni takıma alıyorum, sorun yok.
-Eren’i tanıyor musun? Çocukken aynı sokakta oynardık. Hâlâ “Ben kazandım” diyor.
-- Kim kazanıyordu? >kim+ :: Ben. Ona sorarsan o. İkimize de inanma.
-- İkiniz de hiç büyümemişsiniz >buyu :: m| Boyumuz uzadı, o kadar.
-Kaybeden limonata ısmarlar. Bu kuralı baştan söyleyeyim.
-# Kaptan pazubandı
-* Kolunda yeni bir pazubant var. Durmadan düzeltiyor.
-Beni kaptan seçtiler. Sevindim. Sonra bütün gece uyuyamadım.
-d| İki kişi bütün sezon yedek kaldı. Bu hafta onları oynatmak istiyorum ama kaybedebiliriz.
-- İlk sette oynat >oynat+ :: m| Baştan söylersem kendilerini hazırlarlar. Tamam, tahtayı getir.
-- Önce takıma sor >takim+ :: d| Karar tek başıma benim değil. Doğru. Akşam toplanıyoruz.
-- Önce maçı garantile >garanti :: Mantıklı. Ama yüzlerine bakınca bunu söylemesi zor.
-Rehberlik okuyorum biliyorsun. Herkes bana derdini anlatır. Şimdi ben sana anlattım, tuhaf oldu.
-- Bana hep anlatabilirsin >anlat+ :: Bunu ciddiye alırım, haberin olsun.
-- Ücretim bir limonata >ucret+ :: m| Ha! Tamam, borcum olsun.
+# Cuma maçı
+[!~eski] Selam, ben Nehir! Rehberlik okuyorum, bir de voleybol takımındayım.
+[~eski] Selam! Voleybol antrenmanından çıktım, biraz yorgunum.
+- Dersle ikisi zor olmuyor mu? >zor :: Oluyor. Sabah ders, akşam antrenman. Arada bir de yemek yiyorum.
+- Ben de oynamak isterdim >oyna+ :: m| Gel işte! Cuma günleri karışık oynuyoruz, herkes gelebilir.
+Cuma akşamı spor salonunda maç var. Sen nasıl oynarsın?
+- Sert vururum >sert+ :: m| Tamam, seni karşı takıma veriyorum. Şaka şaka, bizdesin.
+- Boş yere yavaşça atarım >kose+ :: m| Sinsi oyuncu yani. En sinir olduğum tip.
+- Top bana gelmesin yeter >file+ :: m| En azından dürüstsün. Seni arkaya koyarız.
+Eren de geliyor, tanıyor musun? Çocukluktan beri aynı mahalledeniz. Hâlâ kim daha iyi diye kavga ediyoruz.
+- Kim daha iyi? >kim+ :: Ben. Ona sorma.
+- Hiç büyümemişsiniz >buyu :: m| Annem de öyle diyor.
+Kaybeden limonata ısmarlıyor, baştan söyleyeyim.
+# Kaptan
+Bir haberim var. Beni kaptan yaptılar.
+- Tebrikler! >tebrik+ :: m| Sağ ol! Sevindim ama dün gece hiç uyuyamadım.
+- Zor iş ama >zoris :: Sorma. Dün gece hiç uyuyamadım.
+d| İki kişi sezon başından beri yedek. Oynatmak istiyorum ama kaybedersek laf bana gelecek.
+- İlk sette oynat >oynat+ :: d| Önceden söylersem hazırlanırlar da. Tamam, yarın söylüyorum.
+- Takıma sor >takim+ :: d| Doğru, tek başıma karar vermek zorunda değilim. Antrenmanda sorarım.
+- Önce maçı kazanın >garanti :: Mantıklı. Ama maçtan sonra onların yüzünü ben görüyorum.
+Güya insanları dinlemeyi okuyorum. Kendim bir şey anlatınca tuhaf geliyor.
+- Bana anlatabilirsin >anlat+ :: Sağ ol. Bak ciddiye alırım ama.
+- Seansı bir limonata >ucret+ :: m| Ha ha, tamam. Cuma öderim.
 # Bilek
-* Nehir çantayı sol eliyle taşıyor. Sağ bileği sargılı.
-[oynat] Yedekler oynadı, ilk seti aldık! Görmen lazımdı.
-[takim] Takım “Oynasınlar” dedi. Hem de hep bir ağızdan.
-[garanti] Maçı aldık. Yedekler yine kenardaydı. İçime sinmedi.
-- Bileğine ne oldu? >bilek+ :: Hiç. Yani… düştüm. Ufak bir şey.
-- Neden sol elle taşıyorsun? >sol+ :: s| Çok dikkatlisin. Düştüm, ufak bir şey.
-u| Tamam, ufak değil. İki hafta dinlen dediler. Finale on gün var.
-- Antrenöre söyle >antrenor+ :: u| Söylersem oynatmaz. Söylemezsem kaptanlık yalan olur. Off. Söyleyeceğim.
-- Bir maç için sakat kalma >sakat+ :: d| Danışanıma tam olarak bunu söylerdim. Kendime söyleyemiyorum.
-- Senin kararın, yanındayım >karar :: Teşekkür ederim. Bu gece düşüneceğim.
-# Tribündeki abla
-Antrenöre söyledim. Kızmadı. “Kaptan kenarda da kaptandır.” dedi.
-Final cumartesi. Ablam da geliyor. Bana voleybolu o öğretti, bir kere bile yenmeme izin vermedi.
-u| Beni ilk defa kaptan olarak görecekti. Kenarda oturan bir kaptan görecek.
-- Ona bugün ara, anlat >ablaara+ :: d| Aramadan önce ne diyeceğimi düşünüyorum. Düşünme, ara. Tamam.
-- Kaptanlık sayı atmak değil >sayi+ :: * Nehir pazubandını düzeltiyor. || Haklısın. Molada konuşan da kaptan.
-- O gün yanında otururum >otur+ :: m| İki kişilik yedek kulübesi. Kabul.
-Yerime Seda oynayacak. Bütün sezon yedekti.
-[garanti] Geçen hafta onu oynatmadığıma çok pişmanım. Bu sefer ona güveneceğim.
-# Son sayı
-[oynat] Seda daha önce ilk sette oynamıştı ya, hiç heyecanlanmadı.
-[takim] Takım Seda’yı ortaya aldı, ellerini tuttu. Bunu sen başlattın sayılır.
-s| Skor yirmi dört yirmi dört. Mola aldım. Herkes bana baktı.
-m| Ne dedim, biliyor musun? “Limonatalar benden.” Hepsi güldü, omuzları indi.
-- Sonra ne oldu? >sonra+ :: m| Seda çizgiye vurdu. Tam çizgiye! Kupayı aldık!
-- Ablan ne dedi? >ablan+ :: Boynuma sarıldı. “Artık beni yenebilirsin.” dedi.
-Kupa kulüp odasında duruyor. Ama asıl bunu saklayacağım.
-* Avucunda buruşmuş bir kâğıt var. Mola planının yazılı olduğu kâğıt.
-- Çerçeveletelim >cerceve+ :: m| Üstündeki limonata lekesiyle birlikte. Şart.
-- Seda’ya ver >seda+ :: Bunu düşünmemiştim. Yarın dolabına bırakacağım. Altına da “Kaptan” yazacağım.
-Bileğim iyileşince seninle bir rövanş yapacağız. Kaçamazsın.
+[oynat] Yedekleri ilk sette oynattım, seti aldık! Görmen lazımdı.
+[takim] Takıma sordum, hepsi “Oynasınlar” dedi. İçim rahatladı.
+[garanti] Maçı aldık ama yedekler yine oturdu. İçime sinmedi.
+u| Yalnız ben o maçta düştüm, bileğim şişti. Doktor iki hafta oynama dedi.
+- Geçmiş olsun, acıyor mu? >bilek+ :: Oynatmayınca acımıyor. Asıl sorun, final on gün sonra.
+- Final ne zaman? >sol+ :: u| On gün sonra. Sorun da bu işte.
+Antrenöre daha söylemedim. Söylersem oynatmaz.
+- Söylemen lazım >antrenor+ :: u| Biliyorum ya. Bir de kaptanım. Tamam, bugün söyleyeceğim.
+- Bir maç için sakat kalma >sakat+ :: d| Başkası gelse ben de aynısını derdim. Kendime gelince olmuyor.
+- Karar senin >karar :: u| Keşke biri “Oynama” dese de kurtulsam.
+# Ablam
+Antrenöre söyledim. Hiç kızmadı, “Kenarda da kaptansın” dedi.
+Final cumartesi. Ablam da geliyor. Voleybolu bana o öğretti, onu bir kere bile yenemedim.
+u| Beni ilk defa kaptan olarak izleyecekti. Ben kenarda oturacağım.
+- Şimdiden söyle, şaşırmasın >ablaara+ :: d| Akşam ararım. Zaten sesimden hemen anlıyor.
+- Kaptanlık sayı atmak değil ki >sayi+ :: Doğru da ablam sayıya bakar. Neyse, haklısın.
+- Maça ben de gelirim >otur+ :: m| Gel! Ablamın yanına otur. Beni kötüleyecek, inanma.
+Yerime Seda oynayacak. Bütün sezon sırasını bekledi.
+[garanti] Geçen hafta onu oynatmadım ya, hâlâ içimde. Bu sefer hakkı.
+# Final
+m| Kazandık! Kupa bizim!
+- Tebrikler, anlat hemen! >duydum+ :: m| Son sete kaldı. Sesim hâlâ gelmedi, duyuyorsun.
+- Nasıl oldu? >nasil+ :: m| Son sete kaldı, kalbim duracaktı.
+Skor yirmi dört, yirmi dört. Mola aldım. Herkes bana bakıyor, ne diyeceğimi bilmiyorum.
+m| “Limonatalar benden” dedim. Herkes gülmeye başladı, bir anda rahatladılar.
+- Sonra? >sonra+ :: s| Seda servis attı, top tam çizgiye düştü! Salon yıkıldı.
+- Ablan ne dedi? >ablan+ :: m| “Artık beni yenebilirsin” dedi. Bunu on yıldır bekliyorum.
+Mola planını yazdığım kâğıdı saklıyorum. Üstünde sadece “limonata” yazıyor.
+- Çerçevelet >cerceve+ :: m| Yapacağım. Odama asarım, gelen sorsun.
+- Seda’ya ver >seda+ :: d| Aa, çok sevinir. Altına bir şey de yazarım.
+Bileğim iyileşince cuma maçlarına dönüyorum. Sen de bahane bulma, bekliyorum.
 ## günlük
 # Isınma
-Hep “Isınmadan sahaya girme” derim ya. Dün ben girdim.
-- Bir şey oldu mu? >a+ :: Sadece gururum incindi.
-- Önce sen kendini dinle >b :: m| Tamam hocam!
+Herkese “Isınmadan sahaya girme” derim. Dün ben girdim.
+- Bir şey oldu mu? >a+ :: Bacağım tutuldu. Bir de dalga geçtiler.
+- Kendin de uy bari >b :: m| Tamam hocam!
 # Eren’in iddiası
-Eren “Basketbol daha zor” dedi. Ona fileyi gösterdim, sustu.
-- Bence ikisi de zor >a :: Tarafsız kalamazsın. Bu konuda olmaz.
+Eren “Basketbol daha zor” dedi. Bir servis karşılattım, fikrini değiştirdi.
+- Bence ikisi de zor >a :: Tarafsız kalma. Bu konuda olmaz.
 - Voleybol tabii ki >b+ :: m| Biliyordum! Bunu Eren’in yanında da söyle.
 # Dinleme ödevi
-Dersin ödevi on dakika boyunca birini hiç bölmeden dinlemek.
-- Beni dinle >a+ :: Başla. Süre tutuyorum. Söz, tek kelime etmeyeceğim.
-- Zormuş >b :: Çok zor! Dördüncü dakikada öğüt verdim.
+Ödevimiz birini on dakika hiç bölmeden dinlemek.
+- Beni dinle o zaman >a+ :: m| Olur, akşam arayayım seni. Söz, hiç bölmeyeceğim.
+- Zor muydu? >b :: Çok zordu! Dördüncü dakikada öğüt verdim.
 # Merdiven
-Asansör bozuktu, dört kat koştum. Şimdi nefesim gelsin, konuşalım.
-- Acelesi yok >a :: * Nehir derin bir nefes alıyor. || m| Tamam. Ne diyordun?
-- Yarışalım mı? >b+ :: s| Şimdi mi? Tamam. Üç, iki… Sen başlama!
+Fakültenin asansörü bozuk. Bugün dört katı üç kere çıktım.
+- Antrenman sayılır >a+ :: m| Koçuma söyledim, saymadı.
+- Neden üç kere? >b :: Defteri unutmuşum. Sonra çantayı.

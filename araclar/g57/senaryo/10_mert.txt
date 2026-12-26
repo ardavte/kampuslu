@@ -1,71 +1,71 @@
 @10 Mert
-# İkinci kask
-* Bir motorun üstünde iki kask duruyor. Biri tozlu.
-[!~eski] Selam. Mert. Yolu mu arıyorsun, yoksa motora mı bakıyorsun?
-[~eski] Selam. Motora mı bakıyorsun?
-- Motora bakıyordum >motor+ :: Yaşlıdır ama huysuz değil. Sabahları iki kere öksürür, sonra çalışır.
-- İkinci kask kimin? >kask+ :: * Mert kaskın tozunu eliyle siliyor. || Kardeşimin. Artık başka şehirde.
-- Yolu arıyordum >yol :: Ben de. O yüzden iyi anlaşırız.
-Ben pek konuşkan değilimdir. Sessizlik seni rahatsız ediyorsa baştan söyleyeyim.
-- Etmez >etmez+ :: İyi. O zaman biraz böyle duralım.
-- İki kişilik konuşurum >iki+ :: m| Ha. Olur. Sen konuş, ben başımı sallarım.
+# Motor
+[!~eski] Selam, ben Mert. İnşaat okuyorum. İyi misin?
+[~eski] Selam. İyi misin?
+- İyiyim, sen? >sen :: İyi. Motorla geldim, yol boştu.
+- Pek konuşmuyorsun galiba >konus :: Pek değil. Zamanla alışırsın.
+Eski bir motorum var. Sabahları zor çalışıyor ama beni hiç yolda bırakmadı.
+- Bir gün ben de bineyim >motor+ :: Olur. Fazladan kaskım var.
+- Hep tek mi geziyorsun? >kask+ :: Eskiden kardeşimle gezerdim. Taşındı. Kaskı bende kaldı.
+- Tehlikeli değil mi? >yol :: Yavaş gidersen değil. Ben yavaş giderim.
+Ben böyle kısa konuşurum. Kızdım sanma.
+- Sanmam >etmez+ :: İyi. Herkes öyle sanıyor da.
+- Olsun, ben çok konuşurum >iki+ :: m| O zaman denk geldik.
 # Mezun olunca
-Bugün derste herkes mezuniyet planını anlattı. Sıra bana gelince tuvalete gittim.
-- Ne yapacağımı ben de bilmiyorum >bilmiyorum+ :: d| Gerçekten mi? Oh. Rahatladım valla.
-- Planın yok mu hiç? >planyok :: Bugüne yetecek kadar var. Yarın için yok.
-- Kaçman yerinde olmuş >kac+ :: m| Üç kişi daha geldi arkamdan. Kuyruk oldu.
-İnşaat okuyorum. Bina yapacağım yani. Ama ben bir yerde kalamıyorum. Komik.
-- Köprü yaparsın >kopru+ :: s| Köprü… İki yerin arasında. Bunu niye hiç düşünmedim?
-- Neden kalamıyorsun? >nedenkal+ :: Durunca aklıma geliyor da ondan. Ne olduğunu sorma şimdi.
+Bugün derste herkes mezun olunca ne yapacağını anlattı. Sıra bana gelmeden çıktım.
+- Ben de ne yapacağımı bilmiyorum >bilmiyorum+ :: Oh. Bir tek ben bilmiyorum sanıyordum.
+- Hiç mi planın yok? >planyok :: Yarın ders var. Planım bu kadar.
+- İyi yapmışsın >kac+ :: m| Arkamdan üç kişi daha çıktı. Kantinde buluştuk.
+İnşaat okuyorum ama bir yerde uzun süre kalamıyorum. Garip bir durum.
+- Köprü yaparsın >kopru+ :: s| Köprü mü? Bak bunu hiç düşünmemiştim.
+- Neden kalamıyorsun? >nedenkal+ :: Durunca aklıma bir şeyler geliyor. Bir gün anlatırım.
 # Kardeşim
-[kask] İlk gün kaskı sormuştun ya. Anlatayım.
-[!kask] Şu tozlu kaskı hiç sormadın. Fark ettim. Anlatayım.
-Kardeşim Emre. Her pazar beraber giderdik. Babamla kavga edince Ankara’ya taşındı.
-u| Araya girmediğim için bana da kızdı. Yedi aydır konuşmuyoruz.
-- Sen onu aradın mı? >aradin+ :: u| Numarayı açıp kapattım. Çok kere.
-- Zor bir yerde kalmışsın >zor+ :: Sağ ol. Herkes haklı olanı soruyor. Kimse ortada kalanı sormuyor.
-- Ona ne demek isterdin? >demek+ :: d| “Kaskın hâlâ burada.” Bu kadar.
-Telefon sürekli elimde. Bir türlü yazamıyorum.
-- Tek cümle yaz, yeter >mesaj+ :: * Mert telefonu çıkarıyor, yazıyor, bakıyor. Göndermiyor. || Yarın. Yarın yollarım.
-- Kaskın fotoğrafını yolla >foto+ :: s| Hiçbir şey yazmadan mı? Sadece kask. O anlar. Evet, anlar.
-# Çantadaki zarf
-[mesaj] Mesajı yolladım. Görüldü oldu. Cevap yok. Üç gün oldu.
-[foto] Kaskın fotoğrafını yolladım. Görüldü oldu. Cevap yok. Üç gün oldu.
-- En azından gördü >gordu+ :: Evet. Silmedi, engellemedi. Bu da bir şey.
-- Biraz zaman ver >zaman+ :: Yedi ay sustuk. Üç gün daha beklerim.
-* Çantasından köşeleri kıvrılmış bir zarf çıkarıyor.
-Bu da staj başvurum. Bir köprü şantiyesi. İki haftadır çantamda geziyor.
-[kopru] Köprü fikrini sen vermiştin. Bakarken bu ilanı buldum.
-- Şimdi postaya verelim >simdi+ :: m| Kask tak. Postane beşte kapanıyor.
-- Bir daha oku, sonra ver >oku+ :: d| Tarihi yanlış yazmışım! İyi ki okuduk. Şimdi gidelim.
-- Neden bekletiyorsun? >nedenbek+ :: u| Kabul ederlerse gitmem lazım. Gidersem bu sefer ben bırakmış olurum.
-# Dönüş yolu
-* Motorun üstünde yine iki kask var. İkisi de tertemiz.
-s| Emre cevap yazdı. Tek kelime. “Pazar?”
-m| Pazar geldi. Babam da kapıya çıktı. Kimse özür dilemedi ama çay demlendi.
-- O çay özür sayılır >cay+ :: Bizim evde öyle. Babam üç bardak içti.
-- Çok sevindim >sevin+ :: Ben de. Sevinince ne yapılır, unutmuşum.
-Stajdan da kabul geldi. İki aylık. Köprünün ayağında çalışacağım.
-[nedenbek] Gitmek, bırakmak demek değilmiş. Dönüş biletini de aldım.
-d| Haritaya hep gidiş yolunu çizerdim. İlk defa dönüşünü de çizdim.
-- Dönünce ilk nereye? >ilk+ :: Buraya. Bu banka. Sen de gel.
-- Bana da bir kartpostal at >kart+ :: Atarım. Kısa yazarım ama atarım.
-* Mert ikinci kaskı sana uzatıyor.
-Emre kendi kaskını getirdi. Bu artık senin. Rengi sana yakıştı.
+[kask] Kardeşimden bahsetmiştim. Adı Emre.
+[!kask] Bir kardeşim var, Emre. Sana hiç anlatmadım.
+Her pazar motorla beraber çıkardık. Babamla kavga etti, Ankara’ya taşındı.
+u| Araya girmedim diye bana da kızdı. Yedi aydır konuşmuyoruz.
+- Sen aradın mı? >aradin+ :: Aradım sayılır. Çalmadan kapattım.
+- Zor durumda kalmışsın >zor+ :: Öyle oldu. Kimi tutsam öbürü kızacaktı.
+- Ona ne demek isterdin? >demek+ :: d| Bilmem. “Kaskın duruyor” derdim herhâlde.
+Her gece mesaj yazıp siliyorum. Ne yazacağımı bilemiyorum.
+- Tek cümle yaz, yeter >mesaj+ :: d| “Naber” yazsam mı? Yedi ay sonra naber. Neyse, bir şey yazarım.
+- Kaskının fotoğrafını yolla >foto+ :: s| Hiçbir şey yazmadan mı? Olur bu. O anlar.
+# Görüldü
+[mesaj] Emre’ye yazdım. Gördü. Üç gündür cevap yok.
+[foto] Emre’ye kaskının fotoğrafını yolladım. Gördü. Üç gündür cevap yok.
+- En azından görmüş >gordu+ :: Evet. Engellemedi de.
+- Biraz zaman ver >zaman+ :: Yedi ay bekledim, biraz daha beklerim.
+Bir de staj işi var. Köprü şantiyesinde iki ay. Başvuruyu yazdım ama yollayamadım.
+[kopru] Köprü demiştin ya, ilanı bakarken buldum.
+- Bugün yolla gitsin >simdi+ :: Tamam. Buradan yurda gidince yolluyorum.
+- Bir daha oku, sonra yolla >oku+ :: Dün okudum. Tarihi yanlış yazmışım. İyi ki yollamamışım.
+- Neden bekletiyorsun? >nedenbek+ :: u| Kabul ederlerse iki ay yokum. Bu sefer giden ben olacağım.
+# Pazar
+m| Emre cevap yazdı. Tek kelime. “Pazar?”
+- Gittiniz mi? >gittiniz+ :: m| Gittik. Hiç konuşmadan iki saat sürdük. Çok iyiydi.
+- Kısa yazmak ailede varmış >aile+ :: m| Babam daha da kısa yazar. Pazar günü çıktık, iki saat sürdük.
+Sonra eve uğradık. Babam kapıyı açtı, baktı, “Çay koyayım” dedi.
+- Bu özür sayılır >cay+ :: Bizim evde öyle. Üç bardak içtik.
+- Çok sevindim >sevin+ :: Ben de. Belli edemiyorum ama çok sevindim.
+Staja da kabul edildim. İki ay yokum, sonra dönüyorum.
+[nedenbek] Dönüş biletini de aldım. Kimse “Bıraktı gitti” demesin.
+- Dönünce ilk nereye? >ilk+ :: Buraya. Haber veririm.
+- Arada yaz >kart+ :: Yazarım. Kısa yazarım ama.
+O fazladan kask artık senin. Dönünce uzun bir yola çıkarız.
 ## günlük
 # Kısa yol
 Kampüse yeni bir yol buldum. On dakika daha uzun.
-- Niye uzun yolu seçtin? >a+ :: Deniz görünüyor. İki saniye. Yeter.
-- Kısa yol denmez ona >b :: m| Doğru. Güzel yol diyelim.
+- Niye uzun yolu seçtin? >a+ :: Bir yerinde deniz görünüyor. İki saniye. Yeter.
+- Ona kısa yol denmez >b :: m| Doğru. Güzel yol diyelim.
 # Yağ lekesi
-Motorla uğraştım, elim yağ oldu. Hocayla öyle tokalaştım.
-- Tepkisi ne oldu? >a+ :: m| “Demek çalışan tek öğrenci sensin.” dedi.
-- Islak mendil var bende >b+ :: Kurtarıcısın. Ver bir tane. İki tane.
+Sabah motorla uğraştım. Sonra yağlı elle hocayla tokalaştım.
+- Ne dedi? >a+ :: m| “Demek çalışan tek öğrenci sensin” dedi.
+- Islak mendil taşı >b :: Aldım bir paket. Yarısı bitti bile.
 # Emre’nin şarkısı
-Emre bir şarkı yollamış. Hiçbir şey yazmamış.
+Emre bir şarkı yollamış. Yanında hiçbir şey yazmıyor.
 - Dinledin mi? >a+ :: Dört kere. Eskiden yolda söylediğimiz şarkı.
-- Sen de bir tane yolla >b+ :: Yolladım. O da dört kere dinlemiş.
+- Sen de bir tane yolla >b+ :: Yolladım. O da kalp attı. Bizim için çok bu.
 # Durmak
-Bugün bir saat bankta oturdum. Hiçbir şey yapmadım.
-- Nasıldı? >a+ :: Garip. Yarın yine deneyeceğim.
+Dün bir saat bankta oturdum. Hiçbir şey yapmadım.
+- Nasıldı? >a+ :: Garip. Bugün yine deneyeceğim.
 - Sıkılmadın mı? >b :: Yirminci dakikada sıkıldım. Sonra geçti.

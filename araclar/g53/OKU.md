@@ -31,6 +31,7 @@ Kulaklık (`phones`) portrede ayrı katmandır (`ciz.js` içinde `kulaklik`): ba
 
 - Çizim: `student127(seçenekler)` · isimli kişi: `student127(kisi53('burak'))`
 - Portre: `portre53(kisi53('burak'),'mutlu',ağız,gözKapalı)` 64×64 tuval verir. İfadeler: normal, mutlu, uzgun, saskin, kizgin, dusunceli. Ağız: 0 kapalı, 1 yarım, 2 açık
+- Konuşan ağız: `const m=agiz53(); m.basla(metin); … porYaz53(tuval,bak,ifade,m.tik(dt),kirp); m.sus()`. Harfleri ağız şekline çevirir (şekiller `yuz.js` içindeki `KON`), çeneyi, başı ve kaşı da oynatır. Yeni ekranlarda ağız karelerini elle döndürmeyin, bunu kullanın
 - Bir çizimin görünümü: `bak53(sayfa)` · diyalogda konuşanın görünümü: `konusan53(ad)`. Yeni bir isim konuşacaksa `porKim` listesine ekle, portresi kendiliğinden çıkar
 
 Sınama: `node araclar/g53_test.cjs`

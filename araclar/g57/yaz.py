@@ -13,8 +13,8 @@ def kosul(c,iz,yer):
 def soz(t,iz,yer):
     m=re.match(r'\[([^\]]+)\]\s*',t)
     if m:kosul(m[1],iz,yer);t=t[m.end():]
-    if t.startswith('*'):t=t[1:].strip()
-    else:t=re.sub(r'^[muskd]\|\s*','',t)
+    if t.startswith('*'):hata.append(f'{yer}: anlatı satırı yok; ekranda görünmeyen hareket ve eşya yazılmaz')
+    t=re.sub(r'^[muskd]\|\s*','',t)
     if not t or '|' in t or '>' in t or '[' in t:hata.append(f'{yer}: söz okunamadı: {t[:60]}')
     if len(t)>150:hata.append(f'{yer}: söz çok uzun ({len(t)}): {t[:60]}')
     say['söz']+=1

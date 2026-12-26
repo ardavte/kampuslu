@@ -1,236 +1,235 @@
 @* Ortak günlük sohbetler. Başlıktaki [~durum] tutmazsa o sohbet açılmaz.
 # [~yagmur] Şemsiye
 Şemsiyemi yine unuttum. Bu ay üçüncü.
-- Benimkinin altına gel >a+ :: m| Sağ ol. Sol omzun ıslanıyor ama, biraz daha gel.
-- Yağmuru seviyorum ben >b :: O zaman yürüyelim. Islandıktan sonra fark etmiyor.
+- Ben de unuttum >a+ :: m| O zaman beraber ıslanıyoruz. Yapacak bir şey yok.
+- Durakta beklesene >b :: Bütün kampüs orada. Şemsiyesi olan bile.
 # [~yagmur] Su birikintisi
 Ortabahçe göl olmuş. Bir ördek gelse yadırgamam.
-- Kâğıttan gemi yüzdürelim >a+ :: m| Ders notlarımın sonunda bir işe yarayacağı aklıma gelmezdi.
-- Ayakkabın su almış >b :: Farkındayım. Sesinden belli oluyor.
+- Ayakkabım su aldı >a+ :: Benimki de. Yürürken ses çıkarıyor.
+- Yarına kurur >b :: Geçen hafta da öyle demiştik.
 # [~kar] İlk iz
-Kimsenin basmadığı bir yer buldum. Basmaya kıyamadım.
-- Beraber basalım >a+ :: m| Üç, iki, bir… İki iz yan yana. Güzel oldu.
-- Bir fotoğrafını çek >b :: Çektim. Şimdi basabilirim.
+Sabah erken geldim, karda hiç iz yoktu. Basmaya kıyamadım.
+- Sonra bastın mı? >a+ :: m| Bastım tabii. Dönüp bir de baktım.
+- Fotoğrafını çektin mi? >b :: Yedi tane. Hepsi bembeyaz çıkmış.
 # [~kar] Kartopu
-Az önce birinden kartopu yedim. Kimden geldiğini bilmiyorum.
+Az önce arkadan kartopu yedim. Kimden geldiğini bilmiyorum.
 - Ben değildim >a :: d| Bunu ilk söyleyen genelde suçlu çıkar.
-- Bendim >b+ :: m| Biliyordum! Bekle, benim de bir tane hazırım var.
+- Bendim >b+ :: m| Biliyordum! Akşam çıkışta görüşürüz.
 # [~sabah] Sabah yüzü
-Bugün aynaya baktım, tanışamadık.
-- Kahve içmeden konuşma >a+ :: m| İçtim. İkincisini bekliyorum.
+Bu sabah aynaya baktım, kendimi tanıyamadım.
+- Kahve içtin mi? >a+ :: İçtim. İkincisi yolda.
 - Kaçta kalktın? >b :: Altıda. Alarmla değil, komşunun matkabıyla.
 # [~sabah] Erken ders
-Sabah dersine giden herkes aynı yürüyor. Dikkat et, bak.
+Sabah dersine giden herkes aynı yürüyor, fark ettin mi?
 - Zombi gibi >a+ :: m| Aynen. Biz de dâhiliz.
-- Ben hızlı yürüyorum >b :: Sen geç kaldın da ondan.
+- Ben hızlı yürüyorum >b :: Geç kaldığın içindir o.
 # [~ogle] Yemekhane
-Bugün yemekte ne var, biliyor musun? Kuyruk kapıya kadar.
-- Bakmadım, sürpriz olsun >a+ :: m| Cesur insan. Afiyet olsun şimdiden.
-- Sıraya beraber girelim >b+ :: Olur. Sen tepsiyi al, ben masa kapayım.
+Bugün yemekte ne var, biliyor musun? Kuyruk kapıya kadar gelmiş.
+- Bakmadım, sürpriz olsun >a+ :: m| Cesursun. Şimdiden afiyet olsun.
+- Beraber gidelim mi? >b+ :: Ben yedim ya. Yarın gidelim, sıraya erken gireriz.
 # [~aksam] Işıklar
-Akşam olunca kampüs başka bir yere dönüşüyor. Sen de fark ettin mi?
-- Daha sessiz oluyor >a+ :: Evet. Gündüz duymadığım adım seslerini duyuyorum.
-- Daha soğuk oluyor >b :: m| Onu da fark ettim. Montsuz çıkmışım.
+Kampüs akşam olunca çok değişiyor. Sen de fark ettin mi?
+- Daha sessiz oluyor >a+ :: Evet. Gündüz bu kadar insan nereye sığıyor, anlamıyorum.
+- Daha soğuk oluyor >b :: Onu ben de fark ettim. Montumu sınıfta unutmuşum.
 # [~aksam] Son ring
-Son ringe kaç dakika var? Ben hep kaçırıyorum.
-- Kaçarsa yürürüz >a+ :: m| Yolda bir de çay içersek kaçmasına sevinirim.
+Son ring kaçta, biliyor musun? Ben hep kaçırıyorum.
+- Kaçarsa yürürüz >a+ :: m| Yolda çay da içersek kaçmasına sevinirim.
 - Şimdi çıkarsan yetişirsin >b :: Beş dakika daha durayım. Zaten hep böyle kaçırıyorum.
-# [~ac] Karın gurultusu
-s| O ses senden mi geldi? Karnın mı o?
-- Sabahtan beri yemedim >a :: k| Olmaz öyle. Çantamda yarım simit var, al.
-- Hayır, ringin sesiydi >b+ :: m| Ring şu an yolun öbür ucunda. Git bir şey ye.
-# [~yorgun] Çökmüş omuzlar
-Bugün çok yorgun görünüyorsun. En son ne zaman dinlendin?
-- Hatırlamıyorum >a :: u| Kötü cevap. Bugün bir saat otur, bir şey yapma.
-- Birazdan dinleneceğim >b+ :: Tamam. Sözünü tuttuğunu yarın yüzünden anlarım.
-# [~stres] Çatık kaş
-d| Kaşların çatık. Bir şey mi oldu?
-- Dersler üst üste geldi >a :: Hepsini bir arada düşünme. Bugün hangisi, sadece onu söyle.
-- Yok, güneş gözüme geldi >b+ :: Peki. Güneş geçince yine sorarım.
+# [~ac] Yemek
+Bugün bir şey yedin mi? Yüzün solmuş.
+- Sabahtan beri yemedim >a :: k| Olmaz öyle. Buradan çıkınca hemen bir şey ye.
+- Unuttum >b :: s| Nasıl unutulur ya? Ben saat on birde saymaya başlıyorum.
+# [~yorgun] Yorgunluk
+Çok yorgun görünüyorsun. En son ne zaman dinlendin?
+- Hatırlamıyorum >a :: u| Kötü cevap. Bu akşam erken yat, dersler kaçmıyor.
+- Birazdan dinleneceğim >b+ :: Tamam. Yarın yüzüne bakınca anlarım.
+# [~stres] Canın sıkkın
+Canın sıkkın gibi. Bir şey mi oldu?
+- Dersler üst üste geldi >a+ :: Hepsini birden düşünme. Bugün hangisi acil, sadece ona bak.
+- Yok, iyiyim >b :: Peki. Anlatmak istersen buralardayım.
 # [~parasiz] Ay sonu
-Ay sonu geldi mi, herkes aynı anda diyete başlıyor.
+Ay sonu gelince herkes aynı anda diyete başlıyor.
 - Ben de başladım >a+ :: m| Yemekhane bizi kurtarır. İyi ki var.
-- Kantinde vardiya var >b :: Duydum. Dün iki kişi sipariş karıştırmış, dikkat et.
-# [~sinav] Sınav haftası
-Kütüphanede boş masa bulamadım. Biri sandalyeye montunu bırakıp gitmiş, iki saattir yok.
+- Kantinde vardiya var >b :: Duydum. Dün iki kişi siparişleri karıştırmış, dikkat et.
+# [~sinav] Kütüphane
+Kütüphanede boş masa bulamadım. Biri sandalyeye montunu bırakmış, iki saattir yok.
 - Mont çalışıyor herhâlde >a+ :: m| Montun notu bizden iyi gelecek.
-- Çimlerde çalışalım >b :: Rüzgâr notları götürür. Götürsün, belki rahatlarız.
+- Boş sınıfta çalış >b :: Orada da uyuyorum.
 # [~sinav] Son gece
-Sınavdan önceki gece ne yapıyorsun? Ben her şeyi unuttuğumu sanıyorum.
-- Erken yatıyorum >a+ :: s| Bunu yapabilen birini ilk defa görüyorum.
-- Sabaha kadar tekrar >b :: Ben de. Sabah kalemi ters tutuyordum.
+Sınavdan önceki gece her şeyi unuttuğumu sanıyorum. Sende de oluyor mu?
+- Ben erken yatıyorum >a+ :: s| Bunu yapabilen birini ilk defa görüyorum.
+- Sabaha kadar tekrar ediyorum >b :: Ben de. Geçen sefer sınavda adımı yanlış yazdım.
 # [~bitti] Dönem bitti
-m| Dönem bitti! Şimdi ne yapacağımızı bilemiyoruz.
-- Uyuyacağım >a :: m| Üç gün sonra görüşürüz o zaman.
-- Kampüsü gezelim >b+ :: Derse yetişme derdi olmadan. Hiç yapmadık bunu.
+m| Dönem bitti! Şimdi ne yapacağımı bilemiyorum.
+- Uyu >a :: m| Uyudum. On dört saat. Şimdi ne yapayım?
+- Bir gün gezelim >b+ :: m| Olur! İlk defa derse yetişmeden gezeriz.
 # [~hz] Hazırlık
-Hazırlıkta İngilizce rüya görmeye başlarsın, diyorlar. Sen gördün mü?
+“Hazırlıkta İngilizce rüya görürsün” diyorlar. Sen gördün mü?
 - Gördüm, altyazılıydı >a+ :: m| Altyazı Türkçe miydi? Şanslısın.
-- Ben hâlâ kelime ezberliyorum >b :: Bana bir kelime sor. “Because” hariç.
+- Ben hâlâ kelime ezberliyorum >b :: Ben de öyleydim. Bir yerden sonra dizilerde anlamaya başlıyorsun.
 # [~bolum] Bölüm
-Bölüme geçince her şey kolaylaşacak sanıyordum. Kim söyledi bunu?
+Bölüme geçince her şey kolaylaşacak sanıyordum. Bunu bana kim söyledi?
 - Herkes söyledi >a+ :: m| O zaman herkes yalan söyledi. Neyse, beraberiz.
-- Bence daha güzel >b :: Zor ama güzel. Evet, buna katılırım.
+- Bence daha güzel >b :: Zor ama güzel. Haklısın.
 # [~mezun] Kep
-Kepi başına takınca ne hissettin? Ben fotoğraflara bakıp duruyorum.
-- Biraz hüzün >a+ :: Bende de var. İyi bir şeyin bitmesi böyle oluyor herhâlde.
+Kep attığımız günü düşünüyorum hâlâ. Sen ne hissettin?
+- Biraz hüzün >a+ :: Bende de vardı. Fotoğraflara bakmadım o yüzden.
 - Rahatlama >b :: m| Bir daha final yok! Bunu her sabah hatırlıyorum.
 # [~senlik] Şenlik
-m| Şenlik alanından ses geliyor! Gidiyor musun?
-- Seninle giderim >a+ :: m| Ön tarafta bir yer buluruz. Kaybolursak çınarın altında buluşalım.
-- Kalabalık sevmem >b :: Uzaktan dinleriz o zaman. Buradan da güzel geliyor.
+m| Şenlik başlamış! Gidiyor musun?
+- Seninle giderim >a+ :: m| Olur! Kaybolursak sahnenin solunda buluşalım.
+- Kalabalık sevmem >b :: Arkadan izleriz o zaman. Orası rahat oluyor.
 # [~haftasonu] Boş kampüs
 Hafta sonu kampüs bomboş. Kendimi rektör gibi hissediyorum.
-- İlk kararın ne? >a+ :: m| Sabah dersleri kaldırıldı! Karar kesindir.
-- Neden geldin ki? >b :: Alışkanlık. Ayaklarım kendiliğinden geliyor.
+- İlk kararın ne? >a+ :: m| Sabah dersleri kalktı! Karar kesindir.
+- Neden geldin ki? >b :: Yurtta canım sıkıldı. Burada da sıkıldı ama manzara daha güzel.
 # [~bisiklet] Bisiklet
-Bisikletle geldiğini gördüm. Yokuşu nasıl çıkıyorsun?
-- İnip itiyorum >a+ :: m| Dürüstlüğünü sevdim. Ben de öyle yapıyorum.
-- Hızımı alıp çıkıyorum >b :: s| Bir gün o hızı bana da öğret.
+Bisikletle geldiğini gördüm. O yokuşu nasıl çıkıyorsun?
+- İnip itiyorum >a+ :: m| Dürüstsün. Ben de öyle yapıyorum.
+- Hızımı alıp çıkıyorum >b :: s| Bir gün bana da öğret.
 # [~kulaklik] Kulaklık
-Kulaklık takılıyken seslendim, duymadın. Üç kere el salladım.
-- Kusura bakma, şimdi duyuyorum >a+ :: Olsun. Ağaca el salladım sandılar ama olsun.
+Dün sana seslendim, kulaklığın takılıydı. Üç kere el salladım.
+- Kusura bakma, duymamışım >a+ :: m| Olsun. Yoldan geçen biri bana el salladı, arkadaş olduk.
 - Ne diyecektin? >b :: d| Unuttum. Selam verecektim galiba. Selam!
-# [~foto] Çektiğin fotoğraf
-Bugün seni fotoğraf çekerken gördüm. Uzaktan çok ciddi duruyorsun.
-- Güzel çıktı mı bilmiyorum >a :: Çeken kişi hiç bilmez zaten. Başkasına göster.
-- Bir dahakine sen de gir >b+ :: m| Haber ver, saçımı düzelteyim.
-# [~kedi] Kedi tüyü
-Üstünde kedi tüyü var. Bugün birini sevmişsin.
-- İki dakika sevdim, yarım saat bırakmadı >a+ :: m| Seçilmişsin. Bu bir onur.
-- Sence hangisi? >b :: Turuncu tüy. Durağın oradaki. Herkese aynısını yapıyor.
+# [~foto] Fotoğraf
+Bugün seni fotoğraf çekerken gördüm. Uzaktan çok ciddi duruyordun.
+- Güzel çıktı mı bilmiyorum >a :: Başkasına göster. İnsan kendi fotoğrafını beğenmez.
+- Bir dahakine sen de gir >b+ :: m| Önceden haber ver ama. Saçım kötü bugünlerde.
+# [~kedi] Kedi
+Bugün seni bir kediyi severken gördüm.
+- Beni yarım saat bırakmadı >a+ :: m| Seçilmişsin. Herkese öyle yapmıyor.
+- Kıskandın mı? >b :: Biraz. O kedi bana hiç yüz vermiyor.
 # [~ring] Ring sohbeti
-Bugün ringe binmişsin. Şoför yine fıkra anlattı mı?
-- Anlattı, güldüm >a+ :: m| Sen gülünce iki tane daha anlatır. Herkesi yaktın.
-- Uyuyordum >b :: Olur. Ringde uyumayan mezun sayılmaz.
+Bugün ringe binmişsin. Şoför amca yine fıkra anlattı mı?
+- Anlattı, güldüm >a+ :: m| Eyvah. Gülünce iki tane daha anlatıyor.
+- Uyuyordum >b :: Normal. Ringde uyumayan mezun olamaz.
 # [~gurbet] Ev
-Eve en son ne zaman gittin? {memleket} uzak yer.
-- Özledim biraz >a+ :: Anlıyorum. Akşam ara, sesini duyunca geçiyor. Biraz.
-- Burası da ev oldu >b+ :: m| Bu cümleyi duymak iyi geldi.
+Eve en son ne zaman gittin? {memleket} uzak.
+- Özledim biraz >a+ :: Akşam ara. Seslerini duyunca biraz geçiyor.
+- Burası da ev oldu >b+ :: m| Bana da öyle geliyor artık.
 # [~gurbet] Yöresel yemek
-{memleket} deyince aklıma hep yemek geliyor. Yanlış mı düşünüyorum?
-- Çok doğru düşünüyorsun >a+ :: m| Bir gün yaparsan haber ver. Tabağımla gelirim.
-- Başka şeyler de var >b :: Anlat o zaman. Vaktim var.
+{memleket} deyince aklıma hep yemek geliyor. Yanlış mı?
+- Çok doğru >a+ :: m| Bir gün yaparsan haber ver. Tabağımla gelirim.
+- Başka şeyleri de var >b :: Vardır. Ama ben önce yemekten başlarım.
 # [~sonbahar] Yapraklar
-Çınarların altı sapsarı oldu. Bile bile o yoldan geçiyorum.
-- Sesi çok güzel >a+ :: m| Değil mi! Üstüne basınca çıkan o ses.
+Çınarların altı sapsarı olmuş. Yolumu uzatıp oradan geçiyorum.
+- Sesi çok güzel >a+ :: m| Değil mi? Basınca çıkan o ses.
 - Kaymayasın >b :: Dün kaydım. Kimse görmedi. Sen de duymadın.
 # [~ilkbahar] Erguvan
 Erguvanlar açmış. İki hafta sürüyor, sonra bitiyor.
-- Bugün gidip bakalım >a+ :: m| Bugün olmazsa hiç olmaz. Doğru diyorsun.
-- Ben polene alışamadım >b :: Hapşırığını buradan duyuyorum. Geçmiş olsun.
+- Yarın gidip bakalım >a+ :: m| Olur. Geçen sene “sonra gideriz” dedik, bitti.
+- Benim polene alerjim var >b :: Tamam, sana fotoğrafını atarım.
 # [~yaz] Sıcak
-Gölge bulmak için üç kere yer değiştirdim. Gölge benden hızlı.
-- Dondurma şart >a+ :: m| Bunu söylemeni bekliyordum.
-- Kütüphane serin >b :: Klimanın altı dolu. Herkes çok çalışkan bugün.
-# [~kis] Buhar
-Nefesimin buharıyla halka yapmaya çalışıyorum. Olmuyor.
-- Ben de deneyeyim >a+ :: * İkiniz de deniyorsunuz. || m| Olmadı ama çok uğraştık.
-- Üşüteceksin >b :: Atkımı takayım bari. Anneme söyleme.
-# [~yakin] Alışkanlık
+Bugün gölge bulmak için üç kere yer değiştirdim.
+- Dondurma şart >a+ :: m| Ben de tam bunu diyecektim.
+- Kütüphane serin >b :: Klimanın altı dolu. Bugün herkes çok çalışkan.
+# [~kis] Soğuk
+Sabah yirmi dakika ring bekledim. Yüzümü hissetmiyorum.
+- Kat kat giyin >a :: Üç kat giyindim. Sorun yüzümde.
+- Bahara az kaldı >b+ :: m| Sen bunu kasımdan beri söylüyorsun.
+# [~yakin] Komik bir şey
 Bugün komik bir şey oldu, ilk sana anlatayım dedim. Şimdi unuttum.
 - Aklına gelince anlatırsın >a+ :: m| Gece üçte gelir. Hazır ol.
-- Ne kadar komikti? >b :: Çok. Yemin ederim çok komikti.
+- Ne kadar komikti? >b :: Çok. Bütün ders tek başıma güldüm.
 # [~yakin] İlk gün
 İlk konuştuğumuz günü hatırlıyor musun? Ne diyeceğimi bilememiştim.
-- Hiç belli etmedin >a+ :: Rol yaptım. İçimden “bir şey söyle” diyordum.
+- Hiç belli etmedin >a+ :: Rol yaptım. İçimden “Bir şey söyle” diyordum.
 - Ben de öyleydim >b+ :: m| İkimiz de iyi oynamışız o zaman.
 # [~sirdas] Beş yıl sonra
-Beş yıl sonra nerede olacağımızı düşündüm. Seni de düşündüğüm yere koydum.
-- Ben de seni koymuştum >a+ :: m| Tamam. O zaman yer konusunda anlaştık.
-- Nerede bulacaksın beni? >b :: Burada. Aynı saatte, aynı bankta. Söz ver.
-# [~sevgili] Mesafe
+Beş yıl sonra ne yapıyor oluruz sence?
+- Yine burada buluşuruz >a+ :: m| Tamam, anlaştık. Geç kalan çay ısmarlar.
+- Hiç bilmiyorum >b :: Ben de. Ama yine konuşuyor oluruz bence.
+# [~sevgili] Kapı
 Bugün derste üç kere kapıya baktım. Belki geçersin diye.
 - Dördüncüde geçecektim >a+ :: m| Yalancı. Ama güzel yalan.
-- Ben de telefona baktım >b+ :: m| İkimiz de dersi dinlememişiz yani.
-# [~sevgili] Eldiven
-Ellerin soğumuş. Eldivenin tekini al, öbürü bende kalsın.
-- Öbür elim ne olacak? >a+ :: m| Onu ben tutacağım. Plan bu zaten.
-- Sen üşüme >b+ :: Üşümem. Yanımda sen varsın.
+- Ben de telefona baktım >b+ :: m| Yani ikimiz de dersi dinlememişiz.
+# [~sevgili] Üşümek
+Sabah çok soğuktu, aklıma sen geldin. Kalın giyindin mi?
+- Giyindim, merak etme >a+ :: m| İyi. Yarın yine sorarım ama.
+- Sen giyindin mi? >b+ :: Giymedim. O yüzden sana soruyorum ya.
 # [~sevgili] Liste
-Seninle yapmak istediğim şeylerin listesini çıkardım. On yedi madde.
-- Birincisi ne? >a+ :: “Acele etmemek.” Diğerleri sonra.
-- Ben bir madde ekleyeyim >b+ :: m| On sekiz. Yazdım. Okumam için yanıma gelmen gerek.
-# [~sevgili] Kısa sessizlik
-* Bir süre konuşmadan yan yana duruyorsunuz.
-Bazen konuşacak bir şey aramıyorum yanında. Bunu seviyorum.
-- Ben de >a+ :: * Omzunu omzuna yaslıyor.
-- Konuşalım istersen >b :: m| Tamam. Bugün ne yedin? İlk soru bu.
+Seninle yapmak istediğim şeyleri yazdım. On yedi madde oldu.
+- Birincisi ne? >a+ :: m| Vapurda simit. İkincisi yine vapurda simit.
+- Ben de bir madde ekleyeyim >b+ :: m| Ekle. On sekiz olsun.
+# [~sevgili] Sessizlik
+Seninle konuşacak bir şey bulmaya çalışmıyorum. Fark ettin mi?
+- Ettim, ben de öyleyim >a+ :: m| Güzel. O zaman biraz susalım.
+- Sıkıldın mı yani? >b :: s| Yok, tam tersi! Yanında rahatım demek istedim.
 # Boş ders
-Ders iptal olmuş. Yarım saat öğrenemedim, boş sınıfta oturdum.
-- Kimse haber vermedi mi? >a+ :: Gruba yazmışlar. Grup sessizdeymiş.
-- Güzel dinlenmişsindir >b :: m| Hayatımın en verimli dersiydi.
+Ders iptal olmuş, haberim yok. Boş sınıfta yarım saat oturdum.
+- Kimse haber vermedi mi? >a+ :: Gruba yazmışlar. Grubu sessize almışım.
+- Dinlenmişsindir >b :: m| Dönemin en verimli dersiydi.
 # Priz
-Kütüphanede priz olan masa buldum. Yerini kimseye söylemem.
-- Bana da mı? >a+ :: d| Üçüncü sıra, pencere tarafı. Bunu duymadın.
-- Haklısın, sır kalsın >b :: m| Saygı duydum. Ağzın sıkı.
+Kütüphanede priz olan bir masa buldum. Yerini kimseye söylemem.
+- Bana da mı? >a+ :: d| Üçüncü sıra, pencere tarafı. Bunu benden duymadın.
+- Haklısın, sır kalsın >b :: m| Saygı duydum.
 # Asansör
-Asansörde hocayla kaldım. Dört kat boyunca havadan konuştuk.
-- Hava nasılmış? >a+ :: m| Parçalı bulutlu. Yağış beklemiyormuş.
-- Merdiven kullan >b :: Artık kullanacağım. Dört kat hiçbir şey değil.
+Asansörde hocayla baş başa kaldım. Dört kat boyunca havadan konuştuk.
+- Hava nasılmış? >a+ :: m| Parçalı bulutlu. Bunu iki kere söyledi.
+- Merdiveni kullan >b :: Artık öyle yapacağım.
 # Aynı kazak
-Yolda benimle aynı kazağı giyen birini gördüm. Göz göze geldik.
-- Ne yaptınız? >a+ :: m| İkimiz de başımızı salladık. Gizli bir kulüp gibi.
-- Kimin üstünde iyi duruyordu? >b :: Bende tabii. Şahit de sensin.
+Bugün benimle aynı kazağı giyen birini gördüm. Göz göze geldik.
+- Ne yaptınız? >a+ :: m| İkimiz de başımızı salladık. Gizli kulüp gibi.
+- Kime daha çok yakışmış? >b :: Bana tabii.
 # Grup ödevi
-Grup ödevinde dört kişiyiz. İki kişiyi henüz görmedim.
-- Belki hiç yoklar >a+ :: m| Belgede isimleri var. Efsane gibi.
-- İşi bölüşün >b :: Bölüştük. Yarısı bende, yarısı yine bende.
+Grup ödevinde dört kişiyiz. İkisini daha hiç görmedim.
+- Belki yoklar >a+ :: m| Belgede isimleri var. Efsane gibi.
+- İşi bölüşün >b :: Bölüştük. Yarısı bende, öbür yarısı da bende.
 # Kayıp anahtar
-Anahtarımı kaybettim, sonra buldum. Elimdeymiş.
-- Telefonu da ara, belki elindedir >a+ :: * Elindeki telefona bakıyor. || m| Çok komik.
+Dün anahtarımı bir saat aradım. Cebimdeymiş.
+- Hep son yerden çıkar >a+ :: Sonra telefonumu aradım. Telefonun ışığıyla.
 - Olur öyle >b :: Bu hafta ikinci. Galiba dinlenmem lazım.
 # Kısa cevap
-Hocaya uzun bir e-posta yazdım. “Tamam.” diye cevap geldi.
-- Tamam iyidir >a+ :: Nokta koymuş ama. O noktayı iki saattir düşünüyorum.
-- Hangi soruya tamam? >b :: d| Üç soru sormuştum. Artık bilmiyorum.
+Hocaya uzun bir mail yazdım. “Tamam.” diye cevap geldi.
+- Tamam iyidir >a+ :: Nokta koymuş ama. İki gündür o noktayı düşünüyorum.
+- Neye tamam demiş? >b :: d| Üç soru sormuştum. Artık bilmiyorum.
 # Eski sıra
-Sıranın üstünde “Geçer” yazıyor. Tarih 2009.
-- Sence geçmiş midir? >a+ :: m| Sıra hâlâ burada, o yok. Geçmiş demek ki.
-- Altına bir şey yazalım >b :: Kurşun kalemle. “Geçti.”
+Bugün oturduğum sıranın üstünde “Geçer” yazıyordu. Altında iki bin dokuz.
+- Sence geçmiş midir? >a+ :: m| Sıra hâlâ orada, o yok. Geçmiş demek ki.
+- Sen de bir şey yazsaydın >b :: “Geçti mi?” yazdım. Belki biri cevap verir.
 # Çay mı kahve mi
-Herkes bir gün taraf seçmek zorunda kalıyor. Çay mı, kahve mi?
-- Çay >a :: m| Net cevap. İnce belli olursa tabii.
-- Kahve >b :: O da olur. Final haftası hepimiz kahve tarafındayız.
-- Su >c+ :: s| Tarafsız kaldın. Herkes seni aramak isteyecek.
+Çaycı mısın, kahveci mi?
+- Çay >a :: m| Güzel. İnce belli bardakta ama.
+- Kahve >b :: Final haftası hepimiz kahveciyiz zaten.
+- İkisi de değil >c+ :: s| Nasıl ayakta kalıyorsun sen?
 # Gizli yer
 Sence kampüste kimsenin gitmediği bir yer var mı?
-- Sabah altıda her yer öyle >a+ :: m| Doğru! Gidip bakalım. Bir gün. Belki.
-- Arşiv odası >b :: Orada biri vardır kesin. 1987’den beri çalışıyordur.
+- Sabah altıda her yer öyle >a+ :: m| Doğru! Bir gün gidip bakalım. Belki. Bir gün.
+- Arşiv odası >b :: Orada kesin biri vardır, yıllardır çıkmamıştır.
 # Büyüyünce
 Çocukken ne olmak istiyordun?
-- Astronot >a :: Ben de! Sonra midemin lunaparka dayanamadığını öğrendim.
-- Futbolcu >b :: Sokakta herkes öyleydi. Kaleci bulamazdık.
-- Hiç düşünmedim >c+ :: Rahat çocukmuşsun. Hâlâ öyle görünüyorsun.
+- Astronot >a :: m| Ben de! Sonra lunaparkta midem bulandı, vazgeçtim.
+- Futbolcu >b :: Bizim sokakta herkes öyleydi. Kaleci bulamazdık.
+- Hiç düşünmedim >c+ :: m| Ne güzel. Bana her bayram soruyorlardı.
 # İki yol
-A Kapısı’na iki yol var. Hep aynısından gidiyorum. Bugün diğerini deneyeceğim.
-- Fark etti mi? >a+ :: Bir ağaç gördüm. Yanından hiç geçmemişim.
-- Alışkanlık iyidir >b :: Doğru. Ama bugün cesur günümdeyim.
+A Kapısı’na hep aynı yoldan gidiyorum. Bugün öbür yoldan geldim.
+- Bir şey fark ettin mi? >a+ :: Meğer orası daha kısaymış. Aylardır uzun yoldan geliyormuşum.
+- Alışkanlık işte >b :: Aynen. Yarın yine eskisinden gelirim.
 # Ses kaydı
 Kendi ses kaydımı dinledim. Sesim hep böyle miydi?
-- Hep böyleydi, güzel >a+ :: m| Sağ ol. Kayıt cihazına güvenmiyorum yine de.
-- Herkes kendi sesini sevmez >b :: Demek ki herkes gibiyim. İçim rahatladı.
+- Böyle, güzel >a+ :: m| Sağ ol. Telefonuma güvenmiyorum yine de.
+- Herkes kendi sesini sevmez >b :: İyi, demek ki normalim.
 # Not kâğıdı
-Yerden bir not buldum. “Süt, ekmek, özür dile” yazıyor.
-- Umarım hepsini yapmıştır >a+ :: En çok sonuncuyu. Ben de onu merak ediyorum.
-- Sahibini bul >b :: Panoya astım. Belki görür de hatırlar.
+Yerde bir not buldum. “Süt, ekmek, özür dile” yazıyordu.
+- Umarım hepsini yapmıştır >a+ :: En çok sonuncuyu merak ettim.
+- Ne yaptın notu? >b :: Panoya astım. Belki sahibi görür.
 # [~sinif1] İlk yıl
-İlk yılı bitirince neyi hatırlayacağız sence?
-- Tanıştığımız günü >a+ :: O gün tanışmasak kampüs çok büyük gelirdi.
-- İlk ringi >b :: m| Yanlış durakta inmiştim. Kimseye söylemedim, şimdi sen biliyorsun.
-# [~sinif2] Atölyeler
-İkinci sınıfın atölyeleri başladı. İşi nasıl paylaşalım?
-- Ölçümler bende >a+ :: Verileri de ben düzenlerim o zaman.
+İlk yılı bitirince en çok neyi hatırlayacağız sence?
+- Tanıştığımız günü >a+ :: m| Ben de. O gün tanışmasak yemeklere tek gidecektim.
+- İlk ringi >b :: m| Yanlış durakta inmiştim. Bunu kimseye söylemedim.
+# [~sinif2] Proje
+İkinci sınıfın projeleri başladı. İşi nasıl bölüşelim?
+- Ölçümler bende >a+ :: Tamam, verileri de ben düzenlerim.
 - Sunumu hazırlayayım >b+ :: m| Harika. Prova için boş sınıf bulurum.
 # [~sinif3] Staj
 Üçüncü sınıfta staj aramak çok yorucu. Sen nereden başladın?
-- Portfolyodan >a :: Birlikte gözden geçirelim. İki göz, dört göz.
-- Mezunlara yazdım >b+ :: Akıllıca. Ben de geçen yılki ekibi arayayım.
-# [~sinif4] Son bahar
-Kep günü yaklaşıyor. Birlikte son kez ne yapalım?
-- Kampüsü baştan sona yürüyelim >a+ :: m| Bu sefer ringe binmeden.
-- Yemekhaneye gidelim >b :: m| Dört yılın özeti orası zaten. Sana yer tutarım.
+- Özgeçmişimi düzelttim >a :: Bana da atar mısın? Benimki hâlâ liseden kalma.
+- Mezunlara yazdım >b+ :: Akıllıca. Ben de geçen yılki abilere yazayım.
+# [~sinif4] Son dönem
+Kep günü yaklaşıyor. Mezun olmadan son kez ne yapalım?
+- Kampüsü baştan sona yürüyelim >a+ :: m| Bu sefer ringe binmek yok.
+- Yemekhaneye gidelim >b :: m| Dört yılın özeti orası zaten.
 # [~sevgili] Yarım gün
 Bugün en çok neye ihtiyacın var?
-- Biraz yalnız kalmaya >a :: Tabii. Hazır olduğunda buradayım.
-- Sana anlatmaya >b+ :: Gel, oturalım. Telefonumu da kapattım.
+- Biraz yalnız kalmaya >a :: Tamam, kal. İstediğin zaman ara.
+- Seninle konuşmaya >b+ :: m| Anlat o zaman. Hiçbir yere yetişmiyorum.

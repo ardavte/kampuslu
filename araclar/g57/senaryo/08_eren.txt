@@ -1,66 +1,67 @@
 @8 Eren
 # Kova
-[!~eski] Oo selam! Ben Eren. Topu atar mısın? Ayağının dibinde, evet.
-[~eski] Oo, hoş geldin! Topu atar mısın? Ayağının dibinde.
-m| Güzel pas. İlk potam neydi, biliyor musun? Babamın altı delik kovası.
-- Delik olması işe yaramış >delik+ :: m| Aynen! Top kendiliğinden düşüyordu. Mühendislik harikası.
-- Baban kızmadı mı? >baba+ :: Deliği o açtı zaten. “Top nasıl çıkacak?” diye düşünmüş.
-Nehir’le aynı sokakta büyüdük. O file gererdi, ben kova asardım. Komşular çok çekti.
-- Hangisi daha iyi oynuyordu? >kim :: Nehir. Ama ona söylersen inkâr ederim.
-- Cam kırdınız mı? >cam+ :: m| Üç tane. İkisi benim. Tamam, üçü de benim.
-Her sabah elli serbest atış atıyorum. Bir gün gel, say.
+[!~eski] m| Selam! Ben Eren, Kimya Mühendisliği. Aynı gruptaydık.
+[~eski] m| Selam! Nerelerdesin, görüşemedik.
+- Selam, spordan mı geliyorsun? >spor :: m| Nereden anladın? Her sabah elli şut atıyorum, sonra derse.
+- Selam, enerjiksin bugün >enerji+ :: m| Hep böyleyim! Her sabah elli şut atıyorum, ondan herhâlde.
+Küçükken potamız yoktu. Babam altı delik bir kovayı duvara çaktı, onunla başladım.
+- Delik işe yaramış >delik+ :: m| Aynen, top içinde kalmıyordu. Babam bilerek delmiş zaten.
+- Komşular kızmadı mı? >cam+ :: Üç cam kırdım. Biri muhtarındı.
+Voleyboldaki Nehir’i tanıyor musun? Aynı mahalledeniz. O da sokağa ip gererdi.
+- Hanginiz daha iyiydi? >kim :: Nehir. Ama ona sakın söyleme.
+- Hâlâ görüşüyor musunuz? >gorus+ :: Her cuma. Yani her cuma kavga ediyoruz.
+Haftaya okul takımının seçmeleri var. Girersem babam bütün mahalleye duyurur.
 # Çakışan saat
-u| Seçmeler salı günü saat ikide. Laboratuvar da salı günü saat ikide.
-- Hocayla konuş >hoca+ :: d| Hoca sert biri. Ama “Telafi var mı?” diye sormak bedava. Tamam.
-- Koçu ara >koc+ :: d| Belki akşam grubuna alır. Numarası bende var, neden aramadım ki?
-- Laboratuvarı kaçırma >lab :: Annem de böyle der. Kimya mühendisi çıkarken bana top almayacaklar.
-Bir yanım mühendis olmak istiyor. Bir yanım hâlâ kovanın altında bekliyor.
-- İkisi de sensin >iki+ :: m| Bunu forma arkasına yazdırsam sığmaz ama güzel.
-- Bir gün seçmek zorunda kalırsın >secim :: d| Biliyorum. Ama o gün salı değil.
-# Yedek kulübesi
-[hoca] Hoca telafi verdi! “Bana da bilet getirirsin.” dedi.
-[koc] Koç akşam grubuna aldı! Aramam yetmiş yani.
-[lab] Laboratuvara gittim. Koç yine de aradı, akşam bir daha denememi istedi.
-m| Ve kadrodayım!
-* Eren’in gülümsemesi biraz geç geliyor.
-- Bir şey mi var? >birsey+ :: u| Dört maçtır yedeğim. Bir dakika bile oynamadım.
-- Süper, ne zaman oynuyorsun? >nezaman :: u| Şey… Henüz oynamadım. Dört maçtır yedeğim.
-Babam her maçı radyodan açıyor. Adımı duymayı bekliyor.
-- Ona yedek olduğunu söyle >babasoyle+ :: u| Söylemeye utanıyorum. Ama her hafta beklemesi daha kötü.
-- Sıran gelecek >sira+ :: Ben de kendime bunu diyorum. Senden duyunca daha inandırıcı.
+u| Seçmeler salı günü ikide. Laboratuvar da salı günü ikide.
+- Hocayla konuş >hoca+ :: d| Biraz sert biri. Ama en kötü hayır der. Tamam, mail atayım.
+- Koçu ara >koc+ :: d| Belki akşam da bakıyordur. Numarası bende var, niye aramıyorum ki?
+- Laboratuvarı kaçırma >lab :: u| Annem gibi konuştun. Haklısın ama of.
+Kimyayı da seviyorum aslında. Bir tek ikisi aynı saate gelince sevmiyorum.
+- Bir yolu bulunur >iki+ :: m| Sen öyle deyince bulunacak gibi geldi.
+- Bir gün seçmen gerekebilir >secim :: Biliyorum. Ama o gün bu salı olmasın.
+# Kadro
+[hoca] Hoca telafi verdi! “Bana da bilet getir” dedi, hiç beklemiyordum.
+[koc] Koç beni akşam denedi! Aramam yetti yani.
+[lab] Laboratuvara gittim. Sonra koç kendisi aradı, beni akşam denedi.
+m| Takıma girdim!
+- Tebrikler! >tebrik+ :: Sağ ol. Yani… Girdim de dört maçtır hiç oynamadım.
+- Ne zaman maçın var, geleyim >nezaman :: Cumartesi. Ama daha gelme, dört maçtır hiç oynamadım.
+u| Babam her maçtan sonra arıyor, “Kaç attın?” diyor. “Az oynadım” diyorum.
+- Bence doğruyu söyle >babasoyle+ :: u| Söyleyeceğim. Bana kova çakan adama “Yedeğim” demek zor.
+- Sıran gelecek >sira+ :: Koç da öyle diyor. Senden duyunca daha çok inandım.
 # Küçük yalan
-u| Bir halt ettim. Nehir “İlk beşte misin?” diye sordu. “Evet” dedim.
-- Neden öyle dedin? >nedenoyle+ :: Bilmiyorum. Kovadan beri birbirimizle yarışıyoruz. Ağzımdan çıkıverdi.
-- Nehir öğrenirse kızar >kizar :: Yalana kızar, yedeğe kızmaz. Biliyorum. Bu daha beter.
-k| Cumartesi maça geliyor. Hem de pankartla!
-- Maçtan önce anlat >once+ :: d| Tamam. Bu akşam. Limonata alır, öyle giderim.
-- Bırak gelsin, kendin görsün >birak :: u| Yedek kulübesinden el mi sallayayım? Off. Düşüneceğim.
-- Ben de tribünde olurum >tribun+ :: İyi. En azından bir kişi doğruyu biliyor olur.
-# Ön sıra
-[once] Nehir’e maçtan önce anlattım. Güldü. “Pankartta zaten yedek yazıyor.” dedi. Koçtan öğrenmiş!
-[birak] Nehir geldi, beni kulübede gördü. Pankartı ters çevirdi. Arkasında “Yedekler de takımdır” yazıyordu. Biliyormuş!
-[tribun] Nehir’e tribünde sen anlatmışsın. Kızmadı. “Kovadan beri böyle.” demiş.
-s| Sonra son çeyrekte koç bana döndü. “Eren, gir.” dedi.
-- Girdin mi?! >girdin+ :: m| Girdim! Ellerim buz gibi. Top bana geldi. Attım.
-- Heyecandan bayıldın mı? >bayil+ :: m| Az kalsın! Top bana geldi, gözümü kapattım, attım.
-m| Üçlük! Radyoda adımı söylemişler. Babam telefonda bağırıyordu.
-- Kova görse gurur duyar >kova+ :: m| Kovayı müzeye koyacağız. Altındaki delikle birlikte.
-- O üçlük kime? >kime+ :: Babama. Bir de ilk pası atan sana. İlk günkü top hâlâ bende.
-İster yedek kalayım ister ilk beşte. Sabahki elli atış devam. Gel, saymaya söz vermiştin.
+u| Çok saçma bir şey yaptım. Nehir “İlk beşte misin?” diye sordu, “Evet” dedim.
+- Niye öyle dedin? >nedenoyle+ :: Bilmiyorum ki, ağzımdan çıktı. Ona karşı hep böyle oluyorum.
+- Öğrenirse kızar >kizar :: Yedek olmama kızmaz, yalana kızar. Biliyorum.
+s| Cumartesi maça geliyormuş. Pankart bile yapmış!
+- Maçtan önce söyle >once+ :: d| Tamam. Akşam limonata ısmarlarım, o ara söylerim.
+- Bırak gelsin, kendi görsün >birak :: u| Yedek kulübesinden el mi sallayacağım? Of. Bakalım.
+- Maça ben de gelirim >tribun+ :: İyi. Yanına otur, çok kızarsa sakinleştirirsin.
+# Son çeyrek
+[once] Nehir’e maçtan önce söyledim. Zaten biliyormuş! Pankarta “Yedek ama bizim” yazmış.
+[birak] Nehir beni kulübede gördü, pankartı açtı. “Yedek ama bizim” yazıyordu. Meğer biliyormuş!
+[tribun] Nehir zaten biliyormuş! Pankarta “Yedek ama bizim” yazmış. Boşuna bir hafta kıvrandım.
+s| Bir de son çeyrekte koç “Eren, gir” dedi!
+- Eee, ne yaptın? >girdin+ :: m| Girdim, ellerim buz gibi. Top bana geldi, düşünmeden attım.
+- Çok heyecanlanmışsındır >bayil+ :: m| Bacaklarım titriyordu! Top bana geldi, düşünmeden attım.
+m| Girdi! Üçlük! Babam telefonda bağırdı, ben bağırdım, Nehir bağırdı.
+- Kova işe yaramış >kova+ :: m| Babam kovayı hâlâ saklıyormuş. Oturma odasına asacakmış, annem izin vermiyor.
+- O üçlük kime? >kime+ :: Babama. Biraz da sana. Herkes “Kimyacısın sen” derken bir sen dinledin beni.
+Sonraki maç pazar günü. Yine yedek olabilirim ama gel, eğleniyoruz.
 ## günlük
-# Elli atış
-Bugün elliden kırk bir girdi.
-- Kalan dokuzu? >a+ :: m| Onlar kovaya saygı duruşuydu.
-- Rekor ne? >b :: Kırk sekiz. Yağmur vardı, kimse görmedi. İnanan da yok.
+# Elli şut
+Bugün elli şuttan kırk biri girdi.
+- Kalan dokuzu? >a+ :: m| Rüzgâr vardı. Salonda ama vardı.
+- Rekorun kaç? >b :: Kırk sekiz. Yalnızdım, kimse görmedi. İnanan da yok.
 # Beyaz önlük
-Laboratuvarda önlüğü ters giymişim. İki saat kimse söylemedi.
-- Arkanda ne yazıyordu? >a+ :: m| Hiçbir şey. Asıl hüzünlü kısmı bu.
-- Yeni moda sanmışlardır >b :: Yarın iki kişi daha ters giyerse ben başlattım.
+Laboratuvarda önlüğümü ters giymişim. İki saat kimse söylemedi.
+- Nasıl fark ettin? >a+ :: m| Hoca “Yeni moda mı?” dedi.
+- Belki de moda olur >b :: Haftaya iki kişi daha ters giyerse ben başlattım.
 # Uğurlu çorap
 Uğurlu çorabımın teki kayıp. Maç yarın.
 - Tekiyle oyna >a+ :: m| Yarım uğur da uğurdur. Tamam.
 - Sonunda yıkamışsındır >b :: s| Yıkamak mı? Uğuru gider!
 # Üç asist
-Halı saha gibi maçta üç asist yaptım. Kimse asisti alkışlamıyor.
-- Ben alkışlıyorum >a+ :: * Birkaç kişi dönüp size bakıyor. || m| Tamam yeter! Utandım!
+Dün maçta üç asist yaptım. Kimse asisti konuşmuyor.
+- Ben konuşuyorum işte >a+ :: m| Sağ ol ya. Bir sen varsın.
 - Sayıyı atan teşekkür etti mi? >b :: Göz kırptı. O da yeter.

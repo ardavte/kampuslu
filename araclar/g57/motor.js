@@ -31,6 +31,8 @@ const G57=(()=>{
    }else son.k.push(satir(l))
   }
  }
+ // sonraki bölümlerde hatırlanan seçimler; Ajanda kartında bunlar gösterilir
+ const onemli=hik.map(l=>new Set(l.flatMap(b=>b.k.flatMap(k=>(k.c||[]).map(c=>c.replace('!',''))))));
  // --- kayıt
  function kayit(i){const f=friend126(i);return f.hik57??={b:0,s:{},f:[],e:f.chapter>0?1:0}}
  const DURUM={
@@ -152,7 +154,7 @@ const G57=(()=>{
   if(Y)bitir();
   tapStop();JS.on=false;for(const k in K)K[k]=false;P.run=false;P.f=0;
   const a=actors126[i],yan=o.resim?null:yer(a);
-  Y={i,a,bak:bak53(a.s),s:{...kayit(i).s},k:[],z0:zm,yan,t:0,son:null,isaret:null,balon:null,arti:0,fav:null,ifade:'normal',yaz:null,ses:null,secler:null,agiz:0,kirp:2.4,kapan:0};
+  Y={i,a,bak:bak53(a.s),s:{...kayit(i).s},k:[],z0:zm,yan,t:0,son:null,isaret:null,balon:null,arti:0,fav:null,ifade:'normal',yaz:null,ses:null,secler:null,m:agiz53(),konus:0,kirp:2.4,kapan:0};
   a.sohbet=yan?1:0;a.f=0;
   $('.por b').textContent=peers126[i].name;kutu.setAttribute('aria-label',peers126[i].name+' ile sohbet');
   baslik(o.ust,o.alt);res.innerHTML=o.resim||'';kutu.classList.toggle('rsm',!!o.resim);
@@ -220,7 +222,9 @@ const G57=(()=>{
   }else resimYeri();
   yaziTik(dt);
   y.kirp-=dt;if(y.kirp<-.13)y.kirp=1.8+Math.random()*2.6;
-  porYaz53(por,y.bak,y.ifade,y.agiz,!y.agiz&&y.kirp<0&&y.ifade!=='saskin');
+  // ağız: ses varsa ses bitene, yoksa yazı bitene kadar konuşur
+  if(y.konus&&!y.ses&&!y.yaz){y.konus=0;y.m.sus()}
+  porYaz53(por,y.bak,y.ifade,y.m.tik(dt),y.kirp<0&&y.ifade!=='saskin');
   if(y.kapan&&now-y.kapan>240)return bitir();
   requestAnimationFrame(dongu)
  }
@@ -238,21 +242,20 @@ const G57=(()=>{
  // --- yazı ve ses
  function goster(s){
   sesKes();const y=Y;
-  y.yaz={t:doldur(s.t),n:0};y.anlati=!!s.n;
+  y.yaz={t:doldur(s.t),n:0};if(s.n){y.konus=0;y.m.sus()}else{y.konus=1;y.m.basla(y.yaz.t,13)}
   y.ifade=s.n?y.ifade:s.e||'normal';
   yazi.className=s.n?'anl':'';yazi.textContent='';secim.innerHTML='';y.secler=null;
   if(!s.n&&s.e)y.isaret={ad:s.e,t:0};
-  if(!s.n&&voiceOn())try{y.ses=YTUSES.konus('yy'+y.i,y.yaz.t.slice(0,170),{duygu:{mutlu:'mutlu',saskin:'saskin',kizgin:'kizgin',uzgun:'uzgun'}[s.e]||'normal',ses:.85})}catch(e){}
+  if(!s.n&&voiceOn())try{y.ses=YTUSES.konus('yy'+y.i,y.yaz.t.slice(0,170),{duygu:{mutlu:'mutlu',saskin:'saskin',kizgin:'kizgin',uzgun:'uzgun'}[s.e]||'normal',ses:.85,onBitti:()=>{if(Y===y)y.ses=null}})}catch(e){}
  }
  function yaziTik(dt){
-  const w=Y.yaz;if(!w){Y.agiz=0;return}
+  const w=Y.yaz;if(!w)return;
   w.n=Math.min(w.t.length,w.n+dt*46);
   const t=w.t.slice(0,Math.floor(w.n));if(yazi.textContent!==t)yazi.textContent=t;
-  Y.agiz=Y.anlati||/[\s.,!?…]/.test(w.t[Math.floor(w.n)]||' ')?0:[2,1,2,0,1,2][Math.floor(Y.t*11)%6];
   if(w.n>=w.t.length)yazildi()
  }
  function yazildi(){
-  yazi.textContent=Y.yaz.t;Y.yaz=null;Y.agiz=0;
+  yazi.textContent=Y.yaz.t;Y.yaz=null;
   while(Y.k.length&&!tutar(Y.k[0].c,Y.i,Y.s))Y.k.shift();
   if(Y.k[0]?.sec)secenekler(Y.k.shift().sec);else yazi.classList.add('bitti')
  }
@@ -266,7 +269,7 @@ const G57=(()=>{
   y.secler=null;secim.innerHTML='';sfx('tap');
   if(!o.sessiz)y.balon=doldur(o.t);
   if(o.f)y.s[o.f]=1;
-  if(!o.is)y.fav??=o.t;
+  if(!o.is){y.sonSec=o.t;if(!y.onem){if(onemli[y.i].has(o.f)){y.fav=o.t;y.onem=1}else if(o.p||!y.fav)y.fav=o.t}}
   if(o.is)return o.is();
   if(o.r)y.k.unshift(...o.r.map((r,j)=>j||!o.p?r:{...r,kalp:1}));
   if(o.p)y.arti++;
@@ -321,7 +324,7 @@ const G57=(()=>{
    Y.son=()=>{
     const y=Y;h.s=y.s;h.b++;h.f.push(y.fav||'');
     if(i===2&&h.b===hik[i].length)G36.kedi(2,h.s.zeytin?'Zeytin':'Pusula');
-    if(h.b===hik[i].length&&!f.memory){f.memory=true;f.caption=y.fav;LF.xp+=50}
+    if(h.b===hik[i].length&&!f.memory){f.memory=true;f.caption=y.sonSec;LF.xp+=50}
     say(i,h.b===hik[i].length?'Hikâyeniz tamamlandı':'');menu(i)
    }
   }else{const g=gunluk(i);ac(i);Y.k=g.k.slice();Y.son=()=>{say(i,'');menu(i)}}
@@ -335,7 +338,7 @@ const G57=(()=>{
  // Sohbetten sonra: buluşma, ilişki ve veda. Yalnızca o an yapılabilecekler görünür.
  function menu(i,ilk){
   const f=friend126(i),p=peers126[i],l=[];Y.fav='';Y.s={...kayit(i).s};
-  for(const o of G36.konular(i))l.push({t:o.t,sinif:o.op==='gift'?'':'kal',is:()=>konu(i,o)});
+  for(const o of G36.konular(i))l.push({t:o.t,sinif:'kal',is:()=>konu(i,o)});
   if(f.planDay===LF.day&&f.met!==LF.day)l.push(p.done()?{t:'Hadi, birlikte vakit geçirelim',is:()=>bulus(i)}:{t:'Bugün ne yapacaktık?',r:[{t:p.task+'. Sonra bana uğra, birlikte vakit geçirelim.'}]});
   else if(f.met!==LF.day&&CLOCK<1260)l.push({t:'Bugün buluşalım mı?',r:[{e:'mutlu',t:'Olur! Sen önce şunu yap: '+p.task+'. Ben '+places126[p.place].name+' tarafında olacağım.'}],once:()=>{f.planDay=LF.day}});
   const veda=()=>{Y.k=[kisaSoz('veda',i)];Y.son=null;ilerle()};
@@ -348,8 +351,7 @@ const G57=(()=>{
  function konu(i,o){
   const yap=(op,k)=>yakalaYap(i,()=>G36.yap(i,op,k)).l.map(duygula),vaz={t:'Sonra konuşalım',sinif:'git',r:[{t:'Tamam. Ne zaman istersen.'}]};
   if(o.op==='randevu')return randevu(i,o.k);
-  if(o.op==='gift')return soyle(yap('gift',0),()=>{toast(peers126[i].name+' · Yakınlık +5');menu(i)});
-  if(o.op==='issue')return soyle([{e:'uzgun',t:o.soz},{sec:[...o.cevap.map((t,k)=>({t,is:()=>{const l=yap('issue',k);soyle(l.length?l:[{t:'Tamam. Yarın yine burada konuşalım.'}])}})),vaz]}]);
+   if(o.op==='issue')return soyle([{e:'uzgun',t:o.soz},{sec:[...o.cevap.map((t,k)=>({t,is:()=>{const l=yap('issue',k);soyle(l.length?l:[{t:'Tamam. Yarın yine burada konuşalım.'}])}})),vaz]}]);
   const evet=()=>soyle(yap('yes',0)),kal={t:'Arkadaş kalalım',is:()=>soyle(yap('friend',0))};
   if(o.op==='davet')return soyle([{e:'dusunceli',t:'Okudun demek. Yüzüne karşı da söyleyeyim.'},duygula(o.soz),{sec:[...(o.evet?[{t:'Ben de senden hoşlanıyorum',sinif:'kal',is:evet}]:[]),kal,vaz]}]);
   soyle([{n:1,t:peers126[i].name+' merakla sana bakıyor.'},{sec:[{t:o.cevap,sinif:'kal',is:()=>{

@@ -45,6 +45,21 @@ const A={
   saskin:[['..........','....MM....','...MDDM...','...MttM...','....MM....'],['....MM....','...MDDM...','...MDDM...','...MttM...','....MM....'],['...MMMM...','..MDDDDM..','..MDDDDM..','..MttttM..','...MMMM...']],
   kizgin:[['..........','..MMMMMM..','.2......2.','...2222...','..........'],['..MMMMMM..','..MVVVVM..','..MttttM..','...MMMM...','..........'],['..MMMMMM..','..MVVVVM..','..MDDDDM..','..MVVVVM..','...MMMM...']],
   dusunceli:[['..........','.......2..','...MMMM...','..........','....22....'],['..........','....MMM...','...MttM...','....MM....','..........'],['....MMM...','...MDDM...','...MttM...','....MM....','..........']]}};
+// Konuşma ağzı. Anahtar: açıklık (0–3) + genişlik (o: yuvarlak o ö u ü · d: düz a ı · y: yayık e i). Üst dudak yerinde durur, alt dudak ve çene iner.
+// b: dudaklar kapalı (m b p) · f: diş alt dudakta (f v). v: gölgedeki diş
+const KON={
+ '0d':['..........','...mmmm...','..MMMMMM..','...LLLL...'],'0y':['..........','...mmmm...','.MMMMMMMM.','...LLLL...'],'0o':['..........','....mm....','...MMMM...','....LL....'],
+ '1d':['..........','...mmmm...','..MDDDDM..','...LLLL...'],'1y':['..........','..mmmmmm..','.MDvvvvDM.','...LLLL...'],'1o':['..........','....mm....','...MDDM...','....LL....'],
+ '2d':['..........','...mmmm...','..MvvvvM..','..MDDDDM..','...LLLL...'],'2y':['..........','..mmmmmm..','.MvvvvvvM.','..MDDDDM..','...LLLL...'],'2o':['..........','....mm....','...MDDM...','...MDDM...','....LL....'],
+ '3d':['..........','...mmmm...','..MvvvvM..','..MDDDDM..','..MDttDM..','...LLLL...'],'3y':['..........','..mmmmmm..','.MvvvvvvM.','..MDDDDM..','..MDttDM..','...LLLL...'],'3o':['..........','....mm....','...MDDM...','...MDDM...','...MttM...','....LL....'],
+ b:['..........','..........','..MMMMMM..','...mmmm...'],f:['..........','...mmmm...','..MvvvvM..','...mmmm...']};
+// c: k kadın, e erkek (dudak boyasız, üst çizgi koyu). İfade dudak köşesini kaldırır ya da indirir
+function konusAgzi(c,ifade,o,w,z){
+ let L=(z==1?KON.b:z==2?KON.f:KON[o+(w<0?'o':w>0?'y':'d')]).map(r=>[...r]);const n=L.length-1,kos=(y,x)=>{for(const q of[x,9-x])if(L[y][q]=='.')L[y][q]='M'};
+ if(c=='k'&&o>1&&!z)L[n]=L[n].map(q=>q=='L'?'m':q); // açık ağızda parlak alt dudak dil gibi duruyordu
+ if(c=='e'){if(o||z==2)L[1]=L[1].map(q=>q=='m'?'M':q);else L[1]=L[1].map(()=>'.');L[n]=L[n].map(q=>q=='L'||q=='m'?'2':q)}
+ if(w>=0){if(ifade=='mutlu')kos(1,1);else if(ifade=='uzgun'||ifade=='kizgin')kos(n,2)}
+ return L.map(r=>r.join(''))}
 // kaşlar (sol; sağ aynalanır), 8 sütun
 const KASLAR={
  k:{normal:['..KKKK..','.KKkkkKk'],uzgun:['.....KKk','..KKKKk.','.KKk....'],kizgin:['.KKk....','..KKKKk.','.....KKK'],saskin:['..KKKK..','.KKk.kKk']},
@@ -58,4 +73,4 @@ const BURUN={
  kemerli:[29,24,['..2...','.2....','2.....','.2....','.2....','.1...1','..111.']],
  genis:[28,25,['..2.....','..2.....','..2.....','.2....2.','1......1','.112211.']],
  top:[28,26,['..2..2..','.2....2.','1..44..1','1......1','.112211.']]};
-module.exports={YUZ,cift,kis,G,A,KASLAR,BURUN,karP};
+module.exports={YUZ,cift,kis,G,A,konusAgzi,KASLAR,BURUN,karP};

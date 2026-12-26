@@ -1,14 +1,23 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.84",
- "tarih": "2026-12-25",
+ "v": "1.85",
+ "tarih": "2026-12-26",
  "notlar": [
-  "Arkadaşlarınla artık mesaj ekranında değil, kampüste yüz yüze konuşuyorsun: karşı karşıya duruyorsunuz, yüzü ve sesi söylediğine göre değişiyor.",
-  "12 arkadaşın her birinin bölüm bölüm ilerleyen kendi hikâyesi var. Seçimlerini hatırlıyorlar, sonraki bölümler ona göre değişiyor.",
-  "Hikâye bitince günlük sohbetler başlıyor. Havaya, saate, derslerine ve yakınlığınıza göre değişiyor, kolay kolay tekrar etmiyor.",
-  "Buluşmalar, itiraflar ve barışmalar da artık yüz yüze oluyor."
+  "Arkadaş sohbetleri baştan yazıldı. Artık iki öğrencinin ayaküstü konuşması gibi; ekranda görünmeyen eşya ve hareketlerden söz edilmiyor.",
+  "Portrelerdeki ağız hareketi yenilendi. Dudaklar söylenen harflere göre şekil alıyor, çene ve baş da hafifçe oynuyor.",
+  "Yeni ağız hareketi annenle ve hocalarla konuşurken de geçerli."
  ],
  "gecmis": [
+  {
+   "v": "1.84",
+   "tarih": "2026-12-25",
+   "notlar": [
+    "Arkadaşlarınla artık mesaj ekranında değil, kampüste yüz yüze konuşuyorsun: karşı karşıya duruyorsunuz, yüzü ve sesi söylediğine göre değişiyor.",
+    "12 arkadaşın her birinin bölüm bölüm ilerleyen kendi hikâyesi var. Seçimlerini hatırlıyorlar, sonraki bölümler ona göre değişiyor.",
+    "Hikâye bitince günlük sohbetler başlıyor. Havaya, saate, derslerine ve yakınlığınıza göre değişiyor, kolay kolay tekrar etmiyor.",
+    "Buluşmalar, itiraflar ve barışmalar da artık yüz yüze oluyor."
+   ]
+  },
   {
    "v": "1.83",
    "tarih": "2026-12-24",

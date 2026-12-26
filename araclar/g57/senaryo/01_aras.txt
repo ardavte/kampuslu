@@ -1,88 +1,91 @@
 @1 Aras
 # Son durak
-[!~eski] Selam, ben Aras. Aynı öğrenci grubundayız ama ben orada pek yazmıyorum.
-[~eski] Selam. Yine ringi kaçırdım.
-u| Sabah ringde uyuyakaldım. Gözümü açtığımda kampüsü iki kere turlamıştım.
-m| Ama aklıma bir uygulama fikri geldi. Hangisini yapsam?
-- Canlı durak ekranı >ekran+ :: m| Evet! Ringin kaç dakika sonra geleceğini gösterir. Boş koltuk sayısını da ekleriz.
-- Uyandırma alarmı >alarm+ :: m| İneceğin durağa gelince titrer. Tam benlik.
-Kod yazmak kolay da insanlara anlatmak zor geliyor. Konuşurken elimi nereye koyacağımı bilmiyorum.
-- Şu an çok iyi anlatıyorsun >iyi+ :: s| Öyle mi? Ellerim cebimde olduğu için herhâlde.
-- Önce bana anlat, alışırsın >alis+ :: m| Olur. Sen anlarsan herkes anlar. Yani… kötü anlamda demedim!
-- Ben de topluluk önünde konuşamam >bende+ :: Oh. Yalnız değilmişim.
-Bu gece ilk kodu yazıyorum. Yarın görüşürsek gösteririm.
+[!~eski] Selam, ben Aras. Aynı gruptayız ama ben orada pek yazmıyorum. Nasıl gidiyor?
+[~eski] Selam. Nasıl gidiyor?
+- İyi, sen biraz yorgun gibisin >yorgundu+ :: Sabah ringde uyuyakaldım. Uyandığımda ikinci turu atıyordum.
+- İyi, dersten mi geliyorsun? >dersten :: Derse yetişemedim ki. Ringde uyuyakaldım, uyandığımda ikinci turu atıyordum.
+m| Gülme ama bundan bir uygulama çıkar diye düşündüm. Hangisi daha işe yarar?
+- Ringin kaç dakikaya geleceği >ekran+ :: m| Değil mi? Her sabah herkes aynı şeyi soruyor. Şoför amca da kurtulur.
+- Durağa gelince uyandırması >alarm+ :: m| Sırf benim için gibi oldu ama olsun. Kesin başka uyuyan da vardır.
+Kod kısmı kolay. Zor olan, bunu insanlara anlatmak. Ben kalabalıkta pek konuşamıyorum.
+- Şu an çok iyi konuşuyorsun >iyi+ :: s| Tek kişi olunca oluyor. İki kişide de idare ediyorum.
+- Önce bana anlatırsın >alis+ :: m| Ciddi misin? Bak çok uzun anlatırım, sonra pişman olma.
+- Ben de öyleyim >bende+ :: Oh, iyi. Bir tek ben öyleyim sanıyordum.
+Tamam, bu gece başlıyorum. Olursa sana da atarım.
 # Eksi iki dakika
-[ekran] İlk sürüm çalışıyor. Ekranda “Ring eksi iki dakika sonra gelecek” yazıyor.
-[alarm] İlk sürüm çalışıyor. Yalnız alarm, durağı iki dakika geçtikten sonra çalıyor.
-- Yani çoktan gitmiş >git+ :: m| Evet! Teknik olarak doğru bilgi veriyor.
-- Zamanda yolculuk yapıyor >zaman+ :: m| Bunu özellik diye satabiliriz.
-d| Hatayı bulmak için gerçek yolcu lazım. Sen hangisini test edersin?
-- Akşamki uzun turu >uzun :: Yolda çay molası veririz. Termosu ben getiririm.
-- Sabah kalabalığını >sabahci+ :: s| Saat yedi buçukta mı? Cesursun. Ben gözüm kapalı gelirim.
-Kardeşim beni her sabah telefonla uyandırıyor. Sekiz yaşında, hiç acıması yok.
-- Adı ne? >adi+ :: m| Mete. Uygulamanın ilk fikrini de aslında o verdi.
-- Benim de böyle biri lazım >lazim :: Numaranı vereyim, seni de arar. Ama uyarıyorum, kapatmaz.
-# Birinci slayt
-[sabahci] Sabah testine geldiğin için sağ ol. Hatayı bulduk, saat farkıymış.
-[uzun] Uzun turda hatayı bulduk ya, hâlâ inanamıyorum. Saat farkıymış.
-u| Kötü haberim var. Aslında iyi haber ama bana kötü.
-Kulüp bizi demo gününe çağırdı. Yüz kişinin önünde beş dakika konuşacağım.
-- Sunumu ben yaparım >sensun :: m| Gerçekten mi? O zaman ben bilgisayarın başında dururum. Orası güvenli.
-- Beraber prova yapalım >prova+ :: d| Prova… Tamam. Yalnız ilk seferinde bana bakma, olur mu?
-- Tek kişiye anlatır gibi anlat >tek+ :: d| Kalabalığa değil, tek bir kişiye. Bunu deneyebilirim.
-Birinci slaytta sadece uygulamanın adı yazacak. Daha adı da yok.
-- Eve Vardın mı? >eve+ :: m| Annemin her akşam attığı mesaj. Bundan iyisi olamaz.
-- Son Durak >son :: Biraz korku filmi gibi ama akılda kalıyor.
-- Ring Nerede? >nerede+ :: m| Bütün kampüsün günde yüz kere sorduğu soru!
+[ekran] İlk sürüm oldu gibi. Bir sorun var, “Ring eksi iki dakika sonra gelecek” diyor.
+[alarm] İlk sürüm oldu gibi. Bir sorun var, durağı geçtikten iki dakika sonra çalıyor.
+- Yani çoktan gitmiş >git+ :: m| Evet. Ringi kaçırdığını sana haber veriyor. Çok faydalı.
+- Olmamış desene >zaman :: m| Ama tasarımı güzel. Onu kimse inkâr edemez.
+Hatayı bulmam için ringde denemem lazım. Benimle gelir misin?
+- Olur, akşam ringine binelim >uzun :: Süper. Akşam boş oluyor, rahat rahat bakarız.
+- Olur, sabah kalabalığında >sabahci+ :: s| Yedi buçukta mı? Kalkabilirsem varım. Kalkamazsam beni ara.
+Gerçi beni her sabah kardeşim arıyor. Sekiz yaşında, açana kadar çaldırıyor.
+- Adı ne? >adi+ :: m| Mete. Uygulamayı ilk ona gösterdim, “İçinde oyun yok mu?” dedi.
+- Keşke beni de biri arasa >lazim :: m| Numaranı vereyim istersen. Ama pazar günü de arıyor, haberin olsun.
+# Demo günü
+[sabahci] Sabah ringine geldiğin için sağ ol. Hatayı buldum, saati yanlış alıyormuşum.
+[uzun] Akşam ringine geldiğin için sağ ol. Hatayı buldum, saati yanlış alıyormuşum.
+u| Ama şimdi başka derdim var. Kulüp beni demo gününe yazmış.
+u| Yüz kişi olacakmış, beş dakika konuşacakmışım. Ben sipariş verirken bile heyecanlanıyorum ya.
+- İstersen ben sunayım >sensun :: Keşke. “Uygulamayı kim yaptıysa o sunacak” dediler. Ama sormana sevindim.
+- Beraber prova yapalım >prova+ :: d| Olur. Yalnız ilkinde yüzüme bakma, gülerim.
+- Mete’ye anlatır gibi anlat >tek+ :: d| “İçinde oyun yok ama dinle” diye mi başlayayım? Aslında olabilir.
+Bir de adı lazım. Dosyanın adı şu an “deneme son son iki”.
+- Eve Vardın mı? >eve+ :: m| Annemin her akşam attığı mesaj bu. Tamam, oldu bu.
+- Son Durak >son :: Biraz korku filmi gibi ama akılda kalır.
+- Ring Nerede? >nerede+ :: m| Zaten herkes bunu soruyor. Reklama gerek kalmaz.
 # Donan ekran
-* Aras’ın saçları dağınık. Gözleri parlıyor.
-[sensun] Demo gününü anlatmama gerek yok, yanımdaydın. Tam sen “canlı veri” derken ekran dondu.
-[prova] Demo günü ekran dondu. Ama provada bunu çalışmıştık, hiç panik yapmadım.
-[tek] Demo günü ekran dondu. Kalabalığa baktım, sonra dediğin gibi tek bir kişiye anlatmaya devam ettim.
-s| Salon sustu. Ben de “Ring gibi, biraz gecikti.” dedim. Herkes güldü!
-- Bunu sen mi söyledin? >senmi+ :: m| Ben! Hâlâ kendime inanamıyorum.
-- Sahne sana yakışıyor >yakis+ :: Abartma. Ellerim hâlâ cebimdeydi.
-Sonra arka sıradan biri geldi, kartını bıraktı. Bir şirkette çalışıyormuş.
-d| Uygulamayı almak istiyorlar. Tek şartları var, bizim adımızı silecekler.
-- Hemen kabul etme >bekle+ :: d| Ben de öyle hissettim. Bu gece uyuyamam ama en azından cevap vermedim.
-- Paraya ihtiyacın var mı? >para+ :: u| Var. Laptopun yarısı bantla duruyor. Bu yüzden aklım karışık.
+Demo bitti. Hâlâ yaşıyorum.
+- Nasıl geçti? >nasil+ :: u| Tam ortasında ekran dondu.
+- Tebrik ederim! >kutla :: Dur, hemen tebrik etme. Tam ortasında ekran dondu.
+[prova] Provada da donmuştu ya, o yüzden fazla panik yapmadım.
+[tek] Senin dediğin gibi yaptım, Mete dinliyormuş gibi devam ettim.
+[sensun] Kaçmayı düşündüm ama kapı çok uzaktaydı.
+s| Herkes bana bakıyordu. “Bu da ring gibi, biraz gecikti” dedim.
+- Bunu sen mi dedin? >senmi+ :: m| Ben dedim! Bütün salon güldü. Ben de şaşırdım.
+- Güldüler mi? >yakis+ :: m| Hoca bile güldü. Ondan sonra rahatladım.
+Sonra bir adam geldi, bir şirkettenmiş. Uygulamayı satın almak istiyorlar.
+d| Ama adını değiştireceklermiş. Benim adım da hiçbir yerde geçmeyecekmiş.
+- Acele etme, düşün >bekle+ :: Ben de “Düşüneyim” dedim. İki gündür başka bir şey düşünemiyorum zaten.
+- Paraya ihtiyacın var mı? >para+ :: u| Var. Laptopun ekranı bantla duruyor. O yüzden hemen hayır diyemedim.
 # Teklif
-Şirket yarına kadar cevap istiyor. Baran “Sat gitsin” diyor. Mete “Satma” diyor.
-- Sat, yenisini yaparsın >sat :: d| Yenisini yapmak… Haklı olabilirsin. Fikirler bitmiyor nasılsa.
-- Kendin büyüt >buyut+ :: m| Bunu birinin söylemesini bekliyormuşum galiba.
-- Adını koruyacak şekilde pazarlık et >pazarlik+ :: s| Pazarlık mı? Pazarda domates bile alamıyorum. Ama deneyeceğim.
-[para] Bilgisayar için kulüpten bir tane ödünç verdiler. O dert bitti.
-Garip olan şu. Bir ay önce olsa hiç konuşmadan kabul ederdim, soru çıkmasın diye.
-- Şimdi ne değişti? >degis+ :: Karşımda itiraz edince gülüp dinleyen biri var.
-- Kendine güveniyorsun artık >guven+ :: s| Biraz. Yüzde elli bir filan.
+Şirket yarın cevap istiyor. Baran “Sat gitsin” diyor, Mete “Satma” diyor. Sen ne dersin?
+- Sat, yenisini yaparsın >sat :: d| O da doğru. Aklımda iki fikir daha var zaten.
+- Satma, kendin büyüt >buyut+ :: m| Benim içimden geçen de bu. Galiba biri söylesin diye bekliyordum.
+- Adın kalsın diye pazarlık et >pazarlik+ :: s| Ben mi? Pazarda limon alırken bile pazarlık yapamıyorum. Ama deneyeyim.
+[para] Bu arada kulüp bana eski bir laptop ayarladı. Ekranı tek parça, gözlerime inanamadım.
+Geçen ay olsa hemen “Tamam” derdim, karşımdaki üzülmesin diye.
+- Şimdi ne değişti? >degis+ :: Bilmem. Sana anlatırken kendim de düşünüyorum. Ondandır belki.
+- Güzel, değişmişsin >guven+ :: Azıcık. Kantinde yanlış sipariş gelince hâlâ ses çıkaramıyorum.
 # Kırk birinci kullanıcı
-[sat] Uygulamayı sattım. Parasıyla Mete’ye bisiklet aldım, kalanıyla da bilgisayar. Şimdi ikincisini yazıyorum.
+[sat] Uygulamayı sattım. Mete’ye bisiklet aldım, kalanıyla kendime laptop. İkincisine başladım bile.
 [buyut] m| Teklifi reddettim. Ertesi gün kırk kişi daha indirdi!
-[pazarlik] m| Pazarlık ettim! Adımız kalıyor. Alttaki küçük yazıda ikimizin de ismi var.
-[eve] “Eve Vardın mı?” diye bildirim gelince herkes birbirine gösteriyor.
-[son] Herkes adını soruyor. “Son Durak” deyince yüzleri değişiyor.
-[nerede] “Ring Nerede?” artık bir soru değil. Uygulamanın adı.
-m| Kırk birinci kullanıcı kim, biliyor musun? Annem. Hiç ringe binmemiş kadın.
-- Annen gurur duyuyordur >anne+ :: Her gün ekran görüntüsü atıyor. Hepsi bulanık.
-- Kırk ikinci ben olayım >ben+ :: s| Sen birinciydin zaten. İlk satırda senin test kaydın duruyor.
-d| İkinci sürümde açılış ekranına bir cümle yazacağım. Ne yazayım?
-- “Acele etme, daha var.” >acele+ :: m| Bunu görünce içim rahatladı. Tamam, yazıyorum.
-- “Yanındakine selam ver.” >selam+ :: m| Ringde tanışan iki kişi olursa benim yüzümden olacak. Çok iyi.
-Sana borcum var. Bir gün ben de senin projeni test ederim. Sabah yedi buçukta bile.
+[pazarlik] m| Pazarlık ettim, adım kalıyor! Konuşurken sesim titredi ama ettim.
+[eve] Yurtta herkes birbirine “Eve vardın mı?” bildirimi atıyor. Bu arada odaları yan yana.
+[son] Adını duyan önce bir ürküyor, sonra indiriyor.
+[nerede] Dün durakta biri yanındakine “Ring Nerede’ye baksana” dedi. Çaktırmadım ama çok sevindim.
+m| Kırk birinci kullanıcı kim, biliyor musun? Annem. Hayatında ringe binmedi.
+- Çok tatlıymış >anne+ :: m| Her sabah yazıyor. “Oğlum koş, ring üç dakikaya geliyor.”
+- Ben kaçıncıyım? >ben+ :: m| İkincisin. Birinci Mete. Kusura bakma, onu geçemezsin.
+d| Açılışta bir cümle çıksın istiyorum. Ne yazsam?
+- “Acele etme, daha var.” >acele+ :: m| Bunu sabah görsem rahatlarım. Tamam, bu.
+- “Yanındakine selam ver.” >selam+ :: m| Ben veremem ama belki başkaları verir. Güzel.
+Sağ ol bu arada. Sen dinlemesen bu iş hâlâ benim bilgisayarımda duruyordu.
 ## günlük
 # Bantlı laptop
-Laptopun ekranı yine düştü. Bandın markasını değiştirmem lazım.
-- Sana sağlam bir bant bulurum >a+ :: m| Mühendislik işte. Bant ve inanç.
-- Artık yenisini al >b :: Buna alıştım. Yenisi bana güvenmez.
+Laptopun ekranı yine düştü. Bu sefer derste, herkesin içinde.
+- Hoca ne dedi? >a+ :: m| “Bant getiren var mı?” dedi. Adam çözümü biliyor.
+- Artık yenisini al >b :: Fiyatlara baktım. Banta devam.
 # Üç satır
 Dün gece üç satır kod sildim, program iki kat hızlandı.
 - En iyi kod silinen kod >a+ :: m| Bunu tişörte bastıracağım.
-- Silmeden önce yedek aldın mı? >b :: s| Almadım. Şimdi elim ayağım buz kesti.
+- Yedek almış mıydın? >b :: s| Almadım. Sen söyleyince içim bir tuhaf oldu.
 # Mete’nin mesajı
 Mete ses kaydı atmış. Kırk saniye boyunca sadece nefes alıyor.
-- Belki uyuyordur >a :: m| Telefonu yastığın altında unutmuş! Şimdi anladım.
-- Sen de ona at >b+ :: m| Fikir iyi. Bu gece klavye sesi yolluyorum.
+- Uyuyakalmıştır >a+ :: m| Kesin. Sonunda annem “Kapat şu telefonu” diyor.
+- Sen de ona at >b+ :: m| Bu gece klavye sesi yolluyorum. Ödeşelim.
 # Kuyruk
-Yemekhane kuyruğunu saydım. Dakikada on dört kişi ilerliyor.
-- Bunu da uygulamaya koy >a+ :: s| Dur. Dur, bu çok iyi. Kalemin var mı?
-- Sen yemeğe değil saymaya gitmişsin >b :: Yemeği de saydım. Üç köfte vardı.
+Dün yemekhane kuyruğunu saydım. Dakikada on dört kişi ilerliyor.
+- Bunu da uygulamaya koy >a+ :: s| Dur, bu çok iyi. Akşam ekliyorum.
+- Yemeğe değil saymaya gitmişsin >b :: Yemeği de saydım. Üç köfte vardı.

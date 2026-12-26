@@ -29,7 +29,7 @@ const tur=process.argv[2]||'chromium',RESIM=process.env.RESIM;
   assert.match(a.dugme,/Ece ile konuş/);assert(a.acik&&a.saat);assert.notEqual(a.kitap,'flex');assert.equal(a.yon,'2,6');assert(a.ara>1&&a.ara<2.6,'ara '+a.ara);assert.equal(a.hud,'hidden');assert.match(a.metin,/^Selam! Ben Ece/);
   if(RESIM)await p.screenshot({path:RESIM+'/g57_1.png'});
   const b=await p.evaluate(async()=>{const l=await oynat(s=>s.includes('Görüşürüz')?s.indexOf('Görüşürüz'):0),f=friend126(0);return{l,dm:f.dm.length,puan:f.points,b:f.hik57,talk:f.talk===LF.day,ch:f.chapter,zoom:zm,sohbet:actors126[0].sohbet,hud:getComputedStyle($$('hud')).visibility}});
-  assert.equal(b.dm,a.dm,'yüz yüze söz mesaj kutusuna düştü');assert(b.talk&&b.ch===1&&b.puan>=10);assert.deepEqual([b.b.b,b.b.s.kemer,b.b.f[0]],[1,1,'Kışla’nın kemerlerini']);assert.equal(b.zoom,1);assert.equal(b.sohbet,0);assert.equal(b.hud,'visible');
+  assert.equal(b.dm,a.dm,'yüz yüze söz mesaj kutusuna düştü');assert(b.talk&&b.ch===1&&b.puan>=10);assert.deepEqual([b.b.b,b.b.s.kemer,b.b.f[0]],[1,1,'Kışla’nın kemerleri']);assert.equal(b.zoom,1);assert.equal(b.sohbet,0);assert.equal(b.hud,'visible');
   console.log('Sahne, dönüş, kayıt');
 
   // 2. aynı gün ikinci konuşma kısa sürer, bölüm atlamaz; yarıda kapatılan bölüm kaydedilmez
@@ -83,12 +83,17 @@ const tur=process.argv[2]||'chromium',RESIM=process.env.RESIM;
   // 7. eski kayıt: ilerlemesi olan oyuncu tanışma sözünü duymaz; Ajanda kartı açılır
   const e=await p.evaluate(async()=>{const f=friend126(4);delete f.hik57;f.chapter=3;f.talk=0;LF.day++;LF.today=newToday();LF.kalpler36.people.forEach(r=>r.away=0);yanina(4);G57.konus(4);G57.dokun();G57.dokun();const m=G57.durum().metin;await oynat(s=>s.includes('Görüşürüz')?s.indexOf('Görüşürüz'):0);yanina(4);openBook(1,4);const h=book126.textContent;closeBook();
    openBook(1);const l=book126.querySelectorAll('[data-do^="konus:"]').length;closeBook();return{m,h,l}});
-  assert.match(e.m,/^Selam! Tam zamanında/);assert.match(e.h,/Hikâyeniz · 1\/5/);assert(!/undefined/.test(e.h));assert(e.l>=1);console.log('Eski kayıt ve Ajanda');
+  assert.match(e.m,/^Selam! Voleybol antrenmanından/);assert.match(e.h,/Hikâyeniz · 1\/5/);assert(!/undefined/.test(e.h));assert(e.l>=1);console.log('Eski kayıt ve Ajanda');
+
+  // 7b. konuşan ağız: harflere göre şekil değiştirir, kapanıp durur; m b p dudağı kapatır
+  const m=await p.evaluate(()=>{const M=agiz53(),k=[];M.basla('Merhaba, bugün bol bol yağmur var!',13);for(let n=0;n<150;n++)k.push(M.tik(1/30));const ac=x=>x?x-100&3:0;let sic=0;for(let n=1;n<k.length;n++)sic=Math.max(sic,Math.abs(ac(k[n])-ac(k[n-1])));
+   const a=portre53(bak53(actors126[0].s),'mutlu',0),b=portre53(bak53(actors126[0].s),'mutlu',103+4);return{cesit:new Set(k).size,son:k.at(-1),acik:k.some(x=>ac(x)===3),kapali:k.some(x=>x&&(x-100>>4&3)===1),sic,fark:a!==b}});
+  assert(m.cesit>=8&&m.acik&&m.kapali&&m.fark,JSON.stringify(m));assert.equal(m.son,0);console.log('Ağız: '+m.cesit+' ayrı şekil');
 
   // 8. klavye, küçük ekran ve taşma
   for(const [w,hh] of[[667,375],[568,320],[1280,720],[390,844]]){
    await p.setViewportSize({width:w,height:hh});await p.waitForTimeout(150);
-   const t=await p.evaluate(async()=>{const i=0,f=friend126(i);LF.day++;LF.today=newToday();f.hik57={b:0,s:{},f:[],e:0};LF.kalpler36.people.forEach(r=>r.away=0);yanina(i);G57.konus(i);for(let k=0;k<9&&!G57.durum().sec;k++)G57.dokun();await new Promise(r=>setTimeout(r,700));
+   const t=await p.evaluate(async()=>{const i=0,f=friend126(i);LF.day++;LF.today=newToday();f.hik57={b:0,s:{},f:[],e:0};LF.kalpler36.people.forEach(r=>r.away=0);yanina(i);G57.konus(i);for(let k=0;k<20&&G57.durum().sec?.length!==3;k++)G57.durum().sec?G57.sec(0):G57.dokun();await new Promise(r=>setTimeout(r,700));
     const q=document.querySelector('#yy57 .pan').getBoundingClientRect(),b=[...document.querySelectorAll('#yy57 .sec button')].map(x=>x.getBoundingClientRect());return{sol:q.left,sag:innerWidth-q.right,ust:q.top,alt:innerHeight-q.bottom,n:b.length,ic:b.every(x=>x.right<=q.right&&x.bottom<=q.bottom&&x.height>=34),kay:document.querySelector('#yy57 .soz').scrollHeight-document.querySelector('#yy57 .soz').clientHeight}});
    if(RESIM)await p.screenshot({path:`${RESIM}/g57_${w}.png`});
    assert(t.sol>=0&&t.sag>=0&&t.alt>=0&&t.ust>90&&t.n===3&&t.ic&&t.kay<=1,w+': '+JSON.stringify(t));
