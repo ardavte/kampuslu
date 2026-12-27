@@ -1,13 +1,23 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.89",
+ "v": "1.90",
  "tarih": "2026-12-27",
  "notlar": [
-  "Kulüp stantlarında görevliler artık tentenin altında, masanın arkasında duruyor",
-  "Stant Haftası'na yeni stant: Medikal Teknolojiler Kulübü (MEDİTEK). Ortabahçe'de artık 74 kulüp var",
-  "Stant mini oyunları yatay telefonda ekrana sığıyor, sonuç yazısı ve Kapat düğmesi görünüyor"
+  "Teknopark açıldı: sekiz bloğun içi döşendi. Prototip Atölyesi, etkinlik salonu, kuluçka ofisleri ve kafe seni bekliyor",
+  "Kendi girişimini kur: fikrini kampüste sor, iki arkadaşını ekibe kat, prototipini yap ve jüriye anlat",
+  "Jüri kabul ederse B1 Blok'ta kendi ofisin olur. Ekibini yönet, 250 kullanıcıya ulaş ve şirketin geleceğine sen karar ver",
+  "Başlamak için Ajanda'daki yeni Girişim sekmesine bak"
  ],
  "gecmis": [
+  {
+   "v": "1.89",
+   "tarih": "2026-12-27",
+   "notlar": [
+    "Kulüp stantlarında görevliler artık tentenin altında, masanın arkasında duruyor",
+    "Stant Haftası'na yeni stant: Medikal Teknolojiler Kulübü (MEDİTEK). Ortabahçe'de artık 74 kulüp var",
+    "Stant mini oyunları yatay telefonda ekrana sığıyor, sonuç yazısı ve Kapat düğmesi görünüyor"
+   ]
+  },
   {
    "v": "1.88",
    "tarih": "2026-12-26",

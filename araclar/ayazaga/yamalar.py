@@ -73,6 +73,8 @@ def yapi(K, harita, ek):
       "// Ayazağa: tribün binaları iki uzun kenarda; piste kuzeyden (meydan) ve güneyden (yol) inilir\n  const sR=nearRoad(Math.round(c[0]+16),y1+16,24);const tg=[[773,936],sR].filter(Boolean);\n  ")
     d('east=q[0]>c[0]+25;', 'east=false;')
     d("n:'YTÜ Olimpiyat Stadı',short:'Olimpiyat Stadı'", "n:'İTÜ Stadyumu',short:'Stadyum'")
+    # --- Teknopark girişimi yalnız Davutpaşa'da
+    b('// ===== G30 BAŞLANGIÇ', '// ===== G30 BİTİŞ =====\n', '', True)
     # --- yalnız Davutpaşa'daki yapılar
     b('// ===== E-15: Büyük Ev: modern restoran', '// ===== F: İnşaat Fakültesi D/E/F', '')
     b('// Batıdaki iki avlunun kesintiye uğrayan yaya bağlantıları.', 'function flood(){', '')

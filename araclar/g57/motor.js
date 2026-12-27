@@ -153,10 +153,10 @@ const G57=(()=>{
  function ac(i,o={}){
   if(Y)bitir();
   tapStop();JS.on=false;for(const k in K)K[k]=false;P.run=false;P.f=0;
-  const a=actors126[i],yan=o.resim?null:yer(a);
-  Y={i,a,bak:bak53(a.s),s:{...kayit(i).s},k:[],z0:zm,yan,t:0,son:null,isaret:null,balon:null,arti:0,fav:null,ifade:'normal',yaz:null,ses:null,secler:null,m:agiz53(),konus:0,kirp:2.4,kapan:0};
+  const kisi=o.kisi,a=kisi?kisi.a:actors126[i],yan=o.resim?null:kisi?{px:P.x,py:P.y,x:a.x,y:a.y,yon:1}:yer(a); // kisi: arkadaş olmayan biri (G30)
+  Y={i,a,bak:bak53(a.s),s:kisi?{}:{...kayit(i).s},k:[],z0:zm,yan,t:0,son:null,isaret:null,balon:null,arti:0,fav:null,ifade:'normal',yaz:null,ses:null,secler:null,m:agiz53(),konus:0,kirp:2.4,kapan:0};
   a.sohbet=yan?1:0;a.f=0;
-  $('.por b').textContent=peers126[i].name;kutu.setAttribute('aria-label',peers126[i].name+' ile sohbet');
+  const isim=kisi?kisi.ad:peers126[i].name;$('.por b').textContent=isim;kutu.setAttribute('aria-label',isim+' ile sohbet');
   baslik(o.ust,o.alt);res.innerHTML=o.resim||'';kutu.classList.toggle('rsm',!!o.resim);
   yazi.textContent='';secim.innerHTML='';por.son53=null;
   kutu.classList.add('on');document.body.classList.add('yy57');refreshQuick();
@@ -222,7 +222,7 @@ const G57=(()=>{
   if(!y1)bak8(P,a);if(!y2)bak8(a,P)
  }
  function kamera(dt){
-  const ust=pan.offsetTop||innerHeight*.5,boy=Math.max(70,Math.min(180,ust*.54)),z=Y.kapan?Y.z0:Math.max(Y.z0,Math.min(3,boy*DPR/(32*ZB)));
+  const ust=pan.offsetTop||innerHeight*.5,boy=Math.max(70,Math.min(180,ust*.54)),dik=Y.yan?Math.max(0,P.y-Y.a.y):0,z=Y.kapan?Y.z0:Math.max(Y.z0*(dik>1?.8:1),Math.min(3,boy*DPR/(32*ZB),dik>1?(ust-30)*DPR/((34+16*dik)*ZB):3)); // tezgâh arkasındaki kişi de kadraja girer
   const h=Math.min(1,dt*(Y.kapan?12:7));zoomTo57(zm+(z-zm)*h);
   const s=TS*Z,mx=Y.yan?(P.x+Y.a.x)/2:P.x,ayak=ust-14,cy=Y.kapan?P.y:P.y+(VH/2-ayak*DPR)/s,cx=Y.kapan?P.x:mx;
   cam.x+=(cx-cam.x)*h;cam.y+=(cy-cam.y)*h
@@ -320,7 +320,7 @@ const G57=(()=>{
   y.secler=null;secim.innerHTML='';sfx('tap');
   if(!o.sessiz)y.balon=doldur(o.t);
   if(o.f)y.s[o.f]=1;
-  if(!o.is){y.sonSec=o.t;if(!y.onem){if(onemli[y.i].has(o.f)){y.fav=o.t;y.onem=1}else if(o.p||!y.fav)y.fav=o.t}}
+  if(!o.is){y.sonSec=o.t;if(!y.onem){if(onemli[y.i]?.has(o.f)){y.fav=o.t;y.onem=1}else if(o.p||!y.fav)y.fav=o.t}}
   if(o.is)return o.is();
   if(o.r)y.k.unshift(...o.r.map((r,j)=>j||!o.p?r:{...r,kalp:1}));
   if(o.p)y.arti++;
@@ -390,6 +390,7 @@ const G57=(()=>{
  function menu(i,ilk){
   const f=friend126(i),p=peers126[i],l=[];Y.fav='';Y.s={...kayit(i).s};
   for(const o of G36.konular(i))l.push({t:o.t,sinif:'kal',is:()=>konu(i,o)});
+  l.unshift(...(globalThis.tpKonu?.(i)||[])); // Teknopark girişimi (G30)
   if(f.planDay===LF.day&&f.met!==LF.day)l.push(p.done()?{t:'Hadi, birlikte vakit geçirelim',is:()=>bulus(i)}:{t:'Bugün ne yapacaktık?',r:[{t:p.task+'. Sonra bana uğra, birlikte vakit geçirelim.'}]});
   else if(f.met!==LF.day&&CLOCK<1260)l.push({t:'Bugün buluşalım mı?',r:[{e:'mutlu',t:'Olur! Sen önce şunu yap: '+p.task+'. Ben '+places126[p.place].name+' tarafında olacağım.'}],once:()=>{f.planDay=LF.day}});
   const veda=()=>{Y.k=[kisaSoz('veda',i)];Y.son=null;ilerle()};
@@ -399,6 +400,8 @@ const G57=(()=>{
   soyle([ilk||{t:ACILIS[Math.floor(Math.random()*ACILIS.length)]},{sec}])
  }
  function soyle(l,son){Y.k=l;Y.son=son||null;ilerle()}
+ // Arkadaş olmayan biriyle aynı ekranda konuşma: kisi={id,ad,a:{x,y,s}}, l=[{t,e,n}|{sec}]
+ function sahne(kisi,l,son,o={}){if(Y)return false;ac(kisi.id,{...o,kisi});soyle(l.slice(),son);return true}
  function konu(i,o){
   const yap=(op,k)=>yakalaYap(i,()=>G36.yap(i,op,k)).l.map(duygula),vaz={t:'Sonra konuşalım',sinif:'git',r:[{t:'Tamam. Ne zaman istersen.'}]};
   if(o.op==='randevu')return randevu(i,o.k);
@@ -434,6 +437,6 @@ const G57=(()=>{
   const s=h.b>=n?'<small>Hikâye tamamlandı. Her gün yeni bir sohbet var.</small>':'<small>'+(h.b+1)+'. bölüm '+(f.talk===LF.day?'yarın devam ediyor.':'seni bekliyor.')+'</small>';
   return tile126('Hikâyeniz · '+h.b+'/'+n,l+s+(yakin?btn126('Yüz yüze konuş','konus:'+i,'go'):'<p>Konuşmak için yanına git.</p>'))
  }
- return {tus,konus,bulus,randevu,kart,yakala,dokun,sec,kapat,acik:()=>!!Y,durum:()=>Y&&!Y.kapan&&{i:Y.i,yaz:!!Y.yaz,ses:!!(Y.ses||Y.bekle),metin:Y.yaz?Y.yaz.t:yazi.textContent,sec:Y.secler?.map(o=>o.t)||null,ifade:Y.ifade,iz:{...Y.s}},hik,gun,ortak,kisa,DURUM}
+ return {tus,sahne,soyle,konus,bulus,randevu,kart,yakala,dokun,sec,kapat,acik:()=>!!Y,durum:()=>Y&&!Y.kapan&&{i:Y.i,yaz:!!Y.yaz,ses:!!(Y.ses||Y.bekle),metin:Y.yaz?Y.yaz.t:yazi.textContent,sec:Y.secler?.map(o=>o.t)||null,ifade:Y.ifade,iz:{...Y.s}},hik,gun,ortak,kisa,DURUM}
 })();
 // ===== G57 sonu =====
