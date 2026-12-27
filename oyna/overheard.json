@@ -1,7 +1,12 @@
 {
  "version": 1,
- "updated": "2026-12-20",
+ "updated": "2026-12-27",
  "cards": [
+  {
+   "id": 1183, "place": "iibf", "location": "İİBF önü", "when": "Hatırlamıyorum valla",
+   "tone": "gold", "adapted": true,
+   "lines": ["Kanka, Big5 için ben de başvursam mı? Belki Yıldız kontenjanı açarım."]
+  },
   {
    "id": 1182, "place": "fsm", "location": "FSM", "when": "19 Aralık 22.50", "at": "22:50",
    "tone": "gold", "adapted": true,
