@@ -1,12 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.88",
- "tarih": "2026-12-26",
+ "v": "1.89",
+ "tarih": "2026-12-27",
  "notlar": [
-  "Bisiklet ve scooter sürerken artık ayak sesi çıkmıyor; tekerin, zincirin ve motorun sesi duyuluyor.",
-  "Kardeş oyunumuz Kampüslü: Ayazağa'ya 12 yeni arkadaş geldi. Hikâyelerini kendi sesleriyle anlatıyorlar."
+  "Kulüp stantlarında görevliler artık tentenin altında, masanın arkasında duruyor",
+  "Stant Haftası'na yeni stant: Medikal Teknolojiler Kulübü (MEDİTEK). Ortabahçe'de artık 74 kulüp var",
+  "Stant mini oyunları yatay telefonda ekrana sığıyor, sonuç yazısı ve Kapat düğmesi görünüyor"
  ],
  "gecmis": [
+  {
+   "v": "1.88",
+   "tarih": "2026-12-26",
+   "notlar": [
+    "Bisiklet ve scooter sürerken artık ayak sesi çıkmıyor; tekerin, zincirin ve motorun sesi duyuluyor.",
+    "Kardeş oyunumuz Kampüslü: Ayazağa'ya 12 yeni arkadaş geldi. Hikâyelerini kendi sesleriyle anlatıyorlar."
+   ]
+  },
   {
    "v": "1.87",
    "tarih": "2026-12-26",

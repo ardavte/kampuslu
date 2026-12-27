@@ -3564,11 +3564,11 @@ function klAssign(){const ord={bilim:0,kariyer:1,spor:2,kultur:3,toplum:4},Y=[];
  const ids=KULUP.map((k,i)=>i).sort((a,b)=>ord[KULUP[a][3]]-ord[KULUP[b][3]]||a-b);
  return ids.slice(0,Y.length).map((k,j)=>({k,x:Y[j].x,y:Y[j].y}))}
 function klStandImg(k){const K=KULUP[k],c=K[3],kar=SEAS=='kis'?'_kar':'',W=64,H=64,cvs=cv(W,H),g=cvs.getContext('2d');
- klD(g,'stant_cadir_'+c+kar,0,H-48-4);
- // temsilci (yaka kartlı)
- const ps=PEOPLE[(k*7+3)%PEOPLE.length];g.drawImage(ps,0,0,16,32,16,H-46,16,32);const yk=KLJ['kat_yaka_karti'];if(yk&&KLA)g.drawImage(KLA,yk[0],yk[1],16,32,16,H-46,16,32);
+ klD(g,'stant_cadir_'+c+kar,0,H-48-16);
+ // G63: temsilci saçağın altında, masanın arkasında durur (göğsü masanın arkasında kaldığı için yaka kartı çizilmez)
+ const ps=PEOPLE[(k*7+3)%PEOPLE.length];g.drawImage(ps,0,0,16,32,16,H-39,16,32);
  // tente saçağı temsilcinin önünde
- {const tn=KLJ['stant_cadir_'+c+kar],ta0=tn[4]||[4,20,40,7];if(KLA)g.drawImage(KLA,tn[0],tn[1]+ta0[1]-2,tn[2],ta0[3]+4,0,H-52+ta0[1]-2,tn[2],ta0[3]+4)}
+ {const tn=KLJ['stant_cadir_'+c+kar],ta0=tn[4]||[4,20,40,7];if(KLA)g.drawImage(KLA,tn[0],tn[1]+ta0[1]-2,tn[2],ta0[3]+4,0,H-64+ta0[1]-2,tn[2],ta0[3]+4)}
  klD(g,'stant_masa_'+c+kar,0,H-20);
  const pr=K[5].split(',');pr.forEach((p,j)=>{const o=KLJ[p];if(!o)return;const px=j==0?1:31;klD(g,p,px+(16-o[2])/2,H-20+4-o[3])});
  // yazılar
@@ -3597,17 +3597,17 @@ function klOff(){if(!KLON)return;KLON=false;KLS.deco.forEach(o=>{objDel(o);const
  KLS.tree.forEach(o=>{const j=XOBJ.indexOf(o);if(j>=0)XOBJ.splice(j,1)});KLS.deco=[];KLS.tree=[];KLS.blk=[];KLS.st=[];pfBase();CACHE.clear()}
 let klT=0;function klTick(){if(TITLE_ON||TIME-klT<1)return;klT=TIME;const want=klWeek();if(want&&KLON&&KLSEAS!==SEAS){klOff();klOn()}if(want&&!KLON)klOn();if(!want&&KLON)klOff();
  // stant haftası duyurusu (günde bir)
- if(want&&LF.klAnn!==LF.day&&!INTRO){LF.klAnn=LF.day;setTimeout(()=>{toast('Stant Haftası '+LF.day+'/3 · MED Çimleri\'nde 91 kulüp standı var');dlog('kulup','Stant Haftası '+LF.day+'. gün: MED Çimleri\'nde kulüp standları açık')},2500)}
+ if(want&&LF.klAnn!==LF.day&&!INTRO){LF.klAnn=LF.day;setTimeout(()=>{toast('Stant Haftası '+LF.day+'/3 · MED Çimleri\'nde '+KULUP.length+' kulüp standı var');dlog('kulup','Stant Haftası '+LF.day+'. gün: MED Çimleri\'nde kulüp standları açık')},2500)}
  if(LINES)LINES=want?LINES0.concat(KLLINES):LINES0}
 const LINES0=LINES.slice(),KLLINES=['Robotik standında robot dans ediyor!','Kaç kulübe üye oldun?','Okçuluk standında ok attım, tam on ikiden!','Stant pasaportumu dolduruyorum.','FRP standında zar attım, yirmi geldi!','Jazz ve Blues standında canlı çalıyorlar.','Üç kulüpten fazlasına üye olamıyormuşuz.','Sıfır Atık standında atık ayırma oyunu var.'];
 const _rp22=rcPick;rcPick=function(arr){if(klWeek()&&Math.random()<.3)return _rp22(['MED Çimleri\'nde stant haftası var, inelim mi?','Bu sene kaç kulüp standı açılmış, saydın mı?','Stantlardan bir sürü çıkartma topladım.','Hangi kulübe gireceğime karar veremedim.','SAVTEK standında drone uçuruyorlarmış!','Stant pasaportunu doldurana ödül varmış.']);return _rp22(arr)};
 // eski "kulüp tanıtım günü" olayını stant haftasıyla değiştir
-const _re22=rollEvent;rollEvent=function(){if(LF.day<=3&&LF.day>1)return{id:'kulup',nm:'🎪 Stant Haftası',txt:'MED Çimleri\'nde 91 kulüp standı kuruldu! Gez, mini etkinlikleri oyna, en fazla 3 kulübe üye ol.'};const e=_re22();return(e&&e.id=='kulup')?null:e};
+const _re22=rollEvent;rollEvent=function(){if(LF.day<=3&&LF.day>1)return{id:'kulup',nm:'🎪 Stant Haftası',txt:'MED Çimleri\'nde '+KULUP.length+' kulüp standı kuruldu! Gez, mini etkinlikleri oyna, en fazla 3 kulübe üye ol.'};const e=_re22();return(e&&e.id=='kulup')?null:e};
 // ===== etkileşim =====
 function klNear(r){if(!KLON||P.inside>=0)return null;let b=null,bd=r||1.8;KLS.st.forEach(s=>{const d=Math.hypot(s.x+1.5-P.x,s.y+.45-P.y);if(d<bd){bd=d;b=s}});return b}
 const _ca22=computeAct;computeAct=function(){const s=klNear(1.7);if(s){const K=KULUP[s.k];return{t:'🎪 '+K[1].replace(/ Kulübü$/,''),f:()=>klOpen(s.k)}}return _ca22()};
 function klStamp(k){const S=klState(),id=KULUP[k][0];if(S.v[id])return false;S.v[id]=LF.day;LF.xp+=4;LF.today.club=(LF.today.club||0)+1;checkQuests();const n=Object.keys(S.v).length;
- sfx('bip');dlog('kulup','Stant ziyareti: '+KULUP[k][1]+' ('+n+'/91 damga)');
+ sfx('bip');dlog('kulup','Stant ziyareti: '+KULUP[k][1]+' ('+n+'/'+KULUP.length+' damga)');
  if(n>=10&&!S.od.d10){S.od.d10=1;LF.money+=25;S.h.cay=(S.h.cay||0)+1;setTimeout(()=>toast('Pasaport 10 damga! Ödül: 25₺ yemek kuponu ve çay'),900)}
  if(n>=25&&!S.od.d25){S.od.d25=1;S.h.sapka=(S.h.sapka||0)+1;LF.xp+=20;setTimeout(()=>toast('Pasaport 25 damga! Ödül: kulüp şapkası'),900)}
  if(n>=50&&!S.od.d50){S.od.d50=1;LF.xp+=40;setTimeout(()=>toast('Pasaport 50 damga! "Stant Avcısı" rozeti senin'),900)}
@@ -3624,12 +3624,14 @@ function klOpen(k){const S=klState(),K=KULUP[k],C=klKat(k),id=K[0],yeni=klStamp(
  $$('klu').onclick=()=>{if(uye){S.u.splice(S.u.indexOf(id),1);toast(K[1]+'\'nden ayrıldın');dlog('kulup','Kulüpten ayrıldın: '+K[1]);klOpen(k);return}
   if(S.u.length>=3){toast('En fazla 3 kulübe üye olabilirsin. Önce birinden ayrıl.');sfx('bad');return}
   S.u.push(id);LF.xp+=10;sfx('quest');toast('Hoş geldin! '+K[1]+' üyesisin');dlog('kulup','Kulübe üye oldun: '+K[1]);klOpen(k)};
- if(yeni)toast('Pasaport damgası: '+Object.keys(S.v).length+'/91')}
+ if(yeni)toast('Pasaport damgası: '+Object.keys(S.v).length+'/'+KULUP.length)}
 // dokun-git: stanta dokununca gidip aç
 // (XOBJ içinde; tapGo hedefi stantın önü)
 // ===== mini oyunlar =====
 const KMG={on:false};
-(function(){const st=document.createElement('style');st.textContent='#kmg{position:fixed;inset:0;z-index:42;display:none;align-items:center;justify-content:center;background:rgba(10,14,30,.7)}#kmg .paper{width:min(94vw,500px);padding:12px}#kmg canvas{display:block;width:100%;image-rendering:pixelated;border:3px solid #2b2b35;border-radius:6px;background:#1d2433;touch-action:none}#kmg h2{margin:0 0 6px;font-size:16px;text-align:center}#kmg .kmi{font-size:13px;text-align:center;margin:8px 0;min-height:18px}';document.head.appendChild(st);
+(function(){const st=document.createElement('style');st.textContent='#kmg{position:fixed;inset:0;z-index:42;display:none;align-items:center;justify-content:center;background:rgba(10,14,30,.7)}#kmg .paper{width:min(94vw,500px);padding:12px}#kmg canvas{display:block;width:100%;image-rendering:pixelated;border:3px solid #2b2b35;border-radius:6px;background:#1d2433;touch-action:none}#kmg h2{margin:0 0 6px;font-size:16px;text-align:center}#kmg .kmi{font-size:13px;text-align:center;margin:8px 0;min-height:18px}'+
+  // G63: yatay telefonda sonuç yazısı ve Kapat düğmesi ekranın altında kalıyordu; oyun alanının sağına alınır
+  '@media (orientation:landscape) and (max-height:540px){#kmg .paper{width:auto;max-width:94vw;box-sizing:border-box;display:grid;grid-template-columns:auto 128px;column-gap:12px}#kmg h2{grid-column:1/3}#kmg canvas{grid-row:2/4;box-sizing:border-box;width:calc((94vh - 64px)*4/3)}#kmg .kmi{align-self:end}#kmg .cbtns{align-self:start}}';document.head.appendChild(st);
  const d=document.createElement('div');d.id='kmg';d.innerHTML='<div class="paper"><h2 id="kmgt"></h2><canvas id="kmgc" width="640" height="480"></canvas><div class="kmi" id="kmgi"></div><div class="cbtns" style="justify-content:center"><button class="wb" id="kmgx">Kapat</button></div></div>';document.body.appendChild(d);
  $$('kmgx').onclick=()=>klGameEnd(null);
  const c=$$('kmgc');c.addEventListener('pointerdown',e=>{if(!KMG.on||!KMG.tap)return;const r=c.getBoundingClientRect();KMG.tap((e.clientX-r.left)/r.width*320,(e.clientY-r.top)/r.height*240);e.preventDefault()})})();
@@ -3698,7 +3700,7 @@ Object.keys(KG).forEach(k=>{const f=KG[k];KG[k]=function(K,s,g){const o=f(K,s);o
 const _pa22=phoneApp;phoneApp=function(a){if(a!='kulup')return _pa22(a);const S=klState();$$('phback').style.visibility='visible';$$('phtitle').textContent='🎪 Kulüpler';const n=Object.keys(S.v).length;
  let h='<div class="phev">'+(klWeek()?'Stant Haftası açık ('+LF.day+'/3) · MED Çimleri':'Stant Haftası bitti · kulüp toplantıları bir sonraki güncellemede')+'</div>';
  h+='<p class="phs"><b>Üyeliklerim ('+S.u.length+'/3)</b></p>'+(S.u.length?S.u.map(id=>{const K=KULUP[KLID[id]];return K?'<div class="qrow"><span>'+klIco('ikon_kategori_'+K[3])+' '+K[1]+'</span><small>'+K[6]+'</small></div>':''}).join(''):'<p class="phs">Henüz bir kulübe üye değilsin. Stantlarda "Üye ol" de.</p>');
- h+='<p class="phs" style="margin-top:12px"><b>Stant pasaportu: '+n+'/91 damga</b><br>10 damga: yemek kuponu · 25: kulüp şapkası · 50: Stant Avcısı rozeti</p>';
+ h+='<p class="phs" style="margin-top:12px"><b>Stant pasaportu: '+n+'/'+KULUP.length+' damga</b><br>10 damga: yemek kuponu · 25: kulüp şapkası · 50: Stant Avcısı rozeti</p>';
  Object.keys(KLKAT).forEach(c=>{const L=KULUP.map((k,i)=>i).filter(i=>KULUP[i][3]==c);const v=L.filter(i=>S.v[KULUP[i][0]]).length;h+='<div style="margin:8px 0 2px;font-size:13px">'+klIco('ikon_kategori_'+c)+' <b>'+KLKAT[c][0]+'</b> '+v+'/'+L.length+'</div><div style="display:flex;flex-wrap:wrap;gap:3px">'+
   L.map(i=>'<span title="'+KULUP[i][1]+'">'+klIco(S.v[KULUP[i][0]]?'ikon_pasaport_damga_'+c:'ikon_pasaport_damga_bos',22)+'</span>').join('')+'</div>'});
  const hed=Object.keys(S.h).filter(x=>S.h[x]);if(hed.length)h+='<p class="phs" style="margin-top:12px"><b>Hediyelerim</b></p><div style="display:flex;flex-wrap:wrap;gap:8px">'+hed.map(x=>'<span>'+klIco('ikon_hediye_'+x,20)+' '+KLHEDA[x]+' ×'+S.h[x]+'</span>').join('')+'</div>';

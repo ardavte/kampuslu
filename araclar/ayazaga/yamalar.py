@@ -209,8 +209,6 @@ def icerik(K, ek):
     # --- kulüpler
     b("const KULUP=[\n", "const KLID={};", ek('kulupler.js'))
     d(",['Süleyman Demirel Kültür Merkezi hangi dönemde yapıldı?','Osmanlı','Bizans','Roma']", ",['İTÜ\\'nün kökeni sayılan Mühendishane-i Bahr-i Hümâyun hangi yıl kuruldu?','1773','1923','1453']")
-    K.hepsi('73 kulüp standı', '91 kulüp standı', 2)
-    d("'/73 damga</b>", "'/91 damga</b>")
     # --- hikâye ayrıntıları
     d("Kemerin altında boynunda eski bir makineyle bekliyor.", "SDKM’nin kapısında boynunda eski bir makineyle bekliyor.")
     d("İlk kez gelenler SDKM’yi mescitle karıştırıyor.", "İlk kez gelenler SDKM’yi Fen-Edebiyat’la karıştırıyor.")
@@ -253,8 +251,6 @@ def icerik(K, ek):
     d("sesHazirla(i,Y.k);ilerle()", "sesHazirla(i,Y.k);if(voiceOn()&&Y.k.some(s=>!s.sec&&!s.n&&SESLER.has(sesIzi(i,doldur(s.t)))))Y.kayitli=1;ilerle()")
     # stant haftasının giriş takı ve bilgi masası: durak yolundan MED Çimleri'ne girilen yerde
     d("const kx=747.5,ky=605;", "const kx=791,ky=698;")
-    d("'/73 damga)'", "'/91 damga)'")
-    d("Object.keys(S.v).length+'/73')", "Object.keys(S.v).length+'/91')")
     K.yumusak(('Satranç standında bulmaca var, çözemedim.', 'FRP standında zar attım, yirmi geldi!'), ('Müzik kulübü standında canlı çalıyorlar.', 'Jazz ve Blues standında canlı çalıyorlar.'),
               ('Çevre kulübü standında atık ayırma oyunu var.', 'Sıfır Atık standında atık ayırma oyunu var.'), ('İHA kulübü standında drone uçuruyorlarmış!', 'SAVTEK standında drone uçuruyorlarmış!'))
     b("const CLUBS=[['Robotik'", "function mkStand(", """const CLUBS=[['Robotik','#3a6fb3','Robotlarımız bu yıl yarışmada! Atölyeye bekleriz.'],['Arama Kurtarma','#4f8a4f','Hafta sonu tatbikat var, düğüm atmayı biliyor musun?'],['FRP','#2b2b2b','Zarlar hazır, bir karakter daha lazım.'],
