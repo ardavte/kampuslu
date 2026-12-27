@@ -41,7 +41,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G27 | Gerçek kampüs sesleri: telefonla kayıt, mekâna göre ortam sesi | ⚪ Ocak | Claude | ses sistemi |
 | G28 | Hokka iş birliği: oyunda vardiya, gerçekte indirim kuponu | ⚪ Ocak | Kullanıcı | G10 kafe işi (kupon ekranı) |
 | G29 | Gerçek konumla yürüme: kampüsteyken "Sen buradasın" ve check-in rozetleri | ⚪ bahar dönemi | – | harita, başarımlar |
-| G30 | Teknopark yan hikâyesi: oyunda girişim kur | ⚪ bahar dönemi | – | hikâye, Ajanda |
+| G30 | **Teknopark**: oyunda girişim kur (ekip, ürün, prototip, sunum günü, kuluçka ofisi, büyüme) ve yaşayan Teknopark (blok adları, içleri, çalışanlar). Arda öne aldı, 27.12 | 🔵 çalışılıyor | Claude | A1–D2 bloklarının adı ve içi, yeni `G30` bloğu (ekleme yeri: son oyun bloğunun arkası), Ajanda ve telefona küçük giriş; Ayazağa'da kapalı |
 | G31 | Çıkartmalar ve gerçek Stant Haftası standı | ⚪ bahar dönemi | Kullanıcı | oyun dosyasına dokunmaz (oyundaki Stant Haftası'na tek stant) |
 | G32 | Tercih dönemi kampüs turu: lise öğrencileri için 3 dakikalık rehberli tur | ⚪ yaz | – | prolog, ayrı giriş sayfası |
 | G33 | Yıldız Kampüsü ve Yıldız Parkı · ulaşım, lisans, keşif ve kayıt | ✅ bitti | Astra-1 | yeni harita |
