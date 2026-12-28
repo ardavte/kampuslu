@@ -78,7 +78,7 @@ const IC68=(()=>{
   return{as,pencere,otur,kose,ayak,yazi,bos,bul}}
  const TUR={
   studyo(r,o,d,b){d.pencere();d.as('x_pafta',4,30);d.as('x_pafta',4,30);d.as('x_pafta2',2,30);let k=0,ilk=null;
-   for(let y=r.y0+2;y+1<=r.y1;y+=3)for(let x=r.x0+1;x+2<=r.x1;x+=4){const ad=(k++)%4===2?'maket_masasi':'cizim_masasi';if(!o.put(r,ad,x,y))continue;if(!ilk)ilk=[x+1.5,y+1.6];d.ayak(x+1,y+1,'ahsap');d.otur(x+1,y+1,.34);if(ad==='maket_masasi')d.ayak(x+2,y+1,'ahsap')}
+   for(let y=r.y0+2;y+1<=r.y1;y+=3)for(let x=r.x0+1;x+2<=r.x1;x+=4){const ad=(k++)%4===2?'maket_masasi':'cizim_masasi';if(!o.put(r,ad,x,y))continue;if(!ilk)ilk=[x+1.5,y+1.6];d.ayak(x+1,y+1,'ahsap');d.otur(x+1,y+1,.55);if(ad==='maket_masasi')d.ayak(x+2,y+1,'ahsap')}
    d.kose('x_rulo','x_kaide','saksi_ficus','cop_kagit');if(ilk&&b===Y40.B.tas)d.yazi('studyo',ilk[0],ilk[1],'✏️ Eskiz masasına otur');r.cl=1},
   juri(r,o,d,b){d.pencere();d.as('x_pafta',4,30);d.as('x_pafta',4,30);d.as('x_pafta2',2,30);const cy=Math.floor((r.y0+r.y1)/2);let v=0;
    for(let y=r.y0+3;y<=r.y1-1;y+=4)for(let x=r.x0+1;x+2<=r.x1;x+=5)if((v++)%2===0)o.put(r,'x_ayakli',x,y);else o.put(r,'x_kaide',x+1,y);
