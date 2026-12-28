@@ -79,14 +79,16 @@ const SEHIR68=(()=>{
  function telCiz(){
   if(P.inside>=0||P.y<Y40.H0)return;const S=IST[G33.nerde()];if(!S)return;const a=BA[S.b],k=TS*Z,cx=Math.round(cam.x*k-VW/2),cy=Math.round(cam.y*k-VH/2),x0=(a.x0+a.x1)/2+.5,y0=a.y0+1.4,X=u=>x0+S.d[0]*u,Y=u=>y0+S.d[1]*u,yk=u=>3.6+Math.min(u,70)*.13,p=[-S.d[1],S.d[0]];
   const sx=(u,o)=>(X(u)+p[0]*o)*k-cx,sy=(u,o,h)=>(Y(u)+p[1]*o-h)*k-cy;if(Math.abs(X(30)-cam.x)>90||Math.abs(Y(30)-cam.y)>90)return;
+  // halat makaranın iki ucundan çıkar; kabin aynı çizgi üstünde asılı
+  const bw=4.6*k,bx=x0*k-cx,by=(y0-3.6)*k-cy,hat=(u,o)=>{const f=u/S.L,ax=bx+Math.sign(o)*Math.sign(S.d[0])*bw*.36,ex=sx(S.L,o),ey=sy(S.L,o,yk(S.L));return[ax+(ex-ax)*f,by+(ey-by)*f]};
   ctx.save();ctx.imageSmoothingEnabled=false;ctx.lineWidth=Math.max(1,Z*.8);
-  for(const o of[-1.5,1.5]){ctx.strokeStyle='rgba(30,36,46,.85)';ctx.beginPath();ctx.moveTo(sx(0,o),sy(0,o,yk(0)));ctx.lineTo(sx(S.L,o),sy(S.L,o,yk(S.L)));ctx.stroke()}
+  for(const o of[-1.5,1.5]){ctx.strokeStyle='rgba(30,36,46,.85)';ctx.beginPath();ctx.moveTo(...hat(0,o));ctx.lineTo(...hat(S.L,o));ctx.stroke()}
   // istasyonun üstündeki makara
   const w=4.6*k,h=1.1*k,qx=x0*k-cx,qy=(y0-3.6)*k-cy;ctx.fillStyle='#2b3440';ctx.fillRect(Math.round(qx-w/2),Math.round(qy-h/2),Math.round(w),Math.round(h));ctx.fillStyle='#d8453a';ctx.fillRect(Math.round(qx-w/2),Math.round(qy-h/2),Math.round(w),Math.max(1,Math.round(h*.3)));for(const s of[-1,1]){ctx.fillStyle='#4b525c';ctx.fillRect(Math.round(qx+s*w*.4-Z),Math.round(qy),Math.max(1,Math.round(2*Z)),Math.round(3*k))}
   const don=G33.telAcik(),f=(TIME/34)%1;
-  for(const [i,o] of [[0,-1.5],[1,1.5]]){let q=don?(f+i*.5)%1:i?.96:.46;const u=q<.44?q/.44:q<.5?1:q<.94?1-(q-.5)/.44:0;if(u>=1)continue;const U=u*S.L,h_=yk(U),s=kabin(),W=48*Z*.95,H=52*Z*.95;
-   ctx.fillStyle='rgba(20,28,40,.2)';ctx.fillRect(Math.round(sx(U,o)-W*.34),Math.round(sy(U,o,0)-2*Z),Math.round(W*.68),Math.round(4*Z));
-   ctx.globalAlpha=Math.min(1,(S.L-U)/8);ctx.drawImage(s,Math.round(sx(U,o)-W/2+Math.sin(TIME*1.3+i)*Z*.8*(don?1:0)),Math.round(sy(U,o,h_)-1),Math.round(W),Math.round(H));ctx.globalAlpha=1}
+  for(const [i,o] of [[0,-1.5],[1,1.5]]){let q=don?(f+i*.5)%1:i?.96:.46;const u=q<.44?q/.44:q<.5?1:q<.94?1-(q-.5)/.44:0;if(u>=1)continue;const U=u*S.L,H_=hat(U,o),s=kabin(),W=48*Z*.95,H=52*Z*.95;
+   ctx.fillStyle='rgba(20,28,40,.2)';ctx.fillRect(Math.round(H_[0]-W*.34),Math.round(sy(U,o,0)-2*Z),Math.round(W*.68),Math.round(4*Z));
+   ctx.globalAlpha=Math.min(1,(S.L-U)/8);ctx.drawImage(s,Math.round(H_[0]-W/2+Math.sin(TIME*1.3+i)*Z*.8*(don?1:0)),Math.round(H_[1]-1),Math.round(W),Math.round(H));ctx.globalAlpha=1}
   ctx.restore()}
  // gece: çevredeki apartmanlarda yanan pencereler
  function pencereler(){const N=NIGHT;if(P.inside>=0||P.y<Y40.H0||!(N>.25))return;const k=TS*Z,cx=Math.round(cam.x*k-VW/2),cy=Math.round(cam.y*k-VH/2),X0=Math.floor(cx/k/BL),X1=Math.floor((cx+VW)/k/BL),Y0=Math.floor(cy/k/BL),Y1=Math.floor((cy+VH)/k/BL),en=6*Z,boy=7*Z;ctx.save();
