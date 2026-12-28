@@ -78,6 +78,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G64 | **Kampüslü: Ayazağa'nın çıkışı 25 Ocak 2027 Pazartesi 20.00'ye alındı** (Davutpaşa 1 Ocak 00.00'da, değişmedi): Ayazağa'nın lansman kilidi ve kilit ekranı, açılış haftası rozeti, Kampüs Tahmini'nin ilk günü; sitede tarih ve iki ayrı geri sayım | ✅ bitti | Claude | yalnız `araclar/ayazaga/`, `ayazaga/`, kök `index.html`, `README.md`; `oyna/index.html` dosyasına dokunmaz (Arda, 28.12) |
 | G65 | **Hak notu**: depoya LICENSE dosyası (Tüm hakları saklıdır), README ve site alt bilgisine kısa not | ✅ bitti | Claude | yalnız `LICENSE`, `README.md`, kök `index.html` alt bilgisi (Arda, 28.12) |
 | G66 | **Su yenilendi**: gerçekçi dalgalar, derinlik, kıyı köpüğü, balıklar, yağmurda halkalar (iki oyunda da) | ✅ bitti | Claude | `draw()` içindeki tek su satırı + dosya sonunda G66 bloğu; `araclar/ayazaga/ekler/doga.js` sonuna ördek halkaları (Arda, 28.12) |
+| G67 | **Su sesleri**: dalgayla aynı ritimde kıyı şıpırtısı, sıçrayan ve kaçan balık, suya düşen yağmur (iki oyunda da), Ayazağa Göleti'nde ördek vaklaması | 🔵 çalışılıyor | Claude | G42 `ambience()` içindeki su satırları + G66 bloğundan sonra G67 bloğu; `araclar/ayazaga/ekler/doga.js` sonu (Arda, 28.12) |
 
 ---
 
