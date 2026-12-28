@@ -96,7 +96,7 @@ def yapi(K, harita, ek):
     d("['Fotoğraf kulübü',bDoor(9)],['İnşaat',bDoor(57)]", "['Fotoğraf kulübü',bDoor(bName(/^Süleyman Demirel/))],['İnşaat',bDoor(bName(/^İnşaat Fakültesi$/))]")
     d("['Teknopark',bDoor(bIdx(/Teknopark/))||freeNear(1325,990,1)||campusPoint()]", "['Teknokent',bDoor(bName(/^ARI-3$/))||campusPoint()]")
     # --- Yıldız Kampüsü yok
-    b('// ===== G33 · Yıldız (Beşiktaş)', '// ===== G33 sonu =====', ek('g33.js'))
+    b('// ===== G33 · Yıldız (Beşiktaş)', '// ===== G33 sonu =====', '// ===== G68 · Şehir kampüsleri: Taşkışla, Maçka, Gümüşsuyu (Claude) =====\n/*SEHIR-G33*/\n')
     d("const G39_YILDIZ=['Makine Fakültesi','Mimarlık Fakültesi','Gemi İnşaatı ve Denizcilik Fakültesi'];", 'const G39_YILDIZ=[];')
     b('// İİBF binası: Google Haritalar', '// ===== G39 BİTİŞ =====', '')
     # --- stant sokakları: MED Çimleri
@@ -220,6 +220,8 @@ def icerik(K, ek):
     # --- kulüpler
     # --- şehir kampüsleri (G68). Metin çevirisinden sonra: 'Taşkışla', 'Gümüşsuyu Kışlası' adları değişmesin
     d('/*SEHIR-VERI*/\n', ek('sehir_veri.js').replace('/*SEHIR*/', ek('../sehir.json').strip()))
+    d("(G33.inPark()?'Yıldız Parkı · ★ '+Object.keys(G33.state().gems||{}).length+'/12':'Yıldız Kampüsü · Beşiktaş')", "G33.ADA[G33.nerde()].ad+' Kampüsü'")
+    d('/*SEHIR-G33*/\n', ek('sehir_sahne.js') + ek('g33.js'))
     d("if(b.nm&&/Yurd|Yurt/i.test(b.nm))L.push({b:i,nm:b.nm})", "if(b.nm&&i<Y40.first&&/Yurd|Yurt/i.test(b.nm))L.push({b:i,nm:b.nm})")
     b("const KULUP=[\n", "const KLID={};", ek('kulupler.js'))
     d(",['Süleyman Demirel Kültür Merkezi hangi dönemde yapıldı?','Osmanlı','Bizans','Roma']", ",['İTÜ\\'nün kökeni sayılan Mühendishane-i Bahr-i Hümâyun hangi yıl kuruldu?','1773','1923','1453']")
@@ -305,13 +307,13 @@ def icerik(K, ek):
     # --- sohbetler
     b("const BCH={stop:[", " sabah:['Sabah dersine", ek('ring_sohbet.js'))
     K.r(r"LINES\.push\('Sarıyer Börekçisi[^\n]*\n", "", 1)
-    K.s = K.s.replace('// ===== Yıldız Kampüsü Ayazağa', ek('sozler.js') + ek('yeni_harita.js') + '\n// ===== Yıldız Kampüsü Ayazağa', 1)
+    K.s = K.s.replace('// ===== G68 · Şehir kampüsleri', ek('sozler.js') + ek('yeni_harita.js') + '\n// ===== G68 · Şehir kampüsleri', 1)
     # --- 1.3: araçlar birikince arkasında bekleyen olan araç, oyuncudan uzaktaki durağı pas geçer ya da çabuk kalkar; birleşmede kuyruk uzamaz
     d("function updBus(b,dt){", "function birikti(b,p){return !(RIDE&&RIDE.b===b)&&Math.hypot(p[0]-P.x,p[1]-P.y)>45&&VEH.some(function(o){return o.on&&o.on60===b})}\nfunction updBus(b,dt){")
     d("if(b.wait>0){b.wait-=dt;b.v=0;return}", "if(b.wait>0){b.wait-=birikti(b,p)?dt*4:dt;b.v=0;return}")
     d("if(nd<.6){b.wait=7;", "if(nd<.6&&birikti(b,p)){b.last=ns.k;return}\n if(nd<.6){b.wait=7;")
     # --- 1.3: anıtlar, Gölet, Keşif Defteri (ana betiğin en sonu)
-    K.sonra('// ===== G57 sonu =====\n', ek('anit.js') + ek('doga.js') + ek('kesif.js') + ek('crn.js') + ek('roket.js') + ek('etkinlik.js'))
+    K.sonra('// ===== G57 sonu =====\n', ek('anit.js') + ek('doga.js') + ek('kesif.js') + ek('crn.js') + ek('roket.js') + ek('etkinlik.js') + ek('sehir_cizim.js'))
 
 
 def surum(K, S):

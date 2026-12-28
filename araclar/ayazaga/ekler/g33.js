@@ -1,10 +1,142 @@
-// ===== Yıldız Kampüsü Ayazağa'da yok: aynı arayüzle boş karşılığı =====
+// Davutpaşa'daki G33'ün (Yıldız) yerini tutar, motorun beklediği arayüz aynıdır. Çizim, yürüme, rota, iç mekân ve kayıt motordan
+// gelir; burada yalnız şehre özgü kurallar var: M2, teleferik, yürüyüş, yer adları, şehirde okunan bölümlerin dersleri.
 const G33=(()=>{
- const yok=()=>false,bos={visits:{},gems:{}};
- const tm0=toggleMap;
- toggleMap=function(){tm0();if(mapOn){MV.s=Math.max(innerWidth/GW,innerHeight*.9/GH)*1.6;MV.x=P.x;MV.y=P.y;drawMap()}};
+ const S=SEHIR,B=Y40.B,yok=()=>false;
+ const ADA={t:{ad:'Taşkışla',ek:'Taşkışla’ya',de:'Taşkışla’da',den:'Taşkışla’dan'},m:{ad:'Maçka',ek:'Maçka’ya',de:'Maçka’da',den:'Maçka’dan'},g:{ad:'Gümüşsuyu',ek:'Gümüşsuyu’na',de:'Gümüşsuyu’nda',den:'Gümüşsuyu’ndan'},a:{ad:'Ayazağa',ek:'Ayazağa’ya',de:'Ayazağa’da',den:'Ayazağa’dan'}};
+ const spots={},yer=(k,x,y,ada,nm,short,b)=>{const q=freeNear(x,y,0)||{x,y};spots[k]={x:q.x,y:q.y,ada,nm,short:short||nm,b:b==null?-1:b}};
+ [['t_dur','Taşkışla durağı · Taksim yönü','Durak'],['t_kapi','Taşkışla ana girişi','Ana giriş'],['t_avlu','Taşkışla avlusu','Avlu'],['t_park','Taşkışla Parkı','Park'],['m_dur','Maçka durağı','Durak'],['m_park','Maçka Demokrasi Parkı','Park'],['g_dur','Gümüşsuyu kapısı','Kapı'],['g_saha','Gümüşsuyu halı sahası','Halı saha']].forEach(([k,nm,sh])=>{const q=S.yer[k];yer(k,q[0],q[1],q[2],nm,sh)});
+ [['tt','t','Teleferik · Taşkışla','Teleferik'],['kah','t','Taşkışla Kahvecisi','Kahveci'],['bil','t','İTÜ Bilim Merkezi','Bilim Merkezi'],['kul','t','Kulüp Odaları','Kulüp odaları'],['tas','t','Taşkışla · Mimarlık Fakültesi','Taşkışla'],['tm','m','Teleferik · Maçka','Teleferik'],['sil','m','Maçka Silahhanesi','Silahhane'],['isl','m','İşletme Fakültesi','İşletme'],['cal','m','Çalgı ve Ses Eğitimi','Konservatuvar'],['muz','m','Müzik Teknolojileri ve Müzikoloji','Müzikoloji'],['sos','m','Maçka Sosyal Tesisleri','Sosyal tesisler'],['gum','g','Gümüşsuyu Kışlası · Makina Fakültesi','Makina'],['gyu','g','Gümüşsuyu Karma Öğrenci Yurdu','Yurt'],['ger','g','Yüksek Gerilim Laboratuvarı','Gerilim lab.']].forEach(([k,a,nm,sh])=>{const d=bDoor(B[k]);yer(k,d.x,d.y,a,nm,sh,B[k])});
+ const M2=metroCikis();
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),here=()=>!!(P&&P.y>=Y40.H0),nerde=()=>here()?Y40.ada(P.x,P.y).id:'a',alias=b=>Kampus128.alias?.[b]??b;
+ const state=()=>LF.sehir68??={visits:{},done:{}};
+ // Fakültesi şehirde olan bölümler (bolumler.js: G3FK sırası)
+ const FK={'Mimarlık Fakültesi':'tas','Makina Fakültesi':'gum','Tekstil Teknolojileri ve Tasarımı Fakültesi':'gum','İşletme Fakültesi':'isl'};
+ const major=p=>p&&FK[G3FK[p[1]]]||'',home=()=>GAMECFG?.bolum&&major(g3Prog())||'',homeB=()=>home()?B[home()]:-1;
+ const enrolled=()=>!!home()&&here()&&P.inside>=0&&alias(P.inside)===alias(homeB());
+ const venueOf=b=>b<0?'':Object.keys(B).find(k=>B[k]===b||B[k]===alias(b))||'';
+ // ---------- yolculuk: dakika, saat aralığı, hava
+ // Teleferik 08.00–19.00 arası çalışır; sert rüzgârda ve karda durur (gerçekte de öyle). Rüzgârlı gün kayıtlı günden hesaplanır.
+ const ruzgar=()=>SEAS!=='yaz'&&hash(LF.day,68,7)<(SEAS==='kis'?.22:.12),telAcik=()=>!ruzgar()&&LF.weather!=='kar'&&CLOCK>=480&&CLOCK<1140;
+ const telNeden=()=>ruzgar()?'Sert rüzgâr nedeniyle bugün sefer yok.':LF.weather==='kar'?'Kar nedeniyle sefer yok.':CLOCK<480?'İlk sefer 08.00’de.':CLOCK>=1140?'Son sefer 19.00’daydı.':'';
+ const DK={a:{t:25,g:25,m:30},t:{a:25,g:8,m:18},g:{a:25,t:8,m:22},m:{a:30,t:18,g:22}};
+ const DUR={t:'t_dur',m:'m_dur',g:'g_dur'};
+ const brush=g=>(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+ const button=(txt,k,ok)=>'<button class="wb ybtn '+(ok?'ok':'')+'" data-yop="'+k+'">'+txt+'</button>';
+ function menu(title,info,opts){mgOpen(title,'<p class="mgp">'+info+'</p><div class="cbtns">'+opts.map(([t],i)=>button(t,i,i===0)).join('')+'</div>');document.querySelectorAll('#mgbody [data-yop]').forEach(b=>b.onclick=()=>{mgClose();opts[+b.dataset.yop][1]()})}
+ const dialog33=(t,x)=>menu(t,x,[['Tamam',()=>{}]]);
+ function stop(){tapStop();JS.on=false;for(const k in K)K[k]=0}
+ function respawn(){for(const n of NPC)npcTasi(n,false)}
+ function teleport(x,y){stop();const f=freeNear(x,y,0)||{x,y};P.x=f.x;P.y=f.y;P.inside=-1;cam.x=P.x;cam.y=P.y;LFX=LFY=null;lastPlace='';placeT=0;ACT=null;const e=$$('eta');if(e)e.style.display='none';respawn()}
+ const engel=()=>{if(RIDE||INTRO||PRL.on||LF.bike){toast('Önce yolculuğunu bitir ya da bisikletten in.');return true}if(ODA){toast('Şehir kampüslerine geçmek için önce çok oyunculu odadan çık.');return true}return $$('mg').style.display==='flex'};
+ // hedef: a|t|m|g; araç: metro|tel|yuru; dk: süre
+ function git(hedef,arac,dk,sonra){
+  const end=CLOCK+dk,kacan=LF.sched.filter(l=>!l.att&&!l.miss&&CLOCK<=l.t+10&&end>l.t+10);
+  if(end>=1410)return toast('Bu saatte yola çıkarsan gün yolda biter.');
+  if(kacan.length&&!sonra)return menu('Yolculuk uyarısı','Varış '+fmtT(end)+'. '+kacan.map(l=>l.ders).join(', ')+' dersini kaçırabilirsin.',[['Geri dön',()=>{}],['Yine de git',()=>git(hedef,arac,dk,true)]]);
+  const nr=nerde();stop();WP=null;CLOCK=Math.max(CLOCK,end);if(arac!=='yuru'){LF.today.rides++;LF.totRides++}sfx('psst');
+  const p=hedef==='a'?M2:spots[arac==='tel'?(hedef==='t'?'tt':'tm'):DUR[hedef]];teleport(p.x,p.y);checkQuests();clockNow();
+  const s=state(),ilk=hedef!=='a'&&!s.visits['ada_'+hedef];if(ilk){s.visits['ada_'+hedef]=LF.day;LF.xp+=10;dlog('gun',ADA[hedef].ad+' kampüsünü ilk kez gördün')}
+  saveGame();
+  const c0=arac==='metro'?'M2 Metrosu':arac==='tel'?'TF1 Teleferik':'Yürüyüş';
+  mgOpen(c0+' · '+ADA[hedef].ad,'<canvas class="ytrip" width="320" height="150"></canvas><div class="ytlbl"><span>'+ADA[nr].ad+'</span><span>'+ADA[hedef].ad+'</span></div><div class="cbtns">'+button((arac==='yuru'?'Vardın':'İn')+' · '+fmtT(CLOCK),'in',true)+'</div>',()=>{if(ilk)setTimeout(()=>tanit(hedef),250);else if(typeof sonra==='function')sonra()});
+  document.querySelector('[data-yop=in]').onclick=mgClose;sehirSahne(document.querySelector('.ytrip'),arac,nr,hedef,mgClose)
+ }
+ const TANIT={t:'Taşkışla, 1846–1852 arasında tıp okulunun hastanesi olarak yapıldı, sonra kışla oldu. Bugün Mimarlık Fakültesi burada. Ortasındaki avluya binanın içinden geçilir. Parkın üst ucunda Maçka teleferiği var.',
+  m:'Maçka’da iki tarihî bina yan yana: 1870’lerde silah deposu olarak yapılan Silahhane ve eskiden karakol olan İşletme Fakültesi. Arkalarında konservatuvarın binaları var, bazen pencereden ud sesi gelir.',
+  g:'Gümüşsuyu Kışlası’nda bir zamanlar saray bandosu ders görürdü. Bugün Makina Fakültesi burada. Binanın içinde iki avlu, yanında yurt ve halı saha var.'};
+ const tanit=k=>storySay('Rehber',TANIT[k],null);
+ // Bir duraktan ya da istasyondan gidilebilecek yerler
+ function travel(dest){
+  if(engel())return;const n=nerde();
+  if(n==='a'){const d=Math.hypot(P.x-M2.x,P.y-M2.y),yuru=d<14?0:Math.ceil(d/75);
+   if(yuru)return menu('Şehir kampüsleri','M2 istasyonu Arı Kapı’nın önünde, buradan yaklaşık '+yuru+' dakika.',[['📍 Metroya rota çiz',()=>{WP={x:M2.x,y:M2.y,nm:'M2 · İTÜ–Ayazağa',bi:-1,auto:false};wpRoute();sfx('coin')}],['Taşkışla’ya git · '+(DK.a.t+yuru)+' dk',()=>git('t','metro',DK.a.t+yuru)],['Gümüşsuyu’na git · '+(DK.a.g+yuru)+' dk',()=>git('g','metro',DK.a.g+yuru)],['Maçka’ya git · '+(DK.a.m+yuru)+' dk',()=>git('m','metro',DK.a.m+yuru)]]);
+   return menu('🚇 M2 · İTÜ–Ayazağa','Taksim’de inersen Taşkışla ve Gümüşsuyu, Osmanbey’de inersen Maçka yürüme mesafesinde.',[['Taşkışla · 25 dk',()=>git('t','metro',25)],['Gümüşsuyu · 25 dk',()=>git('g','metro',25)],['Maçka · 30 dk',()=>git('m','metro',30)]])}
+  const o=[];if(n==='t')o.push(['🚶 Gümüşsuyu · 8 dk',()=>git('g','yuru',8)],['🚶 Maçka · 18 dk',()=>git('m','yuru',18)]);if(n==='g')o.push(['🚶 Taşkışla · 8 dk',()=>git('t','yuru',8)],['🚶 Maçka · 22 dk',()=>git('m','yuru',22)]);if(n==='m')o.push(['🚶 Taşkışla · 18 dk',()=>git('t','yuru',18)],['🚶 Gümüşsuyu · 22 dk',()=>git('g','yuru',22)]);
+  o.unshift(['🚇 Ayazağa · '+DK[n].a+' dk',()=>git('a','metro',DK[n].a)]);
+  menu('Nereye gidiyorsun?',ADA[n].den+' M2 ile Ayazağa’ya dönebilir ya da öbür kampüslere yürüyebilirsin.'+(n!=='g'?' Teleferik 08.00–19.00 arası '+(n==='t'?'Maçka':'Taşkışla')+' tarafına çalışır.':''),o)
+ }
+ function teleferik(){
+  if(engel())return;const n=nerde(),h=n==='t'?'m':'t';if(!telAcik())return menu('🚡 TF1 Teleferik',telNeden()+'<br>'+ADA[h].ek+' yürüyerek 18 dakikada varırsın.',[['Yürü · 18 dk',()=>git(h,'yuru',18)],['Vazgeç',()=>{}]]);
+  menu('🚡 TF1 · Taşkışla–Maçka','Demokrasi Parkı’nın üstünden '+ADA[h].ek+' 3,5 dakikada geçer. Kabin 6 kişilik.',[['Bin · 5 dk',()=>git(h,'tel',5)],['Vazgeç',()=>{}]])
+ }
+ function go(k){
+  if(k==='home')k=home();const p=spots[k];if(!p)return;
+  if(nerde()!==p.ada){if(!here())return travel();return toast(p.nm+' '+ADA[p.ada].de+'. Önce oraya geç.')}
+  WP={x:p.x,y:p.y,bi:p.b,nm:p.short,auto:false};wpRoute();sfx('coin');G52.bildir('📍 '+p.short+' · '+Math.round(WP.L||0)+' m')
+ }
+ function places(){const n=nerde();menu(ADA[n].ad,'Bir yer seç, rotası haritada ve yolda görünsün.<br><small>© OpenStreetMap katkıda bulunanlar · ODbL</small>',Object.keys(spots).filter(k=>spots[k].ada===n).map(k=>[(k===home()?'★ ':'')+spots[k].short,()=>go(k)]))}
+ // ---------- binalarda bir kerelik küçük sorular
+ const SORU={tas:['Taşkışla','Bu bina 1846’da ne olarak yapılmaya başlandı?','Tıp okulunun hastanesi','Tren garı'],sil:['Silahhane','Bina İTÜ’ye geçmeden önce ne için kullanılıyordu?','Silah deposu','Postane'],isl:['Eski karakol','İşletme Fakültesi’nin binası eskiden neydi?','Karakol','Tiyatro'],
+  gum:['Gümüşsuyu Kışlası','Osmanlı döneminde burada hangi topluluk ders görüyordu?','Saray bandosu','Denizciler'],cal:['Ses provası','Udu bağlamadan ayıran şey nedir?','Udun perdesi yoktur','Udun teli yoktur'],muz:['Kayıt odası','Bir oktav yukarıdaki sesin frekansı ne olur?','İki katına çıkar','Aynı kalır'],
+  ger:['Yüksek gerilim','Gerilimin birimi hangisi?','Volt','Amper'],bil:['Bilim Merkezi','Prizmadan geçen beyaz ışığa ne olur?','Renklerine ayrılır','Söner']};
+ function useRoom(k){
+  const s=state();if(!s.visits[k]){s.visits[k]=LF.day;LF.xp+=5;sfx('coin');dlog('gun',spots[k]?.nm||k)}
+  if(home()===k){
+   const exam=termDay()===MID_DAY&&LF.midScore==null?630:!LF.termDone&&termDay()>=TERM_LEN?570:null,t=next126(),at=Math.min(t?.t??Infinity,exam??Infinity),o=[];
+   if(Number.isFinite(at)&&at>CLOCK)o.push(['Bekle · '+fmtT(at),()=>{CLOCK=at;clockNow();saveGame()}]);o.push(['Derslerim',()=>openBook(2)]);
+   return menu(spots[k].nm,(exam?'Sınav · '+fmtT(exam)+'<br>':'')+(t?fmtT(t.t)+' · '+t.ders:'Bugün başka dersin yok.'),o)}
+  const q=SORU[k];if(!q)return;if(s.done[k])return toast('Buranın sorusunu bildin.');
+  const o=[[q[2],()=>{state().done[k]=true;LF.xp+=12;saveGame();sfx('coin');toast('Doğru · +12 XP')}],[q[3],()=>toast('Tekrar dene.')]];menu(q[0],q[1],hash(LF.day,k.length,3)<.5?o:o.reverse())
+ }
+ // ---------- eylem düğmesi
+ const NOT={t_avlu:'Avluda maket kartonu taşıyanlar, çimde eskiz çizenler var. Duvarların arkasında şehrin sesi kesiliyor.',t_park:'Ağaçların arasından teleferiğin halatı geçiyor. Kabin Maçka’ya doğru süzülüyor.',m_park:'Parkın aşağısı vadi. Karşı yamaçta Taşkışla’nın ağaçları görünüyor.',g_saha:'Halı sahada makinacılarla tekstilciler maç yapıyor. Skoru kimse tutmamış.'};
+ const act0=computeAct;
+ computeAct=function(){
+  if(RIDE||INTRO)return act0();
+  if(!here()){if(P.inside<0&&dist(P,M2)<4.5)return {t:'🚇 M2 · Şehir kampüsleri',f:()=>travel()};return act0()}
+  if(P.inside>=0){const k=venueOf(P.inside),a=act0();if(a||!k)return a;if(k===home())return {t:'🗓️ Ders programı',f:()=>useRoom(k)};return SORU[k]&&!state().done[k]?{t:'💡 Etrafa bak',f:()=>useRoom(k)}:null}
+  const n=nerde();
+  for(const k of ['tt','tm'])if(spots[k].ada===n&&dist(P,spots[k])<4)return {t:'🚡 Teleferik · '+(n==='t'?'Maçka':'Taşkışla'),f:teleferik};
+  if(dist(P,spots[DUR[n]])<5)return {t:'🚇 Taksim · Yolculuk',f:()=>travel()};
+  const a=act0();if(a)return a;
+  for(const k in NOT)if(spots[k].ada===n&&dist(P,spots[k])<4.5)return {t:'👀 Etrafa bak',f:()=>dialog33(spots[k].nm,NOT[k])};
+  return null
+ };
+ const place0=place;
+ place=function(){const r=place0();if(!here())return r;return /^(Ayazağa Kampüsü|Kampüs içi yol|Koru|Spor sahası|Otopark|Park|Meydan)$/.test(r)||!r?ADA[nerde()].ad+' · '+(nerde()==='g'?'Beyoğlu':'Şişli'):r};
+ // ---------- kalabalık: herkes oyuncunun bulunduğu kampüste doğar
+ const WA={a:[],t:[],m:[],g:[]};for(const i of WALKC){const x=i%GW,y=(i/GW)|0;WA[y<Y40.H0?'a':Y40.ada(x,y).id].push(i)}
+ const spawn0=spawnNPC;spawnNPC=function(far){const k0=WALKC;WALKC=WA[nerde()];try{return spawn0(far)}finally{WALKC=k0}};
+ const SOZ={t:['Jüri yarın, maketin yarısı yok.','Avluda beş dakika, sonra stüdyoya.','Karton almaya Karaköy’e indim.','Koridorda yine paftalar asılmış.','Bu tavan yüksekliğinde yankı normal.','Çizim masasını kapan kazanır.','Teleferikle geldim, sıra yoktu.','Uykusuz üçüncü gece, ama çizim güzel oldu.','Taksim’den yürüdüm, yokuş bitirdi.','Kesiti yine ters asmışım.'],
+  m:['Pencereden kanun sesi geliyor.','Sunum için takım elbise giydim, terledim.','Teleferik bugün çalışıyor mu?','Nişantaşı’ndan yürüdüm.','Konservatuvarın provasına girelim mi?','Vaka analizi grup işiymiş, grup yok.','Ud dersinden çıktım, parmaklarım acıyor.','Parkta oturup slaytları bitirelim.','Bu bina eskiden karakolmuş.','Kantinde yer var mı?'],
+  g:['Torna atölyesinden çıktım, ellerim yağlı.','Halı saha akşam altıda bizim.','Avludan geçelim, daha kısa.','Termodinamik yine bildiğin gibi.','Yurttan derse üç dakikada geldim.','Kumaş numunelerini kim almış?','İnönü Caddesi yine kilit.','Stadyumda maç var, yol kapanır.','Pencereden Boğaz görünüyor.','Çizimi AutoCAD’e geçirdim, bitti.']};
+ if(typeof g37Npc==='function'){const n0=g37Npc;g37Npc=function(n){if(here()){const L=SOZ[nerde()];return L[Math.floor(Math.random()*L.length)]}return n0(n)}}
+ // ---------- büyük harita yalnız bulunduğun kampüsü gösterir
+ function region(){if(!here())return{x0:0,y0:0,x1:GW,y1:Y40.H0};const a=Y40.ada(P.x,P.y);return{x0:a.x0-4,y0:a.y0-4,x1:a.x1+4,y1:a.y1+4}}
+ const tm0=toggleMap;toggleMap=function(){tm0();if(mapOn){const r=region();MV.s=here()?Math.min(innerWidth/(r.x1-r.x0),innerHeight/(r.y1-r.y0))*1.5:Math.max(innerWidth/GW,innerHeight*.9/Y40.H0)*1.6;MV.x=P.x;MV.y=P.y;drawMap()}};
  $$('mapb').onclick=toggleMap;$$('mclose').onclick=toggleMap;
  const map0=drawMap;
- drawMap=function(){MV.x=Math.max(0,Math.min(GW,MV.x));MV.y=Math.max(0,Math.min(GH,MV.y));map0()};
- return {here:yok,home:()=>'',enrolled:yok,localClue:yok,inPark:yok,travel:yok,teleport:yok,togglePark:yok,discover:yok,useRoom:yok,go:yok,places:yok,state:()=>bos,spots:{},secrets:[],venueOf:()=>''}
+ drawMap=function(){const r=region();MV.x=Math.max(r.x0,Math.min(r.x1,MV.x));MV.y=Math.max(r.y0,Math.min(r.y1,MV.y));map0();
+  const g=mc.getContext('2d'),s=MV.s*DPR,X0=(r.x0-MV.x)*s+VW/2,X1=(r.x1-MV.x)*s+VW/2,Y0=(r.y0-MV.y)*s+VH/2,Y1=(r.y1-MV.y)*s+VH/2;
+  g.fillStyle='#1b2a1b';g.fillRect(0,0,VW,Math.max(0,Y0));g.fillRect(0,Y1,VW,Math.max(0,VH-Y1));g.fillRect(0,Y0,Math.max(0,X0),Y1-Y0);g.fillRect(X1,Y0,Math.max(0,VW-X1),Y1-Y0)};
+ // ---------- ders, rota ve gün dönüşü
+ const css=document.createElement('style');css.textContent='#mgbody .ytrip{width:100%;image-rendering:pixelated;border:3px solid #273347;border-radius:6px;background:#273347}.ytlbl{display:flex;justify-content:space-between;font:700 13px Pixelify Sans,monospace;color:#5a3316;margin:4px 2px 0}.ytlbl span:first-child::before{content:"● ";color:#ff7a5a}.ytlbl span:last-child::after{content:" ●";color:#6ab0ff}#mgbody button.ybtn{padding:8px 5px;font:700 14px KDig,Pixelify Sans,monospace;min-height:38px;line-height:1.12}';document.head.append(css);
+ const schedule=rollSched,load=lifeStart,morning=newDay,agenda=today126,click=book126.onclick,label0=campusLabel,route0=campusRoute,exam0=inExamRoom,class0=goClass;
+ function tag(list){if(home())for(const l of list)if(!l.exam){l.y33=home();l.b=homeB();l.room=spots[home()].short+' · 01'}return list}
+ rollSched=function(){return tag(schedule())};
+ campusLabel=function(){return home()?spots[home()].nm:label0()};
+ inExamRoom=function(){return home()?enrolled():!here()&&exam0()};
+ function toSchool(){$$('phone').style.display='none';const h=home();if(nerde()!==spots[h].ada)return travel();if(enrolled())return useRoom(h);go('home')}
+ goClass=function(i){if(home())return toSchool();if(here())return travel();return class0(i)};
+ campusRoute=function(b,n){if(home()&&n===campusLabel())return toSchool();if(b!=null&&b>=0&&(b>=Y40.first)!==here())return travel();return route0(b,n)};
+ // Mor rota her karede yeniden istenir: hedef öbür bölgedeyse menü açılmaz, en yakın istasyona çizilir
+ const guide0=guideRoute126;
+ guideRoute126=function(){const h=home(),n=nerde();if(h?spots[h].ada===n:!here())return guide0();const st=here()?spots[DUR[n]]:M2;if(Math.hypot(P.x-st.x,P.y-st.y)<5)return;WP={x:st.x,y:st.y,nm:here()?'Taksim · M2':'M2 · İTÜ–Ayazağa',bi:-1,auto:true};wpRoute()};
+ const pin0=nextClass;nextClass=function(){const r=pin0();if(!r)return r;return here()===(r.y>=Y40.H0)?r:null};
+ const tip0=transitTip;transitTip=function(a,b,L){return here()||b.y>=Y40.H0?null:tip0(a,b,L)};
+ lifeStart=function(save){const r=load(save);tag(LF.sched||[]);return r};
+ newDay=function(first){const r=morning(first);if(!first){
+   if(home()&&!ODA&&!LF.bike&&LF.lisans8?.passed.length!==8){const p=spots[DUR[spots[home()].ada]];teleport(p.x,p.y);msgPush('Kampüs','Bugün '+ADA[spots[home()].ada].de+'sın. Ajanda → Bugün → Yerler ile bölümüne yürüyebilirsin.')}
+   else if(here())teleport(M2.x,M2.y);saveGame()}return r};
+ today126=function(){const n=nerde(),h=here();
+  return tile126(h?ADA[n].ad:'Şehir kampüsleri',btn126(h?'Yolculuk':'Metroyla git','s68git','go')+(h?btn126('Yerler','s68yer')+btn126('Günü bitir','s68gun'):'')+(home()?btn126('Fakültem','s68okul'):'')+'<small>'+(h?'Teleferik: '+(telAcik()?'çalışıyor':telNeden()):'Taşkışla · Maçka · Gümüşsuyu')+'</small>','kfull')+agenda()};
+ function localClue(q){if(q?.name!=='Fakülte'||!home())return false;const d=spots[home()];return nerde()===d.ada&&(enrolled()||dist(P,d)<5)}
+ book126.onclick=function(e){const el=e.target.closest('[data-do]'),k=el?.dataset.do;if(!k||el.disabled)return;
+  if(k==='s68git'){closeBook();return travel()}if(k==='s68yer'){closeBook();return places()}if(k==='s68gun'){closeBook();return endDayAsk('home')}
+  if(k==='s68okul'||(k==='wait'||k==='exam')&&home()&&!enrolled()){closeBook();return toSchool()}
+  if(here()&&(/^(find:|g8route|g8site|g9:git|g10:go|g36:route|g4:go)/.test(k)||!home()&&k==='wait')){closeBook();return travel()}
+  return click.call(this,e)};
+ const host=g14Kur,join=g14Katil,cok=(fn,a)=>here()?toast('Çok oyunculu odaya katılmak için önce Ayazağa’ya dön.'):fn(...a);
+ g14Kur=function(...a){return cok(host,a)};g14Katil=function(...a){return cok(join,a)};
+ return {here,home,enrolled,localClue,inPark:yok,travel,teleport,togglePark:yok,discover:yok,useRoom,go,places,state,spots,secrets:[],venueOf,nerde,teleferik,telAcik,ruzgar,git,ADA,M2,tanit}
 })();
