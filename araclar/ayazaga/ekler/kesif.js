@@ -43,7 +43,7 @@ let OTUR=null;
   if(OTUR)return{t:'Kalk',f:kalk};const a=_ca();if(a||RIDE||P.inside>=0||G57.acik())return a;
   const Y=ANIT_T.yem;if(Y&&Math.hypot(Y.x-P.x,Y.y-P.y)<2.7&&(LF.yem13||0)<3)return{t:'Ördek yemi al (5₺)',f:()=>{if(LF.money<5){toast('Bakiye yetersiz');sfx('bad');return}LF.money-=5;LF.yem13=(LF.yem13||0)+3;sfx('coin');hudUpd();toast('3 avuç yem aldın. Suya yaklaş ve at.')}};
   let en=null,ed=9;ANIT.forEach(q=>{const d=Math.hypot(q.x-P.x,q.y-P.y);if(d<q.r&&d<ed){ed=d;en=q}});
-  const o=DG.hedef=dgYakin(),yeni=o&&!(LF.doga||{})[DOGA[o.s].id];
+  const o=DG.hedef=P.y<Y40.H0?dgYakin():null,yeni=o&&!(LF.doga||{})[DOGA[o.s].id];
   if(en&&!(yeni&&(LF.anit||{})[en.id])){if(en.id=='alet')return{t:'🏋️ Spor yap',f:spor};if(en.id=='seyir')return{t:'Dürbünle bak',f:durbun};if(en.id=='orman')return{t:'Fidanlığa bak',f:orman};if(en.id=='roket')return{t:'Roket Atölyesi',f:()=>{oku('roket');en.ac()}};return{t:/^kaide_|^golet/.test(en.id)?'Oku':'İncele · '+(en.ad.length>18?en.ad.split(' ')[0]:en.ad),f:()=>{const [b,m]=en.f();oku(en.id);dialog(b,m)}}}
   if(o&&(yeni||!(LF.yem13>0&&suYakin())))return{t:'Gözlemle'+(yeni?'':' · '+DOGA[o.s].ad),f:()=>dgGor(o)};
   if(LF.yem13>0&&!DG.yem&&suYakin())return{t:'Yem at ('+LF.yem13+')',f:yemAt};
@@ -56,6 +56,6 @@ let OTUR=null;
  const _rq=rollQuests;rollQuests=function(){const Q=_rq.apply(this,arguments);if(LF.day>1&&Math.random()<.7){const H=[{k:'doga',t:'Keşif Defteri\'ne 2 gözlem yaz',n:2,r:45},{k:'yem13',t:'Gölet\'te ördekleri besle',n:1,r:40}];if(ANIT.some(a=>/^kaide_/.test(a.id)&&!(LF.anit||{})[a.id]))H.push({k:'anit',t:'Hafıza Yolu\'nda bir kaide oku',n:1,r:35});const i=Q.findIndex((q,j)=>j>0&&!/^(club|v)$/.test(q.k));if(i>=0)Q[i]=Object.assign({p:0,done:false},lfPick(H))}return Q};
  const _cq=checkQuests;checkQuests=function(){const t=LF.today;(LF.quests||[]).forEach(q=>{if(q.k=='doga')q.p=t.doga||0;else if(q.k=='yem13')q.p=t.yem||0;else if(q.k=='anit')q.p=t.anit||0});return _cq.apply(this,arguments)};
  // motor yeni oyunda bilmediği alanları siler; yeni alanlar en son kurulur
- const _ls=lifeStart;lifeStart=function(save){OTUR=null;DG.L.length=0;const r=_ls.apply(this,arguments),L=save&&save.life||{};LF.doga=L.doga||{};LF.anit=L.anit||{};LF.fidan13=L.fidan13||[];LF.yem13=L.yem13||0;for(const k of ['crn13','roket13','etk13','tan13','roketGun'])if(L[k]!=null)LF[k]=L[k];else delete LF[k];try{fidanlar()}catch(e){console.error(e)}return r};
+ const _ls=lifeStart;lifeStart=function(save){OTUR=null;DG.L.length=0;const r=_ls.apply(this,arguments),L=save&&save.life||{};LF.doga=L.doga||{};LF.anit=L.anit||{};LF.fidan13=L.fidan13||[];LF.yem13=L.yem13||0;for(const k of ['crn13','roket13','etk13','tan13','roketGun','sehir68'])if(L[k]!=null)LF[k]=L[k];else delete LF[k];try{fidanlar()}catch(e){console.error(e)}return r};
  const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{fidanlar()}catch(e){}return r};
 })();

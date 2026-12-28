@@ -58,7 +58,7 @@ const SEHIR68=(()=>{
    for(let i=0;i<3;i++){const a=x0+8+h(ix*3+i,iy+50)*(w-22),b=y0+6+h(ix+i,iy+60)*(yh-18),m=h(i+ix,iy+70);if(m<.45){R(g,a+1,b+7,8,3,'rgba(20,20,30,.3)');R(g,a,b,6,9,'#8b5f4c');R(g,a,b,6,2,'#d7c4b0')}else if(m<.7){R(g,a+1,b+6,9,3,'rgba(20,20,30,.3)');R(g,a,b,9,7,'#c7ccd0');R(g,a+1,b+1,5,3,'#eef1f3')}else{R(g,a,b,12,8,'#2f4a63');R(g,a,b,12,1,'#7fa6c4');R(g,a+5,b,1,8,'#7fa6c4')}}
    if(kis){g.globalAlpha=.72;R(g,x0-1,y0,w+2,yh-3,'#e4edf5');g.globalAlpha=1;for(let i=0;i<14;i++)R(g,x0+h(i,ix+80)*(w-14),y0+h(i,iy+90)*(yh-6),12,1,'#c3d2e0')}}
   R(g,0,0,BL*16,BL*16,kis?'rgba(70,92,128,.2)':'rgba(24,34,58,.3)');return blok[key]=c}
- const parkMi=(X,Y)=>{const a=Y40.ada(X,Y),u=(X-a.x0)/(a.x1-a.x0),v=(Y-a.y0)/(a.y1-a.y0),n=(hash(X,Y,688)-.5)*.1;return a.id==='t'?u+n>.5&&v<.93:a.id==='m'?u+v*.2+n<.36&&v>.12:u+n>.8&&v>.45};
+ const parkMi=(X,Y)=>{Y=Math.max(Y,Y40.H0);const a=Y40.ada(X,Y),u=(X-a.x0)/(a.x1-a.x0),v=(Y-a.y0)/(a.y1-a.y0),n=(hash(X,Y,688)-.5)*.1;return a.id==='t'?u+n>.5&&v<.93:a.id==='m'?u+v*.2+n<.36&&v>.12:u+n>.8&&v>.45};
  // yan kapıların önünde taş basamak ve paspas: kapı yan duvarda olduğu için dışarıdan böyle belli olur
  const esik=new Map();for(const [b,x,y,s] of Y40.kapilar){const X=x+(s==='w'?-1:1);if(BI[x+y*GW]===b)esik.set(X+y*GW,s)}
  const yer0=drawGround;drawGround=function(g,t,X,Y,ox,oy){yer0(g,t,X,Y,ox,oy);const s=esik.get(X+Y*GW);if(!s)return;const u=esik.has(X+(Y-1)*GW)?0:1,k=s==='w'?1:-1,q=(d,w)=>k>0?ox+16-d-w:ox+d;R(g,ox,oy+u,16,16-u,'#8c8474');R(g,q(0,10),oy+u,10,16-u,'#d9cfb9');R(g,q(0,5),oy+u,5,16-u,'#efe7d4');R(g,q(9,1),oy+u,1,16-u,'#6f685b');R(g,q(4,1),oy+u,1,16-u,'#a89f8c');R(g,q(0,3),oy+u,3,16-u,'#8f2f34')};

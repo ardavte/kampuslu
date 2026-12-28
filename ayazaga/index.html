@@ -18252,7 +18252,7 @@ let OTUR=null;
   if(OTUR)return{t:'Kalk',f:kalk};const a=_ca();if(a||RIDE||P.inside>=0||G57.acik())return a;
   const Y=ANIT_T.yem;if(Y&&Math.hypot(Y.x-P.x,Y.y-P.y)<2.7&&(LF.yem13||0)<3)return{t:'Ördek yemi al (5₺)',f:()=>{if(LF.money<5){toast('Bakiye yetersiz');sfx('bad');return}LF.money-=5;LF.yem13=(LF.yem13||0)+3;sfx('coin');hudUpd();toast('3 avuç yem aldın. Suya yaklaş ve at.')}};
   let en=null,ed=9;ANIT.forEach(q=>{const d=Math.hypot(q.x-P.x,q.y-P.y);if(d<q.r&&d<ed){ed=d;en=q}});
-  const o=DG.hedef=dgYakin(),yeni=o&&!(LF.doga||{})[DOGA[o.s].id];
+  const o=DG.hedef=P.y<Y40.H0?dgYakin():null,yeni=o&&!(LF.doga||{})[DOGA[o.s].id];
   if(en&&!(yeni&&(LF.anit||{})[en.id])){if(en.id=='alet')return{t:'🏋️ Spor yap',f:spor};if(en.id=='seyir')return{t:'Dürbünle bak',f:durbun};if(en.id=='orman')return{t:'Fidanlığa bak',f:orman};if(en.id=='roket')return{t:'Roket Atölyesi',f:()=>{oku('roket');en.ac()}};return{t:/^kaide_|^golet/.test(en.id)?'Oku':'İncele · '+(en.ad.length>18?en.ad.split(' ')[0]:en.ad),f:()=>{const [b,m]=en.f();oku(en.id);dialog(b,m)}}}
   if(o&&(yeni||!(LF.yem13>0&&suYakin())))return{t:'Gözlemle'+(yeni?'':' · '+DOGA[o.s].ad),f:()=>dgGor(o)};
   if(LF.yem13>0&&!DG.yem&&suYakin())return{t:'Yem at ('+LF.yem13+')',f:yemAt};
@@ -18265,7 +18265,7 @@ let OTUR=null;
  const _rq=rollQuests;rollQuests=function(){const Q=_rq.apply(this,arguments);if(LF.day>1&&Math.random()<.7){const H=[{k:'doga',t:'Keşif Defteri\'ne 2 gözlem yaz',n:2,r:45},{k:'yem13',t:'Gölet\'te ördekleri besle',n:1,r:40}];if(ANIT.some(a=>/^kaide_/.test(a.id)&&!(LF.anit||{})[a.id]))H.push({k:'anit',t:'Hafıza Yolu\'nda bir kaide oku',n:1,r:35});const i=Q.findIndex((q,j)=>j>0&&!/^(club|v)$/.test(q.k));if(i>=0)Q[i]=Object.assign({p:0,done:false},lfPick(H))}return Q};
  const _cq=checkQuests;checkQuests=function(){const t=LF.today;(LF.quests||[]).forEach(q=>{if(q.k=='doga')q.p=t.doga||0;else if(q.k=='yem13')q.p=t.yem||0;else if(q.k=='anit')q.p=t.anit||0});return _cq.apply(this,arguments)};
  // motor yeni oyunda bilmediği alanları siler; yeni alanlar en son kurulur
- const _ls=lifeStart;lifeStart=function(save){OTUR=null;DG.L.length=0;const r=_ls.apply(this,arguments),L=save&&save.life||{};LF.doga=L.doga||{};LF.anit=L.anit||{};LF.fidan13=L.fidan13||[];LF.yem13=L.yem13||0;for(const k of ['crn13','roket13','etk13','tan13','roketGun'])if(L[k]!=null)LF[k]=L[k];else delete LF[k];try{fidanlar()}catch(e){console.error(e)}return r};
+ const _ls=lifeStart;lifeStart=function(save){OTUR=null;DG.L.length=0;const r=_ls.apply(this,arguments),L=save&&save.life||{};LF.doga=L.doga||{};LF.anit=L.anit||{};LF.fidan13=L.fidan13||[];LF.yem13=L.yem13||0;for(const k of ['crn13','roket13','etk13','tan13','roketGun','sehir68'])if(L[k]!=null)LF[k]=L[k];else delete LF[k];try{fidanlar()}catch(e){console.error(e)}return r};
  const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{fidanlar()}catch(e){}return r};
 })();
 // ===== Ayazağa 1.3: Ders kaydı · CRN yarışı =====
@@ -18565,7 +18565,7 @@ const SEHIR68=(()=>{
    for(let i=0;i<3;i++){const a=x0+8+h(ix*3+i,iy+50)*(w-22),b=y0+6+h(ix+i,iy+60)*(yh-18),m=h(i+ix,iy+70);if(m<.45){R(g,a+1,b+7,8,3,'rgba(20,20,30,.3)');R(g,a,b,6,9,'#8b5f4c');R(g,a,b,6,2,'#d7c4b0')}else if(m<.7){R(g,a+1,b+6,9,3,'rgba(20,20,30,.3)');R(g,a,b,9,7,'#c7ccd0');R(g,a+1,b+1,5,3,'#eef1f3')}else{R(g,a,b,12,8,'#2f4a63');R(g,a,b,12,1,'#7fa6c4');R(g,a+5,b,1,8,'#7fa6c4')}}
    if(kis){g.globalAlpha=.72;R(g,x0-1,y0,w+2,yh-3,'#e4edf5');g.globalAlpha=1;for(let i=0;i<14;i++)R(g,x0+h(i,ix+80)*(w-14),y0+h(i,iy+90)*(yh-6),12,1,'#c3d2e0')}}
   R(g,0,0,BL*16,BL*16,kis?'rgba(70,92,128,.2)':'rgba(24,34,58,.3)');return blok[key]=c}
- const parkMi=(X,Y)=>{const a=Y40.ada(X,Y),u=(X-a.x0)/(a.x1-a.x0),v=(Y-a.y0)/(a.y1-a.y0),n=(hash(X,Y,688)-.5)*.1;return a.id==='t'?u+n>.5&&v<.93:a.id==='m'?u+v*.2+n<.36&&v>.12:u+n>.8&&v>.45};
+ const parkMi=(X,Y)=>{Y=Math.max(Y,Y40.H0);const a=Y40.ada(X,Y),u=(X-a.x0)/(a.x1-a.x0),v=(Y-a.y0)/(a.y1-a.y0),n=(hash(X,Y,688)-.5)*.1;return a.id==='t'?u+n>.5&&v<.93:a.id==='m'?u+v*.2+n<.36&&v>.12:u+n>.8&&v>.45};
  // yan kapıların önünde taş basamak ve paspas: kapı yan duvarda olduğu için dışarıdan böyle belli olur
  const esik=new Map();for(const [b,x,y,s] of Y40.kapilar){const X=x+(s==='w'?-1:1);if(BI[x+y*GW]===b)esik.set(X+y*GW,s)}
  const yer0=drawGround;drawGround=function(g,t,X,Y,ox,oy){yer0(g,t,X,Y,ox,oy);const s=esik.get(X+Y*GW);if(!s)return;const u=esik.has(X+(Y-1)*GW)?0:1,k=s==='w'?1:-1,q=(d,w)=>k>0?ox+16-d-w:ox+d;R(g,ox,oy+u,16,16-u,'#8c8474');R(g,q(0,10),oy+u,10,16-u,'#d9cfb9');R(g,q(0,5),oy+u,5,16-u,'#efe7d4');R(g,q(9,1),oy+u,1,16-u,'#6f685b');R(g,q(4,1),oy+u,1,16-u,'#a89f8c');R(g,q(0,3),oy+u,3,16-u,'#8f2f34')};
@@ -18733,7 +18733,9 @@ const IC68=(()=>{
   let i=0;for(const r of kal)if(!r.t){const q=D[i++%D.length];ver(r,q[0],q[1])}}});
  // öbür üç avlulu bina: gerçek kat planı yayımlanmadığı için oda dağılımı oyuna göre
  function sirali(kose4,D,hol){return function(L,p){const S=saat(L,p),kose=k=>S.filter(r=>r.kanat.slice(1)===k&&!r.t).sort((m,n)=>n.c.length-m.c.length)[0],ver=(r,q)=>{if(r&&!r.t){r.t=q[0];r.nm=q[1]}};S.filter(r=>r.hol).forEach(r=>ver(r,['hol68',hol]));S.filter(r=>!r.t&&r.c.length<60).forEach((r,i)=>ver(r,r.c.length<34?['depo','Depo']:i%3?['ofis68','Çalışma odası']:['wc68','WC']));
-  for(const k in kose4)ver(kose(k),kose4[k]);const kal=S.filter(r=>!r.t),az=kal.slice().sort((m,n)=>m.c.length-n.c.length);ver(az[0],['wc68','WC']);let i=0;for(const r of kal)if(!r.t){const q=D[i%D.length],n=Math.floor(i++/D.length);ver(r,[q[0],q[0]==='ders68'?'Derslik '+(100+i):q[1]+(n?' '+(n+1):'')])}}}
+  const kosesiz=[];for(const k in kose4){const r=kose(k);if(r&&r.c.length>=90)ver(r,kose4[k]);else kosesiz.push(kose4[k])}
+  // köşesi çıkmayan salonlar en büyük boş odalara gider
+  S.filter(r=>!r.t).sort((m,n)=>n.c.length-m.c.length).slice(1,1+kosesiz.length).forEach((r,i)=>ver(r,kosesiz[i]));const kal=S.filter(r=>!r.t),az=kal.slice().sort((m,n)=>m.c.length-n.c.length);ver(az[0],['wc68','WC']);let i=0;for(const r of kal)if(!r.t){const q=D[i%D.length],n=Math.floor(i++/D.length);ver(r,[q[0],q[0]==='ders68'?'Derslik '+(100+i):q[1]+(n?' '+(n+1):'')])}}}
  const DR=['ders68','Derslik'];
  kur(Y40.B.isl,{kor:4,boy:13,dagit:sirali({ne:['salon68','Konferans Salonu'],sw:['kafe68','Kantin'],nw:['kut68','Okuma Salonu']},[DR,['masa68','Vaka Çalışma Odası'],DR,['bilg68','Bilgisayar Laboratuvarı'],DR,['ofis68','Dekanlık'],['masa68','Proje Odası'],DR,['ofis68','Öğrenci İşleri'],['salon68','Seminer Salonu']],'Giriş holü')});
  kur(Y40.B.gum,{kor:4,boy:15,dagit:sirali({ne:['tezgah68','Takım Tezgâhları Atölyesi'],sw:['salon68','Konferans Salonu'],nw:['kut68','Okuma Salonu'],se:['kafe68','Kantin']},[DR,['lab68','Otomotiv Laboratuvarı'],DR,['studyo','Teknik Resim Salonu'],['kumas68','Dokuma Laboratuvarı'],DR,['lab68','Isı Tekniği Laboratuvarı'],['ofis68','Makina Fakültesi Dekanlığı'],DR,['tezgah68','Döküm ve Kaynak Atölyesi'],['kumas68','Kumaş Laboratuvarı'],['ofis68','Tekstil Fakültesi Dekanlığı'],['bilg68','Bilgisayar Laboratuvarı'],DR],'Giriş holü')});
