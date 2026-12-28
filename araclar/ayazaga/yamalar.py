@@ -120,7 +120,16 @@ def icerik(K, ek):
     d('#tsign:before,#tsign:after{content', "#tsign{font-family:'Pixelify Sans',monospace;font-weight:700}#tsign span{font-family:KSoz,'Pixelify Sans',monospace;font-size:.84em}#tsign:before,#tsign:after{content")
     d('Seviye belirleme · kolaydan zora', 'Düzey belirleme · kolaydan zora')
     d('Ayazağa ↔ Yıldız · Beşiktaş', 'Ayazağa · Maslak')
-    d('Ayazağa kapıları yeni yılla birlikte açılıyor.', 'Arı Kapı yeni yılla birlikte açılıyor.')
+    # çıkış: 25 Ocak 2027 Pazartesi 20.00 (İTÜ'de bahar ders kaydından bir gün önce) = 17:00 UTC
+    d('const LANSMAN=Date.UTC(2026,11,31,21,0,0)', 'const LANSMAN=Date.UTC(2027,0,25,17,0,0)')
+    d('<p class="mgp">Ayazağa kapıları yeni yılla birlikte açılıyor.</p><p class="mgp"><b>1 Ocak · 00:00</b></p>', '<p class="mgp">Ayazağa, ders kaydından bir gün önce açılıyor.</p><p class="mgp"><b>25 Ocak Pazartesi · 20.00</b></p>')
+    # açılış haftası 25–31 Ocak: havai fişek ve Kurucu rozeti kalır, yılbaşı ağaçları gelmez
+    d('t>=Date.UTC(2027,0,1)&&t<Date.UTC(2027,0,8)', 't>=Date.UTC(2027,0,25)&&t<Date.UTC(2027,1,1)')
+    d('t>=Date.UTC(2027,0,1,0)&&t<Date.UTC(2027,0,1,6)', 't>=Date.UTC(2027,0,25,20)&&t<Date.UTC(2027,0,26,6)')
+    d('ilk haftasında katıl (1–7 Ocak 2027)', 'ilk haftasında katıl (25–31 Ocak 2027)')
+    d('function g5Susle(){if(G5SUS||!g5Bayram())return;', 'function g5Susle(){return;')
+    d('🎆 Mutlu yıllar! Kampüslü: Ayazağa yayında.', '🎆 Hoş geldin! Kampüslü: Ayazağa yayında.')
+    d('const G18_ILK=Date.UTC(2027,0,1)', 'const G18_ILK=Date.UTC(2027,0,25)')
     d("TESTKOD='DAVUTPASA41'", "TESTKOD='AYAZAGA1773'")
     d("lsSet({cfg:GAMECFG,", "lsSet({hv:3,cfg:GAMECFG,")
     # --- ringler: üç hat da okulun kendi servisi, ücretsiz

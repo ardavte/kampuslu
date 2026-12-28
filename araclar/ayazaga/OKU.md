@@ -23,7 +23,7 @@ Ayazağa ayrı bir kopya değil, `oyna/index.html` motorundan derlenen ikinci oy
 
 **Yeni sürüm notu göstermek için:** `surum.json` içindeki `v` değerini artırıp `notlar`ı yazın, sonra normal yayınlayın.
 
-**Kontrol:** `kampuslu.com.tr/ayazaga/?test=AYAZAGA1773` (1 Ocak 2027'ye kadar kilit bu kodla açılır).
+**Kontrol:** `kampuslu.com.tr/ayazaga/?test=AYAZAGA1773` (25 Ocak 2027 20.00'ye kadar kilit bu kodla açılır; tarih `yamalar.py` içinde `LANSMAN`).
 
 ## Harita verisi
 

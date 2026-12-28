@@ -3908,7 +3908,7 @@ const _od24=overlayDraw;overlayDraw=function(dt){_od24(dt);if(INTRO&&!INTRO.al&&
 // ===== harita: + / − düğmeleri yok, iki parmakla yakınlaştır =====
 (function(){const s=document.createElement('style');s.textContent='#mzin,#mzout{display:none!important}';document.head.appendChild(s);const l=$$('mleg');if(l&&!/İki parmak/.test(l.innerHTML))l.innerHTML=l.innerHTML.replace('Sürükle: kaydır','Sürükle: kaydır · İki parmak: yakınlaştır')})();
 // ===== lansman kilidi =====
-const LANSMAN=Date.UTC(2026,11,31,21,0,0),TESTKOD='AYAZAGA1773';
+const LANSMAN=Date.UTC(2027,0,25,17,0,0),TESTKOD='AYAZAGA1773';
 function kilitAcik(){
  const test=new URLSearchParams(location.search).get('test')===TESTKOD;
  if(test){try{localStorage.setItem('kampuslu_test','1')}catch(e){}return true}
@@ -3916,7 +3916,7 @@ function kilitAcik(){
  try{return localStorage.getItem('kampuslu_test')==='1'}catch(e){return false}
 }
 (function(){if(kilitAcik())return;const st=document.createElement('style');st.textContent='#kilit{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:#0d1322;color:#f6e2b3;text-align:center}#kilit .paper{width:min(92vw,420px);color:#3b2410}#kilit h2{margin:0 0 6px;font-size:28px;color:#a8331f}#kilit .cd{display:flex;gap:6px;justify-content:center;margin:12px 0}#kilit .cd span{min-width:58px;background:#1d2433;color:#ffcf33;border:3px solid #ffcf33;padding:6px 4px;font-size:26px;font-weight:700;line-height:1}#kilit .cd em{display:block;font-style:normal;font-size:11px;color:#f6e2b3}#kilit input{width:100%;min-height:42px;margin-top:8px;font:inherit;font-size:16px;padding:6px 10px;border:3px solid #5a3316;border-radius:6px;text-transform:uppercase}#kilit small{display:block;margin-top:8px;opacity:.8}';document.head.appendChild(st);
- const d=document.createElement('div');d.id='kilit';d.innerHTML='<div class="paper"><h2>KAMPÜSLÜ</h2><p class="mgp">Arı Kapı yeni yılla birlikte açılıyor.</p><p class="mgp"><b>1 Ocak · 00:00</b></p><div class="cd" id="kcd"></div><div class="cbtns" style="justify-content:center;flex-wrap:wrap"><button class="wb ok" id="kig">Instagram\'da takip et</button><button class="wb" id="ktk">Test kodum var</button></div><div id="kkod" style="display:none"><input id="kin" placeholder="Test kodu" autocomplete="off"><div class="cbtns" style="justify-content:center"><button class="wb ok" id="kok">Gir</button></div></div><small>Kampüslü Games · İTÜ ile resmî bağı yoktur</small></div>';document.body.appendChild(d);
+ const d=document.createElement('div');d.id='kilit';d.innerHTML='<div class="paper"><h2>KAMPÜSLÜ</h2><p class="mgp">Ayazağa, ders kaydından bir gün önce açılıyor.</p><p class="mgp"><b>25 Ocak Pazartesi · 20.00</b></p><div class="cd" id="kcd"></div><div class="cbtns" style="justify-content:center;flex-wrap:wrap"><button class="wb ok" id="kig">Instagram\'da takip et</button><button class="wb" id="ktk">Test kodum var</button></div><div id="kkod" style="display:none"><input id="kin" placeholder="Test kodu" autocomplete="off"><div class="cbtns" style="justify-content:center"><button class="wb ok" id="kok">Gir</button></div></div><small>Kampüslü Games · İTÜ ile resmî bağı yoktur</small></div>';document.body.appendChild(d);
  const tick=()=>{if(!document.getElementById('kilit'))return;const r=LANSMAN-Date.now();if(r<=0){d.remove();return}const D=Math.floor(r/864e5),H=Math.floor(r/36e5)%24,Mi=Math.floor(r/6e4)%60,S=Math.floor(r/1e3)%60;$$('kcd').innerHTML=[[D,'gün'],[H,'saat'],[Mi,'dk'],[S,'sn']].map(q=>'<span>'+String(q[0]).padStart(2,'0')+'<em>'+q[1]+'</em></span>').join('');setTimeout(tick,1000)};tick();
  $$('kig').onclick=()=>window.open(IG_URL,'_blank','noopener');$$('ktk').onclick=()=>{$$('kkod').style.display='block';$$('kin').focus()};
  const dene=()=>{if($$('kin').value.trim().toUpperCase()===TESTKOD){try{localStorage.setItem('kampuslu_test','1')}catch(e){}d.remove();sfx&&sfx('coin')}else{$$('kin').value='';$$('kin').placeholder='Kod yanlış'}};$$('kok').onclick=dene;$$('kin').onkeydown=e=>{if(e.key=='Enter')dene()}})();
@@ -10604,8 +10604,8 @@ const G5_IG='https://ig.me/m/kampuslugames',G5_TT='https://www.tiktok.com/@kampu
 function g5F(s,b){return(b?'bold ':'')+s+'px KDig,Pixelify Sans,monospace'}
 // Türkiye saati (UTC alanlarıyla okunur). Test için window.G5_TARIH='2027-01-01T21:30:00Z' verilebilir.
 function g5Tarih(){const n=window.G5_TARIH?new Date(window.G5_TARIH):new Date();return new Date(n.getTime()+3*3600e3)}
-function g5Bayram(){const t=g5Tarih().getTime();return t>=Date.UTC(2027,0,1)&&t<Date.UTC(2027,0,8)}
-function g5IlkGece(){const t=g5Tarih().getTime();return t>=Date.UTC(2027,0,1,0)&&t<Date.UTC(2027,0,1,6)}
+function g5Bayram(){const t=g5Tarih().getTime();return t>=Date.UTC(2027,0,25)&&t<Date.UTC(2027,1,1)}
+function g5IlkGece(){const t=g5Tarih().getTime();return t>=Date.UTC(2027,0,25,20)&&t<Date.UTC(2027,0,26,6)}
 
 // ---------- 🐞 hata bildir: bilgi panoya kopyalanır, oyuncu Instagram / TikTok / e-postaya yönlendirilir ----------
 const G5HATA=[];
@@ -10659,7 +10659,7 @@ const _dcG5=drawCard;drawCard=function(cv){const c=GAMECFG;if(!c||c.prog==null||
  const i=c.bolum,eski=BOLUM[i];BOLUM[i]=i===0?g5Durum():progTaban(PROG[c.prog]);try{return _dcG5.apply(this,arguments)}finally{BOLUM[i]=eski}};
 
 // ---------- 🎆 yılbaşı: 1–7 Ocak 2027 süsler, gecelerde havai fişek, açılış gecesi başlık ekranında havai fişek ----------
-ACH.push(['kurucu','Kurucu oyuncu','Kampüslü’ye ilk haftasında katıl (1–7 Ocak 2027)']);
+ACH.push(['kurucu','Kurucu oyuncu','Kampüslü’ye ilk haftasında katıl (25–31 Ocak 2027)']);
 const G5FW={p:[],t:0};
 function g5Fisek(g,W,H,dt,yog,oyun){G5FW.t-=dt;const k=W/800;
  if(G5FW.t<=0){G5FW.t=(yog?.3:.8)+Math.random()*(yog?.45:1.1);const x=W*(oyun?.28+Math.random()*.44:.12+Math.random()*.76),y=H*(oyun?.1+Math.random()*.2:.1+Math.random()*.3),c=['#ffcf33','#e5533d','#3a9ad6','#5fae4a','#ffffff','#c4577a'][Math.random()*6|0],n=24+(Math.random()*16|0),v0=(55+Math.random()*45)*k;
@@ -10680,14 +10680,14 @@ function g5AgacCiz(){const c=document.createElement('canvas');c.width=22;c.heigh
 function g5BosHucre(x0,y0,r){x0=Math.floor(x0);y0=Math.floor(y0);for(let d=0;d<=r;d++)for(let dy=-d;dy<=d;dy++)for(let dx=-d;dx<=d;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==d)continue;
   const x=x0+dx,y=y0+dy;if(x<1||y<1||x>=GW-1||y>=GH-1)continue;const i=x+y*GW,t=T[i];if(BI[i]>=0||BLK[i])continue;if(t===1||t===2||t===3||t===8)return{x,y}}return null}
 let G5SUS=false;
-function g5Susle(){if(G5SUS||!g5Bayram())return;G5SUS=true;try{if(OBJ.some(o=>o.n==='g5_agac'))return;vspr('g5_agac',g5AgacCiz());
+function g5Susle(){return;G5SUS=true;try{if(OBJ.some(o=>o.n==='g5_agac'))return;vspr('g5_agac',g5AgacCiz());
  const H=[];(D.poi||[]).forEach(p=>{if(/Arı Kapı|Yıldızlı Meydan|Rektörlük|MED Çimleri|Kütüphane|Yemekhane/.test(p[2]||''))H.push([p[0],p[1]])});
  if(typeof YDN!='undefined'&&YDN)H.push([YDN.x+2,YDN.y+1]);
  try{[IETT[0],RING].forEach(r=>(r&&r.ST||[]).forEach((st,i)=>{if(i%2===0){const q=r.pos(st.s);if(q)H.push([q[0],q[1]])}}))}catch(e){}
  const K=[];H.forEach(([x,y])=>{if(K.length>=8||K.some(k=>Math.hypot(k.x-x,k.y-y)<10))return;const c=g5BosHucre(x,y,6);if(c){K.push(c);objAdd({x:c.x+.5,y:c.y+.95,k:'deco',n:'g5_agac'})}});
  G5SUS=K.length;if(!K.length)G5SUS=false}catch(e){console.error(e);G5SUS=false}}
 const _swG5=startWorld;startWorld=function(cfg,save){const bay=g5Bayram();if(!save&&cfg&&bay)cfg.kurucu=true;const r=_swG5.apply(this,arguments);
- try{if(bay){G5SUS=false;setTimeout(g5Susle,2500);setTimeout(g5Susle,8000);setTimeout(()=>{try{toast('🎆 Mutlu yıllar! Kampüslü: Ayazağa yayında.')}catch(e){}},2500)}
+ try{if(bay){G5SUS=false;setTimeout(g5Susle,2500);setTimeout(g5Susle,8000);setTimeout(()=>{try{toast('🎆 Hoş geldin! Kampüslü: Ayazağa yayında.')}catch(e){}},2500)}
   setTimeout(()=>{try{if(GAMECFG&&GAMECFG.kurucu&&LF.ach&&!LF.ach.kurucu)unlock('kurucu')}catch(e){}},6000)}catch(e){console.error(e)}
  return r};
 // ===== G5 BİTİŞ =====
@@ -10841,7 +10841,7 @@ function g17(yol,kez){if(!g17Acik())return;const o=g17Durum(),g=g17Gun();o.b=o.b
 // ===== G17 BİTİŞ =====
 // ===== G18 BAŞLANGIÇ: Kampüs Tahmini — herkese aynı günlük konum bulmacası · sahibi: Claude =====
 // Tarihten türeyen sırayla herkes aynı yeri görür, sunucu yok. #1 = 1 Ocak 2027. Haritada 1 kare = 1 m.
-const G18_ILK=Date.UTC(2027,0,1),G18_R=[13,19,27,38,52],G18_YESIL=35,G18_SARI=120;
+const G18_ILK=Date.UTC(2027,0,25),G18_R=[13,19,27,38,52],G18_YESIL=35,G18_SARI=120;
 function g18No(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-G18_ILK)/864e5)+1}
 let G18_ADAY=null;
 function g18Adaylar(){if(G18_ADAY)return G18_ADAY;const L=[],gor=new Set();
