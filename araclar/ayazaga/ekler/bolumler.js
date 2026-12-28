@@ -1,5 +1,5 @@
-const G3FK=["Elektrik-Elektronik Fakültesi","Bilgisayar ve Bilişim Fakültesi","Uçak ve Uzay Bilimleri Fakültesi","Kimya-Metalurji Fakültesi","İnşaat Fakültesi","Fen-Edebiyat Fakültesi","Gemi İnşaatı ve Deniz Bilimleri Fakültesi","Maden Fakültesi"];
-// Ayazağa'daki fakültelerin 2026 yerleştirme tabanları (YÖK Atlas verisini yayınlayan listelerden). Taşkışla, Maçka, Gümüşsuyu ve Tuzla programları burada yok.
+const G3FK=["Elektrik-Elektronik Fakültesi","Bilgisayar ve Bilişim Fakültesi","Uçak ve Uzay Bilimleri Fakültesi","Kimya-Metalurji Fakültesi","İnşaat Fakültesi","Fen-Edebiyat Fakültesi","Gemi İnşaatı ve Deniz Bilimleri Fakültesi","Maden Fakültesi","Mimarlık Fakültesi","Makina Fakültesi","Tekstil Teknolojileri ve Tasarımı Fakültesi","İşletme Fakültesi"];
+// Ayazağa'daki fakültelerin 2026 yerleştirme tabanları (YÖK Atlas verisini yayınlayan listelerden). Taşkışla, Gümüşsuyu ve Maçka programları (G68) listenin sonunda: kayıtlar sıra numarasıyla tutulur, araya satır eklenmez. Denizcilik (Tuzla) yok.
 const PROG=[
  ['Elektronik ve Haberleşme Mühendisliği (İngilizce)',0,'SAY','İNG',1832,536.53327],
  ['Uçak Mühendisliği',2,'SAY','%30',1920,536.07827],
@@ -33,4 +33,18 @@ const PROG=[
  ['Cevher Hazırlama Mühendisliği',7,'SAY','%30',64251,449.42128],
  ['Harita Mühendisliği',4,'SAY','%30',65125,448.51686],
  ['Jeoloji Mühendisliği',7,'SAY','%30',76062,437.33848],
- ['Jeofizik Mühendisliği',7,'SAY','%30',76508,436.87175]];
+ ['Jeofizik Mühendisliği',7,'SAY','%30',76508,436.87175],
+ ['Mimarlık (İngilizce)',8,'SAY','İNG',43276,471.81557],
+ ['Endüstriyel Tasarım (İngilizce)',8,'SAY','İNG',44564,470.40748],
+ ['Mimarlık',8,'SAY','%30',46389,468.29937],
+ ['İç Mimarlık',8,'SAY','%30',76269,437.10699],
+ ['Şehir ve Bölge Planlama (İngilizce)',8,'SAY','İNG',95225,418.97402],
+ ['Şehir ve Bölge Planlama',8,'SAY','%30',100877,413.7936],
+ ['Peyzaj Mimarlığı (İngilizce)',8,'SAY','İNG',104892,410.18799],
+ ['Makina Mühendisliği',9,'SAY','%30',7060,520.66433],
+ ['Tekstil Mühendisliği (İngilizce)',10,'SAY','İNG',52014,462.34513],
+ ['Endüstri Mühendisliği (İngilizce)',11,'SAY','İNG',4478,526.98044],
+ ['Endüstri Mühendisliği',11,'SAY','%30',5146,525.05673],
+ ['İşletme Mühendisliği (İngilizce)',11,'SAY','İNG',6657,521.52147],
+ ['Veri Bilimi ve Analitiği (İngilizce)',11,'SAY','İNG',9840,515.235],
+ ['Ekonomi (İngilizce)',11,'EA','İNG',1409,484.883]];

@@ -138,12 +138,12 @@ const G33=(()=>{
  // ---------- ders, rota ve gün dönüşü
  const css=document.createElement('style');css.textContent='#mgbody .ytrip{width:100%;image-rendering:pixelated;border:3px solid #273347;border-radius:6px;background:#273347}.ytlbl{display:flex;justify-content:space-between;font:700 13px Pixelify Sans,monospace;color:#5a3316;margin:4px 2px 0}.ytlbl span:first-child::before{content:"● ";color:#ff7a5a}.ytlbl span:last-child::after{content:" ●";color:#6ab0ff}#mgbody button.ybtn{padding:8px 5px;font:700 14px KDig,Pixelify Sans,monospace;min-height:38px;line-height:1.12}';document.head.append(css);
  const schedule=rollSched,load=lifeStart,morning=newDay,agenda=today126,click=book126.onclick,label0=campusLabel,route0=campusRoute,exam0=inExamRoom,class0=goClass;
- function tag(list){if(home())for(const l of list)if(!l.exam){l.y33=home();l.b=homeB();l.room=spots[home()].short+' · 01'}return list}
+ function tag(list){const h=home();if(!h)return list;list.forEach((l,i)=>{if(l.exam)return;l.y33=h;l.b=homeB();let ad='';try{const L=interior(homeB()).cls||[],tur=/Stüdyo|Proje|Tasarımı|Resim/.test(l.ders)?/Stüdyo|Teknik Resim/:/Programlama|CBS|Görselleştirme/.test(l.ders)?/Bilgisayar/:/Derslik|Salonu?$|Amfi/,U=L.filter(c=>tur.test(c.nm)),S=U.length?U:L;if(l.rk&&S.some(c=>c.nm===l.rk))ad=l.rk;else if(S.length)ad=l.rk=S[(LF.day*3+i)%S.length].nm}catch(e){}l.room=spots[h].short+(ad?' · '+ad:'')});return list}
  rollSched=function(){return tag(schedule())};
  campusLabel=function(){return home()?spots[home()].nm:label0()};
  inExamRoom=function(){return home()?enrolled():!here()&&exam0()};
  function toSchool(){$$('phone').style.display='none';const h=home();if(nerde()!==spots[h].ada)return travel();if(enrolled())return useRoom(h);go('home')}
- goClass=function(i){if(home())return toSchool();if(here())return travel();return class0(i)};
+ goClass=function(i){if(home())return nerde()===spots[home()].ada?class0(i):toSchool();if(here())return travel();return class0(i)};
  campusRoute=function(b,n){if(home()&&n===campusLabel())return toSchool();if(b!=null&&b>=0&&(b>=Y40.first)!==here())return travel();return route0(b,n)};
  // Mor rota her karede yeniden istenir: hedef öbür bölgedeyse menü açılmaz, en yakın istasyona çizilir
  const guide0=guideRoute126;

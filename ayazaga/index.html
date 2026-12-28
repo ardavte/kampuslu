@@ -2382,7 +2382,12 @@ var FAKS=[
  ['Bilgisayar ve Bilişim Fakültesi',/^Bilgisayar ve Bilişim Fakültesi/,['Programlama','Veri Yapıları','Ayrık Matematik','Lineer Cebir','Sayısal Devreler','Algoritma Analizi'],['Bilgisayar Mühendisliği','Yapay Zekâ ve Veri Mühendisliği','Siber Güvenlik Mühendisliği']],
  ['Gemi İnşaatı ve Deniz Bilimleri Fakültesi',/^Gemi İnşaatı ve Deniz Bilimleri Fakültesi/,['Gemi Teorisi','Statik','Termodinamik','Teknik Resim','Matematik I','Akışkanlar Mekaniği'],['Gemi İnşaatı ve Gemi Makineleri Mühendisliği','Gemi ve Deniz Teknolojisi Mühendisliği']],
  ['Maden Fakültesi',/^Maden Fakültesi/,['Genel Jeoloji','Mineraloji','Statik','Matematik I','Fizik I','Teknik Resim'],['Maden Mühendisliği','Cevher Hazırlama Mühendisliği','Jeoloji Mühendisliği','Jeofizik Mühendisliği','Petrol ve Doğal Gaz Mühendisliği']],
- ['Diğer',/^Merkezi Derslik A/,['Matematik I','Fizik I','Türk Dili','Atatürk İlkeleri','İngilizce','Programlama'],['Diğer']]];
+ ['Diğer',/^Merkezi Derslik A/,['Matematik I','Fizik I','Türk Dili','Atatürk İlkeleri','İngilizce','Programlama'],['Diğer']],
+ // G68 · şehir kampüsleri: bölüm numaraları kayıtta tutulduğu için "Diğer"den sonra
+ ['Mimarlık Fakültesi',/^Taşkışla$/,['Temel Stüdyo','Mimari Proje','Yapı Elemanları','Mimarlık Tarihi','Mukavemet','Matematik I'],['Mimarlık','Endüstriyel Tasarım','İç Mimarlık','Şehir ve Bölge Planlama','Peyzaj Mimarlığı']],
+ ['Makina Fakültesi',/^Gümüşsuyu Kışlası/,['Statik','Termodinamik','Teknik Resim','Mukavemet','Matematik I','Akışkanlar Mekaniği'],['Makina Mühendisliği']],
+ ['Tekstil Teknolojileri ve Tasarımı Fakültesi',/^Gümüşsuyu Kışlası/,['Lif Teknolojisi','İplik Teknolojisi','Dokuma Teknolojisi','Genel Kimya','Matematik I','Statik'],['Tekstil Mühendisliği']],
+ ['İşletme Fakültesi',/^İşletme Fakültesi/,['İşletmeye Giriş','Mikroekonomi','Muhasebe','İstatistik','Matematik I','Yöneylem Araştırması'],['Endüstri Mühendisliği','İşletme Mühendisliği','Veri Bilimi ve Analitiği','Ekonomi']]];
 var DERSOZEL={'Moleküler Biyoloji ve Genetik':['Genel Biyoloji','Hücre Biyolojisi','Genetik','Biyokimya','Genel Kimya','Mikrobiyoloji'],
  'Fizik Mühendisliği':['Fizik I','Analiz I','Mekanik','Fizik Laboratuvarı','Lineer Cebir','Modern Fizik'],
  'Kimya':['Genel Kimya','Analitik Kimya','Organik Kimya','Kimya Laboratuvarı','Analiz I','Fizik I'],
@@ -2393,9 +2398,16 @@ var DERSOZEL={'Moleküler Biyoloji ve Genetik':['Genel Biyoloji','Hücre Biyoloj
  'Yapay Zekâ ve Veri Mühendisliği':['Python ile Programlama','Makine Öğrenmesine Giriş','Lineer Cebir','Olasılık','Veri Yapıları','Analiz I'],
  'Siber Güvenlik Mühendisliği':['Ağ Temelleri','Kriptografiye Giriş','Programlama','İşletim Sistemleri','Ayrık Matematik','Olasılık'],
  'Jeofizik Mühendisliği':['Sismolojiye Giriş','Genel Jeoloji','Matematik I','Fizik I','Sinyal İşleme','Programlama'],
- 'Petrol ve Doğal Gaz Mühendisliği':['Rezervuar Mühendisliği','Sondaj Tekniği','Genel Jeoloji','Termodinamik','Matematik I','Akışkanlar Mekaniği']};
+ 'Petrol ve Doğal Gaz Mühendisliği':['Rezervuar Mühendisliği','Sondaj Tekniği','Genel Jeoloji','Termodinamik','Matematik I','Akışkanlar Mekaniği'],
+ 'Endüstriyel Tasarım':['Temel Stüdyo','Ürün Tasarımı','Ergonomi','Malzeme ve Üretim','Tasarım Tarihi','Teknik Resim'],
+ 'İç Mimarlık':['Temel Stüdyo','İç Mimari Proje','Mobilya Tasarımı','Aydınlatma','Mimarlık Tarihi','Malzeme Bilgisi'],
+ 'Şehir ve Bölge Planlama':['Temel Stüdyo','Planlama Stüdyosu','Kent Sosyolojisi','CBS\'ye Giriş','Şehircilik Tarihi','İstatistik'],
+ 'Peyzaj Mimarlığı':['Temel Stüdyo','Peyzaj Projesi','Bitki Bilgisi','Ekoloji','Topografya','Peyzaj Tarihi'],
+ 'Endüstri Mühendisliği':['Yöneylem Araştırması','Olasılık','İstatistik','Üretim Planlama','Matematik I','Programlama'],
+ 'Veri Bilimi ve Analitiği':['Python ile Programlama','İstatistik','Lineer Cebir','Veri Görselleştirme','Olasılık','Mikroekonomi'],
+ 'Ekonomi':['Mikroekonomi','Makroekonomi','İstatistik','Matematik I','İktisat Tarihi','Muhasebe']};
 // İTÜ Öğrenci Bilgi Sistemi'ndeki bina kodları; tabloda kodu olmayan binada (Bilgisayar, YDY) adın ilk harfi kullanılır
-var BINAKOD=[[/^Elektrik-Elektronik Fak/,'EEB'],[/^Fen-Edebiyat Fak/,'FEB'],[/^Gemi İnşaatı/,'GDB'],[/^İnşaat Fak/,'INB'],[/^Kimya-Metalurji Fak/,'KMB'],[/^Maden Fak/,'MDB'],[/^Uçak ve Uzay Bil/,'UUB'],[/^Merkezi Derslik A/,'MED'],[/^Merkezi Derslik B/,'MEDB'],[/^Merkezi Derslik C/,'MEDC'],[/^Enerji Enst/,'ENB'],[/^Moleküler Biyoloji/,'MOBGAM']];
+var BINAKOD=[[/^Elektrik-Elektronik Fak/,'EEB'],[/^Fen-Edebiyat Fak/,'FEB'],[/^Gemi İnşaatı/,'GDB'],[/^İnşaat Fak/,'INB'],[/^Kimya-Metalurji Fak/,'KMB'],[/^Maden Fak/,'MDB'],[/^Uçak ve Uzay Bil/,'UUB'],[/^Merkezi Derslik A/,'MED'],[/^Merkezi Derslik B/,'MEDB'],[/^Merkezi Derslik C/,'MEDC'],[/^Enerji Enst/,'ENB'],[/^Moleküler Biyoloji/,'MOBGAM'],[/^Taşkışla$/,'MMB'],[/^Gümüşsuyu Kışlası/,'MKB'],[/^İşletme Fak/,'ISB'],[/^Çalgı ve Ses/,'TMB']];
 var BOLUM_OLD=BOLUM.slice(),BOLFAK=[];BOLUM=[];FAKS.forEach(function(f,fi){f[3].forEach(function(b){BOLUM.push(b);BOLFAK.push(fi)})});
 function bolIx(n){var i=BOLUM.indexOf(n);return i<0?0:i}
 var BOLMIG=[0,bolIx('Matematik Mühendisliği'),bolIx('Bilgisayar Mühendisliği'),bolIx('Elektrik Mühendisliği'),bolIx('Makine Mühendisliği'),bolIx('İnşaat Mühendisliği'),bolIx('Mimarlık'),bolIx('Kimya Mühendisliği'),bolIx('Endüstri Mühendisliği'),bolIx('İktisat'),bolIx('Matematik'),bolIx('İlköğretim Matematik Öğretmenliği'),bolIx('Diğer')];
@@ -10285,8 +10297,8 @@ book126.onclick=e=>{
 
 // ===== G3 BAŞLANGIÇ: bölümler (YÖK Atlas 2026), sıralama, hazırlık, İYS/DBS, kurlar · sahibi: Claude =====
 // Şartname: belgeler/hazirlik_sistemi.md · Veri: belgeler/yok_programlar.json
-const G3FK=["Elektrik-Elektronik Fakültesi","Bilgisayar ve Bilişim Fakültesi","Uçak ve Uzay Bilimleri Fakültesi","Kimya-Metalurji Fakültesi","İnşaat Fakültesi","Fen-Edebiyat Fakültesi","Gemi İnşaatı ve Deniz Bilimleri Fakültesi","Maden Fakültesi"];
-// Ayazağa'daki fakültelerin 2026 yerleştirme tabanları (YÖK Atlas verisini yayınlayan listelerden). Taşkışla, Maçka, Gümüşsuyu ve Tuzla programları burada yok.
+const G3FK=["Elektrik-Elektronik Fakültesi","Bilgisayar ve Bilişim Fakültesi","Uçak ve Uzay Bilimleri Fakültesi","Kimya-Metalurji Fakültesi","İnşaat Fakültesi","Fen-Edebiyat Fakültesi","Gemi İnşaatı ve Deniz Bilimleri Fakültesi","Maden Fakültesi","Mimarlık Fakültesi","Makina Fakültesi","Tekstil Teknolojileri ve Tasarımı Fakültesi","İşletme Fakültesi"];
+// Ayazağa'daki fakültelerin 2026 yerleştirme tabanları (YÖK Atlas verisini yayınlayan listelerden). Taşkışla, Gümüşsuyu ve Maçka programları (G68) listenin sonunda: kayıtlar sıra numarasıyla tutulur, araya satır eklenmez. Denizcilik (Tuzla) yok.
 const PROG=[
  ['Elektronik ve Haberleşme Mühendisliği (İngilizce)',0,'SAY','İNG',1832,536.53327],
  ['Uçak Mühendisliği',2,'SAY','%30',1920,536.07827],
@@ -10320,7 +10332,21 @@ const PROG=[
  ['Cevher Hazırlama Mühendisliği',7,'SAY','%30',64251,449.42128],
  ['Harita Mühendisliği',4,'SAY','%30',65125,448.51686],
  ['Jeoloji Mühendisliği',7,'SAY','%30',76062,437.33848],
- ['Jeofizik Mühendisliği',7,'SAY','%30',76508,436.87175]];
+ ['Jeofizik Mühendisliği',7,'SAY','%30',76508,436.87175],
+ ['Mimarlık (İngilizce)',8,'SAY','İNG',43276,471.81557],
+ ['Endüstriyel Tasarım (İngilizce)',8,'SAY','İNG',44564,470.40748],
+ ['Mimarlık',8,'SAY','%30',46389,468.29937],
+ ['İç Mimarlık',8,'SAY','%30',76269,437.10699],
+ ['Şehir ve Bölge Planlama (İngilizce)',8,'SAY','İNG',95225,418.97402],
+ ['Şehir ve Bölge Planlama',8,'SAY','%30',100877,413.7936],
+ ['Peyzaj Mimarlığı (İngilizce)',8,'SAY','İNG',104892,410.18799],
+ ['Makina Mühendisliği',9,'SAY','%30',7060,520.66433],
+ ['Tekstil Mühendisliği (İngilizce)',10,'SAY','İNG',52014,462.34513],
+ ['Endüstri Mühendisliği (İngilizce)',11,'SAY','İNG',4478,526.98044],
+ ['Endüstri Mühendisliği',11,'SAY','%30',5146,525.05673],
+ ['İşletme Mühendisliği (İngilizce)',11,'SAY','İNG',6657,521.52147],
+ ['Veri Bilimi ve Analitiği (İngilizce)',11,'SAY','İNG',9840,515.235],
+ ['Ekonomi (İngilizce)',11,'EA','İNG',1409,484.883]];
 let G3SORDU=false;
 var KUR_KITABI_TL=250; // G4 (ekonomi) dengeye göre değiştirebilir
 // İngilizce ve %30 İngilizce bölümler hazırlıkla başlar. DİL bölümleri için kullanıcının cevabı bekleniyor:
@@ -15480,12 +15506,12 @@ const G33=(()=>{
  // ---------- ders, rota ve gün dönüşü
  const css=document.createElement('style');css.textContent='#mgbody .ytrip{width:100%;image-rendering:pixelated;border:3px solid #273347;border-radius:6px;background:#273347}.ytlbl{display:flex;justify-content:space-between;font:700 13px Pixelify Sans,monospace;color:#5a3316;margin:4px 2px 0}.ytlbl span:first-child::before{content:"● ";color:#ff7a5a}.ytlbl span:last-child::after{content:" ●";color:#6ab0ff}#mgbody button.ybtn{padding:8px 5px;font:700 14px KDig,Pixelify Sans,monospace;min-height:38px;line-height:1.12}';document.head.append(css);
  const schedule=rollSched,load=lifeStart,morning=newDay,agenda=today126,click=book126.onclick,label0=campusLabel,route0=campusRoute,exam0=inExamRoom,class0=goClass;
- function tag(list){if(home())for(const l of list)if(!l.exam){l.y33=home();l.b=homeB();l.room=spots[home()].short+' · 01'}return list}
+ function tag(list){const h=home();if(!h)return list;list.forEach((l,i)=>{if(l.exam)return;l.y33=h;l.b=homeB();let ad='';try{const L=interior(homeB()).cls||[],tur=/Stüdyo|Proje|Tasarımı|Resim/.test(l.ders)?/Stüdyo|Teknik Resim/:/Programlama|CBS|Görselleştirme/.test(l.ders)?/Bilgisayar/:/Derslik|Salonu?$|Amfi/,U=L.filter(c=>tur.test(c.nm)),S=U.length?U:L;if(l.rk&&S.some(c=>c.nm===l.rk))ad=l.rk;else if(S.length)ad=l.rk=S[(LF.day*3+i)%S.length].nm}catch(e){}l.room=spots[h].short+(ad?' · '+ad:'')});return list}
  rollSched=function(){return tag(schedule())};
  campusLabel=function(){return home()?spots[home()].nm:label0()};
  inExamRoom=function(){return home()?enrolled():!here()&&exam0()};
  function toSchool(){$$('phone').style.display='none';const h=home();if(nerde()!==spots[h].ada)return travel();if(enrolled())return useRoom(h);go('home')}
- goClass=function(i){if(home())return toSchool();if(here())return travel();return class0(i)};
+ goClass=function(i){if(home())return nerde()===spots[home()].ada?class0(i):toSchool();if(here())return travel();return class0(i)};
  campusRoute=function(b,n){if(home()&&n===campusLabel())return toSchool();if(b!=null&&b>=0&&(b>=Y40.first)!==here())return travel();return route0(b,n)};
  // Mor rota her karede yeniden istenir: hedef öbür bölgedeyse menü açılmaz, en yakın istasyona çizilir
  const guide0=guideRoute126;
@@ -18586,7 +18612,10 @@ const IC68=(()=>{
  es('rulo',14,24,1,1,g=>{R(g,1,21,12,2,'rgba(30,24,30,.3)');for(const [x,y,c] of [[3,1,'#f7f3e6'],[7,3,'#cfe0ea'],[10,0,'#f0dfc0']]){R(g,x,y,3,14,c);R(g,x,y,3,1,'#8a8f98')}R(g,2,11,11,12,'#5a6a7c');R(g,2,11,11,2,'#8196ab');R(g,10,13,3,10,'#46535f')});
  es('lazer',46,36,3,1,g=>{R(g,2,33,42,3,'rgba(30,24,30,.3)');R(g,2,12,42,22,'#d5dade');R(g,2,30,42,4,'#8b939b');R(g,2,6,42,12,'#3b4653');R(g,4,8,30,8,'#e07a3a');R(g,5,9,28,6,'#f4a765');R(g,36,8,6,4,'#7fe0c0');R(g,17,8,2,8,'#5a2f1c');R(g,37,14,2,2,'#d8453a');R(g,40,14,2,2,'#5cc46a');R(g,4,20,38,1,'#b4bcc3')});
  es('uzunmasa68',64,30,4,1,g=>{R(g,2,26,60,4,'rgba(30,24,30,.3)');R(g,4,16,4,12,'#5a3f2b');R(g,56,16,4,12,'#5a3f2b');R(g,1,8,62,10,'#c99b63');R(g,1,8,62,2,'#e8c58e');R(g,1,17,62,2,'#8f6538');cizgi(g,6,5,16,11,1);cizgi(g,40,5,14,11,2);R(g,26,3,6,8,'#f3efe2');R(g,31,6,5,5,'#dcd6c6');R(g,26,3,6,1,'#fff')});
- Object.assign(RSTY,{studyo:['parke_mese','sinif'],juri:['parke_acik','ahsap'],atolye:['cimento_atolye','beton'],hol68:['granit_koyu','taskisla'],kafe68:['kantin_karo','tugla'],salon68:['hali_bordo','ahsap'],kut68:['parke_ceviz','ahsap'],ders68:['granit_gri','sinif'],bilg68:['epoksi_mavi','lab'],ofis68:['parke_mese','ofis'],wc68:['fayans_beyaz','tuvalet']});
+ es('dokuma',62,46,4,1,g=>{R(g,3,42,56,4,'rgba(30,24,30,.3)');for(const x of[3,55]){R(g,x,4,4,39,'#7a5334');R(g,x,4,1,39,'#a77c50')}R(g,3,4,56,4,'#8f6540');R(g,3,4,56,1,'#c09566');for(let i=0;i<24;i++)R(g,8+i*2,8,1,20,i%3?'#e9e1cf':'#c9bfa6');for(let i=0;i<9;i++)R(g,8,20+i*2,46,1,['#b9453c','#e6b94c','#3f7fa8'][i%3]);R(g,6,16,50,3,'#5b3b22');R(g,5,32,52,6,'#a8784a');R(g,5,32,52,2,'#d2a574');R(g,8,36,46,3,'#b9453c')});
+ es('kumas',46,34,3,1,g=>{R(g,2,31,42,3,'rgba(30,24,30,.3)');R(g,4,18,3,14,'#5a3f2b');R(g,39,18,3,14,'#5a3f2b');R(g,1,12,44,8,'#d9dee2');R(g,1,12,44,1,'#fff');['#b9453c','#3f7fa8','#e6b94c','#4f8f6a','#8a5aa0'].forEach((k,i)=>{R(g,4+i*8,6,7,9,k);R(g,4+i*8,6,7,2,'rgba(255,255,255,.35)')})});
+ es('motor',44,38,3,1,g=>{R(g,2,34,40,4,'rgba(30,24,30,.3)');R(g,4,27,36,8,'#4a525b');R(g,4,27,36,1,'#7d8893');R(g,8,10,28,18,'#8c949c');R(g,8,10,28,2,'#c5ccd2');for(let i=0;i<4;i++){R(g,10+i*6,4,4,7,'#b9453c');R(g,10+i*6,4,4,1,'#ee8a78');R(g,11+i*6,13,2,12,'#5c656e')}R(g,2,15,6,10,'#2f353c');R(g,3,17,4,6,'#7d8893');R(g,36,17,5,3,'#c98f3c');R(g,38,20,3,9,'#c98f3c')});
+ Object.assign(RSTY,{studyo:['parke_mese','sinif'],juri:['parke_acik','ahsap'],atolye:['cimento_atolye','beton'],hol68:['granit_koyu','taskisla'],kafe68:['kantin_karo','tugla'],salon68:['hali_bordo','ahsap'],kut68:['parke_ceviz','ahsap'],ders68:['granit_gri','sinif'],bilg68:['epoksi_mavi','lab'],ofis68:['parke_mese','ofis'],wc68:['fayans_beyaz','tuvalet'],tezgah68:['cimento_atolye','beton'],lab68:['epoksi_gri','lab'],kumas68:['parke_acik','sinif'],masa68:['hali_gri','ofis']});
  // ---------- plan: avlu ve dış çizgiden koridor, duvar, oda, kapı
  function plan(K,w,h,b,ayar){
   const n=w*h,D8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]],D4=D8.slice(0,4),ic=(x,y)=>x>=0&&y>=0&&x<w&&y<h,a=BA[b];
@@ -18595,7 +18624,12 @@ const IC68=(()=>{
   const doldur=(s,v)=>{const q=[s];V[s]=v;for(let k=0;k<q.length;k++){const x=q[k]%w,y=(q[k]/w)|0;for(const [u,t] of D4){const X=x+u,Y=y+t;if(ic(X,Y)&&V[X+Y*w]===-1){V[X+Y*w]=v;q.push(X+Y*w)}}}return q};
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if((!x||!y||x===w-1||y===h-1)&&V[x+y*w]===-1)doldur(x+y*w,0);
   const avlu=[];for(let i=0;i<n;i++)if(V[i]===-1){const v=2+avlu.length,q=doldur(i,v);if(q.length<40){for(const j of q)V[j]=0;continue}const A={v,ust:{},alt:{},sol:{},sag:{},x:0,y:0};for(const j of q){const x=j%w,y=(j/w)|0;A.x+=x/q.length;A.y+=y/q.length;A.ust[x]=Math.min(A.ust[x]??1e9,y);A.alt[x]=Math.max(A.alt[x]??-1,y);A.sol[y]=Math.min(A.sol[y]??1e9,x);A.sag[y]=Math.max(A.sag[y]??-1,x)}avlu.push(A)}
-  if(!avlu.length)return null;
+  // avlusu bir yandan açık bina (U plan): dışbükey sınırın içinde kalan en büyük boşluk avlu sayılır
+  if(!avlu.length){const N=[];for(let y=0;y<h;y++){let l=-1,s=-1;for(let x=0;x<w;x++)if(V[x+y*w]===1){if(l<0)l=x;s=x}if(l>=0)N.push([l,y],[s,y])}
+   const zar=N=>{const u=[];for(const p of N){while(u.length>1&&(u[u.length-1][0]-u[u.length-2][0])*(p[1]-u[u.length-2][1])-(u[u.length-1][1]-u[u.length-2][1])*(p[0]-u[u.length-2][0])<=0)u.pop();u.push(p)}return u};
+   N.sort((m,n)=>m[0]-n[0]||m[1]-n[1]);const Z=zar(N).slice(0,-1).concat(zar(N.slice().reverse()).slice(0,-1)),ici=(x,y)=>Z.every((p,i)=>{const q=Z[(i+1)%Z.length];return(q[0]-p[0])*(y-p[1])-(q[1]-p[1])*(x-p[0])>=0});
+   const M=new Uint8Array(n);for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(V[x+y*w]===0&&ici(x,y))M[x+y*w]=1;let en=[];for(let i=0;i<n;i++){if(M[i]!==1)continue;const q=[i];M[i]=2;for(let k=0;k<q.length;k++){const x=q[k]%w,y=(q[k]/w)|0;for(const [u,t] of D4){const X=x+u,Y=y+t;if(ic(X,Y)&&M[X+Y*w]===1){M[X+Y*w]=2;q.push(X+Y*w)}}}if(q.length>en.length)en=q}
+   if(en.length<150)return null;const A={v:2,ust:{},alt:{},sol:{},sag:{},x:0,y:0};for(const j of en){V[j]=2;const x=j%w,y=(j/w)|0;A.x+=x/en.length;A.y+=y/en.length;A.ust[x]=Math.min(A.ust[x]??1e9,y);A.alt[x]=Math.max(A.alt[x]??-1,y);A.sol[y]=Math.min(A.sol[y]??1e9,x);A.sag[y]=Math.max(A.sag[y]??-1,x)}avlu.push(A)}
   const uz=kaynak=>{const d=new Int16Array(n).fill(999),o=new Int8Array(n),q=[];for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(kaynak(V[x+y*w])){d[x+y*w]=0;o[x+y*w]=V[x+y*w];q.push(x+y*w)}}for(let k=0;k<q.length;k++){const x=q[k]%w,y=(q[k]/w)|0;for(const [u,t] of D8){const X=x+u,Y=y+t,j=X+Y*w;if(ic(X,Y)&&V[j]===1&&d[j]>d[q[k]]+1){d[j]=d[q[k]]+1;o[j]=o[q[k]];q.push(j)}}}return{d,o}};
   const C=uz(v=>v>=2),O=uz(v=>v===0),kor=ayar.kor||4;
   const disi=(x,y)=>D8.some(([u,t])=>!ic(x+u,y+t)||V[x+u+(y+t)*w]===0);
@@ -18639,10 +18673,10 @@ const IC68=(()=>{
  const TUR={
   studyo(r,o,d,b){d.pencere();d.as('x_pafta',4,30);d.as('x_pafta',4,30);d.as('x_pafta2',2,30);let k=0,ilk=null;
    for(let y=r.y0+2;y+1<=r.y1;y+=3)for(let x=r.x0+1;x+2<=r.x1;x+=4){const ad=(k++)%4===2?'maket_masasi':'cizim_masasi';if(!o.put(r,ad,x,y))continue;if(!ilk)ilk=[x+1.5,y+1.6];d.ayak(x+1,y+1,'ahsap');d.otur(x+1,y+1,.34);if(ad==='maket_masasi')d.ayak(x+2,y+1,'ahsap')}
-   d.kose('x_rulo','x_kaide','saksi_ficus','cop_kagit');if(ilk)d.yazi('studyo',ilk[0],ilk[1],'✏️ Eskiz masasına otur');r.cl=1},
-  juri(r,o,d){d.pencere();d.as('x_pafta',4,30);d.as('x_pafta',4,30);d.as('x_pafta2',2,30);const cy=Math.floor((r.y0+r.y1)/2);let v=0;
+   d.kose('x_rulo','x_kaide','saksi_ficus','cop_kagit');if(ilk&&b===Y40.B.tas)d.yazi('studyo',ilk[0],ilk[1],'✏️ Eskiz masasına otur');r.cl=1},
+  juri(r,o,d,b){d.pencere();d.as('x_pafta',4,30);d.as('x_pafta',4,30);d.as('x_pafta2',2,30);const cy=Math.floor((r.y0+r.y1)/2);let v=0;
    for(let y=r.y0+3;y<=r.y1-1;y+=4)for(let x=r.x0+1;x+2<=r.x1;x+=5)if((v++)%2===0)o.put(r,'x_ayakli',x,y);else o.put(r,'x_kaide',x+1,y);
-   o.put(r,'x_uzunmasa68',Math.max(r.x0+1,o.cx-2),cy+1);for(let i=0;i<4;i++){d.ayak(Math.max(r.x0+1,o.cx-2)+i,cy+2,'siyah');d.otur(Math.max(r.x0+1,o.cx-2)+i,cy+2,.6)}d.kose('saksi_palmiye','x_rulo');d.yazi('juri',o.cx+.5,cy+3.2,'📐 Jüriyi izle')},
+   o.put(r,'x_uzunmasa68',Math.max(r.x0+1,o.cx-2),cy+1);for(let i=0;i<4;i++){d.ayak(Math.max(r.x0+1,o.cx-2)+i,cy+2,'siyah');d.otur(Math.max(r.x0+1,o.cx-2)+i,cy+2,.6)}d.kose('saksi_palmiye','x_rulo');if(b===Y40.B.tas)d.yazi('juri',o.cx+.5,cy+3.2,'📐 Jüriyi izle')},
   atolye(r,o,d){d.pencere();d.as('x_pafta2',2,30);d.as('yangin_dolabi',1,30);const S=['maket_masasi','x_lazer','maket_masasi','3d_yazici_k0','cnc_makinesi','maket_masasi'];let k=0,ilk=null;
    for(let y=r.y0+2;y+1<=r.y1;y+=3)for(let x=r.x0+1;x+2<=r.x1;x+=4){const ad=S[(k++)%S.length];if(!o.put(r,ad,x,y))continue;if(ad==='maket_masasi'){d.ayak(x,y+1,'ahsap');d.ayak(x+2,y+1,'ahsap');d.otur(x,y+1,.45)}if(!ilk&&ad==='x_lazer')ilk=[x+1.5,y+1.6]}
    d.kose('x_rulo','x_kaide','cop_kagit','dosya_dolabi_2');if(ilk)d.yazi('atolye',ilk[0],ilk[1],'🔪 Lazer kesici')},
@@ -18657,6 +18691,10 @@ const IC68=(()=>{
   kafe68(r,o,d){const t=d.bos.slice().sort((p,q)=>(q.x1-q.x0)-(p.x1-p.x0))[0],x0=t?t.x0:r.x0,y0=t?t.y:r.y0;o.put(r,'kantin_tezgah',x0+1,y0+1,{act:{k:'menu',m:'kafe'}})||o.put(r,'kantin_tezgah_kisa',x0+1,y0+1,{act:{k:'menu',m:'kafe'}});o.put(r,'x_espresso',x0+5,y0+1);o.put(r,'kasa',x0+7,y0+1);o.put(r,'buzdolabi_camli',x0+9,y0);d.pencere();d.as('x_pafta2',2,30);
    for(let y=y0+4;y+1<=r.y1;y+=3)for(let x=r.x0+1;x+1<=r.x1-1;x+=4)if(o.put(r,'kantin_masa_kare',x,y)){d.ayak(x,y+1,'ahsap');d.ayak(x+1,y+1,'ahsap');o.put(r,'sandalye_ahsap_on',x,y-1,{nb:1});d.otur(x,y+1,.5);if(o.rn()<.3)o.np.push({x:o.a.x0+x+.5,y:o.a.y0+y-.15,d:0,sit:1})}d.kose('saksi_ficus','cop_kutusu')},
   ofis68(r,o,d){d.pencere();d.as('ilan_panosu_kucuk',2,14);d.as('tarihi_portre',2,26);let k=0;for(let y=r.y0+3;y<=r.y1-1;y+=4)for(let x=r.x0+1;x+1<=r.x1;x+=5)if(o.put(r,'hoca_masasi_kisa',x,y)){o.put(r,'koltuk_ofis_on',x+1,y-1,{nb:1});if(o.rn()<.5)o.np.push({x:o.a.x0+x+1.5,y:o.a.y0+y-.1,d:0,sit:1});k++}d.kose('dosya_dolabi_3','kitaplik_dar','saksi_palmiye','dosya_dolabi_2')},
+  tezgah68(r,o,d){d.pencere();d.as('yangin_dolabi',1,30);d.as('ilan_panosu',3,30);const S=['torna_tezgahi','cnc_makinesi','torna_tezgahi','maket_masasi'];let k=0;for(let y=r.y0+2;y+1<=r.y1;y+=4)for(let x=r.x0+1;x+2<=r.x1;x+=5){o.put(r,S[(k++)%4],x,y);if(o.rn()<.3)o.np.push({x:o.a.x0+x+1.5,y:o.a.y0+y+1.9,d:3})}d.kose('dosya_dolabi_2','cop_geri_donusum_sari','cop_kutusu');r.cl=1},
+  lab68(r,o,d){d.pencere();d.as('ilan_panosu',3,30);const S=/Otomotiv/.test(r.nmx||'')?['x_motor','x_motor','bilgisayar_masasi_tek']:['lab_masasi','osiloskop_masasi','lab_masasi_lavabolu'];let k=0;for(let y=r.y0+2;y+1<=r.y1;y+=3)for(let x=r.x0+1;x+2<=r.x1;x+=4)if(o.put(r,S[(k++)%3],x,y)){if(!/motor/.test(S[(k-1)%3])){d.ayak(x+1,y+1,'gri');d.otur(x+1,y+1,.35)}}d.kose('kimya_dolabi','sunucu_rafi_k0','cop_kutusu');r.cl=1},
+  kumas68(r,o,d){d.pencere();d.as('x_pafta2',2,30);let k=0;for(let y=r.y0+3;y+1<=r.y1;y+=4)for(let x=r.x0+1;x+3<=r.x1;x+=5)if(o.put(r,(k++)%3===1?'x_kumas':'x_dokuma',x,y)&&o.rn()<.45)o.np.push({x:o.a.x0+x+1.5,y:o.a.y0+y+1.9,d:3});d.kose('x_rulo','saksi_ficus','dosya_dolabi_2');r.cl=1},
+  masa68(r,o,d){d.pencere();d.as('beyaz_tahta',4,31);d.as('ilan_panosu_kucuk',2,14);for(let y=r.y0+3;y+2<=r.y1;y+=5)for(let x=r.x0+1;x+3<=r.x1;x+=6)if(o.put(r,'toplanti_masasi',x,y))for(let i=0;i<4;i+=1){o.put(r,'sandalye_siyah_on',x+i,y-1,{nb:1});d.ayak(x+i,y+2,'siyah');d.otur(x+i,y+2,.4)}d.kose('tahta_standi','saksi_palmiye')},
   wc68(r,o){for(let x=r.x0;x<=r.x1;x++)o.put(r,'kabin_on_kapali',x,r.y1,{act:{k:'wc'}});const y=ust(r,o.kk)[0];if(y)for(let x=y.x0;x<=Math.min(y.x1,y.x0+3);x++){o.put(r,'lavabo',x,y.y);o.wput('ayna',x,y.y,14)}},
   hol68(r,o,d){d.pencere();d.as('kat_plani',3,30);d.as('ilan_panosu',3,30);const cy=Math.floor((r.y0+r.y1)/2);if(r.venus){o.put(r,'x_venus',o.cx,cy);d.yazi('venus',o.cx+.5,cy+1.5,'🏛️ Heykele bak')}else o.put(r,'x_kaide',o.cx,cy);
    for(const [x,y] of [[r.x0+2,r.y0+2],[r.x1-2,r.y0+2],[r.x0+2,r.y1-2],[r.x1-2,r.y1-2]])o.put(r,'tarihi_sutun',x,y);o.put(r,'tarihi_bank',r.x0+1,r.y1);o.put(r,'tarihi_bank',r.x1-3,r.y1);o.np.push({x:o.a.x0+r.x0+2.5,y:o.a.y0+cy+2.5,d:2},{x:o.a.x0+r.x1-1.5,y:o.a.y0+cy+.5,d:1})}
@@ -18670,7 +18708,7 @@ const IC68=(()=>{
  function kur(b,ayar){const T={};let p=null;
   VENP[b]={sade:true,pre:(K,w,h)=>{p=plan(K,w,h,b,ayar);T.p=p;if(!p)return;ayar.dagit(p.L.filter(r=>r.c.length>=16),p)},
    type:r=>{const q=p&&p.L[p.oda[r.c[0]]];if(!q||!q.t)return'depo';r.nmx=q.nm;r.venus=q.venus;return q.t},
-   furn:(r,o)=>{if(!T.k||T.k!==o.kk){T.k=o.kk;koridor(o,p,b)}const f=TUR[r.t];if(!f)return false;const c=Math.floor(r.c.reduce((s,j)=>s+j%p.w,0)/r.c.length);o.cx=c;f(r,o,doser(r,o,b),b);return true}};
+   furn:(r,o)=>{if(!p)return false;if(!T.k||T.k!==o.kk){T.k=o.kk;koridor(o,p,b)}const f=TUR[r.t];if(!f)return false;const c=Math.floor(r.c.reduce((s,j)=>s+j%p.w,0)/r.c.length);o.cx=c;f(r,o,doser(r,o,b),b);return true}};
   delete INT[b];return T}
  // saat yönünde sırala: kuzeybatıdan başla
  const saat=(L,p)=>L.map(r=>[Math.atan2(r.y-p.h/2,r.x-p.w/2),r]).sort((m,n)=>m[0]-n[0]).map(q=>q[1]);
@@ -18681,6 +18719,13 @@ const IC68=(()=>{
   const kal=S.filter(r=>!r.t),az=kal.slice().sort((m,n)=>m.c.length-n.c.length);ver(az[0],'wc68','WC');ver(az.slice(1).sort((m,n)=>Math.hypot(n.x-az[0].x,n.y-az[0].y)-Math.hypot(m.x-az[0].x,m.y-az[0].y))[0],'wc68','WC');
   const D=[['studyo','Temel Stüdyo'],['studyo','Stüdyo 106'],['studyo','Stüdyo 107'],['atolye','Maket Atölyesi'],['studyo','Stüdyo 110'],['juri','Jüri ve Sergi Salonu'],['studyo','Stüdyo 111'],['bilg68','Bilgisayar Laboratuvarı'],['studyo','Stüdyo 119'],['ofis68','Dekanlık'],['salon68','127 No’lu Salon'],['studyo','Stüdyo 123'],['ders68','Derslik 131'],['studyo','Stüdyo 132'],['ders68','Derslik 133'],['studyo','Stüdyo 134'],['ofis68','Bölüm başkanlıkları'],['ofis68','Öğrenci İşleri'],['studyo','Stüdyo 105'],['atolye','Ahşap Atölyesi'],['studyo','Stüdyo 103']];
   let i=0;for(const r of kal)if(!r.t){const q=D[i++%D.length];ver(r,q[0],q[1])}}});
+ // öbür üç avlulu bina: gerçek kat planı yayımlanmadığı için oda dağılımı oyuna göre
+ function sirali(kose4,D,hol){return function(L,p){const S=saat(L,p),kose=k=>S.filter(r=>r.kanat.slice(1)===k&&!r.t).sort((m,n)=>n.c.length-m.c.length)[0],ver=(r,q)=>{if(r&&!r.t){r.t=q[0];r.nm=q[1]}};S.filter(r=>r.hol).forEach(r=>ver(r,['hol68',hol]));S.filter(r=>!r.t&&r.c.length<60).forEach((r,i)=>ver(r,r.c.length<34?['depo','Depo']:i%3?['ofis68','Çalışma odası']:['wc68','WC']));
+  for(const k in kose4)ver(kose(k),kose4[k]);const kal=S.filter(r=>!r.t),az=kal.slice().sort((m,n)=>m.c.length-n.c.length);ver(az[0],['wc68','WC']);let i=0;for(const r of kal)if(!r.t){const q=D[i%D.length],n=Math.floor(i++/D.length);ver(r,[q[0],q[0]==='ders68'?'Derslik '+(100+i):q[1]+(n?' '+(n+1):'')])}}}
+ const DR=['ders68','Derslik'];
+ kur(Y40.B.isl,{kor:4,boy:13,dagit:sirali({ne:['salon68','Konferans Salonu'],sw:['kafe68','Kantin'],nw:['kut68','Okuma Salonu']},[DR,['masa68','Vaka Çalışma Odası'],DR,['bilg68','Bilgisayar Laboratuvarı'],DR,['ofis68','Dekanlık'],['masa68','Proje Odası'],DR,['ofis68','Öğrenci İşleri'],['salon68','Seminer Salonu']],'Giriş holü')});
+ kur(Y40.B.gum,{kor:4,boy:15,dagit:sirali({ne:['tezgah68','Takım Tezgâhları Atölyesi'],sw:['salon68','Konferans Salonu'],nw:['kut68','Okuma Salonu'],se:['kafe68','Kantin']},[DR,['lab68','Otomotiv Laboratuvarı'],DR,['studyo','Teknik Resim Salonu'],['kumas68','Dokuma Laboratuvarı'],DR,['lab68','Isı Tekniği Laboratuvarı'],['ofis68','Makina Fakültesi Dekanlığı'],DR,['tezgah68','Döküm ve Kaynak Atölyesi'],['kumas68','Kumaş Laboratuvarı'],['ofis68','Tekstil Fakültesi Dekanlığı'],['bilg68','Bilgisayar Laboratuvarı'],DR],'Giriş holü')});
+ kur(Y40.B.sil,{kor:4,boy:15,dagit:sirali({ne:['salon68','Konferans Salonu'],sw:['kafe68','Kantin'],nw:['kut68','Okuma Salonu'],se:['juri','Sergi Salonu']},[DR,DR,['masa68','Konuşma Kulübü'],DR,['ofis68','Enstitü ofisi'],DR,['bilg68','Dil Laboratuvarı'],DR,['masa68','Seminer Odası'],['ofis68','Araştırma görevlileri']],'Giriş holü')});
  return{plan,TUR,kur,saat}
 })();
 // ===== G66 BAŞLANGIÇ: su — dalga, derinlik, kıyı köpüğü, balıklar, yağmur halkaları · sahibi: Claude =====
