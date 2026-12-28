@@ -15387,12 +15387,13 @@ const G42=(()=>{
    if(tile===8)crowd+=1.5;
    if(LF.event?.id==='senlik'&&g37Yer(P)==='ortabahce')crowd+=4
   }
+  const kiyi=SU67.tik(bus.amb,inside?2:cabin?1:0); // G67: dalga, balık, yağmur, ördek
   const talk=cabin?.2:inside?(library?.035:dining?.95:.23):limit(crowd/4)*(1-night*.72);
   const gust=1+.26*Math.sin(t*.51)+.13*Math.sin(t*1.31);
-  surroundings=cabin?'kabin':inside?(library?'kütüphane':dining?'yemekhane':'bina'):pond>.1?'gölet':park?'koru':'kampüs';
+  surroundings=cabin?'kabin':inside?(library?'kütüphane':dining?'yemekhane':'bina'):Math.max(pond,kiyi)>.1?'gölet':park?'koru':'kampüs';
   bed('hava',air*(green?.067:.046)*gust*(snow?.65:1),300+gust*95,.8,-.12);
   bed('yaprak',air*(green?.021:.008)*gust*(1-night*.45),1430+gust*260,1.15,.28);
-  bed('su',pond*.052,830+Math.sin(.8*t)*100,.85,-.34);
+  bed('su',Math.max(pond*.02,kiyi*.034)*(1+.3*Math.sin(t*.9)*Math.sin(t*.37)),640+Math.sin(.8*t)*110,.85,-.1);
   bed('yağmur',rain?(inside?.027:cabin?.033:.061):0,inside||cabin?980:3200,.62,.04);
   bed('kalabalık',talk*.076,540+Math.sin(t*3)*45,1.3,side);
   if(t>=nextDrop&&rain){
@@ -17939,6 +17940,13 @@ function dgKart(k,yeni){const n=Object.keys(LF.doga||{}).length;mgOpen(yeni?'Yen
 // G66 suyu: iskelenin altı da su sayılır (kıyı oluşmaz); yüzen kuşlar arkalarında halka bırakır
 setTimeout(()=>{SU66.ek=i=>!!(ANIT_T.iskele&&ANIT_T.iskele.has(i))},0);
 setInterval(()=>{if(TITLE_ON||P.inside>=0||PAUSED())return;DG.L.forEach(o=>{if(DOGA[o.s].yer!='su'||/^(dal|uc|kac)$/.test(o.st)||Math.abs(o.x-P.x)>24||Math.abs(o.y-P.y)>16)return;const d=o.s66?Math.hypot(o.x-o.s66[0],o.y-o.s66[1]):0;o.s66=[o.x,o.y];if(d>.06||Math.random()<.15)SU66.halka(o.x,o.y+.05,d>.06?7:5,1.35)})},600);
+// G67 sesleri: yakındaki yeşilbaşlar arada bir vaklar, bazen biri karşılık verir; yem atılınca sıklaşır, gece seyrekleşir. Ürken ördek hemen bağırır
+(function(){let sira=6;
+setInterval(()=>{if(TITLE_ON||P.inside>=0||PAUSED())return;const Y=DG.L.filter(o=>DOGA[o.s].id=='yesilbas'&&o.st!='dal'&&Math.hypot(o.x-P.x,o.y-P.y)<15);
+ for(const o of Y){const urk=o.st=='git'&&o.h==2.4;if(urk&&!o.s67&&Math.random()<.5)SU67.vakla(o.x,o.y,2+(Math.random()*2|0),1);o.s67=urk}
+ if((sira-=.6)>0||!Y.length)return;const o=Y[Math.random()*Y.length|0],gece=CLOCK<360||CLOCK>1290;sira=(DG.yem?1.2+Math.random()*2:6+Math.random()*11)*(gece?4:1);
+ SU67.vakla(o.x,o.y,Math.random()<.3?1:2+(Math.random()*4|0),gece?.6:.9);
+ if(Y.length>1&&Math.random()<.35){const b=Y.find(q=>q!==o);setTimeout(()=>SU67.vakla(b.x,b.y,1+(Math.random()*3|0),.75),900+Math.random()*900)}},600)})();
 // ===== Ayazağa 1.3: Keşif Defteri uygulaması, anıt inceleme, bank, ördek yemi, fidan, dürbün =====
 let OTUR=null;
 (function(){
@@ -18323,11 +18331,11 @@ var SU66=(()=>{
   for(let i=F.length-1;i>=0;i--){const f=F[i],t=f.t;if(f.x<x0-170||f.y<y0-170||f.x>x0+w+170||f.y>y0+h+170){F.splice(i,1);continue}
    if(f.lider&&!F.includes(f.lider))f.lider=null;
    f.z=Math.min(1,f.z+dt*.8);f.k-=dt;f.kac-=dt;let don=2.1;
-   if(f.kac<=0&&f.k<=0){f.k=1+Math.random()*2.6;f.ha=f.a+(Math.random()-.5)*2.2;f.hv=t.v*(Math.random()<.25?.25:.55+Math.random()*.7)*(soguk?.55:1);if(Math.random()<.05&&!soguk)halka(f.x/TS,f.y/TS,4.5,1.2)}
+   if(f.kac<=0&&f.k<=0){f.k=1+Math.random()*2.6;f.ha=f.a+(Math.random()-.5)*2.2;f.hv=t.v*(Math.random()<.25?.25:.55+Math.random()*.7)*(soguk?.55:1);if(Math.random()<.05&&!soguk){halka(f.x/TS,f.y/TS,4.5,1.2);SU67.olay('agiz',f.x/TS,f.y/TS)}}
    if(f.lider&&f.kac<=0){const X=f.lider.x+f.ox-f.x,Y=f.lider.y+f.oy-f.y,m=Math.hypot(X,Y);f.ha=m>5?Math.atan2(Y,X):f.lider.a;f.hv=Math.min(t.v*2,f.lider.v*(m>5?1:.92)+m*.35);don=3.4}
    if(f.kac<=0)for(let j=0;j<F.length;j++){const o=F[j];if(o===f)continue;const X=f.x-o.x,Y=f.y-o.y,m=X*X+Y*Y,e=(t.l+o.t.l)*3.1;if(m<e*e&&m>.01){const u=(1-Math.sqrt(m)/e)*16*dt/Math.sqrt(m),nx=f.x+X*u,ny=f.y+Y*u;if(derin(nx,ny)>1){f.x=nx;f.y=ny}}}
    if(yem&&f.kac<=0){const X=yem[0]+f.ox*.6-f.x,Y=yem[1]+f.oy*.6-f.y,m=Math.hypot(X,Y);if(m<190&&m>7){f.ha=Math.atan2(Y,X);f.hv=t.v*1.7;don=3.5}else if(m<=7&&Math.random()<dt*1.2)halka(f.x/TS,f.y/TS,4,.9)}
-   if(yur&&f.kac<=0&&Math.hypot(f.x-px,f.y-py)<34){f.kac=.9+Math.random()*.5;f.ha=Math.atan2(f.y-py,f.x-px)+(Math.random()-.5)*.8;f.hv=t.v*4.2}
+   if(yur&&f.kac<=0&&Math.hypot(f.x-px,f.y-py)<34){f.kac=.9+Math.random()*.5;f.ha=Math.atan2(f.y-py,f.x-px)+(Math.random()-.5)*.8;f.hv=t.v*4.2;SU67.olay('kac',f.x/TS,f.y/TS,f.lider?.7:1)}
    if(f.kac>0)don=8;
    const on=a=>derin(f.x+Math.cos(a)*17,f.y+Math.sin(a)*17);if(on(f.a)<1.15){const s=on(f.a-.9),g2=on(f.a+.9);f.ha=f.a+(s>g2?-1.5:s<g2?1.5:1.8*f.yn);don=5.5;f.k=.5}
    let da=mod(f.ha-f.a+3.14159,6.28318)-3.14159;f.a+=Math.max(-don*dt,Math.min(don*dt,da));f.v+=(f.hv-f.v)*Math.min(1,dt*(f.kac>0?7:1.8));
@@ -18355,7 +18363,7 @@ var SU66=(()=>{
  function balikCiz(w,h){const V=[];for(const f of F){const m=f.p[f.p.length>>1],X=Math.round(m[0]-g.x0)-BH/2,Y=Math.round(m[1]-g.y0)-BH/2;if(X<-BH||Y<-BH||X>w||Y>h||kr.some(k=>k.f===f))continue;V.push([f,X,Y,balikResim(balikAnahtar(f))])}
   for(const [f,X,Y,i] of V){g.globalAlpha=.2*f.z;g.drawImage(atl,(i%BS)*BH,((i/BS|0)+BS/2)*BH,BH,BH,X+2,Y+4,BH,BH)}
   for(const [f,X,Y,i] of V){g.globalAlpha=f.t.al*f.z;g.drawImage(atl,(i%BS)*BH,(i/BS|0)*BH,BH,BH,X,Y,BH,BH)}g.globalAlpha=1}
- function sicra(dt){for(let i=kr.length-1;i>=0;i--){const k=kr[i],f=k.f;if(!k.t){k.x=f.x;k.y=f.y;sacil(k.x,k.y,7);halka(k.x/TS,k.y/TS,8,1.2)}k.t+=dt;const u=k.t/.75;if(u>=1){sacil(k.x+k.yon*15,k.y,9);halka((k.x+k.yon*15)/TS,k.y/TS,11,1.5);f.x=k.x+k.yon*15;f.a=k.yon>0?0:3.14;f.p.forEach((q,j)=>{q[0]=f.x-k.yon*j*f.t.l;q[1]=f.y});kr.splice(i,1);continue}
+ function sicra(dt){for(let i=kr.length-1;i>=0;i--){const k=kr[i],f=k.f;if(!k.t){k.x=f.x;k.y=f.y;sacil(k.x,k.y,7);SU67.olay('cik',k.x/TS,k.y/TS);halka(k.x/TS,k.y/TS,8,1.2)}k.t+=dt;const u=k.t/.75;if(u>=1){sacil(k.x+k.yon*15,k.y,9);SU67.olay('cup',(k.x+k.yon*15)/TS,k.y/TS);halka((k.x+k.yon*15)/TS,k.y/TS,11,1.5);f.x=k.x+k.yon*15;f.a=k.yon>0?0:3.14;f.p.forEach((q,j)=>{q[0]=f.x-k.yon*j*f.t.l;q[1]=f.y});kr.splice(i,1);continue}
    const X=k.x+k.yon*15*u,Z=46*u*(1-u),e=Math.atan2(46*(1-2*u),15);g.globalAlpha=.25;g.fillStyle='#062236';g.fillRect(Math.round(X-g.x0-4),Math.round(k.y-g.y0+1),8,2);g.globalAlpha=1;
    for(let j=5;j>=-5;j--){const x=X-g.x0+k.yon*Math.cos(e)*j*1.15,y=k.y-g.y0-Z-Math.sin(e)*j*1.15,r=j<-3?1.1:j>3?1:2-Math.abs(j)*.12;g.fillStyle='#454a2c';disk(g,x,y,r);if(j>-4){g.fillStyle='#c9b56c';disk(g,x,y+.7,Math.max(.5,r-.7))}}
    for(const s of[-1,1])g.fillStyle='#454a2c',g.fillRect(Math.round(X-g.x0-k.yon*(Math.cos(e+s*.5)*8)),Math.round(k.y-g.y0-Z+Math.sin(e+s*.5)*8),2,1)}}
@@ -18390,6 +18398,78 @@ bas()}
  return{ciz,halka,derin,F,H,C,kr,TUR,set ek(f){ekf=f;VAR=null;C.clear()},yenile(){VAR=null;C.clear()},get hazir(){return pat.length>=NF}}
 })();
 // ===== G66 BİTİŞ =====
+// ===== G67 BAŞLANGIÇ: su sesleri — kıyı şıpırtısı, balık, yağmur, ördek · sahibi: Claude =====
+// Sesler dosyadan gelmez: ilk gerektiğinde kısa örnekler hâlinde bir kez hesaplanır. G42 ambience() her 90 ms'de tik() çağırır;
+// ses düzeyi, kulaklık ve duraklatma G42'nin ortam kanalından geçer. G66 ve doga.js olay() ile "şurada balık sıçradı" der.
+var SU67=(()=>{
+ const SR=22050,R=13,PI2=6.283185;
+ let tohum=90187;const rs=()=>{tohum=(Math.imul(tohum,1664525)+1013904223)>>>0;return tohum/4294967296},ar=(a,b)=>a+(b-a)*rs();
+ const S={},OL=[];let bagl=null,kiyi=[],cok=0,yakin=0,tara=0,sonKac=0,kacN=0,damla=0,sayac={};
+ // ---------- örnek üretimi
+ // su kabarcığı: tizleşerek sönen kısa sinüs; suyun "şıp, lup" sesi bundan doğar
+ function kab(d,t0,f,yuk,tau,v){const n=Math.min(d.length,Math.floor((t0+tau*6)*SR));let a=0;for(let i=Math.floor(t0*SR),k=0;i<n;i++,k++){const t=k/SR;a+=PI2*f*(1+yuk*t/(tau*3))/SR;d[i]+=Math.sin(a)*Math.exp(-t/tau)*Math.min(1,t/.0016)*v}}
+ // süzülmüş hışırtı: orta frekansı ve genliği zamanla değişir
+ function his(d,t0,len,fr,q,env,v){const b=Math.floor(t0*SR),n=Math.min(d.length-b,Math.floor(len*SR));let l=0,m=0,f=0,e=env(0),de=0;for(let i=0;i<n;i++){if(!(i&15)){const u=Math.min(1,(i+16)/n);f=2*Math.sin(Math.PI*Math.min(.16,fr(i/n)/SR));de=(env(u)-e)/16}
+  e+=de;const h=(rs()*2-1)-l-m/q;m+=f*h;l+=f*m;d[b+i]+=m*e*v}}
+ // tizleri kısar (tek kutup)
+ function kis(d,f){const a=1-Math.exp(-PI2*f/SR);let y=0;for(let i=0;i<d.length;i++)d[i]=y+=a*(d[i]-y)}
+ const bos=s=>new Float32Array(Math.floor(s*SR));
+ function bitir(d){let m=0;for(const x of d)m=Math.max(m,Math.abs(x));const n=d.length,e=Math.floor(.012*SR);for(let i=0;i<n;i++)d[i]*=.9/(m||1)*Math.min(1,(n-1-i)/e);return d}
+ const UR={
+  // geniş göl: su kıyıya yürür (0,55 sn), çarpar, köpürerek geri çekilir
+  dalga:[3,()=>{const d=bos(2.3),k=.55/2.3;his(d,0,2.3,u=>u<k?300+520*u/k:820-440*(u-k)/(1-k),.9,u=>u<k?Math.pow(u/k,1.7):Math.exp(-(u-k)*2.3/.42),.62);kis(d,1900);
+   his(d,.5,1.7,u=>3300-1500*u,.8,u=>Math.min(1,u*6)*Math.exp(-u*4.5),.045);
+   for(let i=0;i<17;i++){const t=.4+Math.pow(rs(),1.5)*1.35;kab(d,t,ar(300,900),ar(.2,.7),ar(.014,.036),ar(.1,.32)*(1.85-t)*.8)}return d}],
+  // küçük havuz ve dere: hışırtı az, lıkırtı çok
+  sip:[3,()=>{const d=bos(1.1);his(d,0,1.1,u=>700+500*Math.sin(u*3.1),.9,u=>Math.sin(u*3.1416)**2,.16);for(let i=0;i<8;i++)kab(d,.08+rs()*.8,ar(480,1350),ar(.25,.8),ar(.01,.026),ar(.12,.4));return d}],
+  // sazan suya düşer: şap, ardından oyuğun kapanışı (lup) ve geri düşen damlalar
+  cup:[3,()=>{const d=bos(1.15);his(d,0,.3,u=>3000-2300*Math.sqrt(u),.6,u=>Math.min(1,u*40)*Math.exp(-u*7),1.5);his(d,.03,1,u=>1500-900*u,.7,u=>Math.min(1,u*20)*Math.exp(-u*6.5),.6);
+   kab(d,.004,ar(150,190),-.35,.045,.75);kab(d,.05,ar(260,340),1.1,.05,.8);for(let i=0;i<5;i++)kab(d,ar(.1,.34),ar(420,900),ar(.3,.8),ar(.014,.03),ar(.15,.4));
+   for(let i=0;i<12;i++)kab(d,.16+Math.pow(rs(),1.3)*.75,ar(1150,2900),ar(.1,.45),ar(.005,.012),ar(.06,.2));return d}],
+  // sudan çıkış ve kaçan balık: kısa kuyruk şıpı
+  kuyruk:[4,()=>{const d=bos(.42);his(d,0,.3,u=>700+1500*Math.sin(u*2.6),.8,u=>Math.sin(Math.min(1,u*1.05)*3.14)**2*Math.exp(-u*1.5),.9);for(let i=0;i<4;i++)kab(d,ar(.03,.2),ar(430,1050),ar(.3,.9),ar(.01,.024),ar(.16,.42));return d}],
+  // tek damla: önce tık, sonra tizleşen kabarcık
+  damla:[6,()=>{const d=bos(.15),f=ar(850,2300);his(d,0,.006,()=>3200,.7,u=>1-u,.5);kab(d,ar(.006,.016),f,ar(.15,.6),ar(.008,.018),.9);if(rs()<.4)kab(d,ar(.04,.07),f*ar(1.1,1.5),.3,.008,.35);return d}],
+  // dişi yeşilbaş: genizden gelen, sonu aniden kapanan "vak"
+  vak:[4,()=>{const L=ar(.2,.25),d=bos(L+.03),n=Math.floor(L*SR),f0=ar(222,262),K=20,form=(f,a,b)=>Math.exp(-(((f-a)/210)**2))+.62*Math.exp(-(((f-b)/300)**2))+.2*Math.exp(-(((f-3250)/480)**2))+.05,A=[],B=[];
+   for(let k=1;k<=K;k++){A.push(form(k*f0,720,1650)/Math.sqrt(k));B.push(form(k*f0,1180,2250)/Math.sqrt(k))}
+   let a=rs()*6,j=0;for(let i=0;i<n;i++){const t=i/SR,u=i/n,w=Math.min(1,t/.045);j+=(rs()*2-1-j)*.02;a+=PI2*f0*(1.1-.24*u+.06*Math.sin(u*3.14)+j*.5)/SR;const e=Math.min(1,t/.009)*(u<.78?1-.18*u:Math.max(0,(1-u)/.22)*.86),r=1+.3*Math.sin(a*.5)+j*2;let s=0;for(let k=1;k<=K;k++)s+=Math.sin(a*k+k*k*.21)*(A[k-1]*(1-w)+B[k-1]*w);d[i]=s*e*r}
+   his(d,0,L,()=>1700,.8,u=>Math.min(1,u*20)*(1-u),.5);return d}]
+ };
+ function ornek(ad){const o=S[ad]||(S[ad]=[]),[n,f]=UR[ad];if(o.length<n&&(!o.length||rs()<.6)){const d=bitir(f()),b=AC.createBuffer(1,d.length,SR);b.getChannelData(0).set(d);o.push(b);return b}return o[rs()*o.length|0]}
+ function cal(out,ad,x,y,v,hiz,gec,men){const dx=x-P.x,d=Math.hypot(dx,y-P.y),w=Math.pow(Math.max(0,1-d/(men||18)),1.5);if(v*w<.002)return;
+  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=ornek(ad);s.playbackRate.value=hiz||1;g.gain.value=v*w;s.connect(g);
+  if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=Math.max(-.8,Math.min(.8,dx/11));g.connect(p);p.connect(out)}else g.connect(out);
+  s.start(AC.currentTime+Math.max(0,gec||0));sayac[ad]=(sayac[ad]||0)+1}
+ // ---------- kıyı: oyuncunun çevresindeki su hücreleri; en yakın üç kıyı noktası kendi köpüğünün ritminde ses verir
+ const su=i=>T[i]===9;
+ function kiyiBul(){const X=Math.floor(P.x),Y=Math.floor(P.y),L=[];cok=0;for(let y=Math.max(1,Y-R);y<=Math.min(GH-2,Y+R);y++)for(let x=Math.max(1,X-R);x<=Math.min(GW-2,X+R);x++){const i=x+y*GW;if(!su(i))continue;cok++;const d=Math.hypot(x+.5-P.x,y+.5-P.y);if(d<R&&!(su(i-1)&&su(i+1)&&su(i-GW)&&su(i+GW)))L.push([d,x,y])}
+  L.sort((a,b)=>a[0]-b[0]);yakin=L.length?Math.pow(1-L[0][0]/R,1.3):cok?1:0;
+  const eski=kiyi;kiyi=[];for(const [d,x,y] of L){if(kiyi.every(k=>Math.hypot(k.x-x,k.y-y)>5)){const e=eski.find(k=>Math.hypot(k.x-x,k.y-y)<3);kiyi.push(e||{x,y,z:evre(x*TS+8,y*TS+8),son:-9});if(kiyi.length>2)break}}}
+ // G66 köpüğünün o noktadaki evresi: köpük p=1.3+1.7·(.5+.5·sin(1.5·TIME·π/2+z)) ile yürür
+ function evre(x,y){const u=x/25,v=y/25,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,p=a*a*(3-2*a),q=b*b*(3-2*b),h=(m,n)=>hash(m,n,99);return 9*((h(i,j)*(1-p)+h(i+1,j)*p)*(1-q)+(h(i,j+1)*(1-p)+h(i+1,j+1)*p)*q)}
+ const TUR=PI2/(1.5*Math.PI/2); // iki dalga arası, sn
+ function kalan(z){const f=((1.5*Math.PI/2*TIME+z+Math.PI/2)%PI2+PI2)%PI2;return (PI2-f)/PI2*TUR}
+ function olay(k,x,y,v){OL.push([k,x,y,TIME,v||1]);if(OL.length>12)OL.shift()}
+ function tik(out,ic){ // ic: 0 açık hava, 1 araç içi, 2 bina içi
+  if(bagl!==AC){bagl=AC;for(const k in S)delete S[k]}
+  if(ic===2){OL.length=0;return yakin=0}
+  if(TIME>=tara||TIME<tara-2){tara=TIME+.4;kiyiBul()}
+  const kabin=ic?.16:1,buz=SEAS==='kis'&&(LF.kar||0)>=3?.22:1,buyuk=Math.min(1,cok/190);
+  for(const k of kiyi){const r=kalan(k.z),genis=buyuk>.68,on=genis?.55:.3;if(r-on<.13&&r-on>-.05&&TIME-k.son>1.5){k.son=TIME;if(rs()<.76)cal(out,genis?'dalga':'sip',k.x+.5,k.y+.5,(genis?.17:.1)*ar(.45,1)*kabin*buz,ar(.86,1.12),r-on,R+1)}}
+  while(OL.length){const [k,x,y,t,v]=OL.shift();if(TIME-t>.5||TIME<t)continue;
+   if(k==='cup')cal(out,'cup',x,y,.42*v*kabin,ar(.9,1.12));
+   else if(k==='cik')cal(out,'kuyruk',x,y,.2*v*kabin,ar(.85,1.05));
+   else if(k==='kac'){if(TIME-sonKac>1.6)kacN=0;if(TIME-sonKac<.16||kacN>3)continue;sonKac=TIME;kacN++;cal(out,'kuyruk',x,y,.13*v*kabin,ar(1,1.35),0,14)}
+   else if(k==='agiz')cal(out,'damla',x,y,.07*v*kabin,ar(.55,.8),0,12);
+   else if(k==='vak')cal(out,'vak',x,y,.3*v*kabin,1,0,17);}
+  if(LF.weather==='yagmur'&&cok&&buz===1){damla=Math.min(3,damla+.09*16*buyuk);while(damla>=1){damla--;const a=rs()*PI2,r=Math.sqrt(rs())*9,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(su(Math.floor(x)+Math.floor(y)*GW))cal(out,'damla',x,y,.1*ar(.4,1)*kabin,ar(.8,1.3),rs()*.09,11)}}
+  return yakin*(.35+.65*buyuk)*(buz<1?.4:1)}
+ // ördek: birkaç "vak" art arda, giderek alçalır
+ function vakla(x,y,n,v){for(let i=0,t=0;i<n;i++){setTimeout(()=>olay('vak',x,y,v*Math.pow(.86,i)),t);t+=275+Math.random()*80}}
+ return{tik,olay,vakla,UR,bitir,kalan,get bilgi(){return{kiyi,cok,yakin,sayac}}}
+})();
+// ===== G67 BİTİŞ =====
 
 </script>
 <script>/* PeerJS 1.5.5 · MIT · https://peerjs.com (G14 oda sistemi) */

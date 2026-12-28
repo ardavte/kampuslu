@@ -1,13 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.91",
+ "v": "1.92",
  "tarih": "2026-12-28",
  "notlar": [
-  "Göller canlandı: esintiyle yürüyen dalgalar, derinleştikçe koyulaşan su ve kıyıya vuran köpük",
-  "Suda sazanlar, turuncu balıklar ve küçük sürüler yüzüyor; kıyıya koşarsan kaçıyorlar, arada bir sazan sudan sıçrıyor",
-  "Yağmurda damlalar suda halka bırakıyor, karda kıyılar buz tutuyor"
+  "🌊 Göllerin sesi geldi: kıyıya yaklaşınca dalgaların şıpırtısını, havuzlarda suyun lıkırtısını duyarsın.",
+  "🐟 Bir sazan sıçrayınca suya düşüşü, balıklar senden kaçınca kuyruk sesleri duyulur; yağmurda damlalar suya şıp şıp düşer."
  ],
  "gecmis": [
+  {
+   "v": "1.91",
+   "tarih": "2026-12-28",
+   "notlar": [
+    "Göller canlandı: esintiyle yürüyen dalgalar, derinleştikçe koyulaşan su ve kıyıya vuran köpük",
+    "Suda sazanlar, turuncu balıklar ve küçük sürüler yüzüyor; kıyıya koşarsan kaçıyorlar, arada bir sazan sudan sıçrıyor",
+    "Yağmurda damlalar suda halka bırakıyor, karda kıyılar buz tutuyor"
+   ]
+  },
   {
    "v": "1.90",
    "tarih": "2026-12-27",
