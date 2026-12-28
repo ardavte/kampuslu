@@ -1,14 +1,23 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.90",
- "tarih": "2026-12-27",
+ "v": "1.91",
+ "tarih": "2026-12-28",
  "notlar": [
-  "Teknopark açıldı: sekiz bloğun içi döşendi. Prototip Atölyesi, etkinlik salonu, kuluçka ofisleri ve kafe seni bekliyor",
-  "Kendi girişimini kur: fikrini kampüste sor, iki arkadaşını ekibe kat, prototipini yap ve jüriye anlat",
-  "Jüri kabul ederse B1 Blok'ta kendi ofisin olur. Ekibini yönet, 250 kullanıcıya ulaş ve şirketin geleceğine sen karar ver",
-  "Başlamak için Ajanda'daki yeni Girişim sekmesine bak"
+  "Göller canlandı: esintiyle yürüyen dalgalar, derinleştikçe koyulaşan su ve kıyıya vuran köpük",
+  "Suda sazanlar, turuncu balıklar ve küçük sürüler yüzüyor; kıyıya koşarsan kaçıyorlar, arada bir sazan sudan sıçrıyor",
+  "Yağmurda damlalar suda halka bırakıyor, karda kıyılar buz tutuyor"
  ],
  "gecmis": [
+  {
+   "v": "1.90",
+   "tarih": "2026-12-27",
+   "notlar": [
+    "Teknopark açıldı: sekiz bloğun içi döşendi. Prototip Atölyesi, etkinlik salonu, kuluçka ofisleri ve kafe seni bekliyor",
+    "Kendi girişimini kur: fikrini kampüste sor, iki arkadaşını ekibe kat, prototipini yap ve jüriye anlat",
+    "Jüri kabul ederse B1 Blok'ta kendi ofisin olur. Ekibini yönet, 250 kullanıcıya ulaş ve şirketin geleceğine sen karar ver",
+    "Başlamak için Ajanda'daki yeni Girişim sekmesine bak"
+   ]
+  },
   {
    "v": "1.89",
    "tarih": "2026-12-27",
