@@ -15,7 +15,7 @@ def yapi(K, harita, ek):
     K.r(r'\nvar D=\{"W":1806.*?\};\n', '\nvar D=' + harita + ';\n', 1)
     b("// G2: A101'in doğu kanadındaki", '// ===== G40 · Yıldız', "const ROUTE95B=D.bld.findIndex(b=>b.nm=='Big Slice Pizza');\n")
     b('// ===== G40 · Yıldız ve koru', '// ===== G40 veri sonu =====',
-      "var Y40={H0:D.H,B:{},first:D.bld.length,campus:null,park:null,at:()=>false,inPark:()=>false,inCampus:()=>false,tc:(x,y)=>[x,y],tp:(x,y)=>[x,y],seeds:[]};\n")
+      '/*SEHIR-VERI*/\n')  # Taşkışla, Maçka, Gümüşsuyu: icerik() içinde, metin çevirisinden sonra yazılır
     b('// Doğu terasını güneydeki yürüyüş yoluna bağla.', "D.lines.forEach(function(l){if(l.t=='fence'", '')
     b('// Doğu kapıları kuzey-güney yönünde iki hücre genişliğinde.', '// ---------- iç mekân: odalar', '')
     # --- kampüs kapıları
@@ -218,6 +218,9 @@ def icerik(K, ek):
     d("['1773 Satış Mekânı',STB,'store']];", "['1773 Satış Mekânı',STB,'store'],...MEKAN.map(q=>[q[1],q[7],q[0]])];")
     d("if(/^go[0-3]$/.test(arg)){", "if(/^go\\d+$/.test(arg)&&spots[+arg.slice(2)]){")
     # --- kulüpler
+    # --- şehir kampüsleri (G68). Metin çevirisinden sonra: 'Taşkışla', 'Gümüşsuyu Kışlası' adları değişmesin
+    d('/*SEHIR-VERI*/\n', ek('sehir_veri.js').replace('/*SEHIR*/', ek('../sehir.json').strip()))
+    d("if(b.nm&&/Yurd|Yurt/i.test(b.nm))L.push({b:i,nm:b.nm})", "if(b.nm&&i<Y40.first&&/Yurd|Yurt/i.test(b.nm))L.push({b:i,nm:b.nm})")
     b("const KULUP=[\n", "const KLID={};", ek('kulupler.js'))
     d(",['Süleyman Demirel Kültür Merkezi hangi dönemde yapıldı?','Osmanlı','Bizans','Roma']", ",['İTÜ\\'nün kökeni sayılan Mühendishane-i Bahr-i Hümâyun hangi yıl kuruldu?','1773','1923','1453']")
     # --- hikâye ayrıntıları
