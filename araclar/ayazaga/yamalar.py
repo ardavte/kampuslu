@@ -222,6 +222,9 @@ def icerik(K, ek):
     d('/*SEHIR-VERI*/\n', ek('sehir_veri.js').replace('/*SEHIR*/', ek('../sehir.json').strip()))
     d("(G33.inPark()?'Yıldız Parkı · ★ '+Object.keys(G33.state().gems||{}).length+'/12':'Yıldız Kampüsü · Beşiktaş')", "G33.ADA[G33.nerde()].ad+' Kampüsü'")
     d('/*SEHIR-G33*/\n', ek('sehir_sahne.js') + ek('g33.js'))
+    # şehir kampüslerinde bahçe ağaçları ve yol lambaları Ayazağa'dan daha sık
+    d("if(ty>=Y40.H0)dens=tt==3?.2:tt==2?.11:dens;if(hh>dens)continue;if(near(tx,ty,tt==4?1:2,", "if(ty>=Y40.H0)dens=tt==3?.36:tt==2?.24:tt==1?.13:dens;if(hh>dens)continue;if(near(tx,ty,tt==4||ty>=Y40.H0&&hash(tx,ty,31)<.55?1:2,")
+    d("if(adj&&hh<.045&&", "if(adj&&hh<(y>=Y40.H0?.12:.045)&&")
     d("if(b.nm&&/Yurd|Yurt/i.test(b.nm))L.push({b:i,nm:b.nm})", "if(b.nm&&i<Y40.first&&/Yurd|Yurt/i.test(b.nm))L.push({b:i,nm:b.nm})")
     b("const KULUP=[\n", "const KLID={};", ek('kulupler.js'))
     d(",['Süleyman Demirel Kültür Merkezi hangi dönemde yapıldı?','Osmanlı','Bizans','Roma']", ",['İTÜ\\'nün kökeni sayılan Mühendishane-i Bahr-i Hümâyun hangi yıl kuruldu?','1773','1923','1453']")
