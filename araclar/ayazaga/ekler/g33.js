@@ -108,6 +108,8 @@ const G33=(()=>{
   for(const k in NOT)if(spots[k].ada===n&&dist(P,spots[k])<4.5)return {t:'👀 Etrafa bak',f:()=>dialog33(spots[k].nm,NOT[k])};
   return null
  };
+ // yön oku öbür bölgedeki bir yeri gösteremez: önce metroyu gösterir
+ const ok0=drawGuideArrow;drawGuideArrow=function(p,ad){if((P.y>=Y40.H0)===(p.y>=Y40.H0)&&(!here()||Y40.ada(p.x,p.y).id===nerde()))return ok0(p,ad);const q=here()?spots[DUR[nerde()]]:M2,d=dist(P,q);if(d>5)ok0(q,'Metro · '+Math.round(d)+' m')};
  const place0=place;
  place=function(){const r=place0();if(!here())return r;return /^(Ayazağa Kampüsü|Kampüs içi yol|Koru|Spor sahası|Otopark|Park|Meydan)$/.test(r)||!r?ADA[nerde()].ad+' · '+(nerde()==='g'?'Beyoğlu':'Şişli'):r};
  // ---------- kalabalık: herkes oyuncunun bulunduğu kampüste doğar
@@ -144,6 +146,10 @@ const G33=(()=>{
  bsFor=function(tb){const r=bs0(tb);if(!here())return r;const s=new Set(r);
   for(const q of [P,typeof TP2!=='undefined'&&TP2.on&&TP2.goal,typeof WP!=='undefined'&&WP])if(q&&q.x!=null){const b=avluBina(q.x,q.y);if(b>=0)for(const c of Kampus128.chain(b))s.add(c)}
   for(const b of s)if(!INT[b])interior(b);return [...s]};
+ // ---------- karakter ekranında ve hazırlıkta: bölümün hangi kampüste okunduğu yazar
+ (function(){const sel=$$('cbolum');if(!sel||!sel.dataset.g3)return;sel.querySelectorAll('optgroup').forEach(og=>{const k=FK[og.label];if(k)og.label+=' · '+ADA[spots[k].ada].ad});
+  const not=()=>{const n=$$('g3not'),p=PROG[+sel.value],k=major(p);if(n&&k&&!n.textContent.includes('Dersler'))n.textContent+=(progHz(p)?' · Hazırlık Ayazağa’da. Dersler ':' · Dersler ')+ADA[spots[k].ada].de+'.'};sel.addEventListener('change',not);not()})();
+ const haber=()=>{const p=GAMECFG&&GAMECFG.prog!=null?PROG[GAMECFG.prog]:null,k=major(p);if(!k||GAMECFG.bolum||state().haber||!hzMod())return;state().haber=1;msgPush('YDYO',progTaban(p)+' bölümü '+ADA[spots[k].ada].de+'. Hazırlık yılın burada, Ayazağa’da geçecek. Hazırlığı bitirince derslerin orada başlayacak, istersen şimdiden M2 ile gidip gezebilirsin.')};
  // ---------- ders, rota ve gün dönüşü
  const css=document.createElement('style');css.textContent='#mgbody .ytrip{width:100%;image-rendering:pixelated;border:3px solid #273347;border-radius:6px;background:#273347}.ytlbl{display:flex;justify-content:space-between;font:700 13px Pixelify Sans,monospace;color:#5a3316;margin:4px 2px 0}.ytlbl span:first-child::before{content:"● ";color:#ff7a5a}.ytlbl span:last-child::after{content:" ●";color:#6ab0ff}#mgbody button.ybtn{padding:8px 5px;font:700 14px KDig,Pixelify Sans,monospace;min-height:38px;line-height:1.12}';document.head.append(css);
  const schedule=rollSched,load=lifeStart,morning=newDay,agenda=today126,click=book126.onclick,label0=campusLabel,route0=campusRoute,exam0=inExamRoom,class0=goClass;
@@ -159,7 +165,7 @@ const G33=(()=>{
  guideRoute126=function(){const h=home(),n=nerde();if(h?spots[h].ada===n:!here())return guide0();const st=here()?spots[DUR[n]]:M2;if(Math.hypot(P.x-st.x,P.y-st.y)<5)return;WP={x:st.x,y:st.y,nm:here()?'Taksim · M2':'M2 · İTÜ–Ayazağa',bi:-1,auto:true};wpRoute()};
  const pin0=nextClass;nextClass=function(){const r=pin0();if(!r)return r;return here()===(r.y>=Y40.H0)?r:null};
  const tip0=transitTip;transitTip=function(a,b,L){return here()||b.y>=Y40.H0?null:tip0(a,b,L)};
- lifeStart=function(save){const r=load(save);tag(LF.sched||[]);return r};
+ lifeStart=function(save){const r=load(save);tag(LF.sched||[]);setTimeout(()=>{try{haber()}catch(e){}},9000);return r};
  newDay=function(first){const r=morning(first);if(!first){
    if(home()&&!ODA&&!LF.bike&&LF.lisans8?.passed.length!==8){const p=spots[DUR[spots[home()].ada]];teleport(p.x,p.y);msgPush('Kampüs','Bugün '+ADA[spots[home()].ada].de+'sın. Ajanda → Bugün → Yerler ile bölümüne yürüyebilirsin.')}
    else if(here())teleport(M2.x,M2.y);saveGame()}return r};
