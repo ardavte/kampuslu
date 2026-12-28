@@ -11,6 +11,21 @@ const SEHIR68=(()=>{
   for(const n of Object.keys(PK))if(/_taskisla$/.test(n)&&n!=='bina_taskisla'){const p=PK[n],c=cv(p.w,p.h),g=c.getContext('2d');try{g.drawImage(p.img,p.x,p.y,p.w,p.h,0,0,p.w,p.h);const m=g.getImageData(0,0,p.w,p.h),d=m.data;for(let i=0;i<d.length;i+=4){const q=TON[t](d[i],d[i+1],d[i+2]);d[i]=q[0];d[i+1]=q[1];d[i+2]=q[2]}g.putImageData(m,0,0)}catch(e){return false}PK[n+'_'+t]=Object.assign({},p,{img:c,x:0,y:0})}
   return hazir[t]=true}
  const bld0=drawBld;drawBld=function(g,i,X,Y,ox,oy){const S=BS[BI[i]];if(!S||!S.ton||!kit(S.ton))return bld0(g,i,X,Y,ox,oy);const k=S.kit;S.kit=k+'_'+S.ton;try{return bld0(g,i,X,Y,ox,oy)}finally{S.kit=k}};
+ // ---------- kırma çatı: dört yöne bakan yüzeylerin tonu, mahya çizgisi ve bacalar (yalnız avlulu tarihî binalar)
+ const CATI=new Set(['tas','sil','isl','gum'].map(k=>Y40.B[k])),yuzler={};
+ function yuz(b){if(yuzler[b])return yuzler[b];const a=BA[b],w=a.x1-a.x0+1,h=a.y1-a.y0+1,F=new Uint8Array(w*h),I=(x,y)=>BI[a.x0+x+(a.y0+y)*GW]===b,L=[0,1,2,3].map(()=>new Uint16Array(w*h));
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(I(x,y)){const i=x+y*w;L[0][i]=x?L[0][i-1]+1:1;L[1][i]=y?L[1][i-w]+1:1}
+  for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--)if(I(x,y)){const i=x+y*w;L[2][i]=x<w-1?L[2][i+1]+1:1;L[3][i]=y<h-1?L[3][i+w]+1:1}
+  for(let i=0;i<w*h;i++){let m=1e9,k=0;for(let q=0;q<4;q++)if(L[q][i]&&L[q][i]<m){m=L[q][i];k=q+1}F[i]=k}
+  // tek hücrelik lekeleri komşusuna uydur
+  for(let t=0;t<2;t++)for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=x+y*w;if(!F[i])continue;const s={};for(const j of [i-1,i+1,i-w,i+w,i-w-1,i-w+1,i+w-1,i+w+1])if(F[j])s[F[j]]=(s[F[j]]||0)+1;const e=Object.keys(s).sort((p,q)=>s[q]-s[p])[0];if(e&&s[e]>=6)F[i]=+e}
+  return yuzler[b]={F,w,h,a}}
+ const TONU=[0,'rgba(255,214,160,.13)','rgba(30,14,24,.2)','rgba(30,14,24,.11)','rgba(255,196,130,.05)'];
+ const bld1=drawBld;drawBld=function(g,i,X,Y,ox,oy){bld1(g,i,X,Y,ox,oy);const b=BI[i];if(!CATI.has(b)||wallRow(i)>=0)return;const q=yuz(b),x=X-q.a.x0,y=Y-q.a.y0,j=x+y*q.w,f=q.F[j],s=x<q.w-1?q.F[j+1]:0,d=y<q.h-1?q.F[j+q.w]:0;R(g,ox,oy,16,16,TONU[f]);
+  const kis=SEAS==='kis'&&LF.kar>0,A=kis?'#eef4fa':'#e2a076',B_='rgba(40,16,16,.45)';
+  if(f===1&&s===3){R(g,ox+13,oy,3,16,A);R(g,ox+12,oy,1,16,B_);for(let e=0;e<16;e+=5)R(g,ox+13,oy+e,3,1,B_)}
+  if(f===2&&d===4){R(g,ox,oy+13,16,3,A);R(g,ox,oy+12,16,1,B_);for(let e=0;e<16;e+=5)R(g,ox+e,oy+13,1,3,B_)}
+  if((f===1&&s===3||f===2&&d===4)&&(X*7+Y*3)%23===0){R(g,ox+3,oy+9,10,5,'rgba(20,10,16,.3)');R(g,ox+2,oy,9,12,'#b98a68');R(g,ox+9,oy,2,12,'#8a6048');R(g,ox+1,oy,11,3,'#e3c8a6');R(g,ox+3,oy+1,3,1,'#4a2f28');R(g,ox+7,oy+1,3,1,'#4a2f28')}};
  // ---------- küçük eşyalar
  const koy=(n,c)=>{PK[n]={img:c,x:0,y:0,w:c.width,h:c.height};return n};
  function masa(v){const n='seh_masa'+v;if(PK[n])return n;const c=cv(38,46),g=c.getContext('2d'),[a,b,d]=[['#2f8f62','#48b582','#1f6a49'],['#c9553f','#ea8262','#8f3a30'],['#e6e0cf','#fffaf0','#b9b09a']][v];
@@ -44,6 +59,9 @@ const SEHIR68=(()=>{
    if(kis){g.globalAlpha=.72;R(g,x0-1,y0,w+2,yh-3,'#e4edf5');g.globalAlpha=1;for(let i=0;i<14;i++)R(g,x0+h(i,ix+80)*(w-14),y0+h(i,iy+90)*(yh-6),12,1,'#c3d2e0')}}
   R(g,0,0,BL*16,BL*16,kis?'rgba(70,92,128,.2)':'rgba(24,34,58,.3)');return blok[key]=c}
  const parkMi=(X,Y)=>{const a=Y40.ada(X,Y),u=(X-a.x0)/(a.x1-a.x0),v=(Y-a.y0)/(a.y1-a.y0),n=(hash(X,Y,688)-.5)*.1;return a.id==='t'?u+n>.5&&v<.93:a.id==='m'?u+v*.2+n<.36&&v>.12:u+n>.8&&v>.45};
+ // yan kapıların önünde taş basamak ve paspas: kapı yan duvarda olduğu için dışarıdan böyle belli olur
+ const esik=new Map();for(const [b,x,y,s] of Y40.kapilar){const X=x+(s==='w'?-1:1);if(BI[x+y*GW]===b)esik.set(X+y*GW,s)}
+ const yer0=drawGround;drawGround=function(g,t,X,Y,ox,oy){yer0(g,t,X,Y,ox,oy);const s=esik.get(X+Y*GW);if(!s)return;const u=esik.has(X+(Y-1)*GW)?0:1,k=s==='w'?1:-1,q=(d,w)=>k>0?ox+16-d-w:ox+d;R(g,ox,oy+u,16,16-u,'#8c8474');R(g,q(0,10),oy+u,10,16-u,'#d9cfb9');R(g,q(0,5),oy+u,5,16-u,'#efe7d4');R(g,q(9,1),oy+u,1,16-u,'#6f685b');R(g,q(4,1),oy+u,1,16-u,'#a89f8c');R(g,q(0,3),oy+u,3,16-u,'#8f2f34')};
  const dis0=drawOut;
  drawOut=function(g,X,Y,ox,oy){
   if(Y<Y40.H0)return dis0(g,X,Y,ox,oy);

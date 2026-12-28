@@ -222,6 +222,11 @@ def icerik(K, ek):
     d('/*SEHIR-VERI*/\n', ek('sehir_veri.js').replace('/*SEHIR*/', ek('../sehir.json').strip()))
     d("(G33.inPark()?'Yıldız Parkı · ★ '+Object.keys(G33.state().gems||{}).length+'/12':'Yıldız Kampüsü · Beşiktaş')", "G33.ADA[G33.nerde()].ad+' Kampüsü'")
     d('/*SEHIR-G33*/\n', ek('sehir_sahne.js') + ek('g33.js'))
+    # Taşkışla'nın batı ana girişi ve doğu kapısı: haritadaki patikaların binaya değdiği yer
+    d("const Kampus128 = (function(){\n", "for(const [b,x,y,s] of Y40.kapilar){const i=x+y*GW;if(BI[i]!==b)continue;DOOR[i]=1;if(!DOORS[b].some(d=>d.side===s&&d.x===x&&d.y===y-1))DOORS[b].push({x,y,side:s,passage:true})}\nconst Kampus128 = (function(){\n")
+    d("const v=1000*Number(old)+", "const v=(Y40.ana.has(i)?5000:0)+1000*Number(old)+")
+    # avlulu tarihî binaların koridoru sade: duvarda paftalar var, otomat ve afiş yığını yok
+    d("const s=(ck++)%7;", "const s=VP&&VP.sade?(ck++%29===9?2:9):(ck++)%7;")
     # şehir kampüslerinde bahçe ağaçları ve yol lambaları Ayazağa'dan daha sık
     d("if(ty>=Y40.H0)dens=tt==3?.2:tt==2?.11:dens;if(hh>dens)continue;if(near(tx,ty,tt==4?1:2,", "if(ty>=Y40.H0)dens=tt==3?.36:tt==2?.24:tt==1?.13:dens;if(hh>dens)continue;if(near(tx,ty,tt==4||ty>=Y40.H0&&hash(tx,ty,31)<.55?1:2,")
     d("if(adj&&hh<.045&&", "if(adj&&hh<(y>=Y40.H0?.12:.045)&&")
@@ -316,7 +321,7 @@ def icerik(K, ek):
     d("if(b.wait>0){b.wait-=dt;b.v=0;return}", "if(b.wait>0){b.wait-=birikti(b,p)?dt*4:dt;b.v=0;return}")
     d("if(nd<.6){b.wait=7;", "if(nd<.6&&birikti(b,p)){b.last=ns.k;return}\n if(nd<.6){b.wait=7;")
     # --- 1.3: anıtlar, Gölet, Keşif Defteri (ana betiğin en sonu)
-    K.sonra('// ===== G57 sonu =====\n', ek('anit.js') + ek('doga.js') + ek('kesif.js') + ek('crn.js') + ek('roket.js') + ek('etkinlik.js') + ek('sehir_cizim.js'))
+    K.sonra('// ===== G57 sonu =====\n', ek('anit.js') + ek('doga.js') + ek('kesif.js') + ek('crn.js') + ek('roket.js') + ek('etkinlik.js') + ek('sehir_cizim.js') + ek('sehir_ic.js'))
 
 
 def surum(K, S):

@@ -80,11 +80,22 @@ const G33=(()=>{
  }
  // ---------- eylem düğmesi
  const NOT={t_avlu:'Avluda maket kartonu taşıyanlar, çimde eskiz çizenler var. Duvarların arkasında şehrin sesi kesiliyor.',t_park:'Ağaçların arasından teleferiğin halatı geçiyor. Kabin Maçka’ya doğru süzülüyor.',m_park:'Parkın aşağısı vadi. Karşı yamaçta Taşkışla’nın ağaçları görünüyor.',g_saha:'Halı sahada makinacılarla tekstilciler maç yapıyor. Skoru kimse tutmamış.'};
+ // ---------- bina içindeki küçük işler (sehir_ic.js: acts k='s68')
+ const JURI=['“Kesit güzel ama merdiven kimseyi yukarı çıkarmıyor.”','“Işığı nereden alıyorsun? Bana güneşi göster.”','“Maket konuşuyor, pafta susuyor.”','“Bu duvarı neden buraya koydun? Kendine sordun mu?”','“Ölçek yazmayan pafta duvardan iner.”','“Fikir burada, gerisi temizlik.”'];
+ const vakit=dk=>{const l=(LF.sched||[]).find(l=>!l.att&&!l.miss&&l.t>=CLOCK-10&&l.t<CLOCK+dk);if(l){toast(l.ders+' dersin '+fmtT(l.t)+'’de. Önce ona git.');return false}return true};
+ const gecir=(dk,en)=>{CLOCK+=dk;LF.energy=Math.max(0,LF.energy-en);clockNow();checkQuests();saveGame()};
+ const ISLER={
+  venus:()=>dialog33('Venüs Holü','Holün ortasında beyaz bir Venüs heykeli duruyor. “Heykelin önünde buluşalım” diyen herkes burayı kastediyor.'),
+  studyo:()=>{if(LF.today.eskiz68)return toast('Bugünkü eskizini çizdin. Yarın yeni sayfa.');if(LF.energy<8)return toast('Çizmek için çok yorgunsun.');if(!vakit(30))return;
+   timingGame('✏️ Eskiz masası','Kalem yeşil alana gelince bas. 5 çizgi, 30 dakika.',5,2.1,h=>{LF.today.eskiz68=1;LF.xp+=4+h*3;gecir(30,6);sfx('quest');toast(h>=4?'✏️ Temiz bir kesit çizdin · +'+(4+h*3)+' XP':h>=2?'✏️ Fikir belli oldu · +'+(4+h*3)+' XP':'✏️ Sayfa buruşturuldu, ama el ısındı · +'+(4+h*3)+' XP');dlog('gun','Taşkışla’da eskiz çizdin')})},
+  juri:()=>{if(LF.today.juri68)return toast('Bugünkü jüri bitti.');menu('📐 Açık jüri','Üçüncü sınıflar projelerini anlatıyor. Herkes arkadan izleyebilir.',[['İzle · 20 dk',()=>{if(!vakit(20))return;LF.today.juri68=1;LF.xp+=10;gecir(20,3);dialog33('📐 Açık jüri','Jüriden bir hoca paftaya yaklaşıyor: '+JURI[Math.floor(hash(LF.day,68,9)*JURI.length)]+'<br>Defterine not aldın · +10 XP')}],['Vazgeç',()=>{}]])},
+  atolye:()=>{if(LF.today.maket68)return toast('Bugün maketini kestin.');menu('Lazer kesici','Karton maket için 20₺ ve 25 dakika gerekiyor.',[['Maketi kes · 20₺',()=>{if(LF.money<20)return toast('Bakiyen yetmiyor.');if(!vakit(25))return;LF.money-=20;LF.today.maket68=1;LF.xp+=14;gecir(25,5);sfx('coin');toast('Maketin parçaları hazır · +14 XP')}],['Vazgeç',()=>{}]])}};
+ const icIs=()=>{const I=INT[P.inside];let e=null,d=1.9;for(const q of I&&I.acts||[])if(q.k==='s68'&&ISLER[q.n]){const u=dist(q,P);if(u<d){d=u;e=q}}return e&&{t:e.t,f:ISLER[e.n]}};
  const act0=computeAct;
  computeAct=function(){
   if(RIDE||INTRO)return act0();
   if(!here()){if(P.inside<0&&dist(P,M2)<4.5)return {t:'🚇 M2 · Şehir kampüsleri',f:()=>travel()};return act0()}
-  if(P.inside>=0){const k=venueOf(P.inside),a=act0();if(a||!k)return a;if(k===home())return {t:'🗓️ Ders programı',f:()=>useRoom(k)};return SORU[k]&&!state().done[k]?{t:'💡 Etrafa bak',f:()=>useRoom(k)}:null}
+  if(P.inside>=0){const iş=icIs();if(iş)return iş;const k=venueOf(P.inside),a=act0();if(a||!k)return a;if(k===home())return {t:'🗓️ Ders programı',f:()=>useRoom(k)};return SORU[k]&&!state().done[k]?{t:'💡 Etrafa bak',f:()=>useRoom(k)}:null}
   const n=nerde();
   for(const k of ['tt','tm'])if(spots[k].ada===n&&dist(P,spots[k])<4)return {t:'🚡 Teleferik · '+(n==='t'?'Maçka':'Taşkışla'),f:teleferik};
   if(dist(P,spots[DUR[n]])<5)return {t:'🚇 Taksim · Yolculuk',f:()=>travel()};

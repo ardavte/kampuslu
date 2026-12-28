@@ -11,5 +11,7 @@ var Y40=(function(){
  D.area.push(...SEHIR.area);D.lines.push(...SEHIR.lines);D.poi.push(...SEHIR.poi);
  D.H=SEHIR.H;
  const ada=(x,y)=>y<H0?null:SEHIR.ada.reduce((en,a)=>{const d=Math.max(a.x0-x,0,x-a.x1);return !en||d<en[0]?[d,a]:en},null)[1];
- return {H0,first,B,ada,campus:null,park:null,at:(x,y)=>y>=H0,inPark:()=>false,inCampus:(x,y)=>y>=H0,tc:(x,y)=>[x,y],tp:(x,y)=>[x,y],seeds:SEHIR.tohum}
+ // yan kapılar: [bina, x, y, yön]. Taşkışla'nın batı ana girişi ile doğu kapısı ve ikisinin avluya açılan karşılıkları
+ const kapilar=[[B.tas,70,1698,'w'],[B.tas,70,1699,'w'],[B.tas,91,1704,'e'],[B.tas,91,1705,'e'],[B.tas,132,1710,'w'],[B.tas,132,1711,'w'],[B.tas,158,1714,'e'],[B.tas,158,1715,'e']],ana=new Set([70+1698*D.W]);
+ return {kapilar,ana,H0,first,B,ada,campus:null,park:null,at:(x,y)=>y>=H0,inPark:()=>false,inCampus:(x,y)=>y>=H0,tc:(x,y)=>[x,y],tp:(x,y)=>[x,y],seeds:SEHIR.tohum}
 })();
