@@ -15448,6 +15448,21 @@ const G33=(()=>{
  drawMap=function(){const r=region();MV.x=Math.max(r.x0,Math.min(r.x1,MV.x));MV.y=Math.max(r.y0,Math.min(r.y1,MV.y));map0();
   const g=mc.getContext('2d'),s=MV.s*DPR,X0=(r.x0-MV.x)*s+VW/2,X1=(r.x1-MV.x)*s+VW/2,Y0=(r.y0-MV.y)*s+VH/2,Y1=(r.y1-MV.y)*s+VH/2;
   g.fillStyle='#1b2a1b';g.fillRect(0,0,VW,Math.max(0,Y0));g.fillRect(0,Y1,VW,Math.max(0,VH-Y1));g.fillRect(0,Y0,Math.max(0,X0),Y1-Y0);g.fillRect(X1,Y0,Math.max(0,VW-X1),Y1-Y0)};
+ // ---------- avlular: dokunulan ya da içinde durulan avlunun yolu, onu çevreleyen binadan geçer
+ const avlu=new Map(),bs0=bsFor;
+ function avluHaritasi(a){
+  if(avlu.has(a.id))return avlu.get(a.id);
+  const w=a.x1-a.x0+1,h=a.y1-a.y0+1,L=new Int16Array(w*h).fill(-1),S=new Uint8Array(w*h),d=spots[DUR[a.id]],q=[];
+  const acik=(x,y)=>{const i=x+y*GW;return BI[i]<0&&!BLK[i]&&T[i]};
+  const yay=(sx,sy)=>{const k0=q.length=0,say={};q.push(sx+sy*GW);S[sx-a.x0+(sy-a.y0)*w]=1;for(let k=k0;k<q.length;k++){const x=q[k]%GW,y=(q[k]/GW)|0;for(const [u,v] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+u,Y=y+v;if(X<a.x0||X>a.x1||Y<a.y0||Y>a.y1)continue;const j=X+Y*GW,s=X-a.x0+(Y-a.y0)*w;if(BI[j]>=0)say[BI[j]]=(say[BI[j]]||0)+1;if(!S[s]&&acik(X,Y)){S[s]=1;q.push(j)}}}return say};
+  yay(Math.floor(d.x),Math.floor(d.y));
+  for(let y=a.y0;y<=a.y1;y++)for(let x=a.x0;x<=a.x1;x++){if(S[x-a.x0+(y-a.y0)*w]||!acik(x,y))continue;const say=yay(x,y),b=Object.keys(say).sort((m,n)=>say[n]-say[m])[0];if(b!=null&&q.length>30)for(const i of q)L[i%GW-a.x0+(((i/GW)|0)-a.y0)*w]=+b}
+  const r={L,w,a};avlu.set(a.id,r);return r
+ }
+ function avluBina(x,y){if(y<Y40.H0||x<0||x>=GW||y>=GH)return -1;const a=Y40.ada(x,y);if(x<a.x0||x>a.x1||y<a.y0||y>a.y1)return -1;const m=avluHaritasi(a);return m.L[Math.floor(x)-a.x0+(Math.floor(y)-a.y0)*m.w]}
+ bsFor=function(tb){const r=bs0(tb);if(!here())return r;const s=new Set(r);
+  for(const q of [P,typeof TP2!=='undefined'&&TP2.on&&TP2.goal,typeof WP!=='undefined'&&WP])if(q&&q.x!=null){const b=avluBina(q.x,q.y);if(b>=0)for(const c of Kampus128.chain(b))s.add(c)}
+  for(const b of s)if(!INT[b])interior(b);return [...s]};
  // ---------- ders, rota ve gün dönüşü
  const css=document.createElement('style');css.textContent='#mgbody .ytrip{width:100%;image-rendering:pixelated;border:3px solid #273347;border-radius:6px;background:#273347}.ytlbl{display:flex;justify-content:space-between;font:700 13px Pixelify Sans,monospace;color:#5a3316;margin:4px 2px 0}.ytlbl span:first-child::before{content:"● ";color:#ff7a5a}.ytlbl span:last-child::after{content:" ●";color:#6ab0ff}#mgbody button.ybtn{padding:8px 5px;font:700 14px KDig,Pixelify Sans,monospace;min-height:38px;line-height:1.12}';document.head.append(css);
  const schedule=rollSched,load=lifeStart,morning=newDay,agenda=today126,click=book126.onclick,label0=campusLabel,route0=campusRoute,exam0=inExamRoom,class0=goClass;
@@ -15477,7 +15492,7 @@ const G33=(()=>{
   return click.call(this,e)};
  const host=g14Kur,join=g14Katil,cok=(fn,a)=>here()?toast('Çok oyunculu odaya katılmak için önce Ayazağa’ya dön.'):fn(...a);
  g14Kur=function(...a){return cok(host,a)};g14Katil=function(...a){return cok(join,a)};
- return {here,home,enrolled,localClue,inPark:yok,travel,teleport,togglePark:yok,discover:yok,useRoom,go,places,state,spots,secrets:[],venueOf,nerde,teleferik,telAcik,ruzgar,git,ADA,M2,tanit}
+ return {here,home,enrolled,localClue,inPark:yok,travel,teleport,togglePark:yok,discover:yok,useRoom,go,places,state,spots,secrets:[],venueOf,nerde,avluBina,teleferik,telAcik,ruzgar,git,ADA,M2,tanit}
 })();
 // ===== G33 sonu =====
 
