@@ -33,7 +33,7 @@ const G33=(()=>{
   const end=CLOCK+dk,kacan=LF.sched.filter(l=>!l.att&&!l.miss&&CLOCK<=l.t+10&&end>l.t+10);
   if(end>=1410)return toast('Bu saatte yola çıkarsan gün yolda biter.');
   if(kacan.length&&!sonra)return menu('Yolculuk uyarısı','Varış '+fmtT(end)+'. '+kacan.map(l=>l.ders).join(', ')+' dersini kaçırabilirsin.',[['Geri dön',()=>{}],['Yine de git',()=>git(hedef,arac,dk,true)]]);
-  const nr=nerde();stop();WP=null;CLOCK=Math.max(CLOCK,end);if(arac!=='yuru'){LF.today.rides++;LF.totRides++}sfx('psst');
+  const nr=nerde();stop();WP=null;CLOCK=Math.max(CLOCK,end);sfx('psst');
   const p=hedef==='a'?M2:spots[arac==='tel'?(hedef==='t'?'tt':'tm'):DUR[hedef]];teleport(p.x,p.y);checkQuests();clockNow();
   const s=state(),ilk=hedef!=='a'&&!s.visits['ada_'+hedef];if(ilk){s.visits['ada_'+hedef]=LF.day;LF.xp+=10;dlog('gun',ADA[hedef].ad+' kampüsünü ilk kez gördün')}
   saveGame();
@@ -89,6 +89,11 @@ const G33=(()=>{
   studyo:()=>{if(LF.today.eskiz68)return toast('Bugünkü eskizini çizdin. Yarın yeni sayfa.');if(LF.energy<8)return toast('Çizmek için çok yorgunsun.');if(!vakit(30))return;
    timingGame('✏️ Eskiz masası','Kalem yeşil alana gelince bas. 5 çizgi, 30 dakika.',5,2.1,h=>{LF.today.eskiz68=1;LF.xp+=4+h*3;gecir(30,6);sfx('quest');toast(h>=4?'✏️ Temiz bir kesit çizdin · +'+(4+h*3)+' XP':h>=2?'✏️ Fikir belli oldu · +'+(4+h*3)+' XP':'✏️ Sayfa buruşturuldu, ama el ısındı · +'+(4+h*3)+' XP');dlog('gun','Taşkışla’da eskiz çizdin')})},
   juri:()=>{if(LF.today.juri68)return toast('Bugünkü jüri bitti.');menu('📐 Açık jüri','Üçüncü sınıflar projelerini anlatıyor. Herkes arkadan izleyebilir.',[['İzle · 20 dk',()=>{if(!vakit(20))return;LF.today.juri68=1;LF.xp+=10;gecir(20,3);dialog33('📐 Açık jüri','Jüriden bir hoca paftaya yaklaşıyor: '+JURI[Math.floor(hash(LF.day,68,9)*JURI.length)]+'<br>Defterine not aldın · +10 XP')}],['Vazgeç',()=>{}]])},
+  piyano:()=>{const c=AC,ses=LF.sfx!==false&&c&&c.state==='running',G=[261.6,293.7,329.6,392,440,523.3,587.3,659.3];if(ses){let q=3,t=c.currentTime+.05;for(let i=0;i<14;i++){q=Math.max(0,Math.min(7,q+Math.round(hash(LF.day*3+i,CLOCK|0,68)*4-2)));const dk=i%4===3?.5:.25;for(const [k,v] of [[1,.16],[2,.05],[3,.02]]){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=G[i===13?0:q]*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+dk*3.2);o.connect(g);g.connect(SG||c.destination);o.start(t);o.stop(t+dk*3.4)}t+=dk}}
+   if(LF.today.piyano68)return toast('🎹 Bir parça daha çaldın.');LF.today.piyano68=1;LF.xp+=6;saveGame();toast('🎹 Aklına gelen bir ezgiyi çaldın · +6 XP')},
+  kayit:()=>{if(LF.today.kayit68)return toast('Bugünkü kaydın bitti.');if(!vakit(20))return;timingGame('🎙️ Kayıt stüdyosu','Metronom yeşil alandayken gir. 4 vuruş.',4,2.3,h=>{LF.today.kayit68=1;LF.xp+=3+h*3;gecir(20,4);toast(h>=3?'🎙️ Tek seferde aldılar · +'+(3+h*3)+' XP':'🎙️ Üçüncü denemede oldu · +'+(3+h*3)+' XP')})},
+  deney:()=>{const D=['Prizma beyaz ışığı renklerine ayırır. En çok mor kırılır, en az kırmızı.','Newton beşiğinde bir bilye vurunca öbür uçtan bir bilye kalkar: momentum korunur.','Plazma küresine dokununca akım parmağına yönelir, çünkü vücudun iletkendir.','Diyapazonun titreşimi suya değince dalgaya dönüşür: ses, titreşimdir.','Boş bir borunun ucuna vurursan boyu kısaldıkça sesi incelir.'],i=(LF.today.deney68||0);if(i<3){LF.today.deney68=i+1;LF.xp+=4;saveGame()}dialog33('🔬 Bilim Merkezi',D[(LF.day+i)%D.length]+(i<3?'<br>+4 XP':''))},
+  gerilim:()=>{sfx('quest');const ilk=!LF.today.volt68;if(ilk){LF.today.volt68=1;LF.xp+=8;saveGame()}dialog33('⚡ Yüksek Gerilim Salonu','Kondansatörler tek tek doluyor, sonra hepsi birden boşalıyor. Camın arkasından bile saç diplerin karıncalanıyor.'+(ilk?'<br>+8 XP':''))},
   atolye:()=>{if(LF.today.maket68)return toast('Bugün maketini kestin.');menu('Lazer kesici','Karton maket için 20₺ ve 25 dakika gerekiyor.',[['Maketi kes · 20₺',()=>{if(LF.money<20)return toast('Bakiyen yetmiyor.');if(!vakit(25))return;LF.money-=20;LF.today.maket68=1;LF.xp+=14;gecir(25,5);sfx('coin');toast('Maketin parçaları hazır · +14 XP')}],['Vazgeç',()=>{}]])}};
  const icIs=()=>{const I=INT[P.inside];let e=null,d=1.9;for(const q of I&&I.acts||[])if(q.k==='s68'&&ISLER[q.n]){const u=dist(q,P);if(u<d){d=u;e=q}}return e&&{t:e.t,f:ISLER[e.n]}};
  const act0=computeAct;
@@ -114,10 +119,14 @@ const G33=(()=>{
  if(typeof g37Npc==='function'){const n0=g37Npc;g37Npc=function(n){if(here()){const L=SOZ[nerde()];return L[Math.floor(Math.random()*L.length)]}return n0(n)}}
  // ---------- büyük harita yalnız bulunduğun kampüsü gösterir
  function region(){if(!here())return{x0:0,y0:0,x1:GW,y1:Y40.H0};const a=Y40.ada(P.x,P.y);return{x0:a.x0-4,y0:a.y0-4,x1:a.x1+4,y1:a.y1+4}}
- const tm0=toggleMap;toggleMap=function(){tm0();if(mapOn){const r=region();MV.s=here()?Math.min(innerWidth/(r.x1-r.x0),innerHeight/(r.y1-r.y0))*1.5:Math.max(innerWidth/GW,innerHeight*.9/Y40.H0)*1.6;MV.x=P.x;MV.y=P.y;drawMap()}};
+ const LEG=()=>$$('mleg'),leg0={h:null};
+ const tm0=toggleMap;toggleMap=function(){tm0();if(mapOn){const L=LEG();if(L){if(leg0.h==null)leg0.h=L.innerHTML;L.innerHTML=here()?'Haritaya dokun: işaret koy · İşarete dokun: kaldır · İki parmak: yakınlaştır<br>Mor: rotan · Sarı: sıradaki ders<br>Harita © OpenStreetMap katkıda bulunanlar · ODbL':leg0.h}const r=region();MV.s=here()?Math.min(innerWidth/(r.x1-r.x0),innerHeight/(r.y1-r.y0))*1.5:Math.max(innerWidth/GW,innerHeight*.9/Y40.H0)*1.6;MV.x=P.x;MV.y=P.y;drawMap()}};
  $$('mapb').onclick=toggleMap;$$('mclose').onclick=toggleMap;
  const map0=drawMap;
- drawMap=function(){const r=region();MV.x=Math.max(r.x0,Math.min(r.x1,MV.x));MV.y=Math.max(r.y0,Math.min(r.y1,MV.y));map0();
+ drawMap=function(){const r=region();
+  // şehirde harita bölgenin dışına kaymaz; bölge ekrandan darsa ortalanır
+  if(here()){const k=(u,v,q,en)=>v-u<=en?(u+v)/2:Math.max(u+en/2,Math.min(v-en/2,q));MV.x=k(r.x0,r.x1,MV.x,innerWidth/MV.s);MV.y=k(r.y0,r.y1,MV.y,innerHeight/MV.s)}
+  else{MV.x=Math.max(r.x0,Math.min(r.x1,MV.x));MV.y=Math.max(r.y0,Math.min(r.y1,MV.y))}map0();
   const g=mc.getContext('2d'),s=MV.s*DPR,X0=(r.x0-MV.x)*s+VW/2,X1=(r.x1-MV.x)*s+VW/2,Y0=(r.y0-MV.y)*s+VH/2,Y1=(r.y1-MV.y)*s+VH/2;
   g.fillStyle='#1b2a1b';g.fillRect(0,0,VW,Math.max(0,Y0));g.fillRect(0,Y1,VW,Math.max(0,VH-Y1));g.fillRect(0,Y0,Math.max(0,X0),Y1-Y0);g.fillRect(X1,Y0,Math.max(0,VW-X1),Y1-Y0)};
  // ---------- avlular: dokunulan ya da içinde durulan avlunun yolu, onu çevreleyen binadan geçer
