@@ -475,6 +475,6 @@ setInterval(()=>{if(TITLE_ON||P.inside>=0||PAUSED())return;DG.L.forEach(o=>{if(D
 (function(){let sira=6;
 setInterval(()=>{if(TITLE_ON||P.inside>=0||PAUSED())return;const Y=DG.L.filter(o=>DOGA[o.s].id=='yesilbas'&&o.st!='dal'&&Math.hypot(o.x-P.x,o.y-P.y)<15);
  for(const o of Y){const urk=o.st=='git'&&o.h==2.4;if(urk&&!o.s67&&Math.random()<.5)SU67.vakla(o.x,o.y,2+(Math.random()*2|0),1);o.s67=urk}
- if((sira-=.6)>0||!Y.length)return;const o=Y[Math.random()*Y.length|0],gece=CLOCK<360||CLOCK>1290;sira=(DG.yem?1.2+Math.random()*2:6+Math.random()*11)*(gece?4:1);
+ if(DG.yem)sira=Math.min(sira,1.8);if((sira-=.6)>0||!Y.length)return;const o=Y[Math.random()*Y.length|0],gece=CLOCK<360||CLOCK>1290;sira=(DG.yem?1.2+Math.random()*2:6+Math.random()*11)*(gece?4:1);
  SU67.vakla(o.x,o.y,Math.random()<.3?1:2+(Math.random()*4|0),gece?.6:.9);
  if(Y.length>1&&Math.random()<.35){const b=Y.find(q=>q!==o);setTimeout(()=>SU67.vakla(b.x,b.y,1+(Math.random()*3|0),.75),900+Math.random()*900)}},600)})();
