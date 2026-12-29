@@ -1,5 +1,10 @@
 """Davutpaşa motorunu Ayazağa'ya çeviren yamalar. Çapalar oyna/index.html içindeki metinlerdir."""
-import json, re
+import base64, json, os, re
+
+
+def tayfa_logo():
+    """Navigasyon ortağı İTÜ Tayfa'nın işareti. Logo değişecekse yalnız bu dosya değişir (kare, en az 64×64)."""
+    return 'data:image/png;base64,' + base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ortak', 'itu_tayfa.png'), 'rb').read()).decode()
 
 
 def manzara(K, js):
@@ -227,9 +232,9 @@ def icerik(K, ek):
     b("const G20_KISI=[", "const G20_IM={}", 'const G20_KISI=[];\n')
     b("try{ACH.push(['inf_selinay'", "\n", '')
     b("// ===== G44 · İTÜ Overheard", "// ===== G44 sonu =====", "// Overheard kartları YTÜ'ye ait; Ayazağa'da yok.\nconst G44={collect(){},valid:()=>false,timeOK:()=>false,get current(){return null},get data(){return null}};\n")
-    K.s, n = re.subn(r"const ad='İTÜ Rehberi',logo='[^']*';", lambda m: ek('rehber.js'), K.s)
+    K.s, n = re.subn(r"const ad='İTÜ Rehberi',logo='[^']*';", lambda m: ek('rehber.js').replace('@LOGO@', tayfa_logo()), K.s)
     assert n == 1
-    K.hepsi('İTÜ Rehberi', 'Kampüs Rehberi')
+    K.hepsi('İTÜ Rehberi', 'İTÜ Tayfa')
     K.hepsi('Teknopark', 'Teknokent')
     d("${GAMECFG.bolum?'':'· A213'}", '')
     d('the Mühendishane Ringi to Esenler', 'the bus to Taksim')

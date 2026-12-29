@@ -59,6 +59,13 @@ Bina sırası değişmek zorundaysa `ekler/yeni_harita.js` içindeki `GOC_BINA` 
 
 **Ring hattına ya da araç koduna dokunursanız** en az bir saatlik benzetimle sınayın: `node araclar/g60_test.cjs` (Ayazağa için `node araclar/g60_test.cjs /ayazaga/`). Hiçbir araç 20 saniyeden uzun beklememeli. Trafik kuralları (`aracOnde`, `yolUstu`, yaya kuralı) `oyna/index.html` içindeki G60 satırlarında, iki oyunda ortaktır.
 
+### Navigasyon: İTÜ Tayfa (G70)
+
+- Uygulama adı `ekler/rehber.js`, logo `ortak/itu_tayfa.png` (64×64, saydam zemin). Logo değişecekse yalnız bu dosya değişir, sonra `derle.py` çalıştırılır.
+- Logo bizim çizdiğimiz özgün bir arıdır. Film karakteri ve üniversite amblemi kullanılmaz: ikisi de bize ait değil, amblem ayrıca "resmî bağı yoktur" notuyla çelişir.
+- İTÜ Tayfa'dan Ahmet kurgusal bir öğrencidir, Arı Kapı'da durur (`ekler/kisiler.js`).
+- Sınama: `node araclar/g70_test.cjs`.
+
 ## Kişiler
 
 Ayazağa ayrı bir evrendir: **Davutpaşa'daki hiçbir arkadaş, görevli ya da kedi burada görünmez.** Ortak motora yeni bir kişi adı yazarsanız `arkadaslar.py` içinde Ayazağa'daki karşılığını da verin; `node araclar/g61_test.cjs` eski bir ad kalırsa söyler.
