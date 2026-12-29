@@ -1,12 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.92",
- "tarih": "2026-12-28",
+ "v": "1.93",
+ "tarih": "2026-12-29",
  "notlar": [
-  "🌊 Göllerin sesi geldi: kıyıya yaklaşınca dalgaların şıpırtısını, havuzlarda suyun lıkırtısını duyarsın.",
-  "🐟 Bir sazan sıçrayınca suya düşüşü, balıklar senden kaçınca kuyruk sesleri duyulur; yağmurda damlalar suya şıp şıp düşer."
+  "Günün sonunda artık \"Yarın\" kartı var: yaklaşan sınavın, seni bekleyen arkadaşın ve yarım kalan işin tek bakışta",
+  "Arkadaşlarının hikâyesinde sırada ne olduğuna dair küçük ipuçları",
+  "Gün sonu ekranı telefonda kaydırmadan sığıyor"
  ],
  "gecmis": [
+  {
+   "v": "1.92",
+   "tarih": "2026-12-28",
+   "notlar": [
+    "🌊 Göllerin sesi geldi: kıyıya yaklaşınca dalgaların şıpırtısını, havuzlarda suyun lıkırtısını duyarsın.",
+    "🐟 Bir sazan sıçrayınca suya düşüşü, balıklar senden kaçınca kuyruk sesleri duyulur; yağmurda damlalar suya şıp şıp düşer."
+   ]
+  },
   {
    "v": "1.91",
    "tarih": "2026-12-28",

@@ -11809,7 +11809,9 @@ const G8=(()=>{
    delete s.stamps;return finish126('Zarf açıldı. Yağmur mektubu kulübe iletti.')
   }
  }
- return {page}
+ // G69 (Claude): "Yarın" kartı dönem adını ve bekleyen ipucunu buradan okur
+ const bekleyen=()=>{if(!GAMECFG?.bolum||!LF.lisans8)return null;const s=state();return s.read>=8?null:puzzle(s)?'Defterde yarım kalan bir ipucu var.':current()?hints[s.read]:null};
+ return {page,names,label,bekleyen}
 })();
 // ===== G8 BİTİŞ =====
 
@@ -19153,6 +19155,205 @@ var SU67=(()=>{
  return{tik,olay,vakla,UR,bitir,kalan,get bilgi(){return{kiyi,cok,yakin,sayac}}}
 })();
 // ===== G67 BİTİŞ =====
+// ===== G69 BAŞLANGIÇ: gün sonu "Yarın" kartı · sahibi: Claude =====
+// Günün özetinin yanında ertesi gün oyuncuyu bekleyen en çok üç şey görünür. Kart yalnızca oyunun gerçekten yapacağı şeyi söyler:
+// her satır, ertesi sabah çalışan kuralın (G3, G8, G9, G30, G36, G57) baktığı alanlardan okunur. Yeni satır eklerken bunu koruyun.
+// Kayda bir şey yazmaz. MERAK'ın anahtarı G57 bölüm adıdır; adı burada olmayan bölüm genel bir cümleyle görünür.
+const G69=(()=>{
+ const MERAK={
+  'Otuz altı poz':'Albüm için çekime başladı. Aklına takılan bir şey var.',
+  'Yanan film':'Mesajlara kısa kısa cevap veriyor. Canı bir şeye sıkılmış.',
+  'Bantlı kapak':'Makinenin kapağı hakkında inanılmaz bir şey öğrenmiş.',
+  'Albümün adı':'Kulüpten beklediği cevap geldi. Albümün hâlâ bir adı yok.',
+  'İlk baskı':'Albüm baskıdan geldi. Heyecandan uyuyamıyor.',
+  'Eksi iki dakika':'Uygulaması çalışıyor ama çok garip bir hatası var.',
+  'Demo günü':'Kulüp onu yüz kişinin önüne çıkarıyor. Çok gergin.',
+  'Donan ekran':'Demo bitti. Sahnede beklenmedik bir şey olmuş.',
+  'Teklif':'Şirket cevap bekliyor. Sana danışmak istiyor.',
+  'Kırk birinci kullanıcı':'Kırk birinci kullanıcısının kim olduğunu görünce çok şaşırmış.',
+  'Kedi evi':'Havalar soğuyor. Kediler için bir planı var.',
+  'Kaçan laboratuvar':'Günlerdir çok az uyuyor. Hâlini hatırını sor.',
+  'Gece on bir':'Bu gece yemekhanenin arkasından ince bir ses geliyor.',
+  'Şikâyet':'Biri kedi evini şikâyet etmiş. Onun henüz haberi yok.',
+  'İlk misafir':'Kedi evi kalacak mı, belli oluyor.',
+  'Eksik satır':'Şarkısı bitmek üzere. Günlerdir tek bir satırı arıyor.',
+  'Titreyen eller':'Kimseye söylemediği bir derdi var.',
+  'Davulcu gitti':'Konsere sekiz gün kala gruptan biri ayrılıyor.',
+  'Nazlı’nın şarkısı':'En iyi şarkısını çalıp çalmamakta kararsız.',
+  'Konser günü':'Büyük gün geldi. Elleri yine titriyor.',
+  'Kaptan':'Takımdan önemli bir haber aldı. Zor bir karar verecek.',
+  'Bilek':'Maçta bir şey olmuş. Antrenörden saklıyor.',
+  'Ablam':'Final cumartesi. Ablası da izlemeye geliyor.',
+  'Final':'Finalde skor 24-24. Sonunu sana anlatacak.',
+  'Gececi kız':'Geceleri gizlice çizdiği bir şey var.',
+  'Ders notu':'Annesi hafta sonu onun defterini bulmuş.',
+  'Baskı parası':'Ece’yle bir işe kalkıştılar. Fiyatı duyunca ikisi de sustu.',
+  'Fanzin':'Fanzin çıktı. Kapakta kim var, merak ediyor musun?',
+  'Ay sonu':'Arkadaşları Beşiktaş’a iniyor. O gitmiyor.',
+  'Çifte vardiya':'Perşembe gecesi vardiyası, cuma sabahı finali var.',
+  'Şarkının parası':'Can uğramış. Ortada beklenmedik bir para var.',
+  'Açılış':'Annesiyle kurduğu hayalden güzel bir haber var.',
+  'Babamın sorusu':'Aradığı hatayı buldu. Babası ise ona tek bir şey sordu.',
+  'Kırk iki':'Sınav sonuçları açıklanıyor. Çok gergin.',
+  'Telefon':'Babasını araması gerek. Ne diyeceğini bilmiyor.',
+  'Düğüm':'Bütünleme sonucu geldi. Bir de yeni bir merakı var.',
+  'Çakışan saat':'Takım seçmeleriyle laboratuvarı aynı saatte.',
+  'Kadro':'Takım kadrosu açıklandı. Adı listede mi?',
+  'Küçük yalan':'Nehir’e küçük bir yalan söyledi. İş büyüyor.',
+  'Son çeyrek':'Maçın son çeyreğinde koç dönüp ona bakmış.',
+  'Arkadaki harf':'Eski mektubun arkasında küçücük bir harf varmış.',
+  'Defterdeki isim':'Mektubu yazan kişiyi bulmuş olabilir.',
+  'Hâlâ mavi mi':'Mektubun sahibi ona tek bir soru sormuş.',
+  'İlk şiir':'İlk şiirini dergiye yolluyor. Bir de sana mektubu var.',
+  'Mezun olunca':'Derste sıra ona gelmeden çıkıp gitmiş.',
+  'Kardeşim':'Yedi aydır konuşmadığı biri var.',
+  'Görüldü':'Sonunda o mesajı yolladı. Görüldü ama cevap yok.',
+  'Pazar':'Emre’den tek kelimelik bir cevap geldi.',
+  'Alarm':'Aras’ın alarmı sabah beşte bütün yurdu uyandırıyor.',
+  'Derenin suyu':'Köyden bir şişe su geldi. İçi hiç rahat değil.',
+  'Dört kişi':'Tek başına yapamayacağı bir planı var.',
+  'Kırk iki taş':'Kardeşi köyden aradı. Dereden haber var.'
+ };
+ // Bekleyen işler her akşam aynı satırı doldurmasın diye ağırlıkları günaşırı değişir (kare, girişim); konuşulmayan arkadaş da giderek geri çekilir.
+ const ad=i=>peers126[i].name,mezun=()=>LF.lisans8?.passed.length===8;
+ // Ertesi günü yalnızca okuyarak sorar; oyunun o anki durumu değişmez.
+ function yarinda(f,hava){const g=LF.day,h=LF.weather;LF.day=g+1;if(hava)LF.weather=hava;try{return f()}finally{LF.day=g;LF.weather=h}}
+ // --- hava: tahmin bir kez çekilir, ertesi sabah aynısı gelir (mevsim değişiyorsa tahmin yok)
+ let tahmin=null;const zar=rollWeather;
+ rollWeather=function(){const t=tahmin;tahmin=null;return t&&t.lf===LF&&t.gun===LF.day?t.hava:zar.apply(this,arguments)};
+ function hava(){
+  if(!LF.cal0||seasOf(calDate(LF.day+1))!==seasOf(calDate()))return null;
+  if(!tahmin||tahmin.lf!==LF||tahmin.gun!==LF.day+1)tahmin={lf:LF,gun:LF.day+1,hava:zar()};
+  return tahmin.hava
+ }
+ // --- sınav, sonuç ve dönem
+ function gerisayim(kac,sinav,not){return kac>0?{g:'sinav',w:kac<=2?62:kac<=4?45:22,ic:'hourglass',t:sinav+' '+(kac+1)+' gün kaldı',s:not}:null}
+ function hazirlik(){
+  const S=LF.hzSonuc||{},p=LF.hzPlan,y=hzYS(),A='YDYO';
+  const sonuc=(t,s)=>({g:'sinav',w:98,ic:'scroll',t,s}),sinav=(t,s)=>({g:'sinav',w:100,ic:'gorev',t,s});
+  const plan=sonuc('Yeni bir plan','Nihal Hoca sabah durumunu seninle konuşacak.');
+  if(LF.hz==null)return hzGerekli()?sinav('Seviye sınavı','Nihal Hoca seni YDYO’da bekliyor.'):null;
+  if(LF.hz==='sinav'){
+   if(!p)return null;
+   if(p.gun>LF.day)return sinav(p.iys!=null&&!p.iysBitti?y+' 10.00 · DBS 13.30':'DBS · 13.30',A+'. Hangi kurdan başlayacağını belirler.');
+   if(S.iys&&!S.iys.ilan)return sonuc('Sınav sonuçları','Hazırlığı atladın mı, sabah belli oluyor.');
+   if(S.sbs&&!S.sbs.ilan||p.sbsTelafi)return sonuc('DBS sonuçları','Hangi kurdan başlayacağın belli oluyor.');
+   return sinav('DBS telafisi · 13.30',A+'. Bu son hakkın.')
+  }
+  if(LF.hz==='beklemeli'){
+   if(!p)return null;
+   if(S.iys&&!S.iys.ilan)return sonuc('Eylül '+y+' sonucu','Geçtiysen bölümünde ilk günün olacak.');
+   if(p.gun<=LF.day)return plan;
+   return p.gun===LF.day+1?sinav('Eylül '+y+' · 10.00',A+'. Geçersen bölümüne başlıyorsun.'):gerisayim(p.gun-LF.day-1,'Eylül '+y+'’ye','Geçersen bölümüne başlıyorsun.')
+  }
+  if(LF.hz!=='kur'||LF.termStart==null)return null;
+  const d=termDay(),x=S.donem,sn=hzSinavAdi();
+  if(LF.termDone||d>=TERM_LEN)return x&&!x.ilan&&!x.kacti&&!x.devamsiz?sonuc(sn+' sonucu','Geçtiysen bölümünde ilk günün olacak.'):plan;
+  if(d===MID_DAY-1&&LF.midScore==null)return sinav('Ara sınav · 11.00',A+'. 8 soru.');
+  const L=LF.sched||[],top=(LF.termTot||0)+L.length,dv=top?Math.round(((LF.termAtt||0)+L.filter(s=>s.att).length)/top*100):100;
+  if(d===TERM_LEN-1)return sinav(sn+' · 10.00',dv<70?'Devamın %'+dv+'. Girebilmek için en az %70 gerekiyor.':A+'. Geçersen bölümüne başlıyorsun.');
+  const n=hzNeed();
+  return d<MID_DAY?gerisayim(MID_DAY-d-1,'Ara sınava','8 soru. Sonucu hazırlık puanına eklenir.'):
+   gerisayim(TERM_LEN-d-1,sn+'’ye',dv<70?'Devamın %'+dv+'. En az %70 olması gerekiyor.':'Şu an 10 sorudan '+n+' doğru '+(n>hzGecme()?'gerekiyor. Derse girdikçe kolaylaşır.':'yeterli.'))
+ }
+ function lisans(){
+  if(LF.termStart==null||mezun())return null;
+  const d=termDay(),n=LF.lisans8?.passed.length||0,yer=campusLabel().replace(/\.$/,''),sinav=(t,s)=>({g:'sinav',w:100,ic:'gorev',t,s});
+  const donem=(t,s)=>({g:'sinav',w:96,ic:'donem',t,s});
+  if(LF.termDone&&LF.examPass)return GAMECFG.bolum?donem(G8.label(n)+' başlıyor','Yeni dönemin adı “'+G8.names[n]+'”.'):null;
+  if(LF.termDone||d>TERM_LEN)return donem('Dönem yeniden başlıyor','Bu kez neyin sorulduğunu biliyorsun.');
+  if(d===TERM_LEN||LF.butPending)return sinav('Bütünleme · 09.30–11.00',yer+'. Bu dönem için son hakkın.');
+  if(d===MID_DAY-1&&LF.midScore==null)return sinav('Vize · 10.30–12.00',yer+'. 8 soru.');
+  if(d===TERM_LEN-1)return sinav('Final · 09.30–11.00',yer+(n===7?'. Geçersen mezun oluyorsun.':'. Geçersen yeni dönem başlıyor.'));
+  const k=needed();
+  return d<MID_DAY?gerisayim(MID_DAY-d-1,'Vizeye','8 soru. Sonucu dönem puanına eklenir.'):
+   gerisayim(TERM_LEN-d-1,'Finale','Şu an 20 sorudan '+k+' doğru '+(k>9?'gerekiyor. Çalıştıkça kolaylaşır.':'yeterli.'))
+ }
+ // --- arkadaşlar
+ function iliski(){
+  const s=LF.kalpler36,L=[];if(!s||!LF.friends)return L;
+  const y=LF.day+1,ek=(i,w,t)=>L.push({g:'iliski',w,i,t:ad(i),s:t});
+  s.people.forEach((r,i)=>{
+   if((y-1)%24+1===r.bday&&(r.step>=2||LF.friends[i].points>=20))ek(i,90,'Doğum günü. '+ad(s.pals[s.pals.indexOf(i)^1])+' bir sürpriz hazırlıyor.');
+   if(r.step>=2&&r.issue===4&&r.pause===LF.day)ek(i,86,'Konuşmak için sözleştiniz.');
+   else if(r.step>=2&&(r.issue===1||r.issue===2))ek(i,71,'Aranızda konuşulmamış bir konu var.');
+   if(r.met===LF.day&&r.reply)ek(i,80,'Bugünkü buluşmayı düşünüyor. Sabah sana yazacak.');
+   if(r.step>=2&&r.away===y)ek(i,72,'Kampüse dönüyor.');
+   if(r.step===1&&!r.off)ek(i,LF.day-r.offered<3?76:30,'Sana bir şey sordu. Cevabını bekliyor.')
+  });
+  if(s.plan&&s.people[s.plan.i]?.met!==LF.day)ek(s.plan.i,64,'Buluşma planınız duruyor.');
+  return L
+ }
+ function hikaye(){
+  if(!LF.friends||!G57.hik)return[];
+  const L=[],uzak=i=>LF.kalpler36?.people[i]?.away>LF.day+1,yeni=[];
+  LF.friends.forEach((f,i)=>{
+   const H=G57.hik[i],b=f.hik57?.b||0,x=H&&H[b];if(!x||uzak(i))return;
+   if(!b&&!f.chapter){yeni.push(i);return}
+   L.push({g:'hikaye',w:(f.talk===LF.day?74:62-Math.min(9,LF.day-(f.talk||0)))+f.points/100,i,t:ad(i)+' · '+x.ad,s:b&&MERAK[x.ad]||'Hikâyenin '+(b+1)+'. bölümü seni bekliyor.'})
+  });
+  // Tanışılmamış arkadaşlar her akşam sırayla önerilir; ilk akşam Ece
+  if(yeni.length){const i=yeni[(LF.day-1)%yeni.length];L.push({g:'hikaye',w:50,i,t:ad(i)+' ile tanış',s:peers126[i].title})}
+  return L
+ }
+ // --- girişim, Eksik Kare, etkinlik, hava, ders
+ // Girişim satırı G30'un içinde yazılır (G30.yarin); Ayazağa'da G30 yoktur.
+ const girisim=()=>typeof G30==='undefined'?null:G30.yarin();
+ function kare(){const t=G8.bekleyen();return t?{g:'kare',w:LF.day%2?58:44,ic:'camera',t:'Eksik Kare',s:t}:null}
+ function olay(){
+  const y=LF.day+1,h=hava(),e=yarinda(()=>rollEvent(),h&&h!=='kar'?h:'bulut');if(!e)return null;
+  const satir=(w,ic,t,s)=>({g:'olay',w,ic,t,s});
+  if(e.id==='kulup')return y===2?satir(88,'kulup','Stant Haftası',KULUP.length+' kulüp MED Çimleri’nde stant açıyor.'):satir(59,'kulup','Stant Haftası','Son gün. En fazla 3 kulübe üye olabilirsin.');
+  if(e.id==='senlik')return satir(84,'fisek','Bahar şenliği','MED Çimleri’nde açık hava konseri var.');
+  if(e.id==='haftasonu')return satir(46,'sun','Hafta sonu','Ders yok, bütün gün senin.');
+  if(e.id==='final')return satir(20,'odak','Final haftası','Kütüphanede çalışma grupları kuruluyor.');
+  // Ayazağa'nın kampüs etkinlikleri havaya bakar; kar ihtimali varsa söz verilmez
+  return h&&h!=='kar'?satir(56,'star',noEmo(e.nm),'Kampüste günün etkinliği. Yerini sabah öğrenirsin.'):null
+ }
+ function karGeliyor(){
+  if(LF.weather==='kar'||LF.kar>=1.5||hava()!=='kar')return null;
+  const e=yarinda(()=>rollEvent(),'bulut');if(e&&!/^(kulup|haftasonu|final|senlik)$/.test(e.id))return null; // Ayazağa'da kampüs etkinliği günü hava açılır
+  return {g:'hava',w:48,ic:'snow',t:'Kar geliyor',s:LF.day%7<5&&LF.day>=3&&!sinavYarin()?'Dersler iptal olabilir.':'Kampüs beyaza bürünecek.'}
+ }
+ const sinavYarin=()=>LF.hzPlan?.gun===LF.day+1||LF.termStart!=null&&[MID_DAY,TERM_LEN,TERM_LEN+1].includes(termDay()+1);
+ function ders(){
+  if(LF.day%7>=5||mezun()||LF.termDone||hzMod()&&(LF.hz!=='kur'||termDay()>=TERM_LEN))return null;
+  return {g:'ders',w:8,ic:'prog',t:'İlk ders 09.00',s:'On dakika önce sınıfta ol.'}
+ }
+ function hepsi(){
+  const L=[],dene=f=>{try{const r=f();if(r)L.push(...[].concat(r))}catch(e){console.error(e)}};
+  [hzMod()&&GAMECFG.prog!=null?hazirlik:lisans,iliski,hikaye,girisim,kare,olay,karGeliyor,ders].forEach(dene);
+  return L.sort((a,b)=>b.w-a.w)
+ }
+ function satirlar(){
+  const L=hepsi(),sec=[],grup=new Set(),kisi=new Set();
+  for(const s of L){if(sec.length===3)break;if(grup.has(s.g)||s.i!=null&&kisi.has(s.i))continue;grup.add(s.g);if(s.i!=null)kisi.add(s.i);sec.push(s)}
+  // En az bir satırda bir insan olsun; sınav ve özel günlerin yeri değişmez
+  const kim=L.find(s=>s.i!=null);if(kim&&!sec.some(s=>s.i!=null)&&sec[2]?.w<80)sec[2]=kim;
+  return sec.length?sec:[{g:'bos',w:0,ic:'sun',t:'Yeni bir gün',s:'Yeni görevler seni bekliyor.'}]
+ }
+ const css=document.createElement('style');css.textContent=
+  '#daysum .paper{width:min(94vw,440px)!important}#daysum .cbtns{margin-top:10px}#g69b .dsr{padding:4px 2px;font-size:14px}#g69b .dsr:last-child{border:0}'+
+  '#g69{background:#1b2440;border:3px solid #0d1222;box-shadow:inset 0 0 0 2px #33406b;color:#eef;padding:9px 10px 5px;margin-bottom:10px}'+
+  '#g69 h4{margin:0 0 7px;font-size:16px;color:#ffcf33;letter-spacing:.5px;display:flex;justify-content:space-between}#g69 h4 span{color:#9fb0dd;font-weight:400}'+
+  '#g69 .g69s{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:2px dashed #33406b}#g69 .g69s>i{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#2b3866}'+
+  '#g69 .g69s>i img{width:30px;height:30px;image-rendering:pixelated}#g69 .g69s>i.yuz img{width:44px;height:44px}#g69 b{display:block;font-size:15px;line-height:1.2;color:#fff}#g69 small{display:block;font-size:13px;line-height:1.3;color:#c9d3f2;margin-top:2px}'+
+  '@media (orientation:landscape) and (min-width:640px){#daysum .paper{width:min(95vw,740px)!important;max-height:96vh;padding:10px 14px 12px}#daysum h2{margin-bottom:6px;font-size:20px}'+
+  '#dsbody.g69i{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:start}#dsbody.g69i #g69{order:2;margin:0}#g69b .dsr{font-size:13px;padding:2.5px 2px}#daysum .cbtns{margin-top:8px}}'+
+  '@media (prefers-reduced-motion:no-preference){#g69 .g69s{animation:g69a .32s both}#g69 .g69s:nth-child(3){animation-delay:.12s}#g69 .g69s:nth-child(4){animation-delay:.24s}@keyframes g69a{from{opacity:0;transform:translateX(14px)}}}';
+ document.head.appendChild(css);
+ function kart(){
+  return '<div id="g69"><h4>Yarın<span>'+GUN[LF.day%7]+'</span></h4>'+satirlar().map(s=>'<div class="g69s"><i'+(s.i!=null?' class="yuz" style="background:'+peers126[s.i].tone+'"':'')+'><img alt="" src="'+(s.i!=null?face126(s.i):iconURL(s.ic))+'"></i><div><b>'+g3Esc(s.t)+'</b><small>'+g3Esc(s.s)+'</small></div></div>').join('')+'</div>'
+ }
+ const ozet=daySummary;
+ daySummary=function(){
+  const r=ozet.apply(this,arguments),b=$$('dsbody');
+  try{const k=kart(),d=document.createElement('div');d.id='g69b';d.append(...b.childNodes);b.innerHTML=k;b.append(d);b.className='g69i'}catch(e){console.error(e)}
+  return r
+ };
+ return {satirlar,hepsi,kart,hava,MERAK}
+})();
+// ===== G69 BİTİŞ =====
 
 </script>
 <script>/* PeerJS 1.5.5 · MIT · https://peerjs.com (G14 oda sistemi) */
