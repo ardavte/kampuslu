@@ -70,13 +70,14 @@ Taşkışla, Maçka ve Gümüşsuyu ayrı oyun değil, Ayazağa haritasının al
 | `ekler/g33.js` | Kurallar: M2, teleferik (08.00–19.00, rüzgârda ve karda kapalı), yürüyüş süreleri (`DK`), yer adları, sorular (`SORU`), bina içi işler (`ISLER`), konuşmalar (`SOZ`), harita penceresi, şehirde okunan bölümlerin dersleri (`FK`) |
 | `ekler/sehir_sahne.js` | Metro, teleferik ve yürüyüş geçiş sahneleri |
 | `ekler/sehir_cizim.js` | Taş tonları, kırma çatı, tabelalar, teleferik kabinleri, cadde trafiği, çevredeki mahalle ve Maçka Parkı, gece yanan pencereler |
+| `ekler/taskisla.js` | Taşkışla'nın dışı: krem cephe, pembe kemerli avlu, dört köşe kulesi, batı girişi ve avludaki mermer kenarlı havuz (`sehir.json` → `havuz`: merkez x, y, yarıçap en, boy). Renkler Arda'nın gönderdiği üç fotoğraftan |
 | `ekler/sehir_ic.js` | Bina içleri. `plan()` koridoru ve odaları binanın dış çizgisinden ve avlusundan kendisi çıkarır, `kur()` oda adlarını dağıtır, `TUR` her oda türünü döşer. Küçük binalar `kucuk()` ile |
 
 - **Yeni bölüm eklemek:** `bolumler.js` içindeki `PROG` listesinin ve `fakulte.js` içindeki `FAKS` listesinin **sonuna** yazın. Kayıtlar sıra numarası tutar.
 - **Kayıt:** `LF.sehir68` (`visits`, `done`, `haber`). Alan adı `kesif.js` içindeki listede; listede olmayan alanı motor açılışta siler.
 - **Keşif Defteri** şehirde sayılmaz; oradaki 36 tür Ayazağa kaydıdır.
 - **Sınama:** `node araclar/g68_test.cjs`. 34 yere yürür, 194 odanın kapısını dener, Mimarlık öğrencisini derse sokar, kaydı Taşkışla'nın içinde açar.
-- **Kesin olmayanlar:** Tekstil Fakültesi'nin Gümüşsuyu'ndaki binası bulunamadı, Makina ile aynı binada gösteriliyor. Taşkışla'nın oda numaraları gerçek, yerleri oyuna göre. Makina, İşletme ve Silahhane'nin iç düzeni oyuna göre. Taş renkleri fotoğraflardan yaklaşık.
+- **Kesin olmayanlar:** Tekstil Fakültesi'nin Gümüşsuyu'ndaki binası bulunamadı, Makina ile aynı binada gösteriliyor. Taşkışla'nın oda numaraları gerçek, yerleri oyuna göre. Makina, İşletme ve Silahhane'nin iç düzeni oyuna göre. Maçka ve Gümüşsuyu'nun taş renkleri yaklaşık; Taşkışla'nınki fotoğraftan. Venüs Holü'ndeki heykel Milo Venüsü'nün kopyasıdır.
 - **Kaynaklar:** OpenStreetMap (ODbL), mim.itu.edu.tr (Taşkışla tarihi, 2022–23 oryantasyon programındaki oda listesi: 106, 107, 109, 110, 111, 112, 119, 123, 127, 131–134), mkn.itu.edu.tr, YÖK tez merkezi (Maçka Silahhanesi), 2026 taban puanları için YÖK Atlas verisini yayınlayan üç liste (birbirini tutuyor).
 
 ## Kişiler

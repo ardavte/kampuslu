@@ -227,6 +227,11 @@ def icerik(K, ek):
     d("const v=1000*Number(old)+", "const v=(Y40.ana.has(i)?5000:0)+1000*Number(old)+")
     # avlulu tarihî binaların koridoru sade: duvarda paftalar var, otomat ve afiş yığını yok
     d("const s=(ck++)%7;", "const s=VP&&VP.sade?(ck++%29===9?2:9):(ck++)%7;")
+    d("for(i=0;i<GW*GH;i++){var t=T[i];BLK[i]=(t==0||t==9||t==13||t==14||EDGE[i]==1)?1:0}", "var HVZ=[];{const [HX,HY,HA,HB]=SEHIR.havuz;for(let y=Math.floor(HY-HB-2);y<=HY+HB+2;y++)for(let x=Math.floor(HX-HA-2);x<=HX+HA+2;x++){const X=x+.5-HX,Y=y+.5-HY,e=Math.hypot(X/HA,Y/HB),k=Math.hypot(X/(HA+.72),Y/(HB+.72));if(e<.93)T[x+y*GW]=9;else if(k<1.04){T[x+y*GW]=8;HVZ.push(x+y*GW)}}}\nfor(i=0;i<GW*GH;i++){var t=T[i];BLK[i]=(t==0||t==9||t==13||t==14||EDGE[i]==1)?1:0}HVZ.forEach(j=>BLK[j]=1);")
+    # Taşkışla avlusundaki mermer havuz kendi çizimiyle (taskisla.js); göl suyu orada çizilmez
+    d("if(SU66)SU66.ciz(cx,cy,s);", "if(SU66)SU66.ciz(cx,cy,s);if(typeof TAS68!=='undefined')TAS68.havuz(cx,cy,s);")
+    d("const dolu=i=>T[i]===9||(ekf?ekf(i):false);", "const dolu=i=>T[i]===9&&!TAS68.bizim(i)||(ekf?ekf(i):false);")
+    d("for(let i=0;i<GW*GH;i++)if(T[i]===9)VAR.add(", "for(let i=0;i<GW*GH;i++)if(T[i]===9&&!TAS68.bizim(i))VAR.add(")
     # şehir kampüslerinde bahçe ağaçları ve yol lambaları Ayazağa'dan daha sık
     d("if(ty>=Y40.H0)dens=tt==3?.2:tt==2?.11:dens;if(hh>dens)continue;if(near(tx,ty,tt==4?1:2,", "if(ty>=Y40.H0)dens=tt==3?.36:tt==2?.24:tt==1?.13:dens;if(hh>dens)continue;if(near(tx,ty,tt==4||ty>=Y40.H0&&hash(tx,ty,31)<.55?1:2,")
     d("if(adj&&hh<.045&&", "if(adj&&hh<(y>=Y40.H0?.12:.045)&&")
@@ -321,7 +326,7 @@ def icerik(K, ek):
     d("if(b.wait>0){b.wait-=dt;b.v=0;return}", "if(b.wait>0){b.wait-=birikti(b,p)?dt*4:dt;b.v=0;return}")
     d("if(nd<.6){b.wait=7;", "if(nd<.6&&birikti(b,p)){b.last=ns.k;return}\n if(nd<.6){b.wait=7;")
     # --- 1.3: anıtlar, Gölet, Keşif Defteri (ana betiğin en sonu)
-    K.sonra('// ===== G57 sonu =====\n', ek('anit.js') + ek('doga.js') + ek('kesif.js') + ek('crn.js') + ek('roket.js') + ek('etkinlik.js') + ek('sehir_cizim.js') + ek('sehir_ic.js'))
+    K.sonra('// ===== G57 sonu =====\n', ek('anit.js') + ek('doga.js') + ek('kesif.js') + ek('crn.js') + ek('roket.js') + ek('etkinlik.js') + ek('sehir_cizim.js') + ek('taskisla.js') + ek('sehir_ic.js'))
 
 
 def surum(K, S):

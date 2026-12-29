@@ -4,7 +4,7 @@ const SEHIR68=(()=>{
  const en=t=>{const c=cv(1,1).getContext('2d');c.font='7px monospace';return Math.ceil(c.measureText(t).width)};
  const yz=(g,t,cx,y,k,renk)=>{const w=en(t),c=cv(w+2,10),q=c.getContext('2d');q.font='7px monospace';q.textBaseline='top';q.fillStyle=renk;q.fillText(t,1,2);const m=q.getImageData(0,0,w+2,10);for(let i=3;i<m.data.length;i+=4)m.data[i]=m.data[i]>110?255:0;q.putImageData(m,0,0);g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(cx-(w+2)*k/2),y,(w+2)*k,10*k)};
  // ---------- cephe tonu: aynı taş doku, binaya göre başka renk
- const TON={macka:(r,g,b)=>{const l=.3*r+.59*g+.11*b;return[l+(r-l)*.62+4,l+(g-l)*.62+1,l+(b-l)*.62+2]},gumus:(r,g,b)=>[r*.72+252*.28,g*.72+238*.28,b*.72+206*.28]};
+ const TON={krem:(r,g,b)=>{const l=.3*r+.59*g+.11*b;return r>g&&g>b&&l>95?[Math.min(255,l*.62+104),Math.min(255,l*.62+97),Math.min(255,l*.6+76)]:[r,g,b]},pembe:(r,g,b)=>{const l=.3*r+.59*g+.11*b;return r>g&&g>b&&l>95?[Math.min(255,l*.62+110),Math.min(255,l*.55+62),Math.min(255,l*.5+58)]:[r,g,b]},macka:(r,g,b)=>{const l=.3*r+.59*g+.11*b;return[l+(r-l)*.62+4,l+(g-l)*.62+1,l+(b-l)*.62+2]},gumus:(r,g,b)=>[r*.72+252*.28,g*.72+238*.28,b*.72+206*.28]};
  [['sil','macka'],['isl','macka'],['gum','gumus']].forEach(([k,t])=>{BS[Y40.B[k]].ton=t});['sil','isl'].forEach(k=>BS[Y40.B[k]].roof='cati_kiremit_kirmizi');
  const hazir={};
  function kit(t){if(hazir[t])return true;if(!PK.duvar_taskisla||!PK.duvar_taskisla.img)return false;
@@ -12,7 +12,7 @@ const SEHIR68=(()=>{
   return hazir[t]=true}
  const bld0=drawBld;drawBld=function(g,i,X,Y,ox,oy){const S=BS[BI[i]];if(!S||!S.ton||!kit(S.ton))return bld0(g,i,X,Y,ox,oy);const k=S.kit;S.kit=k+'_'+S.ton;try{return bld0(g,i,X,Y,ox,oy)}finally{S.kit=k}};
  // ---------- kırma çatı: dört yöne bakan yüzeylerin tonu, mahya çizgisi ve bacalar (yalnız avlulu tarihî binalar)
- const CATI=new Set(['tas','sil','isl','gum'].map(k=>Y40.B[k])),yuzler={};
+ const CATI=new Set(['sil','isl','gum'].map(k=>Y40.B[k])),yuzler={};
  function yuz(b){if(yuzler[b])return yuzler[b];const a=BA[b],w=a.x1-a.x0+1,h=a.y1-a.y0+1,F=new Uint8Array(w*h),I=(x,y)=>BI[a.x0+x+(a.y0+y)*GW]===b,L=[0,1,2,3].map(()=>new Uint16Array(w*h));
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(I(x,y)){const i=x+y*w;L[0][i]=x?L[0][i-1]+1:1;L[1][i]=y?L[1][i-w]+1:1}
   for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--)if(I(x,y)){const i=x+y*w;L[2][i]=x<w-1?L[2][i+1]+1:1;L[3][i]=y<h-1?L[3][i+w]+1:1}
@@ -21,7 +21,7 @@ const SEHIR68=(()=>{
   for(let t=0;t<2;t++)for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=x+y*w;if(!F[i])continue;const s={};for(const j of [i-1,i+1,i-w,i+w,i-w-1,i-w+1,i+w-1,i+w+1])if(F[j])s[F[j]]=(s[F[j]]||0)+1;const e=Object.keys(s).sort((p,q)=>s[q]-s[p])[0];if(e&&s[e]>=6)F[i]=+e}
   return yuzler[b]={F,w,h,a}}
  const TONU=[0,'rgba(255,214,160,.13)','rgba(30,14,24,.2)','rgba(30,14,24,.11)','rgba(255,196,130,.05)'];
- const bld1=drawBld;drawBld=function(g,i,X,Y,ox,oy){bld1(g,i,X,Y,ox,oy);const b=BI[i];if(b<Y40.first||wallRow(i)>=0)return;if(SEAS==='kis'){R(g,ox,oy,16,16,'rgba(228,238,250,.76)');if(hash(X,Y,692)<.3)R(g,ox+hash(X,Y,693)*10,oy+hash(X,Y,694)*13,6,1,'rgba(170,192,216,.7)')}if(!CATI.has(b))return;const q=yuz(b),x=X-q.a.x0,y=Y-q.a.y0,j=x+y*q.w,f=q.F[j],s=x<q.w-1?q.F[j+1]:0,d=y<q.h-1?q.F[j+q.w]:0;R(g,ox,oy,16,16,TONU[f]);
+ const bld1=drawBld;drawBld=function(g,i,X,Y,ox,oy){bld1(g,i,X,Y,ox,oy);const b=BI[i];if(b<Y40.first||b===Y40.B.tas||wallRow(i)>=0)return;if(SEAS==='kis'){R(g,ox,oy,16,16,'rgba(228,238,250,.76)');if(hash(X,Y,692)<.3)R(g,ox+hash(X,Y,693)*10,oy+hash(X,Y,694)*13,6,1,'rgba(170,192,216,.7)')}if(!CATI.has(b))return;const q=yuz(b),x=X-q.a.x0,y=Y-q.a.y0,j=x+y*q.w,f=q.F[j],s=x<q.w-1?q.F[j+1]:0,d=y<q.h-1?q.F[j+q.w]:0;R(g,ox,oy,16,16,TONU[f]);
   const kis=SEAS==='kis',A=kis?'#eef4fa':'#e2a076',B_='rgba(40,16,16,.45)';
   if(f===1&&s===3){R(g,ox+13,oy,3,16,A);R(g,ox+12,oy,1,16,B_);for(let e=0;e<16;e+=5)R(g,ox+13,oy+e,3,1,B_)}
   if(f===2&&d===4){R(g,ox,oy+13,16,3,A);R(g,ox,oy+12,16,1,B_);for(let e=0;e<16;e+=5)R(g,ox+e,oy+13,1,3,B_)}

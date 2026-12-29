@@ -85,7 +85,7 @@ const G33=(()=>{
  const vakit=dk=>{const l=(LF.sched||[]).find(l=>!l.att&&!l.miss&&l.t>=CLOCK-10&&l.t<CLOCK+dk);if(l){toast(l.ders+' dersin '+fmtT(l.t)+'’de. Önce ona git.');return false}return true};
  const gecir=(dk,en)=>{CLOCK+=dk;LF.energy=Math.max(0,LF.energy-en);clockNow();checkQuests();saveGame()};
  const ISLER={
-  venus:()=>dialog33('Venüs Holü','Holün ortasında beyaz bir Venüs heykeli duruyor. “Heykelin önünde buluşalım” diyen herkes burayı kastediyor.'),
+  venus:()=>dialog33('Milo Venüsü','Bu heykelin aslı Paris’te, Louvre Müzesi’nde. Kolları bulunduğunda da yoktu. Mimar Paul Bonatz burada ders verirken heykelin eskizini çizmiş.<br>“Heykelin önünde buluşalım” diyen herkes burayı kastediyor.'),
   studyo:()=>{if(LF.today.eskiz68)return toast('Bugünkü eskizini çizdin. Yarın yeni sayfa.');if(LF.energy<8)return toast('Çizmek için çok yorgunsun.');if(!vakit(30))return;
    timingGame('✏️ Eskiz masası','Kalem yeşil alana gelince bas. 5 çizgi, 30 dakika.',5,2.1,h=>{LF.today.eskiz68=1;LF.xp+=4+h*3;gecir(30,6);sfx('quest');toast(h>=4?'✏️ Temiz bir kesit çizdin · +'+(4+h*3)+' XP':h>=2?'✏️ Fikir belli oldu · +'+(4+h*3)+' XP':'✏️ Sayfa buruşturuldu, ama el ısındı · +'+(4+h*3)+' XP');dlog('gun','Taşkışla’da eskiz çizdin')})},
   juri:()=>{if(LF.today.juri68)return toast('Bugünkü jüri bitti.');menu('📐 Açık jüri','Üçüncü sınıflar projelerini anlatıyor. Herkes arkadan izleyebilir.',[['İzle · 20 dk',()=>{if(!vakit(20))return;LF.today.juri68=1;LF.xp+=10;gecir(20,3);dialog33('📐 Açık jüri','Jüriden bir hoca paftaya yaklaşıyor: '+JURI[Math.floor(hash(LF.day,68,9)*JURI.length)]+'<br>Defterine not aldın · +10 XP')}],['Vazgeç',()=>{}]])},
