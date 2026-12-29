@@ -82,6 +82,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G68 | **Ayazağa'ya şehir kampüsleri**: Taşkışla, Gümüşsuyu ve Maçka ikinci bölge olarak; M2 ile Taksim, Maçka teleferiği, Mimarlık dersleri Taşkışla'da | 🔵 çalışılıyor | Claude | yalnız `araclar/ayazaga/` ve `ayazaga/`; `oyna/index.html` dosyasına dokunmaz. Yayınlanmaz, `devir/G68` dalında durur; Arda bakınca yayınlanır (Arda, 29.12) |
 | G69 | **Gün sonuna "Yarın" kartı**: günün özeti yarın seni bekleyenleri de söyler (sınav, sözleşilen arkadaş, yarım kalan iş, ilk ders) | ✅ bitti | Claude | `daySummary` sarmalayıcısı; oyna/index.html dosyasının sonunda G69 bloğu, araclar/g69_test.cjs (Arda, 29.12) |
 | G70 | **Ayazağa: navigasyon İTÜ Tayfa iş birliğiyle** (Davutpaşa'daki YTÜ Rehberi gibi): harita uygulamasının adı ve logosu, rota ve durak bildirimleri, kapıda İTÜ Tayfa'dan Ahmet; tanıtım reels'i | ✅ bitti | Claude | yalnız araclar/ayazaga (ekler/rehber.js, ekler/kisiler.js, yamalar.py), araclar/g70_test.cjs (Arda, 29.12) |
+| G71 | **Optimizasyon testleri**: ilk indirme, açılış ekranı, rota arama, gece, yağmur, harita ve büyük bina girişleri hızlandı; yavaş telefonda çözünürlük kendiliğinden düşer | ✅ bitti | Claude | oyna/index.html (`MANZ`/`MIMG`, `loadShow`, `nightOverlay`, `damla`, `KLT`, `loop`, `pfPath`, `isinBina`), oyna/sw.js, yeni `oyna/manzara/` ve `oyna/calgi.mp3` (Arda, 28.12) |
 
 ---
 
@@ -356,3 +357,11 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
 - Arkadaş cümleleri G69 `MERAK` içinde, anahtar G57 bölüm adıdır. Senaryoya bölüm eklenir ya da adı değişirse cümlesi de eklenir; yoksa genel bir cümle çıkar. **Ayazağa'nın 36 bölümü şimdilik genel cümleyle görünür.**
 - Başka bloklarda küçük ekler: G8 `bekleyen`, `names`, `label` verir; girişim satırı G30 içinde `yarin()`. Kar tahmini bir kez çekilir, ertesi sabah aynısı gelir. Kayda yeni alan yazılmaz.
 - Sınama: `node araclar/g69_test.cjs`, Ayazağa için `OYUN=ayazaga`.
+
+## G71 — Optimizasyon
+- **Büyük dosyayı index.html içine gömmeyin.** Menü ve günlük resimleri `oyna/manzara/*.webp`, çalgı kaydı `oyna/calgi.mp3` olarak ayrı durur ve gerekince iner. Sayfa 4,8 MB'tan 2,7 MB'a, ilk ziyaretteki indirme 8,6 MB'tan 1,7 MB'a indi.
+- `oyna/sw.js`: sayfanın tek kopyası tutulur; manzara ve çalgı `kampuslu-ek1` önbelleğinde sürümden bağımsız kalır. Bu dosyalardan biri değişirse adı da değişmeli ya da `ek1` → `ek2` yapılmalı (Ayazağa aynı adı kullanır).
+- `KLT`: 38 karenin altında çözünürlük 3 → 2 → 1,5 → 1 iner; kazanç yoksa geri döner ve kilitlenir (`kampuslu_kalite`).
+- `pfPath`: hedef kapalı bölgedeyse kısa bir geri yayılmayla hemen anlaşılır; rotalar değişmedi (204 rota eskisiyle birebir aynı).
+- `isinBina`: büyük binaların içi oyuncu yakında dururken hazırlanır; YDYO yükleme ekranında hazırlanır.
+- Denenmeyen: gerçek iPhone ve eski Android.

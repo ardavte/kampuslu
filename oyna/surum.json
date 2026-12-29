@@ -1,13 +1,23 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.93",
+ "v": "1.94",
  "tarih": "2026-12-29",
  "notlar": [
-  "Günün sonunda artık \"Yarın\" kartı var: yaklaşan sınavın, seni bekleyen arkadaşın ve yarım kalan işin tek bakışta",
-  "Arkadaşlarının hikâyesinde sırada ne olduğuna dair küçük ipuçları",
-  "Gün sonu ekranı telefonda kaydırmadan sığıyor"
+  "Oyun artık çok daha hızlı açılıyor: ilk indirme beş kat küçüldü",
+  "Yağmurda, gecede ve harita açıkken oyun daha akıcı",
+  "Uzak bir yere rota çizerken oyun artık donmuyor",
+  "Yavaş telefonlarda görüntü ayarı akıcılık için kendiliğinden düşüyor"
  ],
  "gecmis": [
+  {
+   "v": "1.93",
+   "tarih": "2026-12-29",
+   "notlar": [
+    "Günün sonunda artık \"Yarın\" kartı var: yaklaşan sınavın, seni bekleyen arkadaşın ve yarım kalan işin tek bakışta",
+    "Arkadaşlarının hikâyesinde sırada ne olduğuna dair küçük ipuçları",
+    "Gün sonu ekranı telefonda kaydırmadan sığıyor"
+   ]
+  },
   {
    "v": "1.92",
    "tarih": "2026-12-28",
