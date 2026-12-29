@@ -80,7 +80,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G66 | **Su yenilendi**: gerçekçi dalgalar, derinlik, kıyı köpüğü, balıklar, yağmurda halkalar (iki oyunda da) | ✅ bitti | Claude | `draw()` içindeki tek su satırı + dosya sonunda G66 bloğu; `araclar/ayazaga/ekler/doga.js` sonuna ördek halkaları (Arda, 28.12) |
 | G67 | **Su sesleri**: dalgayla aynı ritimde kıyı şıpırtısı, sıçrayan ve kaçan balık, suya düşen yağmur (iki oyunda da), Ayazağa Göleti'nde ördek vaklaması | ✅ bitti | Claude | G42 `ambience()` içindeki su satırları + G66 bloğundan sonra G67 bloğu; `araclar/ayazaga/ekler/doga.js` sonu (Arda, 28.12) |
 | G68 | **Ayazağa'ya şehir kampüsleri**: Taşkışla, Gümüşsuyu ve Maçka ikinci bölge olarak; M2 ile Taksim, Maçka teleferiği, Mimarlık dersleri Taşkışla'da | 🔵 çalışılıyor | Claude | yalnız `araclar/ayazaga/` ve `ayazaga/`; `oyna/index.html` dosyasına dokunmaz. Yayınlanmaz, `devir/G68` dalında durur; Arda bakınca yayınlanır (Arda, 29.12) |
-| G69 | **Gün sonuna "Yarın" kartı**: günün özeti yarın seni bekleyenleri de söyler (sınav, sözleşilen arkadaş, yarım kalan iş, ilk ders) | 🔵 çalışılıyor | Claude | `daySummary` sarmalayıcısı; oyna/index.html dosyasının sonunda G69 bloğu, araclar/g69_test.cjs (Arda, 29.12) |
+| G69 | **Gün sonuna "Yarın" kartı**: günün özeti yarın seni bekleyenleri de söyler (sınav, sözleşilen arkadaş, yarım kalan iş, ilk ders) | ✅ bitti | Claude | `daySummary` sarmalayıcısı; oyna/index.html dosyasının sonunda G69 bloğu, araclar/g69_test.cjs (Arda, 29.12) |
 
 ---
 
@@ -347,3 +347,11 @@ Kod dondurma 30 Aralık akşamı; yetişmeyen görev Ocak'a kayar. Hiçbiri iler
   Yapılan — 12 yapının kaynak kimlikleri ve koordinat tablosu hazır. Kalan — Claude, G40 ile paralel olarak bina ve kapı konumlarını bağımsız kaynaklardan doğrula, eksik yapıları da yaz. Sadece belgeler/G41.md üzerinde çalış. Test — Ajanda → Bugün → Yıldız’a git.
 - **G40** · 20.12 04:12 · Astra-2 · dal: `devir/G40`
   Arda’nın isteğiyle G40’ın tamamı Claude’a devredildi. Astra-2 durdu. Yapılan: v1.63 incelemesi ve testler. Kalan: Yıldız ile korunun Davutpaşa motoruna, haritasına, kontrollerine, ölçeğine ve kayıtlarına taşınması, G41 bulgularının uygulanması. Oyun kodu değişmedi. Devir dalındaki belgeler/G40.md ve araclar/g40-kontrol.cjs dosyalarını kullan. Devralma: python3 araclar/yayinla.py devral G40 Claude
+
+## G69 — Gün sonu "Yarın" kartı
+- Sebep (Arda, 29.12): oyunda oyuncuyu ertesi güne bağlayan bir şey yoktu. Gün özeti yalnız sayıları gösteriyordu, telefonda "Yeni güne başla" düğmesi de ekrana sığmıyordu.
+- Kart en çok üç satır gösterir: sınav ve sonuçlar, ilişki, sıradaki arkadaş bölümü, girişim, Eksik Kare ipucu, etkinlik, kar, ilk ders. Her türden bir satır, en az birinde bir arkadaş.
+- **Kural:** kart yalnız gerçekten olacak şeyi söyler. Yeni satır eklenirse `araclar/g69_test.cjs` içindeki `denetle` de genişletilir (ertesi sabah doğrulanır).
+- Arkadaş cümleleri G69 `MERAK` içinde, anahtar G57 bölüm adıdır. Senaryoya bölüm eklenir ya da adı değişirse cümlesi de eklenir; yoksa genel bir cümle çıkar. **Ayazağa'nın 36 bölümü şimdilik genel cümleyle görünür.**
+- Başka bloklarda küçük ekler: G8 `bekleyen`, `names`, `label` verir; girişim satırı G30 içinde `yarin()`. Kar tahmini bir kez çekilir, ertesi sabah aynısı gelir. Kayda yeni alan yazılmaz.
+- Sınama: `node araclar/g69_test.cjs`, Ayazağa için `OYUN=ayazaga`.
