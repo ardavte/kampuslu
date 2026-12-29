@@ -65,8 +65,16 @@ def gomulu_aralik(h):
 
 def surum_alanlarini_sifirla():
     """Sürüm alanlarını HEAD'deki hâline döndürür; elle yapılmış sürüm değişiklikleri çakışma yaratmasın."""
-    for p in (SJ, SW, KOK, AYZ):
+    for p in (SJ, KOK, AYZ):
         git('checkout', 'HEAD', '--', p, ok=True)
+    # sw.js'in yalnız sürüm numarası sıfırlanır; dosyada yapılan başka değişiklikler korunur
+    ds = r"kampuslu-v[0-9a-z.]+'"
+    es = re.search(ds, git('show', 'HEAD:' + SW).stdout)
+    if es and os.path.exists(R + SW):
+        w = oku(SW)
+        y = re.sub(ds, es.group(0), w)
+        if y != w:
+            yaz(SW, y)
     h = oku(IDX)
     i, j = gomulu_aralik(h)
     hh = git('show', 'HEAD:' + IDX).stdout
