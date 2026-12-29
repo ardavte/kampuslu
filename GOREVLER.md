@@ -81,7 +81,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G67 | **Su sesleri**: dalgayla aynı ritimde kıyı şıpırtısı, sıçrayan ve kaçan balık, suya düşen yağmur (iki oyunda da), Ayazağa Göleti'nde ördek vaklaması | ✅ bitti | Claude | G42 `ambience()` içindeki su satırları + G66 bloğundan sonra G67 bloğu; `araclar/ayazaga/ekler/doga.js` sonu (Arda, 28.12) |
 | G68 | **Ayazağa'ya şehir kampüsleri**: Taşkışla, Gümüşsuyu ve Maçka ikinci bölge olarak; M2 ile Taksim, Maçka teleferiği, Mimarlık dersleri Taşkışla'da | 🔵 çalışılıyor | Claude | yalnız `araclar/ayazaga/` ve `ayazaga/`; `oyna/index.html` dosyasına dokunmaz. Yayınlanmaz, `devir/G68` dalında durur; Arda bakınca yayınlanır (Arda, 29.12) |
 | G69 | **Gün sonuna "Yarın" kartı**: günün özeti yarın seni bekleyenleri de söyler (sınav, sözleşilen arkadaş, yarım kalan iş, ilk ders) | ✅ bitti | Claude | `daySummary` sarmalayıcısı; oyna/index.html dosyasının sonunda G69 bloğu, araclar/g69_test.cjs (Arda, 29.12) |
-| G70 | **Ayazağa: navigasyon İTÜ Tayfa iş birliğiyle** (Davutpaşa'daki YTÜ Rehberi gibi): harita uygulamasının adı ve logosu, rota ve durak bildirimleri, kapıda İTÜ Tayfa'dan Ahmet; tanıtım reels'i | 🟡 dalda hazır (`devir/G70`), yayın Arda'nın onayını bekliyor | Claude | yalnız araclar/ayazaga (ekler/rehber.js, ekler/kisiler.js, yamalar.py), araclar/g70_test.cjs (Arda, 29.12) |
+| G70 | **Ayazağa: navigasyon İTÜ Tayfa iş birliğiyle** (Davutpaşa'daki YTÜ Rehberi gibi): harita uygulamasının adı ve logosu, rota ve durak bildirimleri, kapıda İTÜ Tayfa'dan Ahmet; tanıtım reels'i | ✅ bitti | Claude | yalnız araclar/ayazaga (ekler/rehber.js, ekler/kisiler.js, yamalar.py), araclar/g70_test.cjs (Arda, 29.12) |
 
 ---
 
