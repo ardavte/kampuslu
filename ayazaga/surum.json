@@ -1,14 +1,32 @@
 {
  "oyun": "Kampüslü: Ayazağa",
- "v": "1.3",
- "tarih": "2026-12-26",
+ "v": "1.5",
+ "tarih": "2026-12-29",
  "notlar": [
-  "Kampüsün simgeleri yerinde: 250. Yıl Anıtı, Hafıza Yolu, çalışan Güneş Saati, heykeller ve Atatürk Anıtı. Önlerinde dur, hikâyelerini oku.",
-  "Gölet canlandı: iskelelerde otur, ördeklere yem at, Hatıra Ormanı'na fidan dik. Keşif Defteri'nde kampüste gerçekten görülmüş 36 tür seni bekliyor.",
-  "Ders Kaydı açıldı: saat 10.00'da CRN yarışına gir. Öğrenci Takımları Köyü'nde roketini tasarla ve fırlat.",
-  "Beş yeni etkinlik: Kariyer Zirvesi, Güneş gözlemi, stadyumda maç, proje takımları sergisi ve BioBlitz. Öğrenciler de artık kendi aralarında konuşuyor."
+  "İTÜ'nün şehir kampüsleri oyunda: Taşkışla, Gümüşsuyu ve Maçka. M2'ye bin, Taksim'de ya da Osmanbey'de in, üçünün arasında yürü.",
+  "Maçka teleferiği 08.00–19.00 arası çalışıyor. Rüzgârda ve karda kapanır.",
+  "Mimarlık, Makina, Tekstil ve İşletme'den 14 yeni program seçebilirsin. Bölüm derslerin kendi kampüsünde.",
+  "Binaların içi açık: Taşkışla'nın stüdyoları, Maçka'daki konservatuvar, Gümüşsuyu'ndaki laboratuvarlar ve daha fazlası."
  ],
  "gecmis": [
+  {
+   "v": "1.4",
+   "tarih": "2026-12-29",
+   "notlar": [
+    "Yolunu artık İTÜ Tayfa gösteriyor: telefonundan İTÜ Tayfa'yı aç, gideceğin yere dokun. Rotanı çizer, hangi ringe bineceğini söyler, durağına gelince haber verir.",
+    "İTÜ Tayfa'dan Ahmet, Arı Kapı'da seni bekliyor. Yolunu bulamazsan ona sor."
+   ]
+  },
+  {
+   "v": "1.3",
+   "tarih": "2026-12-26",
+   "notlar": [
+    "Kampüsün simgeleri yerinde: 250. Yıl Anıtı, Hafıza Yolu, çalışan Güneş Saati, heykeller ve Atatürk Anıtı. Önlerinde dur, hikâyelerini oku.",
+    "Gölet canlandı: iskelelerde otur, ördeklere yem at, Hatıra Ormanı'na fidan dik. Keşif Defteri'nde kampüste gerçekten görülmüş 36 tür seni bekliyor.",
+    "Ders Kaydı açıldı: saat 10.00'da CRN yarışına gir. Öğrenci Takımları Köyü'nde roketini tasarla ve fırlat.",
+    "Beş yeni etkinlik: Kariyer Zirvesi, Güneş gözlemi, stadyumda maç, proje takımları sergisi ve BioBlitz. Öğrenciler de artık kendi aralarında konuşuyor."
+   ]
+  },
   {
    "v": "1.2",
    "tarih": "2026-12-26",

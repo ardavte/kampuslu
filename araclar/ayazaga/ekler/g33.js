@@ -103,7 +103,7 @@ const G33=(()=>{
   if(P.inside>=0){const iş=icIs();if(iş)return iş;const k=venueOf(P.inside),a=act0();if(a||!k)return a;if(k===home())return {t:'🗓️ Ders programı',f:()=>useRoom(k)};return SORU[k]&&!state().done[k]?{t:'💡 Etrafa bak',f:()=>useRoom(k)}:null}
   const n=nerde();
   for(const k of ['tt','tm'])if(spots[k].ada===n&&dist(P,spots[k])<4)return {t:'🚡 Teleferik · '+(n==='t'?'Maçka':'Taşkışla'),f:teleferik};
-  if(dist(P,spots[DUR[n]])<5)return {t:'🚇 Taksim · Yolculuk',f:()=>travel()};
+  if(dist(P,spots[DUR[n]])<5)return {t:'🚇 '+(n==='m'?'Osmanbey':'Taksim')+' · Yolculuk',f:()=>travel()};
   const a=act0();if(a)return a;
   for(const k in NOT)if(spots[k].ada===n&&dist(P,spots[k])<4.5)return {t:'👀 Etrafa bak',f:()=>dialog33(spots[k].nm,NOT[k])};
   return null
@@ -162,7 +162,7 @@ const G33=(()=>{
  campusRoute=function(b,n){if(home()&&n===campusLabel())return toSchool();if(b!=null&&b>=0&&(b>=Y40.first)!==here())return travel();return route0(b,n)};
  // Mor rota her karede yeniden istenir: hedef öbür bölgedeyse menü açılmaz, en yakın istasyona çizilir
  const guide0=guideRoute126;
- guideRoute126=function(){const h=home(),n=nerde();if(h?spots[h].ada===n:!here())return guide0();const st=here()?spots[DUR[n]]:M2;if(Math.hypot(P.x-st.x,P.y-st.y)<5)return;WP={x:st.x,y:st.y,nm:here()?'Taksim · M2':'M2 · İTÜ–Ayazağa',bi:-1,auto:true};wpRoute()};
+ guideRoute126=function(){const h=home(),n=nerde();if(h?spots[h].ada===n:!here())return guide0();const st=here()?spots[DUR[n]]:M2;if(Math.hypot(P.x-st.x,P.y-st.y)<5)return;WP={x:st.x,y:st.y,nm:here()?(n==='m'?'Osmanbey':'Taksim')+' · M2':'M2 · İTÜ–Ayazağa',bi:-1,auto:true};wpRoute()};
  const pin0=nextClass;nextClass=function(){const r=pin0();if(!r)return r;return here()===(r.y>=Y40.H0)?r:null};
  const tip0=transitTip;transitTip=function(a,b,L){return here()||b.y>=Y40.H0?null:tip0(a,b,L)};
  lifeStart=function(save){const r=load(save);tag(LF.sched||[]);setTimeout(()=>{try{haber()}catch(e){}},9000);return r};

@@ -14,4 +14,7 @@ const TALK=[{id:'hasan',nm:'Güvenlik Hasan Abi',at:'poi:Arı Kapı',off:[3,4],l
  {id:'kutup',nm:'Kütüphaneci Selin Hanım',at:/^Mustafa İnan/,off:[-3,1],look:kisi53('selin_hanim'),
   L:['Şşş! Burası kütüphane.','Final haftasında yer kapmak için erken gel.','Pamuk\'u sevmeyi unutma, kütüphanenin maskotu o.']},
  {id:'burak',nm:'Burak (4. sınıf)',at:/^Merkezi Derslik A/,off:[5,3],look:kisi53('burak'),
-  L:['Hazırlık mı? Ben de oradan geçtim, rahat ol.','Gölet\'in kıyısında oturmadan mezun olunmaz derler.','Ring durağında ekrana bak, kaç dakikada geldiğini gösteriyor.','MED\'de dersin varsa on dakika erken çık, koridor kalabalık oluyor.']}];
+  L:['Hazırlık mı? Ben de oradan geçtim, rahat ol.','Gölet\'in kıyısında oturmadan mezun olunmaz derler.','Ring durağında ekrana bak, kaç dakikada geldiğini gösteriyor.','MED\'de dersin varsa on dakika erken çık, koridor kalabalık oluyor.']},
+ // Navigasyon ortağı İTÜ Tayfa'nın oyundaki yüzü (G70). Kurgusal bir öğrenci.
+ {id:'ahmet',nm:'İTÜ Tayfa\'dan Ahmet',at:'poi:Arı Kapı',off:[-5,5],look:{yuz:'oval',burun:'ince',kadin:false,skin:'#e6b78e',hair:'#2a1c18',hs:'Dikleştirilmiş',goz:'#5b3a1e',top:'#24407c',giy:'kapson',ikinci:'#ffc62e',pants:'#3a3f55',shoe:'#f0f0f0',bag:'#ffc62e'},
+  L:['Selam, ben İTÜ Tayfa\'dan Ahmet. Yolunu bulamazsan telefonundan İTÜ Tayfa\'yı aç.','Haritada gideceğin yere dokun, mor çizgiyi takip et. Seni kapısına kadar götürür.','Uzak bir yere gidiyorsan hangi durakta hangi ringe bineceğini de yazıyoruz.','Ringdeyken durağına gelince haber veriyoruz. Sen manzaraya bak.','MED-A ile MED-B\'yi herkes karıştırır. Haritadan bakıp gir, yanlış binada ders bekleme.']}];

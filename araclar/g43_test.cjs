@@ -1,7 +1,7 @@
 // G43 · npm install --no-save playwright && npx playwright install chromium webkit
 // node araclar/g43_test.cjs [chromium|webkit]
 const assert=require('node:assert/strict');
-const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
+const fs=require('node:fs'),path=require('node:path');
 const pw=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const engine=process.argv[2]||'chromium';
 const file=path.resolve(__dirname,'../oyna/index.html');
@@ -47,7 +47,10 @@ async function run(browser){
    return start.apply(this,args)
   }
  });
- await p.goto(pathToFileURL(file).href);await p.waitForSelector('#tnew');
+ // Çalgı kaydı ayrı dosyada (oyna/calgi.mp3): sayfa diskten değil http adresinden açılır.
+ await p.route('http://127.0.0.1:8321/**',r=>{const y=new URL(r.request().url()).pathname.replace(/\/$/,'/index.html'),f=path.join(__dirname,'..',y);
+  return /^\/oyna\/[\w./-]+$/.test(y)&&!y.includes('..')&&fs.existsSync(f)?r.fulfill({path:f}):r.abort()});
+ await p.goto('http://127.0.0.1:8321/oyna/');await p.waitForSelector('#tnew');
  assert.equal(await p.evaluate(()=>!!AC),false);
  const hear=async what=>{
   try{await p.waitForFunction(w=>document.getElementById('score43').textContent.includes(w),what,{timeout:11000})}

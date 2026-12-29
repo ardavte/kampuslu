@@ -59,6 +59,13 @@ Bina sırası değişmek zorundaysa `ekler/yeni_harita.js` içindeki `GOC_BINA` 
 
 **Ring hattına ya da araç koduna dokunursanız** en az bir saatlik benzetimle sınayın: `node araclar/g60_test.cjs` (Ayazağa için `node araclar/g60_test.cjs /ayazaga/`). Hiçbir araç 20 saniyeden uzun beklememeli. Trafik kuralları (`aracOnde`, `yolUstu`, yaya kuralı) `oyna/index.html` içindeki G60 satırlarında, iki oyunda ortaktır.
 
+### Navigasyon: İTÜ Tayfa (G70)
+
+- Uygulama adı `ekler/rehber.js`, simge `ortak/itu_tayfa.png` (128×128, saydam zemin). Simge değişecekse yalnız bu dosya değişir, sonra `derle.py` çalıştırılır.
+- Simge, İTÜ Tayfa'nın robot arısıdır (çizimi Arda verdi, 29.12.2026'da onayladı). Üniversitenin halkası, adı ve kuruluş yılı kullanılmaz: resmî amblemi andırır ve "resmî bağı yoktur" notuyla çelişir.
+- İTÜ Tayfa'dan Ahmet kurgusal bir öğrencidir, Arı Kapı'da durur (`ekler/kisiler.js`).
+- Sınama: `node araclar/g70_test.cjs`.
+
 ## Şehir kampüsleri (G68)
 
 Taşkışla, Maçka ve Gümüşsuyu ayrı oyun değil, Ayazağa haritasının altına eklenen ikinci bölgedir (satır 1389'dan sonrası). Eski hücre ve bina numaraları değişmez, bu yüzden eski kayıtlar açılır.
