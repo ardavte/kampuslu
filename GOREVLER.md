@@ -80,6 +80,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G66 | **Su yenilendi**: gerçekçi dalgalar, derinlik, kıyı köpüğü, balıklar, yağmurda halkalar (iki oyunda da) | ✅ bitti | Claude | `draw()` içindeki tek su satırı + dosya sonunda G66 bloğu; `araclar/ayazaga/ekler/doga.js` sonuna ördek halkaları (Arda, 28.12) |
 | G67 | **Su sesleri**: dalgayla aynı ritimde kıyı şıpırtısı, sıçrayan ve kaçan balık, suya düşen yağmur (iki oyunda da), Ayazağa Göleti'nde ördek vaklaması | ✅ bitti | Claude | G42 `ambience()` içindeki su satırları + G66 bloğundan sonra G67 bloğu; `araclar/ayazaga/ekler/doga.js` sonu (Arda, 28.12) |
 | G68 | **Ayazağa'ya şehir kampüsleri**: Taşkışla, Gümüşsuyu ve Maçka ikinci bölge olarak; M2 ile Taksim, Maçka teleferiği, Mimarlık dersleri Taşkışla'da | 🔵 çalışılıyor | Claude | yalnız `araclar/ayazaga/` ve `ayazaga/`; `oyna/index.html` dosyasına dokunmaz. Yayınlanmaz, `devir/G68` dalında durur; Arda bakınca yayınlanır (Arda, 29.12) |
+| G69 | **Gün sonuna "Yarın" kartı**: günün özeti yarın seni bekleyenleri de söyler (sınav, sözleşilen arkadaş, yarım kalan iş, ilk ders) | 🔵 çalışılıyor | Claude | `daySummary` sarmalayıcısı; oyna/index.html dosyasının sonunda G69 bloğu, araclar/g69_test.cjs (Arda, 29.12) |
 
 ---
 
