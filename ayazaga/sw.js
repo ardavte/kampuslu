@@ -1,5 +1,5 @@
 // Kampüslü: Ayazağa
-const CACHE='kampusluaz-v1.4',EK='kampuslu-ek1';
+const CACHE='kampusluaz-v1.5',EK='kampuslu-ek1';
 const files=['./','surum.json','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','icon-192-maskable.png','icon-512-maskable.png'];
 const kok=new URL('./',self.registration.scope).href,urls=new Set(files.map(file=>new URL(file,kok).href));
 // index.html ile ./ aynı sayfadır; telefonda tek kopya durur.

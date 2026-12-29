@@ -9,7 +9,12 @@ var FAKS=[
  ['Bilgisayar ve Bilişim Fakültesi',/^Bilgisayar ve Bilişim Fakültesi/,['Programlama','Veri Yapıları','Ayrık Matematik','Lineer Cebir','Sayısal Devreler','Algoritma Analizi'],['Bilgisayar Mühendisliği','Yapay Zekâ ve Veri Mühendisliği','Siber Güvenlik Mühendisliği']],
  ['Gemi İnşaatı ve Deniz Bilimleri Fakültesi',/^Gemi İnşaatı ve Deniz Bilimleri Fakültesi/,['Gemi Teorisi','Statik','Termodinamik','Teknik Resim','Matematik I','Akışkanlar Mekaniği'],['Gemi İnşaatı ve Gemi Makineleri Mühendisliği','Gemi ve Deniz Teknolojisi Mühendisliği']],
  ['Maden Fakültesi',/^Maden Fakültesi/,['Genel Jeoloji','Mineraloji','Statik','Matematik I','Fizik I','Teknik Resim'],['Maden Mühendisliği','Cevher Hazırlama Mühendisliği','Jeoloji Mühendisliği','Jeofizik Mühendisliği','Petrol ve Doğal Gaz Mühendisliği']],
- ['Diğer',/^Merkezi Derslik A/,['Matematik I','Fizik I','Türk Dili','Atatürk İlkeleri','İngilizce','Programlama'],['Diğer']]];
+ ['Diğer',/^Merkezi Derslik A/,['Matematik I','Fizik I','Türk Dili','Atatürk İlkeleri','İngilizce','Programlama'],['Diğer']],
+ // G68 · şehir kampüsleri: bölüm numaraları kayıtta tutulduğu için "Diğer"den sonra
+ ['Mimarlık Fakültesi',/^Taşkışla$/,['Temel Stüdyo','Mimari Proje','Yapı Elemanları','Mimarlık Tarihi','Mukavemet','Matematik I'],['Mimarlık','Endüstriyel Tasarım','İç Mimarlık','Şehir ve Bölge Planlama','Peyzaj Mimarlığı']],
+ ['Makina Fakültesi',/^Gümüşsuyu Kışlası/,['Statik','Termodinamik','Teknik Resim','Mukavemet','Matematik I','Akışkanlar Mekaniği'],['Makina Mühendisliği']],
+ ['Tekstil Teknolojileri ve Tasarımı Fakültesi',/^Gümüşsuyu Kışlası/,['Lif Teknolojisi','İplik Teknolojisi','Dokuma Teknolojisi','Genel Kimya','Matematik I','Statik'],['Tekstil Mühendisliği']],
+ ['İşletme Fakültesi',/^İşletme Fakültesi/,['İşletmeye Giriş','Mikroekonomi','Muhasebe','İstatistik','Matematik I','Yöneylem Araştırması'],['Endüstri Mühendisliği','İşletme Mühendisliği','Veri Bilimi ve Analitiği','Ekonomi']]];
 var DERSOZEL={'Moleküler Biyoloji ve Genetik':['Genel Biyoloji','Hücre Biyolojisi','Genetik','Biyokimya','Genel Kimya','Mikrobiyoloji'],
  'Fizik Mühendisliği':['Fizik I','Analiz I','Mekanik','Fizik Laboratuvarı','Lineer Cebir','Modern Fizik'],
  'Kimya':['Genel Kimya','Analitik Kimya','Organik Kimya','Kimya Laboratuvarı','Analiz I','Fizik I'],
@@ -20,6 +25,13 @@ var DERSOZEL={'Moleküler Biyoloji ve Genetik':['Genel Biyoloji','Hücre Biyoloj
  'Yapay Zekâ ve Veri Mühendisliği':['Python ile Programlama','Makine Öğrenmesine Giriş','Lineer Cebir','Olasılık','Veri Yapıları','Analiz I'],
  'Siber Güvenlik Mühendisliği':['Ağ Temelleri','Kriptografiye Giriş','Programlama','İşletim Sistemleri','Ayrık Matematik','Olasılık'],
  'Jeofizik Mühendisliği':['Sismolojiye Giriş','Genel Jeoloji','Matematik I','Fizik I','Sinyal İşleme','Programlama'],
- 'Petrol ve Doğal Gaz Mühendisliği':['Rezervuar Mühendisliği','Sondaj Tekniği','Genel Jeoloji','Termodinamik','Matematik I','Akışkanlar Mekaniği']};
+ 'Petrol ve Doğal Gaz Mühendisliği':['Rezervuar Mühendisliği','Sondaj Tekniği','Genel Jeoloji','Termodinamik','Matematik I','Akışkanlar Mekaniği'],
+ 'Endüstriyel Tasarım':['Temel Stüdyo','Ürün Tasarımı','Ergonomi','Malzeme ve Üretim','Tasarım Tarihi','Teknik Resim'],
+ 'İç Mimarlık':['Temel Stüdyo','İç Mimari Proje','Mobilya Tasarımı','Aydınlatma','Mimarlık Tarihi','Malzeme Bilgisi'],
+ 'Şehir ve Bölge Planlama':['Temel Stüdyo','Planlama Stüdyosu','Kent Sosyolojisi','CBS\'ye Giriş','Şehircilik Tarihi','İstatistik'],
+ 'Peyzaj Mimarlığı':['Temel Stüdyo','Peyzaj Projesi','Bitki Bilgisi','Ekoloji','Topografya','Peyzaj Tarihi'],
+ 'Endüstri Mühendisliği':['Yöneylem Araştırması','Olasılık','İstatistik','Üretim Planlama','Matematik I','Programlama'],
+ 'Veri Bilimi ve Analitiği':['Python ile Programlama','İstatistik','Lineer Cebir','Veri Görselleştirme','Olasılık','Mikroekonomi'],
+ 'Ekonomi':['Mikroekonomi','Makroekonomi','İstatistik','Matematik I','İktisat Tarihi','Muhasebe']};
 // İTÜ Öğrenci Bilgi Sistemi'ndeki bina kodları; tabloda kodu olmayan binada (Bilgisayar, YDY) adın ilk harfi kullanılır
-var BINAKOD=[[/^Elektrik-Elektronik Fak/,'EEB'],[/^Fen-Edebiyat Fak/,'FEB'],[/^Gemi İnşaatı/,'GDB'],[/^İnşaat Fak/,'INB'],[/^Kimya-Metalurji Fak/,'KMB'],[/^Maden Fak/,'MDB'],[/^Uçak ve Uzay Bil/,'UUB'],[/^Merkezi Derslik A/,'MED'],[/^Merkezi Derslik B/,'MEDB'],[/^Merkezi Derslik C/,'MEDC'],[/^Enerji Enst/,'ENB'],[/^Moleküler Biyoloji/,'MOBGAM']];
+var BINAKOD=[[/^Elektrik-Elektronik Fak/,'EEB'],[/^Fen-Edebiyat Fak/,'FEB'],[/^Gemi İnşaatı/,'GDB'],[/^İnşaat Fak/,'INB'],[/^Kimya-Metalurji Fak/,'KMB'],[/^Maden Fak/,'MDB'],[/^Uçak ve Uzay Bil/,'UUB'],[/^Merkezi Derslik A/,'MED'],[/^Merkezi Derslik B/,'MEDB'],[/^Merkezi Derslik C/,'MEDC'],[/^Enerji Enst/,'ENB'],[/^Moleküler Biyoloji/,'MOBGAM'],[/^Taşkışla$/,'MMB'],[/^Gümüşsuyu Kışlası/,'MKB'],[/^İşletme Fak/,'ISB'],[/^Çalgı ve Ses/,'TMB']];

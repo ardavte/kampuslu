@@ -20,7 +20,7 @@ def yapi(K, harita, ek):
     K.r(r'\nvar D=\{"W":1806.*?\};\n', '\nvar D=' + harita + ';\n', 1)
     b("// G2: A101'in doğu kanadındaki", '// ===== G40 · Yıldız', "const ROUTE95B=D.bld.findIndex(b=>b.nm=='Big Slice Pizza');\n")
     b('// ===== G40 · Yıldız ve koru', '// ===== G40 veri sonu =====',
-      "var Y40={H0:D.H,B:{},first:D.bld.length,campus:null,park:null,at:()=>false,inPark:()=>false,inCampus:()=>false,tc:(x,y)=>[x,y],tp:(x,y)=>[x,y],seeds:[]};\n")
+      '/*SEHIR-VERI*/\n')  # Taşkışla, Maçka, Gümüşsuyu: icerik() içinde, metin çevirisinden sonra yazılır
     b('// Doğu terasını güneydeki yürüyüş yoluna bağla.', "D.lines.forEach(function(l){if(l.t=='fence'", '')
     b('// Doğu kapıları kuzey-güney yönünde iki hücre genişliğinde.', '// ---------- iç mekân: odalar', '')
     # --- kampüs kapıları
@@ -101,7 +101,7 @@ def yapi(K, harita, ek):
     d("['Fotoğraf kulübü',bDoor(9)],['İnşaat',bDoor(57)]", "['Fotoğraf kulübü',bDoor(bName(/^Süleyman Demirel/))],['İnşaat',bDoor(bName(/^İnşaat Fakültesi$/))]")
     d("['Teknopark',bDoor(bIdx(/Teknopark/))||freeNear(1325,990,1)||campusPoint()]", "['Teknokent',bDoor(bName(/^ARI-3$/))||campusPoint()]")
     # --- Yıldız Kampüsü yok
-    b('// ===== G33 · Yıldız (Beşiktaş)', '// ===== G33 sonu =====', ek('g33.js'))
+    b('// ===== G33 · Yıldız (Beşiktaş)', '// ===== G33 sonu =====', '// ===== G68 · Şehir kampüsleri: Taşkışla, Maçka, Gümüşsuyu (Claude) =====\n/*SEHIR-G33*/\n')
     d("const G39_YILDIZ=['Makine Fakültesi','Mimarlık Fakültesi','Gemi İnşaatı ve Denizcilik Fakültesi'];", 'const G39_YILDIZ=[];')
     b('// İİBF binası: Google Haritalar', '// ===== G39 BİTİŞ =====', '')
     # --- stant sokakları: MED Çimleri
@@ -223,6 +223,24 @@ def icerik(K, ek):
     d("['1773 Satış Mekânı',STB,'store']];", "['1773 Satış Mekânı',STB,'store'],...MEKAN.map(q=>[q[1],q[7],q[0]])];")
     d("if(/^go[0-3]$/.test(arg)){", "if(/^go\\d+$/.test(arg)&&spots[+arg.slice(2)]){")
     # --- kulüpler
+    # --- şehir kampüsleri (G68). Metin çevirisinden sonra: 'Taşkışla', 'Gümüşsuyu Kışlası' adları değişmesin
+    d('/*SEHIR-VERI*/\n', ek('sehir_veri.js').replace('/*SEHIR*/', ek('../sehir.json').strip()))
+    d("(G33.inPark()?'Yıldız Parkı · ★ '+Object.keys(G33.state().gems||{}).length+'/12':'Yıldız Kampüsü · Beşiktaş')", "G33.ADA[G33.nerde()].ad+' Kampüsü'")
+    d('/*SEHIR-G33*/\n', ek('sehir_sahne.js') + ek('g33.js'))
+    # Taşkışla'nın batı ana girişi ve doğu kapısı: haritadaki patikaların binaya değdiği yer
+    d("const Kampus128 = (function(){\n", "for(const [b,x,y,s] of Y40.kapilar){const i=x+y*GW;if(BI[i]!==b)continue;DOOR[i]=1;if(!DOORS[b].some(d=>d.side===s&&d.x===x&&d.y===y-1))DOORS[b].push({x,y,side:s,passage:true})}\nconst Kampus128 = (function(){\n")
+    d("const v=1000*Number(old)+", "const v=(Y40.ana.has(i)?5000:0)+1000*Number(old)+")
+    # avlulu tarihî binaların koridoru sade: duvarda paftalar var, otomat ve afiş yığını yok
+    d("const s=(ck++)%7;", "const s=VP&&VP.sade?(ck++%29===9?2:9):(ck++)%7;")
+    d("for(i=0;i<GW*GH;i++){var t=T[i];BLK[i]=(t==0||t==9||t==13||t==14||EDGE[i]==1)?1:0}", "var HVZ=[];{const [HX,HY,HA,HB]=SEHIR.havuz;for(let y=Math.floor(HY-HB-2);y<=HY+HB+2;y++)for(let x=Math.floor(HX-HA-2);x<=HX+HA+2;x++){const X=x+.5-HX,Y=y+.5-HY,e=Math.hypot(X/HA,Y/HB),k=Math.hypot(X/(HA+.72),Y/(HB+.72));if(e<.93)T[x+y*GW]=9;else if(k<1.04){T[x+y*GW]=8;HVZ.push(x+y*GW)}}}\nfor(i=0;i<GW*GH;i++){var t=T[i];BLK[i]=(t==0||t==9||t==13||t==14||EDGE[i]==1)?1:0}HVZ.forEach(j=>BLK[j]=1);")
+    # Taşkışla avlusundaki mermer havuz kendi çizimiyle (taskisla.js); göl suyu orada çizilmez
+    d("if(SU66)SU66.ciz(cx,cy,s);", "if(SU66)SU66.ciz(cx,cy,s);if(typeof TAS68!=='undefined')TAS68.havuz(cx,cy,s);")
+    d("const dolu=i=>T[i]===9||(ekf?ekf(i):false);", "const dolu=i=>T[i]===9&&!TAS68.bizim(i)||(ekf?ekf(i):false);")
+    d("for(let i=0;i<GW*GH;i++)if(T[i]===9)VAR.add(", "for(let i=0;i<GW*GH;i++)if(T[i]===9&&!TAS68.bizim(i))VAR.add(")
+    # şehir kampüslerinde bahçe ağaçları ve yol lambaları Ayazağa'dan daha sık
+    d("if(ty>=Y40.H0)dens=tt==3?.2:tt==2?.11:dens;if(hh>dens)continue;if(near(tx,ty,tt==4?1:2,", "if(ty>=Y40.H0)dens=tt==3?.36:tt==2?.24:tt==1?.13:dens;if(hh>dens)continue;if(near(tx,ty,tt==4||ty>=Y40.H0&&hash(tx,ty,31)<.55?1:2,")
+    d("if(adj&&hh<.045&&", "if(adj&&hh<(y>=Y40.H0?.12:.045)&&")
+    d("if(b.nm&&/Yurd|Yurt/i.test(b.nm))L.push({b:i,nm:b.nm})", "if(b.nm&&i<Y40.first&&/Yurd|Yurt/i.test(b.nm))L.push({b:i,nm:b.nm})")
     b("const KULUP=[\n", "const KLID={};", ek('kulupler.js'))
     d(",['Süleyman Demirel Kültür Merkezi hangi dönemde yapıldı?','Osmanlı','Bizans','Roma']", ",['İTÜ\\'nün kökeni sayılan Mühendishane-i Bahr-i Hümâyun hangi yıl kuruldu?','1773','1923','1453']")
     # --- hikâye ayrıntıları
@@ -307,13 +325,13 @@ def icerik(K, ek):
     # --- sohbetler
     b("const BCH={stop:[", " sabah:['Sabah dersine", ek('ring_sohbet.js'))
     K.r(r"LINES\.push\('Sarıyer Börekçisi[^\n]*\n", "", 1)
-    K.s = K.s.replace('// ===== Yıldız Kampüsü Ayazağa', ek('sozler.js') + ek('yeni_harita.js') + '\n// ===== Yıldız Kampüsü Ayazağa', 1)
+    K.s = K.s.replace('// ===== G68 · Şehir kampüsleri', ek('sozler.js') + ek('yeni_harita.js') + '\n// ===== G68 · Şehir kampüsleri', 1)
     # --- 1.3: araçlar birikince arkasında bekleyen olan araç, oyuncudan uzaktaki durağı pas geçer ya da çabuk kalkar; birleşmede kuyruk uzamaz
     d("function updBus(b,dt){", "function birikti(b,p){return !(RIDE&&RIDE.b===b)&&Math.hypot(p[0]-P.x,p[1]-P.y)>45&&VEH.some(function(o){return o.on&&o.on60===b})}\nfunction updBus(b,dt){")
     d("if(b.wait>0){b.wait-=dt;b.v=0;return}", "if(b.wait>0){b.wait-=birikti(b,p)?dt*4:dt;b.v=0;return}")
     d("if(nd<.6){b.wait=7;", "if(nd<.6&&birikti(b,p)){b.last=ns.k;return}\n if(nd<.6){b.wait=7;")
     # --- 1.3: anıtlar, Gölet, Keşif Defteri (ana betiğin en sonu)
-    K.sonra('// ===== G57 sonu =====\n', ek('anit.js') + ek('doga.js') + ek('kesif.js') + ek('crn.js') + ek('roket.js') + ek('etkinlik.js'))
+    K.sonra('// ===== G57 sonu =====\n', ek('anit.js') + ek('doga.js') + ek('kesif.js') + ek('crn.js') + ek('roket.js') + ek('etkinlik.js') + ek('sehir_cizim.js') + ek('taskisla.js') + ek('sehir_ic.js'))
 
 
 def surum(K, S):
