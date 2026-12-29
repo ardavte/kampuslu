@@ -61,8 +61,8 @@ Bina sırası değişmek zorundaysa `ekler/yeni_harita.js` içindeki `GOC_BINA` 
 
 ### Navigasyon: İTÜ Tayfa (G70)
 
-- Uygulama adı `ekler/rehber.js`, logo `ortak/itu_tayfa.png` (64×64, saydam zemin). Logo değişecekse yalnız bu dosya değişir, sonra `derle.py` çalıştırılır.
-- Logo bizim çizdiğimiz özgün bir arıdır. Film karakteri ve üniversite amblemi kullanılmaz: ikisi de bize ait değil, amblem ayrıca "resmî bağı yoktur" notuyla çelişir.
+- Uygulama adı `ekler/rehber.js`, simge `ortak/itu_tayfa.png` (128×128, saydam zemin). Simge değişecekse yalnız bu dosya değişir, sonra `derle.py` çalıştırılır.
+- Simge, İTÜ Tayfa'nın robot arısıdır (çizimi Arda verdi, 29.12.2026'da onayladı). Üniversitenin halkası, adı ve kuruluş yılı kullanılmaz: resmî amblemi andırır ve "resmî bağı yoktur" notuyla çelişir.
 - İTÜ Tayfa'dan Ahmet kurgusal bir öğrencidir, Arı Kapı'da durur (`ekler/kisiler.js`).
 - Sınama: `node araclar/g70_test.cjs`.
 
