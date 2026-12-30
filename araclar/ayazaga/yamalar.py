@@ -7,6 +7,10 @@ def tayfa_logo():
     return 'data:image/png;base64,' + base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ortak', 'itu_tayfa.png'), 'rb').read()).decode()
 
 
+def ortak_png(ad):
+    return 'data:image/png;base64,' + base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ortak', ad), 'rb').read()).decode()
+
+
 def manzara(K, js):
     """Ana menü ve ajanda manzaraları: oyunun kendi Ayazağa görüntüleri."""
     K.r(r'var MANZ=\{[^}]*\}', 'var MANZ=' + js, 1)
@@ -331,7 +335,7 @@ def icerik(K, ek):
     d("if(b.wait>0){b.wait-=dt;b.v=0;return}", "if(b.wait>0){b.wait-=birikti(b,p)?dt*4:dt;b.v=0;return}")
     d("if(nd<.6){b.wait=7;", "if(nd<.6&&birikti(b,p)){b.last=ns.k;return}\n if(nd<.6){b.wait=7;")
     # --- 1.3: anıtlar, Gölet, Keşif Defteri (ana betiğin en sonu)
-    K.sonra('// ===== G57 sonu =====\n', ek('anit.js') + ek('doga.js') + ek('kesif.js') + ek('crn.js') + ek('roket.js') + ek('etkinlik.js') + ek('sehir_cizim.js') + ek('taskisla.js') + ek('sehir_ic.js'))
+    K.sonra('// ===== G57 sonu =====\n', ek('anit.js') + ek('doga.js') + ek('kesif.js') + ek('crn.js') + ek('roket.js') + ek('etkinlik.js') + ek('sehir_cizim.js') + ek('taskisla.js') + ek('sehir_ic.js') + ek('ari.js').replace('@ARI@', ortak_png('pusula_ari.png')))
 
 
 def surum(K, S):
