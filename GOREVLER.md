@@ -83,6 +83,7 @@ Durumu araçla değiştirin (`al`, `devret`, `devral`, `yeni … --bitti`). Sır
 | G69 | **Gün sonuna "Yarın" kartı**: günün özeti yarın seni bekleyenleri de söyler (sınav, sözleşilen arkadaş, yarım kalan iş, ilk ders) | ✅ bitti | Claude | `daySummary` sarmalayıcısı; oyna/index.html dosyasının sonunda G69 bloğu, araclar/g69_test.cjs (Arda, 29.12) |
 | G70 | **Ayazağa: navigasyon İTÜ Tayfa iş birliğiyle** (Davutpaşa'daki YTÜ Rehberi gibi): harita uygulamasının adı ve logosu, rota ve durak bildirimleri, kapıda İTÜ Tayfa'dan Ahmet; tanıtım reels'i | ✅ bitti | Claude | yalnız araclar/ayazaga (ekler/rehber.js, ekler/kisiler.js, yamalar.py), araclar/g70_test.cjs (Arda, 29.12) |
 | G71 | **Optimizasyon testleri**: ilk indirme, açılış ekranı, rota arama, gece, yağmur, harita ve büyük bina girişleri hızlandı; yavaş telefonda çözünürlük kendiliğinden düşer | ✅ bitti | Claude | oyna/index.html (`MANZ`/`MIMG`, `loadShow`, `nightOverlay`, `damla`, `KLT`, `loop`, `pfPath`, `isinBina`), oyna/sw.js, yeni `oyna/manzara/` ve `oyna/calgi.mp3` (Arda, 28.12) |
+| G72 | Davutpaşa Kışlası ilk giriş takılması | ✅ bitti | Astra-2 | oyna/index.html (startWorld), araclar/ayazaga/yamalar.py |
 
 ---
 

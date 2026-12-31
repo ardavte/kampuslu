@@ -1,14 +1,21 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.94",
- "tarih": "2026-12-29",
+ "v": "1.95",
+ "tarih": "2026-12-31",
  "notlar": [
-  "Oyun artık çok daha hızlı açılıyor: ilk indirme beş kat küçüldü",
-  "Yağmurda, gecede ve harita açıkken oyun daha akıcı",
-  "Uzak bir yere rota çizerken oyun artık donmuyor",
-  "Yavaş telefonlarda görüntü ayarı akıcılık için kendiliğinden düşüyor"
+  "Davutpaşa Kışlası artık oyun yüklenirken hazırlanıyor. İlk girişte kapıda beklemeden yürüyebilirsin."
  ],
  "gecmis": [
+  {
+   "v": "1.94",
+   "tarih": "2026-12-29",
+   "notlar": [
+    "Oyun artık çok daha hızlı açılıyor: ilk indirme beş kat küçüldü",
+    "Yağmurda, gecede ve harita açıkken oyun daha akıcı",
+    "Uzak bir yere rota çizerken oyun artık donmuyor",
+    "Yavaş telefonlarda görüntü ayarı akıcılık için kendiliğinden düşüyor"
+   ]
+  },
   {
    "v": "1.93",
    "tarih": "2026-12-29",

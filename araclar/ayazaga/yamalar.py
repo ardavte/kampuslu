@@ -16,6 +16,8 @@ def manzara(K, js):
 def yapi(K, harita, ek):
     """Harita ve koordinata/bina numarasına bağlı Davutpaşa kodu (metin çevirisinden ÖNCE)."""
     d, b = K.d, K.blok
+    # Kışla ön yüklemesi yalnızca Davutpaşa'da kullanılır.
+    b("\n  // G72:", "saveGame();setTimeout(function(){if(MANZ)", "")
     # --- harita verisi
     K.r(r'\nvar D=\{"W":1806.*?\};\n', '\nvar D=' + harita + ';\n', 1)
     b("// G2: A101'in doğu kanadındaki", '// ===== G40 · Yıldız', "const ROUTE95B=D.bld.findIndex(b=>b.nm=='Big Slice Pizza');\n")
