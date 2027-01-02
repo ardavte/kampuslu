@@ -1,11 +1,19 @@
 {
  "oyun": "Kampüslü: Davutpaşa",
- "v": "1.95",
- "tarih": "2026-12-31",
+ "v": "1.96",
+ "tarih": "2027-01-02",
  "notlar": [
-  "Davutpaşa Kışlası artık oyun yüklenirken hazırlanıyor. İlk girişte kapıda beklemeden yürüyebilirsin."
+  "iPhone'da oyunu ana ekrana ekleme tarifi yenilendi, yeni Safari'yi de anlatıyor",
+  "Karakterini oluştururken bölümünü artık kendin seçiyorsun"
  ],
  "gecmis": [
+  {
+   "v": "1.95",
+   "tarih": "2026-12-31",
+   "notlar": [
+    "Davutpaşa Kışlası artık oyun yüklenirken hazırlanıyor. İlk girişte kapıda beklemeden yürüyebilirsin."
+   ]
+  },
   {
    "v": "1.94",
    "tarih": "2026-12-29",

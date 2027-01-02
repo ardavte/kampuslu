@@ -10547,16 +10547,22 @@ const _psG3=prlSteps;prlSteps=function(){const L=_psG3.apply(this,arguments);try
 
 
 // ---------- karakter oluşturma: YÖK listesi ----------
+// Liste boşken dünya doğrudan kurulursa (sınama araçları) eski varsayılan kullanılır.
+function G73_VARSAYILAN(){return PROG.findIndex(p=>p[0]==='Matematik Mühendisliği'&&p[3]==='%30')}
+function g73Uyar(sel){const n=$$('g3not');if(n){n.textContent='Önce bölümünü seç';n.classList.add('g73')}try{(sel.closest('.crow')||sel).scrollIntoView({block:'center'})}catch(e){}try{sel.focus({preventScroll:true})}catch(e){}}
 (function(){const sel=$$('cbolum');if(!sel)return;const DS={'İNG':0,'%30':1,'TR':2,'FR':3};
  const sira=FAKS.map(f=>f[0]).filter(n=>G3FK.includes(n));
  sel.innerHTML=sira.map(fn=>'<optgroup label="'+g3Esc(fn)+'">'+PROG.map((p,i)=>[p,i]).filter(x=>progFak(x[0])===fn).sort((a,b)=>progTaban(a[0]).localeCompare(progTaban(b[0]),'tr')||DS[a[0][3]]-DS[b[0][3]]).map(([p,i])=>'<option value="'+i+'">'+g3Esc(progEtiket(p))+'</option>').join('')+'</optgroup>').join('');
- sel.dataset.g3='1';sel.value=String(PROG.findIndex(p=>p[0]==='Matematik Mühendisliği'&&p[3]==='%30'));
- const st=document.createElement('style');st.textContent='#g3not{font-size:12px;opacity:.85;margin:-4px 0 6px;text-align:right}#qzo .qo.sec{outline:3px solid #ffcf33;outline-offset:-3px;filter:brightness(1.12)}.g3k{background:#fff7e3;border:3px solid #5a3316;border-radius:6px;padding:8px 10px;margin:6px 0 10px;font-size:13px;line-height:1.45}.g3k b{color:#a8331f}';document.head.appendChild(st);
+ sel.dataset.g3='1';
+ // G73: bölüm hazır seçili gelmez; oyuncu kendisi seçer
+ {const o=document.createElement('option');o.value='';o.disabled=true;o.hidden=true;o.textContent='Bölümünü seç';sel.insertBefore(o,sel.firstChild);sel.value='';
+  const ok=$$('cok'),f=ok&&ok.onclick;if(f)ok.onclick=function(e){if(sel.value==='')return g73Uyar(sel);return f.call(ok,e)}}
+ const st=document.createElement('style');st.textContent='#g3not{font-size:12px;opacity:.85;margin:-4px 0 6px;text-align:right}#g3not.g73{opacity:1;font-weight:700;color:#a8331f}#qzo .qo.sec{outline:3px solid #ffcf33;outline-offset:-3px;filter:brightness(1.12)}.g3k{background:#fff7e3;border:3px solid #5a3316;border-radius:6px;padding:8px 10px;margin:6px 0 10px;font-size:13px;line-height:1.45}.g3k b{color:#a8331f}';document.head.appendChild(st);
  const row=sel.closest('.crow');const n=document.createElement('div');n.id='g3not';if(row)row.after(n);
- const upd=()=>{const p=PROG[+sel.value];n.textContent=p?(progHz(p)?(p[3]==='FR'?'Fransızca':'İngilizce')+' hazırlıkla başlar':'Hazırlıksız başlar')+' · '+p[2]+' · taban sıra '+p[4].toLocaleString('tr-TR'):''};
+ const upd=()=>{const p=sel.value===''?null:PROG[+sel.value];n.classList.remove('g73');n.textContent=p?(progHz(p)?(p[3]==='FR'?'Fransızca':'İngilizce')+' hazırlıkla başlar':'Hazırlıksız başlar')+' · '+p[2]+' · taban sıra '+p[4].toLocaleString('tr-TR'):''};
  sel.addEventListener('change',upd);upd()})();
 const _swG3=startWorld;startWorld=function(cfg,save){G3SORDU=false;
- if(cfg&&!save){const sel=$$('cbolum'),pi=sel&&sel.dataset.g3?+sel.value:NaN;if(PROG[pi]){cfg.prog=pi;cfg.hedef=progBolum(PROG[pi]);cfg.bolum=progHz(PROG[pi])?0:cfg.hedef;cfg.yks=null}}
+ if(cfg&&!save){const sel=$$('cbolum'),pi=sel&&sel.dataset.g3?(sel.value===''?G73_VARSAYILAN():+sel.value):NaN;if(PROG[pi]){cfg.prog=pi;cfg.hedef=progBolum(PROG[pi]);cfg.bolum=progHz(PROG[pi])?0:cfg.hedef;cfg.yks=null}}
  return _swG3.apply(this,arguments)};
 // Kayıt, yükleme ekranı kapandıktan sonra GAMECFG ve LF içine aktarılır.
 const _lsG3=lifeStart;lifeStart=function(save){
@@ -10876,7 +10882,7 @@ const G16_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(na
 function g16Uygulamada(){try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(e){return false}}
 let G16_BIP=null;
 function g16Rehber(){const pz=$$('pause');if(pz)pz.style.display='none';try{localStorage.setItem('kampusluaz_a2hs',String(Date.now()))}catch(e){}
- mgOpen('📲 Ana ekrana ekle','<p class="mgp">iPhone ve iPad\'de Safari, birkaç gün açmadığın sitelerin verilerini silebilir. Oyunu ana ekrana eklersen uygulama gibi açılır ve kaydın güvende kalır.</p><p class="mgp">1) Safari\'de <b>Paylaş</b> düğmesine (□↑) dokun<br>2) <b>Ana Ekrana Ekle</b>\'yi seç<br>3) Oyunu bundan sonra ana ekrandaki <b>Kampüslü</b> simgesinden aç</p><p class="mgp">Ana ekrandan açtığında kaydını göremezsen <b>💾 Kayıt kodu</b> ile buradan kopyalayıp orada yükle.</p><div class="lgb"><button class="wb ok" id="g16kk">💾 Kayıt kodu</button><button class="wb" id="g16tm">Tamam</button></div>');
+ mgOpen('📲 Ana ekrana ekle','<p class="mgp">iPhone ve iPad\'de Safari, birkaç gün açmadığın sitelerin verilerini silebilir. Oyunu ana ekrana eklersen uygulama gibi açılır ve kaydın güvende kalır.</p><p class="mgp">1) Safari\'de <b>Paylaş</b> düğmesine (□↑) dokun. Göremiyorsan önce adresin yanındaki <b>≡</b> ya da <b>•••</b> düğmesine dokun, <b>Paylaş</b> orada<br>2) <b>Ana Ekrana Ekle</b>\'yi seç. Listede yoksa aşağı oklu düğmeye dokun<br>3) Oyunu bundan sonra ana ekrandaki <b>Kampüslü</b> simgesinden aç</p><p class="mgp">Ana ekrandan açtığında kaydını göremezsen <b>💾 Kayıt kodu</b> ile buradan kopyalayıp orada yükle.</p><div class="lgb"><button class="wb ok" id="g16kk">💾 Kayıt kodu</button><button class="wb" id="g16tm">Tamam</button></div>');
  $$('g16kk').onclick=()=>{mgClose();g16Ac()};$$('g16tm').onclick=mgClose}
 (function(){
  const st=document.createElement('style');st.textContent='#g16row{position:relative;z-index:1;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 6px}#g16row button{font:700 12px KDig,Pixelify Sans,monospace;padding:6px 11px;border-radius:14px;border:2px solid #5a3316;background:#f6e2b3d9;color:#3b2410;cursor:pointer}#g16row button[hidden]{display:none}';document.head.appendChild(st);
@@ -10905,6 +10911,8 @@ function g17Yaz(o){try{localStorage.setItem('kampusluaz_g17',JSON.stringify(o))}
 function g17Gun(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function g17Gonder(yol,baslik,olay){if(!g17Acik())return;try{const q='p='+encodeURIComponent(yol)+'&t='+encodeURIComponent(baslik||yol)+(olay?'&e=true':'&r='+encodeURIComponent(document.referrer||''))+'&s='+encodeURIComponent((screen.width||0)+','+(screen.height||0)+','+(devicePixelRatio||1))+'&rnd='+Math.random().toString(36).slice(2);
  const i=new Image();i.referrerPolicy='strict-origin-when-cross-origin';i.src='https://'+G17_SAYAC+'.goatcounter.com/count?'+q}catch(e){}}
+// G73: bu sarmalayıcı cfg.prog atanmadan önce çalışır; adı listeden okur. Eski 'bolum/…' kayıtları yanlış adla yazılmıştı, yenileri 'program/…'.
+function g73Ad(cfg){try{const s=$$('cbolum'),i=cfg&&cfg.prog!=null?+cfg.prog:(s&&s.dataset.g3&&s.value!==''?+s.value:NaN);return PROG[i]?PROG[i][0]:'-'}catch(e){return'-'}}
 // kez: 'gun' → cihaz başına günde bir, 'bir' → cihaz başına bir kez
 function g17(yol,kez){if(!g17Acik())return;const o=g17Durum(),g=g17Gun();o.b=o.b||{};o.g=o.g||{};if(o.g._!==g)o.g={_:g};
  if(kez==='bir'){if(o.b[yol])return;o.b[yol]=1}else{if(o.g[yol])return;o.g[yol]=1}g17Yaz(o);g17Gonder(yol,yol,true)}
@@ -10914,7 +10922,7 @@ function g17(yol,kez){if(!g17Acik())return;const o=g17Durum(),g=g17Gun();o.b=o.b
  if(g17Acik()&&o.ac!==g){o.ac=g;g17Yaz(o);g17Gonder('/ayazaga','Açılış',false);
   const n=Math.round((bugun-o.ilk)/864e5);if(n>=1)g17('donus/'+(n===1?'1-gun':n<7?'2-6-gun':n<14?'7-13-gun':n<30?'14-29-gun':'30-gun-ve-uzeri'))}
  try{if(g16Uygulamada())g17('cihaz/ana-ekran','bir');if(window.G15_UYG)g17('cihaz/uygulama-ici/'+window.G15_UYG,'bir');if(localStorage.getItem('kampusluaz_dikey')==='1')g17('cihaz/dikey','bir')}catch(e){}
- const _sw17=startWorld;startWorld=function(cfg,save){try{if(save)g17('oyun/devam');else{g17('oyun/yeni');let b='-';try{b=cfg.prog!=null&&PROG[cfg.prog]?PROG[cfg.prog][0]:(BOLUM[cfg.bolum]||'-')}catch(e){}g17('bolum/'+b,'bir')}}catch(e){}return _sw17.apply(this,arguments)};
+ const _sw17=startWorld;startWorld=function(cfg,save){try{if(save)g17('oyun/devam');else{g17('oyun/yeni');g17('program/'+g73Ad(cfg),'bir')}}catch(e){}return _sw17.apply(this,arguments)};
  setInterval(()=>{try{if(TITLE_ON)return;if(RIDE&&RIDE.ph==='ride')g17('ozellik/ring','bir');const ph=$$('phframe');if(ph&&ph.offsetParent)g17('ozellik/fotograf','bir');if(LF&&LF.lisans8)g17('ozellik/eksik-kare','bir')}catch(e){}},4000);
  document.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target.closest('button'):null;if(!t)return;
   if(t.id==='pbug')g17('ozellik/hata-bildir','bir');else if(t.id==='g16kop'||t.id==='g16pay')g17('ozellik/kayit-kodu','bir');else if(t.id==='g5pay')g17('ozellik/ogrenci-karti','bir')},true);
@@ -15284,7 +15292,7 @@ const _ls39=lifeStart;lifeStart=function(save){const r=_ls39.apply(this,argument
 // Yıldız programları artık lisans derslerine açılır.
 (function(){const sel=$$('cbolum');if(!sel||!sel.dataset.g3)return;
  sel.querySelectorAll('optgroup').forEach(og=>{if(G39_YILDIZ.includes(og.label))og.label=og.label+' · Yıldız Kampüsü'});
- const not=()=>{const n=$$('g3not'),p=PROG[+sel.value];if(n&&p&&g39ProgYildiz(p)&&!n.textContent.includes('Yıldız'))n.textContent+=progHz(p)?' · Ayazağa’da hazırlık, Yıldız’da lisans.':' · Yıldız Kampüsü.'};
+ const not=()=>{const n=$$('g3not'),p=sel.value===''?null:PROG[+sel.value];if(n&&p&&g39ProgYildiz(p)&&!n.textContent.includes('Yıldız'))n.textContent+=progHz(p)?' · Ayazağa’da hazırlık, Yıldız’da lisans.':' · Yıldız Kampüsü.'};
  sel.addEventListener('change',not);not()})();
 // ===== G39 BİTİŞ =====
 // ===== Ayazağa sözleri: Davutpaşa'ya özgü olanlar süzülür, kampüse özgü olanlar eklenir =====
